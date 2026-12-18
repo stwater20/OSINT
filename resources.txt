@@ -1,24 +1,24 @@
-網頁典藏|追溯網站改版前的內容|Wayback Machine|web.archive.org|輸入原始網址，在日曆選兩個日期比較文字。存檔時間只能證明當時看得到的內容。|網頁時光機 歷史 快照
-網頁典藏|查找舊書、報紙與錄音|Internet Archive|archive.org|以完整標題查找掃描本，記下版本、出版年與頁碼，再對照其他館藏。|圖書 音檔 文獻
-網頁典藏|搜尋美國國會圖書館館藏|Library of Congress|www.loc.gov/collections/|依年代篩選歷史地圖或報紙，回到單件館藏核對署名與使用限制。|美國 地圖
-網頁典藏|比對歐洲各館的歷史紀錄|Europeana|www.europeana.eu/en|從物件頁追到原收藏機構，區分作品創作年份與數位化年份。|博物館 文化
-空間與地圖|辨識道路與地標|OpenStreetMap|www.openstreetmap.org|在公共景點比對道路走向、河流與橋梁。地圖可能反映近期變更。|OSM GEOINT 地理定位
-空間與地圖|比較不同日期的地表影像|NASA Worldview|worldview.earthdata.nasa.gov|選擇同一圖層切換日期，確認雲層或缺值是否遮住要比較的區域。|衛星 火災 空拍
-空間與地圖|釐清同名地點與拼寫|GeoNames|www.geonames.org|以別名查地名，再比對國家、行政區和座標，排除同名地點。|地理 座標
-空間與地圖|查看歐洲衛星觀測資料|Copernicus Browser|browser.dataspace.copernicus.eu|指定範圍與日期後選擇影像，比對拍攝時間及雲量。部分操作需登入。|衛星 遙測
-影像與查核|從圖像找出相似畫面|Google Lens|images.google.com|只上傳可公開的素材，分別搜尋全圖與局部地標，回到原頁核對圖說。|以圖搜圖 反向搜尋
-影像與查核|尋找圖片的不同版本|TinEye|tineye.com|比較裁切、翻轉與加字前後的畫面。最早收錄的版本仍可能是轉載。|以圖搜圖 反向搜尋
-影像與查核|核對影像作者與授權|Wikimedia Commons|commons.wikimedia.org|查看檔案歷史、原始來源和授權條件，分開記錄拍攝與上傳日期。|照片 版權
-影像與查核|找出已有的事實查核報告|Fact Check Explorer|toolbox.google.com/factcheck/explorer|用主張中的關鍵名詞及不同語言重查，確認報告查核的是同一句話。|新聞 假訊息
-數據與統計|比較跨國統計指標|World Bank Open Data|data.worldbank.org|先讀定義與單位，再選擇國家和年份。留意缺值與推估值。|世界銀行 人口 GDP
-數據與統計|查看聯合國統計資料|UN Data|data.un.org|選擇國家與指標，沿來源說明追到原始統計機構。|聯合國 統計
-數據與統計|追溯圖表背後的資料|Our World in Data|ourworldindata.org|開啟圖表資料說明，檢查轉換方式、分母和上游資料提供者。|圖表 趨勢
-數據與統計|找歐洲各地的開放資料|data.europa.eu|data.europa.eu/en|以主題和國家篩選資料集，核對最後更新日期與授權。|歐盟 政府
-企業與採購|查閱美國企業申報文件|SEC EDGAR|www.sec.gov/edgar/search/|用公司全名搜尋年報，核對會計年度、提交日期和是否為修訂版。|財報 美國 10-K
-企業與採購|查詢英國公司登記|Companies House|find-and-update.company-information.service.gov.uk|以公司編號確認主體，再沿申報歷史查看名稱變更。|英國 商業
-企業與採購|辨別跨國法人身分|GLEIF|www.gleif.org/en|從 LEI 搜尋入口查登記名稱及司法管轄區，注意識別碼更新狀態。|公司 法人識別碼
-企業與採購|查閱歐洲公共採購公告|TED|ted.europa.eu/en/|用公告編號追蹤更正與決標，區分預算上限和實際合約金額。|標案 歐盟
-威脅情資|追蹤資安公告修訂|CISA Advisories|www.cisa.gov/news-events/cybersecurity-advisories|比較首發與修訂日期，再回到供應商的公告確認受影響範圍。|CTI 資安
-威脅情資|閱讀歐洲威脅趨勢報告|ENISA Publications|www.enisa.europa.eu/publications|核對報告涵蓋期間和樣本來源，再比較不同年度的事件類別。|CTI 趨勢
-威脅情資|核對漏洞識別碼及引用|CVE Program|www.cve.org|按公開編號查看紀錄狀態與參考連結。單一編號不代表已發生攻擊。|CTI 資安
-威脅情資|整理歐盟公開資安通報|CERT-EU|www.cert.europa.eu/publications/|依日期比較公開報告，追蹤引用來源，將已確認事件與分析推測分開。|CTI 公告
+網頁典藏|追溯網站改版前的內容|Wayback Machine|web.archive.org|輸入原始網址，在日曆選兩個日期比較文字。存檔時間只能證明當時看得到的內容。|網頁時光機 歷史 快照|wayback|Wayback Machine|history
+網頁典藏|查找舊書、報紙與錄音|Internet Archive|archive.org|以完整標題查找掃描本，記下版本、出版年與頁碼，再對照其他館藏。|圖書 音檔 文獻|archive|Internet Archive|law
+網頁典藏|搜尋美國國會圖書館館藏|Library of Congress|www.loc.gov/collections/|依年代篩選歷史地圖或報紙，回到單件館藏核對署名與使用限制。|美國 地圖|loc|Library of Congress|book
+網頁典藏|比對歐洲各館的歷史紀錄|Europeana|www.europeana.eu/en|從物件頁追到原收藏機構，區分作品創作年份與數位化年份。|博物館 文化|europeana|Europeana|gallery
+空間與地圖|辨識道路與地標|OpenStreetMap|www.openstreetmap.org|在公共景點比對道路走向、河流與橋梁。地圖可能反映近期變更。|OSM GEOINT 地理定位|osm|OpenStreetMap|map
+空間與地圖|比較不同日期的地表影像|NASA Worldview|worldview.earthdata.nasa.gov|選擇同一圖層切換日期，確認雲層或缺值是否遮住要比較的區域。|衛星 火災 空拍|nasa|NASA Worldview|globe
+空間與地圖|釐清同名地點與拼寫|GeoNames|www.geonames.org|以別名查地名，再比對國家、行政區和座標，排除同名地點。|地理 座標|geonames|GeoNames|pin
+空間與地圖|查看歐洲衛星觀測資料|Copernicus Browser|browser.dataspace.copernicus.eu|指定範圍與日期後選擇影像，比對拍攝時間及雲量。部分操作需登入。|衛星 遙測|copernicus|Copernicus|layers
+影像與查核|從圖像找出相似畫面|Google Lens|images.google.com|只上傳可公開的素材，分別搜尋全圖與局部地標，回到原頁核對圖說。|以圖搜圖 反向搜尋|lens|Google Lens|scan
+影像與查核|尋找圖片的不同版本|TinEye|tineye.com|比較裁切、翻轉與加字前後的畫面。最早收錄的版本仍可能是轉載。|以圖搜圖 反向搜尋|tineye|TinEye|eye
+影像與查核|核對影像作者與授權|Wikimedia Commons|commons.wikimedia.org|查看檔案歷史、原始來源和授權條件，分開記錄拍攝與上傳日期。|照片 版權|commons|Wikimedia|camera
+影像與查核|找出已有的事實查核報告|Fact Check Explorer|toolbox.google.com/factcheck/explorer|用主張中的關鍵名詞及不同語言重查，確認報告查核的是同一句話。|新聞 假訊息|factcheck|Fact Check|check
+數據與統計|比較跨國統計指標|World Bank Open Data|data.worldbank.org|先讀定義與單位，再選擇國家和年份。留意缺值與推估值。|世界銀行 人口 GDP|bank|World Bank|globe
+數據與統計|查看聯合國統計資料|UN Data|data.un.org|選擇國家與指標，沿來源說明追到原始統計機構。|聯合國 統計|un|UN Data|data
+數據與統計|追溯圖表背後的資料|Our World in Data|ourworldindata.org|開啟圖表資料說明，檢查轉換方式、分母和上游資料提供者。|圖表 趨勢|owid|Our World in Data|chart
+數據與統計|找歐洲各地的開放資料|data.europa.eu|data.europa.eu/en|以主題和國家篩選資料集，核對最後更新日期與授權。|歐盟 政府|eu|data.europa.eu|layers
+企業與採購|查閱美國企業申報文件|SEC EDGAR|www.sec.gov/edgar/search/|用公司全名搜尋年報，核對會計年度、提交日期和是否為修訂版。|財報 美國 10-K|sec|SEC EDGAR|file
+企業與採購|查詢英國公司登記|Companies House|find-and-update.company-information.service.gov.uk|以公司編號確認主體，再沿申報歷史查看名稱變更。|英國 商業|companies|Companies House|building
+企業與採購|辨別跨國法人身分|GLEIF|www.gleif.org/en|從 LEI 搜尋入口查登記名稱及司法管轄區，注意識別碼更新狀態。|公司 法人識別碼|gleif|GLEIF|network
+企業與採購|查閱歐洲公共採購公告|TED|ted.europa.eu/en/|用公告編號追蹤更正與決標，區分預算上限和實際合約金額。|標案 歐盟|ted|TED|bag
+威脅情資|追蹤資安公告修訂|CISA Advisories|www.cisa.gov/news-events/cybersecurity-advisories|比較首發與修訂日期，再回到供應商的公告確認受影響範圍。|CTI 資安|cisa|CISA|shield
+威脅情資|閱讀歐洲威脅趨勢報告|ENISA Publications|www.enisa.europa.eu/publications|核對報告涵蓋期間和樣本來源，再比較不同年度的事件類別。|CTI 趨勢|enisa|ENISA|book
+威脅情資|核對漏洞識別碼及引用|CVE Program|www.cve.org|按公開編號查看紀錄狀態與參考連結。單一編號不代表已發生攻擊。|CTI 資安|cve|CVE Program|scan
+威脅情資|整理歐盟公開資安通報|CERT-EU|www.cert.europa.eu/publications/|依日期比較公開報告，追蹤引用來源，將已確認事件與分析推測分開。|CTI 公告|cert|CERT-EU|check

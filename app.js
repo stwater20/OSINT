@@ -20,238 +20,6 @@ $("#menu").onclick = () => {
   const open = $("#nav").classList.toggle("open");
   $("#menu").setAttribute("aria-expanded", open);
 };
-if ($("#query")) {
-  const input = $("#query"),
-    tw = document.body.classList.contains("taiwan"),
-    cards = all("article"),
-    tree = $("#tree"),
-    dialog = $("#detail"),
-    groups = all("[data-group]");
-  const other = JSON.parse($("#other").textContent);
-  const favorites = new Set(load("saved", []));
-  const boot = new URLSearchParams(location.hash.slice(1));
-  if (tw && boot.has("saved")) {
-    for (const id of boot.get("saved").split(",")) {
-      const link = cards
-        .map((card) => card.querySelector("a"))
-        .find((a) => a.hostname === id);
-      if (link) favorites.add(link.href);
-    }
-    save("saved", [...favorites]);
-    boot.delete("saved");
-    history.replaceState(
-      null,
-      "",
-      location.pathname + location.search + (boot.size ? "#" + boot : ""),
-    );
-  }
-  input.value = boot.get("q") || "";
-  const colors = ["蘇芳", "紅緋", "琥珀", "常磐", "瑠璃", "桔梗"];
-  let group = "",
-    liked = false,
-    eligible = cards,
-    current,
-    busy = false;
-  const mainColor = tw ? "#318471" : "#188D98";
-  const compare = (c) =>
-    [
-      c.querySelector("a").textContent,
-      c.querySelector("strong").textContent,
-      c.querySelector("p").textContent,
-      c.dataset.cat,
-      c.dataset.key,
-      c.querySelector("a").href,
-    ]
-      .join(" ")
-      .toLowerCase();
-  const keywords = cards.map(compare);
-  const key = (c) => c.querySelector("a").href;
-  function update() {
-    const terms = input.value.toLowerCase().trim().split(/\s+/);
-    const matches = (s) => terms.every((w) => s.includes(w));
-    cards.forEach((card, i) => {
-      const saved = favorites.has(key(card));
-      card.querySelector(".star").setAttribute("aria-pressed", saved);
-      card.hidden = !!(
-        (group && group !== card.dataset.cat) ||
-        (liked && !saved) ||
-        !matches(keywords[i])
-      );
-    });
-    eligible = cards.filter((card) => !card.hidden);
-    const count = eligible.length;
-    $("#result").textContent =
-      [group, liked ? "我的收藏" : ""].filter(Boolean).join(" · ") ||
-      "全部資源";
-    $("#result").textContent += "　" + count;
-    $("#savedCount").textContent =
-      "收藏 " + cards.filter((c) => favorites.has(key(c))).length;
-    $("#empty").hidden = !!count;
-    $("#empty").textContent =
-      liked && !favorites.size
-        ? "點選資源旁的愛心，就能收藏。"
-        : "找不到符合的資源，試試其他關鍵字。";
-    $("#pool").textContent = count
-      ? "從 " + count + " 筆資源隨機抽取"
-      : "請先清除篩選或更換關鍵字";
-    $("#reset").hidden = !(group || input.value || liked);
-    $("#favs").setAttribute("aria-pressed", liked);
-    $("#draw").disabled = $("#spin").disabled = !count || busy;
-    $("#again").disabled = !count || busy;
-    if (current)
-      $("#detail .star").setAttribute(
-        "aria-pressed",
-        favorites.has(key(current)),
-      );
-    const across = input.value.trim() ? other.filter(matches).length : 0;
-    const cross = $("#cross");
-    cross.hidden = !across;
-    if (across) {
-      cross.href = cross.dataset.href + "#q=" + encodeURIComponent(input.value);
-      cross.textContent =
-        (tw ? "全球情報" : "台灣公開資料") + "另有 " + across + " 筆結果";
-    }
-    $(".scroll").scrollTop = 0;
-    if (!tree.hidden) {
-      tree.replaceChildren();
-      const nodes = new Map();
-      for (const card of eligible) {
-        const cat = card.dataset.cat;
-        if (!nodes.has(cat)) {
-          const branch = document.createElement("details");
-          branch.open = !!input.value || !!group || nodes.size === 0;
-          const title = document.createElement("summary");
-          title.textContent = cat;
-          branch.append(title);
-          tree.append(branch);
-          nodes.set(cat, branch);
-        }
-        const link = card.querySelector("a").cloneNode(true);
-        link.append(" · " + card.querySelector("strong").textContent);
-        nodes.get(cat).append(link);
-      }
-    }
-  }
-  function choose(cat) {
-    group = cat;
-    groups.forEach((b) =>
-      b.setAttribute("aria-pressed", b.dataset.group === cat),
-    );
-    const idx = groups.findIndex((b) => b.dataset.group === cat);
-    const color = groups[idx]?.dataset.tone || mainColor;
-    document.body.style.setProperty("--bg", color);
-    $("#toneName").textContent = colors[idx] || (tw ? "若竹" : "浅葱");
-    $("#toneCode").textContent = color.toUpperCase();
-    update();
-  }
-  groups.forEach(
-    (b) =>
-      (b.onclick = () =>
-        choose(group === b.dataset.group ? "" : b.dataset.group)),
-  );
-  $("#favs").onclick = () => {
-    liked = !liked;
-    update();
-  };
-  $("#treeMode").onclick = () => {
-    tree.hidden = !tree.hidden;
-    $(".collection").hidden = !tree.hidden;
-    $("#treeMode").setAttribute("aria-pressed", !tree.hidden);
-    update();
-  };
-  $("#reset").onclick = () => {
-    input.value = "";
-    liked = false;
-    choose("");
-    if (location.hash)
-      history.replaceState(null, "", location.pathname + location.search);
-  };
-  input.oninput = update;
-  document.addEventListener("keydown", (e) => {
-    if (
-      e.key === "/" &&
-      e.target !== input &&
-      !document.querySelector("dialog[open]")
-    ) {
-      e.preventDefault();
-      input.focus();
-    }
-  });
-  function toggle(c) {
-    const url = key(c);
-    if (favorites.has(url)) favorites.delete(url);
-    else favorites.add(url);
-    save("saved", [...favorites]);
-    const last = $(".scroll").scrollTop;
-    update();
-    $(".scroll").scrollTop = last;
-  }
-  function openCard(c) {
-    current = c;
-    const el = (s) => dialog.querySelector(s);
-    el("small").textContent =
-      c.dataset.cat + "　/　" + c.querySelector("small").textContent;
-    el("h2").textContent = c.querySelector("a").textContent;
-    el("strong").textContent = c.querySelector("strong").textContent;
-    el("p").textContent = c.querySelector("p").textContent;
-    el("a").href = key(c);
-    el(".star").setAttribute("aria-pressed", favorites.has(key(c)));
-    dialog.showModal();
-  }
-  for (const c of cards) {
-    c.querySelector(".info").onclick = () => openCard(c);
-    c.querySelector(".star").onclick = () => toggle(c);
-  }
-  $("#detail .star").onclick = () => toggle(current);
-  $("#close").onclick = () => dialog.close();
-  dialog.onclick = (e) => {
-    const r = dialog.getBoundingClientRect();
-    if (
-      e.target === dialog &&
-      (e.clientX < r.left ||
-        e.clientX > r.right ||
-        e.clientY < r.top ||
-        e.clientY > r.bottom)
-    )
-      dialog.close();
-  };
-  function draw() {
-    if (busy || !eligible.length) return;
-    if (dialog.open) dialog.close();
-    const pool =
-      eligible.length > 1 ? eligible.filter((c) => c !== current) : eligible;
-    const pick = pool[Math.floor(Math.random() * pool.length)];
-    busy = true;
-    $("#spin").disabled = $("#draw").disabled = true;
-    window.rollCapsule((color) => {
-      busy = false;
-      $("#spin").disabled =
-        $("#draw").disabled =
-        $("#again").disabled =
-          !eligible.length;
-      const unwrap = $("#unwrap"),
-        reveal = $("#reveal");
-      if (dialog.open) dialog.close();
-      unwrap.style.setProperty("--ball", color);
-      reveal.disabled = false;
-      unwrap.showModal();
-      reveal.onclick = () => {
-        reveal.disabled = true;
-        setTimeout(
-          () => {
-            if (!unwrap.open) return;
-            unwrap.close();
-            openCard(pick);
-          },
-          matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 350,
-        );
-      };
-    });
-  }
-  $("#spin").onclick = $("#draw").onclick = $("#again").onclick = draw;
-  update();
-}
-
 if ($("#cases")) {
   const solved = new Set(load("cases", [])),
     puzzles = all(".puzzle");
@@ -439,3 +207,18 @@ if ($("#zone"))
         .slice(0, 16)
         .replace("T", " ") + " UTC";
   };
+const motion = $("#motion");
+function setMotion(paused) {
+  document.body.classList.toggle("still", paused);
+  motion.setAttribute("aria-pressed", paused);
+  motion.title = paused ? "開啟動態" : "暫停動態";
+  motion.setAttribute("aria-label", motion.title);
+  motion.innerHTML = icon(paused ? "motion" : "pause");
+}
+setMotion(
+  load("paused", matchMedia("(prefers-reduced-motion: reduce)").matches),
+);
+motion.onclick = () => {
+  setMotion(!document.body.classList.contains("still"));
+  save("paused", document.body.classList.contains("still"));
+};

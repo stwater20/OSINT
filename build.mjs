@@ -1,60 +1,28 @@
 import { readFileSync, writeFileSync as write } from "node:fs";
 import { sections } from "./sections.mjs";
-const read = (f) => readFileSync(f, "utf8").trim();
-const base = "https://" + read("CNAME") + "/";
-const menus = {
-  index: "資源圖鑑",
+import { groups, sources, links } from "./catalog.mjs";
+import icon from "./icons.js";
+const base = "https://" + readFileSync("CNAME", "utf8").trim() + "/";
+const nav = {
+  index: "資源探索",
   learn: "實戰手冊",
   cases: "每日挑戰",
   desk: "分析工作臺",
   ai: "AI 查證",
 };
-const names = {
-  index: "開源情報",
-  taiwan: "台灣資料",
-  ...Object.fromEntries(Object.entries(menus).slice(1)),
-};
-const fills = [
-  "#ea93ad",
-  "#f25548",
-  "#ffb941",
-  "#aacf89",
-  "#76cde4",
-  "#b4a1e8",
-];
-const themes = [
-  "#99445f",
-  "#bc443c",
-  "#956023",
-  "#347854",
-  "#3261a0",
-  "#735594",
-];
-const files = ["resources.txt", "taiwan.txt"];
-const catalogs = files.map((f) =>
-  read(f)
-    .split("\n")
-    .map((row) => row.split("|")),
-);
 const urls = [];
-const paths = {
-  coffee:
-    "M3 8h14v6a6 6 0 01-6 6H9a6 6 0 01-6-6ZM17 9h2a3 3 0 010 6h-2M6 2v2m4-2v2m4-2v2",
-  star: "M12 3.8C6-2 0 7 4 13L12 21 20 13C24 7 18-2 12 3.8Z",
-  search: "M16 16L22 22M18 10A8 8 0 1 0 2 10A8 8 0 1 0 18 10Z",
-  tree: "M3 4H9V10H3ZM15 14H21V20H15ZM6 10V17H15M15 4H21V10H15ZM9 7H15",
-  menu: "M3 6H21M3 12H21M3 18H21",
-  close: "M5 5L19 19M5 19L19 5",
-  dice: "M6 2H18Q22 2 22 6V18Q22 22 18 22H6Q2 22 2 18V6Q2 2 6 2ZM7 7h.5v.5H7ZM12 12h.5v.5H12ZM17 17h.5v.5H17Z",
-  info: "M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM12 11v5M12 7v.5",
-};
-const icon = (key) =>
-  `<svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[key]}"/></svg>`;
-const escape = (s) =>
-  s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
-const pad = (n) => String(n).padStart(2, "0");
-function page(id, title, desc, body, list) {
-  const directory = !!list,
+const esc = (s) =>
+  s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
+const button = (id, img, title) =>
+  `<button type="button" id="${id}" aria-label="${title}" title="${title}">${icon(img)}</button>`;
+const birds = `<div class="birds" aria-hidden="true">${[0, 1, 2].map(() => '<svg viewBox="0 0 60 26"><path d="M1 6Q19 2 30 17Q43 2 59 5Q39 9 30 24Q21 10 1 6Z"/></svg>').join("")}</div>`;
+const hints = [
+  ["以圖搜圖", "衛星", "公司登記", "網頁時光機"],
+  ["房價", "勞基法", "雨量", "標案"],
+];
+function page(id, title, desc, inner = "") {
+  const directory = !inner,
+    tw = id === "taiwan",
     current = directory ? "index" : id;
   const url = base + (id === "index" ? "" : id + ".html");
   urls.push(url);
@@ -67,15 +35,17 @@ function page(id, title, desc, body, list) {
     description: desc,
     inLanguage: "zh-Hant",
   };
-  if (list)
+  if (directory)
     json.mainEntity = {
       "@type": "ItemList",
-      itemListElement: list.map((r, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        name: r[2],
-        url: "https://" + r[3],
-      })),
+      itemListElement: sources
+        .filter((r) => r.group >= 6 === tw)
+        .map((r, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: r.name,
+          url: r.url,
+        })),
     };
   write(
     id + ".html",
@@ -83,70 +53,73 @@ function page(id, title, desc, body, list) {
 <html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${full}</title><meta name="description" content="${desc}"><link rel="canonical" href="${url}">
-<meta property="og:type" content="website"><meta property="og:title" content="${full}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${id === "taiwan" ? "taiwan-" : ""}share.png"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="mark.svg"><link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=3">
-<script type="application/ld+json">${JSON.stringify(json)}</script><script src="app.js?v=3" defer></script>${directory ? '<script src="machine.js?v=3" defer></script>' : ""}</head>
+<meta property="og:type" content="website"><meta property="og:title" content="${full}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg"><link rel="preload" href="assets/summer.webp" as="image"><link rel="stylesheet" href="style.css?v=4">
+<script type="application/ld+json">${JSON.stringify(json)}</script><script defer src="icons.js?v=4"></script><script defer src="app.js?v=4"></script>${directory ? '<script defer src="explore.js?v=4"></script>' : ""}</head>
 <body class="${id} ${directory ? "directory" : "inside"}">
-<header><a class="brand" href="./"><img src="mark.svg" width="38" height="38" alt="">OSINT <b>LAB</b></a>
-<nav id="nav">${Object.entries(menus)
+<header><div class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" alt="">OSINT Lab</a>
+<nav id="nav">${Object.entries(nav)
       .map(
         ([k, n]) =>
           `<a href="${k === "index" ? "./" : k + ".html"}" ${k === current ? 'aria-current="page"' : ""}>${n}</a>`,
       )
       .join("")}</nav>
-<a class="coffee" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener sponsored">${icon("coffee")}請我喝咖啡</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單">${icon("menu")}</button></header>
-<main>${body}</main>
-<footer><span>© OSINT LAB　·　<a href="https://sectools.tw/">SecTools.tw</a></span><span>${id === "taiwan" ? "民間整理，資料以各機關公告為準。" : "僅使用公開來源，分享前請移除個資。"}</span><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="https://github.com/stwater20/OSINT/issues">回報問題</a></footer></body></html>`,
+<div class="end">${button("motion", "pause", "暫停動態")}<a class="coffee" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener sponsored">${icon("coffee")}請我喝咖啡</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單">${icon("menu")}</button></div></div></header>
+<main><section class="sky">${birds}<div class="light"></div><div class="wrap"><div class="intro">
+<h1>${directory ? (tw ? "台灣公開資料" : "開源情報探索") : nav[id]}</h1>
+${
+  directory
+    ? `<form id="search" role="search">${icon("search")}<input id="query" type="search" autocomplete="off" aria-label="搜尋全部資源" placeholder="搜尋 ${sources.length} 個資源、工具或關鍵字"><button>搜尋</button></form>
+<div class="quick">試試看${hints[+tw].map((s) => "<button>" + s + "</button>").join("")}</div>`
+    : `<p>${desc}</p>`
+}
+</div></div></section>
+${directory ? catalog(tw) : '<section class="wrap content">' + inner + "</section>"}
+</main>
+<footer class="wrap"><a href="https://sectools.tw/">© SecTools.tw</a><span>${tw ? "民間整理，資料以各機關公告為準。" : "僅使用公開來源，分享前請移除個資。"}</span><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="https://github.com/stwater20/OSINT/issues">回報問題</a></footer></body></html>`,
   );
 }
-catalogs.forEach((list, region) => {
-  const tw = region === 1,
-    id = tw ? "taiwan" : "index",
-    other = catalogs[1 - region];
-  const cats = [...new Set(list.map((row) => row[0]))];
-  const name = tw ? "台灣公開資料" : "全球情報";
-  const subtitle = tw ? "TAIWAN PUBLIC DATA" : "OPEN SOURCE INTELLIGENCE";
-  const title = tw
-    ? "台灣公開資料查詢與政府網站指南"
-    : "開源情報工具與 OSINT 實戰教學";
-  const desc = tw
-    ? "從公司登記、勞動裁罰到房價與氣象，搜尋台灣政府的公開資料。"
-    : "探索全球開源情報工具、台灣公開資料與繁體中文查證教學，轉動扭蛋機抽一個情報來源。";
-  page(
-    id,
-    title,
-    desc,
-    `<section class="shelf" aria-label="${name}">
-<div class="tabs"><a href="./" ${!tw ? 'aria-current="page"' : ""}>全球情報 <sup>${catalogs[0].length}</sup></a><a href="taiwan.html" ${tw ? 'aria-current="page"' : ""}>台灣公開資料 <sup>${catalogs[1].length}</sup></a></div>
-<aside aria-label="資源分類">${cats.map((cat, i) => `<button data-group="${cat}" data-tone="${themes[i]}" style="--chip:${fills[i]}" aria-pressed="false"><i></i><small>${pad(i + 1)}</small><span>${cat}</span><em></em></button>`).join("")}</aside>
-<div class="finder"><label>${icon("search")}<input id="query" type="search" aria-label="搜尋資源" placeholder="${tw ? "搜尋政府網站或生活問題" : "搜尋工具或關鍵字"}" autocomplete="off"><kbd>/</kbd></label>
-<button id="treeMode" title="資源樹" aria-pressed="false" aria-label="資源樹">${icon("tree")}</button><button id="favs" title="我的收藏" aria-label="我的收藏" aria-pressed="false">${icon("star")}</button></div>
-<div class="meta"><span id="result" aria-live="polite">全部資源 · ${list.length}</span><button id="reset" hidden>清除篩選</button><span id="savedCount"></span></div>
-<a id="cross" data-href="${tw ? "index.html" : "taiwan.html"}" hidden></a>
-<script type="application/json" id="other">${JSON.stringify(other.map((r) => r.join(" ").toLowerCase())).replaceAll("<", "\\u003c")}</script>
-<div class="scroll" tabindex="0" aria-label="資源清單"><div id="tree" hidden></div><div class="collection">
-${list.map(([g, t, n, u, p, k], i) => `<article data-cat="${g}" data-key="${escape(k)}"><small>${pad(i + 1)}</small><a href="https://${escape(u)}" target="_blank" rel="noopener noreferrer">${tw ? t : n}</a><strong>${tw ? n : t}</strong><p>${p}</p><button class="info" title="查詢說明" aria-label="${n} 查詢說明">${icon("info")}</button><button class="star" aria-label="收藏${n}" aria-pressed="false">${icon("star")}</button></article>`).join("\n")}
-</div><p id="empty" hidden></p></div></section>
-<section class="play" aria-label="資源扭蛋機"><button id="spin" aria-label="轉動扭蛋機">${read("machine.svg")}</button>
-<button id="draw">${icon("dice")}抽一顆</button><p id="pool">從 ${list.length} 筆資源隨機抽取</p></section>
-<section class="banner"><div class="vertical"><div class="caption">${subtitle}</div><h1>${names[id]}</h1><span class="seal">圖鑑</span></div>
-<div class="color"><span></span><b id="toneName">${tw ? "若竹" : "浅葱"}</b><small id="toneCode">${tw ? "#318471" : "#188D98"}</small></div></section>
-<dialog id="unwrap" aria-label="點開扭蛋"><button id="reveal" autofocus>
-<svg viewBox="0 0 160 160" width="180" aria-hidden="true" stroke="#342733" stroke-width="6">
-<g id="lower"><path d="M15 80a65 65 0 0 0 130 0q-65-24-130 0Z" fill="#fff8da"/><path d="M26 104Q80 149 134 104A59 59 0 0 1 26 104" stroke="none" fill="#edd6b9"/></g>
-<g id="upper"><path d="M15 80a65 65 0 0 1 130 0q-65 24-130 0Z" fill="var(--ball)"/><path d="M36 59Q42 39 65 32" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></g></svg>
-<span>點一下，打開扭蛋</span></button></dialog>
-<dialog id="detail" aria-labelledby="detailTitle"><button id="close" aria-label="關閉">${icon("close")}</button><img src="mark.svg" width="60" alt=""><small></small><h2 id="detailTitle"></h2><strong></strong><p></p><div class="actions"><a class="primary" target="_blank" rel="noopener noreferrer">前往網站</a><button class="star" aria-label="收藏">${icon("star")}</button><button id="again">再抽一顆</button></div></dialog>`,
-    list,
+function catalog(tw) {
+  const ordered = [...sources].sort(
+    (a, b) =>
+      sources.filter((r) => r.group === a.group).indexOf(a) -
+      sources.filter((r) => r.group === b.group).indexOf(b),
   );
-});
-for (const [id, desc, html] of sections)
-  page(
-    id,
-    names[id],
-    desc,
-    `<div class="intro"><small>OSINT LAB　 /　${id.toUpperCase()}</small><h1>${names[id]}</h1><p>${desc}</p></div><div class="content">${html}</div>`,
-  );
+  return `<div class="wrap workspace" id="workspace">
+<aside class="panel" id="shelf">
+<div class="tabs"><a href="./" ${!tw ? 'aria-current="page"' : ""}>全球情報</a><a href="taiwan.html" ${tw ? 'aria-current="page"' : ""}>台灣資料</a><button id="favs" aria-pressed="false">${icon("bookmark")}收藏</button></div>
+<div class="bar"><h2 id="result" aria-live="polite">資源目錄</h2><button id="reset" hidden>顯示全部</button></div>
+<div class="scroll" id="list">
+${ordered
+  .map(
+    (
+      r,
+    ) => `<article data-id="${r.id}" class="${groups[r.group][2]}" ${r.group >= 6 !== tw ? "hidden" : ""}>
+<span class="tile">${icon(r.icon)}</span>
+<div><a href="${esc(r.url)}" title="開啟 ${esc(r.name)}" class="direct" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a><button class="info" aria-label="查看 ${esc(r.name)} 的使用說明和關聯" title="查看使用說明與相關資源">${esc(r.task)}</button></div>
+<button class="star" aria-label="收藏${esc(r.name)}" aria-pressed="false">${icon("bookmark")}</button></article>`,
+  )
+  .join("\n")}
+<p id="empty" hidden></p></div></aside>
+<section id="map" class="panel" aria-label="知識圖譜">
+<div class="bar"><h2>${icon("network")}知識圖譜</h2><button id="back" hidden>${icon("back")}返回</button><div class="controls">${button("minus", "minus", "縮小")}${button("plus", "plus", "放大")}${button("fit", "fit", "重設位置")}</div></div>
+<div id="viewport"><div id="world"></div></div>
+<div id="mapHint">點選分類或資源探索關聯</div>
+</section>
+<section class="panel" id="detail" aria-label="資源說明" hidden></section>
+</div><script type="application/json" id="records">${JSON.stringify({ sources, groups, links }).replaceAll("<", "\\u003c")}</script>`;
+}
+page(
+  "index",
+  "OSINT 開源情報資源搜尋與知識圖譜",
+  "搜尋全球情報工具和台灣公開資料，透過知識圖譜找出能交叉查證的來源。",
+);
+page(
+  "taiwan",
+  "台灣公開資料查詢與政府網站指南",
+  "從公司登記、勞動裁罰到房價與氣象，搜尋台灣政府的公開資料。",
+);
+for (const [id, desc, html] of sections) page(id, nav[id], desc, html);
 write(
   "robots.txt",
   "User-agent: *\nAllow: /\nSitemap: " + base + "sitemap.xml\n",
