@@ -48,6 +48,39 @@ export const intents = questions.map(
 // Narrow everyday requests that can be answered more precisely than a whole category.
 const shortcuts = [
   [
+    "電話號碼 陌生來電 查電話 詐騙電話 來電辨識 誰打來的 電話查詢 來電顯示",
+    "ref79 ref10_1 ref74 ref10_20",
+  ],
+  [
+    "信箱外洩 個資外洩 我的email外洩 我的信箱有沒有外洩 外洩查詢",
+    "ref1_25 ref207",
+  ],
+  [
+    "釣魚連結 網站詐騙 詐騙網站 網址安全 網址是不是詐騙 釣魚網站 假網站 網站安全",
+    "ref13 ref2_65 ref14 ref74",
+  ],
+  [
+    "詐騙簡訊 信用卡詐騙 簡訊詐騙 反詐騙 假投資 詐騙集團 165",
+    "ref74 ref9 ref151",
+  ],
+  ["車身號碼 vin 車身編號", "ref14_1 ref14_3 ref97"],
+  ["台灣假消息 假新聞查證 轉傳訊息 LINE查證", "ref149 ref150 ref151 factcheck"],
+  [
+    "找人 查詢這個人 查人名 查作者 同名作者",
+    "ref60 ref61 ref62 ref65 openalex",
+  ],
+  ["以太坊 eth 以太幣", "ref23_12 ref165 ref23_10"],
+  ["比特幣 btc", "ref157 ref158 ref23_10"],
+  ["solana", "ref159 ref160"],
+  ["instagram廣告 臉書廣告 fb廣告 ig廣告", "ref42 ref51"],
+  ["ig instagram", "ref50 ref42 ref51"],
+  ["youtube影片", "ref38 ref5_72 invid"],
+  ["商船 船名 船隻 船舶", "ref99 ref98 ports"],
+  ["查航班 飛機延誤 班機延誤 航班取消", "ref96 iata airports"],
+  ["查IP IP地址 ip位址 IP分配", "ref29 ref32 ref33"],
+  ["MAC位址 網卡廠商", "ref31 ref30"],
+
+  [
     "勞基法 違法雇主 加班費 欠薪 慣老闆 勞動裁罰 勞動法令 違反勞工 勞檢 公司被罰 雇主開罰 公司開罰 公司違規 公司被開罰 公司有沒有被開罰 公司有沒有違法",
     "labor business laws judgment",
   ],

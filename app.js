@@ -222,3 +222,28 @@ motion.onclick = () => {
   setMotion(!document.body.classList.contains("still"));
   save("paused", document.body.classList.contains("still"));
 };
+if ($("#fwQuery")) {
+  const input = $("#fwQuery"),
+    items = all(".fwLink");
+  const tidy = (s) => s.normalize("NFKC").toLowerCase().replaceAll("臺", "台");
+  const records = items.map((a) => [
+    a,
+    tidy(a.innerText + " " + a.dataset.terms),
+  ]);
+  function updateFramework() {
+    const words = tidy(input.value).trim().split(/\s+/);
+    let count = 0;
+    for (const [a, wordsInCard] of records) {
+      a.hidden = !words.every((w) =>
+        /^[a-z]{1,3}$/.test(w)
+          ? new RegExp("\\b" + w + "\\b").test(wordsInCard)
+          : wordsInCard.includes(w),
+      );
+      if (!a.hidden) count++;
+    }
+    $("#fwCount").textContent = count + " / " + items.length;
+    $("#fwEmpty").hidden = count > 0;
+  }
+  input.oninput = updateFramework;
+  updateFramework();
+}

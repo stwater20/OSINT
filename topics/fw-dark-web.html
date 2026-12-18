@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暗網研究｜新聞說資料被放上暗網，怎麼核對？｜OSINT Lab</title><meta name="description" content="從機構公告、執法新聞和匿名網路彙總研究核對時間線。區分外洩聲稱、確認事件與司法結果，避免下載外洩資料。"><link rel="canonical" href="https://osint.sectools.tw/topics/fw-dark-web.html">
+<meta property="og:type" content="website"><meta property="og:title" content="暗網研究｜新聞說資料被放上暗網，怎麼核對？｜OSINT Lab"><meta property="og:description" content="從機構公告、執法新聞和匿名網路彙總研究核對時間線。區分外洩聲稱、確認事件與司法結果，避免下載外洩資料。"><meta property="og:url" content="https://osint.sectools.tw/topics/fw-dark-web.html"><meta property="og:image" content="https://osint.sectools.tw/share.png"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg?v=7"><link rel="preload" href="../assets/tide.webp" as="image"><link rel="stylesheet" href="../style.css?v=7">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"暗網研究｜新聞說資料被放上暗網，怎麼核對？｜OSINT Lab","url":"https://osint.sectools.tw/topics/fw-dark-web.html","description":"從機構公告、執法新聞和匿名網路彙總研究核對時間線。區分外洩聲稱、確認事件與司法結果，避免下載外洩資料。","inLanguage":"zh-Hant","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OSINT Lab","item":"https://osint.sectools.tw/"},{"@type":"ListItem","position":2,"name":"分類總覽","item":"https://osint.sectools.tw/framework.html"},{"@type":"ListItem","position":3,"name":"新聞說資料被放上暗網，怎麼核對？","item":"https://osint.sectools.tw/topics/fw-dark-web.html"}]},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tor Metrics","url":"https://metrics.torproject.org/"},{"@type":"ListItem","position":2,"name":"Tor Research","url":"https://research.torproject.org/"},{"@type":"ListItem","position":3,"name":"Europol 網路犯罪報告","url":"https://www.europol.europa.eu/publications-events/main-reports"},{"@type":"ListItem","position":4,"name":"美國司法部新聞稿","url":"https://www.justice.gov/news"},{"@type":"ListItem","position":5,"name":"英國國家犯罪局","url":"https://www.nationalcrimeagency.gov.uk/news"},{"@type":"ListItem","position":6,"name":"FBI IC3 年報","url":"https://www.ic3.gov/AnnualReport/Reports"}]}}</script><script defer src="../icons.js?v=7"></script><script defer src="../app.js?v=7"></script></head>
+<body class="question inside">
+<header><div class="wrap"><a class="brand" href="../"><img src="../mark.svg?v=7" width="35" alt="">OSINT Lab</a>
+<nav id="nav"><a href=".././" >資源探索</a><a href="../framework.html" aria-current="page">分類總覽</a><a href="../learn.html" >實戰手冊</a><a href="../cases.html" >每日挑戰</a><a href="../desk.html" >分析工作臺</a><a href="../ai.html" >AI 查證</a></nav>
+<div class="end"><button type="button" id="motion" aria-label="暫停動態" title="暫停動態"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 5v14m8-14v14"/></svg></button><a class="coffee" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener sponsored"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 8h14v6a6 6 0 01-6 6H9a6 6 0 01-6-6ZM17 9h2a3 3 0 010 6h-2M6 2v2m4-2v2m4-2v2"/></svg>請我喝咖啡</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6H21M3 12H21M3 18H21"/></svg></button></div></div></header>
+<main><section class="sky"><div class="art" aria-hidden="true"><svg viewBox="0 0 2172 724" xmlns="http://www.w3.org/2000/svg">
+<image href="../assets/tide.webp" width="2172" height="724"/>
+<defs>
+  <linearGradient id="skin" x1="0" x2="0.4" y2="1"><stop stop-color="#ecc9c2"/><stop offset=".6" stop-color="#f2dada"/><stop offset="1" stop-color="#edced0"/></linearGradient>
+  <linearGradient id="fins" x1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#8ff4ff"/><stop offset="1" stop-color="#219cc5"/></linearGradient>
+  <radialGradient id="pearl"><stop stop-color="#fff"/><stop offset=".23" stop-color="#fffccd" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <g id="minnow" stroke="white" stroke-width="1">
+    <path d="M-18 0Q-34-13-42-9Q-33-2-33 0Q-36 8-43 12Q-27 9-18 0Z" fill="url(#fins)"/>
+    <path d="M-21 0Q-3-14 16-3L20 0Q7 11-21 0Z" fill="url(#fins)"/>
+    <path d="M-3-5L-12-11L7-6M-4 1L-13 9L3 3" fill="#fff8dd"/>
+    <circle cx="10" cy="-1" r="1.5" fill="#2689ae" stroke="none"/>
+  </g>
+  <g id="bubble" stroke="#fff" fill="#b9fdff" fill-opacity=".35"><circle r="7"/><path d="M-4 0Q-4-4 0-4" stroke-width="2" fill="none"/></g>
+</defs>
+<g transform="translate(1300 150) scale(.2)">
+  <g class="eyelight" fill="#fff">
+    <circle cx="396" cy="459" r="15"/><circle cx="914" cy="222" r="14"/>
+    <circle cx="361" cy="507" r="8"/><circle cx="952" cy="265" r="9"/>
+  </g>
+  <g class="blink" fill="url(#skin)">
+    <path class="lid-left" d="M149 561Q292 324 455 415L515 463L483 531L348 615L250 610Z"/>
+    <path class="lid-right" d="M733 291Q852 106 1051 124L1150 165L1052 296L930 340L780 361Z"/>
+    <g fill="#482526">
+      <path class="lash-left" d="M161 523Q197 557 246 535Q351 509 491 470Q356 562 244 569Q210 570 177 599L201 561L147 553L194 548Z"/>
+      <path class="lash-right" d="M757 317Q912 291 1037 205Q1081 185 1091 144L1095 178L1145 157L1110 193L1151 196Q1104 213 1070 236Q954 321 757 317Z"/>
+    </g>
+  </g>
+</g>
+<g class="strands" fill="none" stroke-linecap="round">
+  <path d="M1648 370C1811 444 1993 97 2141 145" stroke="#f8fdff" stroke-width="3"/>
+  <path d="M1653 373C1835 424 1994 170 2177 130" stroke="#c4efff" stroke-width="2"/>
+  <path d="M1627 336C1832 319 1925 28 2114 41" stroke="#fff" stroke-width="1.8"/>
+</g>
+<g class="strand2" fill="none" stroke="#fff" stroke-width="2">
+  <path d="M1245 264C1182 334 1264 365 1196 435"/>
+  <path d="M1646 383C1787 515 2041 328 2176 300"/>
+</g>
+<circle class="jewel" cx="1545" cy="108" r="47" fill="url(#pearl)"/>
+<circle class="jewel drop" cx="1588" cy="310" r="17" fill="url(#pearl)"/>
+<path class="wake" d="M885 293C779 196 1169 131 1184 266S905 432 930 314" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 15 1 9 1 14 18 240"/>
+<g class="school">
+  <g class="swimmer"><use href="#minnow"/></g>
+  <g transform="translate(-55 19) scale(.67)"><g class="swimmer"><use href="#minnow"/></g></g>
+  <g transform="translate(-39 -18) scale(.5)"><g class="swimmer"><use href="#minnow"/></g></g>
+</g>
+<g class="bubbles">
+  <use href="#bubble" x="930" y="335"/><use href="#bubble" x="944" y="295"/>
+  <use href="#bubble" x="1157" y="359"/><use href="#bubble" x="1195" y="278"/>
+  <use href="#bubble" x="1004" y="350"/><use href="#bubble" x="904" y="310"/>
+</g>
+</svg>
+</div><div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="light"></div><div class="wrap"><div class="intro">
+<div class="topicLabel">暗網研究</div>
+<p>Dark Web</p>
+</div></div></section>
+<section class="wrap content"><div class="crumb"><a href="../">OSINT Lab</a><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 5l7 7-7 7"/></svg><a href="../framework.html">分類總覽</a><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 5l7 7-7 7"/></svg>暗網研究</div>
+<h1>新聞說資料被放上暗網，怎麼核對？</h1><p>從機構公告、執法新聞和匿名網路彙總研究核對時間線。區分外洩聲稱、確認事件與司法結果，避免下載外洩資料。</p><a class="browseTopic" href="../#topic=%E6%9A%97%E7%B6%B2%E7%A0%94%E7%A9%B6">在圖譜探索暗網研究 <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 5l7 7-7 7"/></svg></a>
+<details class="referenceTree"><summary>對照原站分類 · 18 筆連結紀錄</summary>
+<p>下方數字是原站分支的條目數，點工具名稱可跳到本站說明。本站選錄 0 筆，另補充 6 筆來源。「連線待確認」表示自動檢查受到限制或未取得一般頁面。</p><ul><li>General Info <small>3</small></li><li>Clients <small>3</small></li><li>Discovery <small>7</small></li><li>TOR Search <small>2</small></li><li>TOR Directories <small>1</small></li></ul></details>
+<h2>本站補充 <small>6</small></h2><div class="reference" id="ref143"><div><a href="https://metrics.torproject.org/" target="_blank" rel="noopener noreferrer">Tor Metrics</a><p>閱讀匿名網路使用量的彙總統計</p><small>metrics.torproject.org · 網頁</small></div><a href="../#tool=ref143" aria-label="查看 Tor Metrics 的關聯"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10.5 8L6 15M13.5 8L18 15M8 18h8"/></svg> 關聯</a></div><div class="reference" id="ref144"><div><a href="https://research.torproject.org/" target="_blank" rel="noopener noreferrer">Tor Research</a><p>找匿名網路研究論文和研究倫理</p><small>research.torproject.org · 網頁</small></div><a href="../#tool=ref144" aria-label="查看 Tor Research 的關聯"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10.5 8L6 15M13.5 8L18 15M8 18h8"/></svg> 關聯</a></div><div class="reference" id="ref145"><div><a href="https://www.europol.europa.eu/publications-events/main-reports" target="_blank" rel="noopener noreferrer">Europol 網路犯罪報告</a><p>查暗網市場案件及年度犯罪趨勢</p><small>www.europol.europa.eu · 網頁</small></div><a href="../#tool=ref145" aria-label="查看 Europol 網路犯罪報告 的關聯"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10.5 8L6 15M13.5 8L18 15M8 18h8"/></svg> 關聯</a></div><div class="reference" id="ref146"><div><a href="https://www.justice.gov/news" target="_blank" rel="noopener noreferrer">美國司法部新聞稿</a><p>查公開的暗網案件起訴與裁判消息</p><small>www.justice.gov · 網頁</small></div><a href="../#tool=ref146" aria-label="查看 美國司法部新聞稿 的關聯"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10.5 8L6 15M13.5 8L18 15M8 18h8"/></svg> 關聯</a></div><div class="reference" id="ref147"><div><a href="https://www.nationalcrimeagency.gov.uk/news" target="_blank" rel="noopener noreferrer">英國國家犯罪局</a><p>比對英國公布的跨境執法新聞</p><small>www.nationalcrimeagency.gov.uk · 網頁 · 連線待確認</small></div><a href="../#tool=ref147" aria-label="查看 英國國家犯罪局 的關聯"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10.5 8L6 15M13.5 8L18 15M8 18h8"/></svg> 關聯</a></div><div class="reference" id="ref148"><div><a href="https://www.ic3.gov/AnnualReport/Reports" target="_blank" rel="noopener noreferrer">FBI IC3 年報</a><p>查網路犯罪案件和損失統計</p><small>www.ic3.gov · 網頁</small></div><a href="../#tool=ref148" aria-label="查看 FBI IC3 年報 的關聯"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10.5 8L6 15M13.5 8L18 15M8 18h8"/></svg> 關聯</a></div><h2>交叉查證 <small>2</small></h2><div class="reference" id="enisa"><div><a href="https://www.enisa.europa.eu/publications" target="_blank" rel="noopener noreferrer">ENISA Publications</a><p>閱讀歐洲威脅趨勢報告</p><small>www.enisa.europa.eu · 網頁</small></div><a href="../#tool=enisa" aria-label="查看 ENISA Publications 的關聯"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10.5 8L6 15M13.5 8L18 15M8 18h8"/></svg> 關聯</a></div><div class="reference" id="cert"><div><a href="https://www.cert.europa.eu/publications/" target="_blank" rel="noopener noreferrer">CERT-EU</a><p>整理歐盟公開資安通報</p><small>www.cert.europa.eu · 網頁</small></div><a href="../#tool=cert" aria-label="查看 CERT-EU 的關聯"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10.5 8L6 15M13.5 8L18 15M8 18h8"/></svg> 關聯</a></div><h2>接著查</h2><a class="more" href="fw-email.html">收到的郵件是真的嗎？</a><a class="more" href="fw-malware.html">收到可疑附件，可以怎麼檢查？</a><a class="more" href="fw-threats.html">怎麼核對一則資安警報需要處理哪些版本？</a><a class="more" href="fw-opsec.html">怎麼檢查自己公開了哪些個人資料？</a><a class="more" href="fw-training.html">零基礎怎麼開始學 OSINT？</a><a class="more" href="../framework.html">返回所有 33 類</a><p class="credits">分類與部分連結整理自 <a href="https://osintframework.com/">OSINT Framework</a>（<a href="https://github.com/lockfale/OSINT-Framework">原始專案</a>，<a href="../FRAMEWORK-LICENSE.txt">MIT 授權</a>）。原站分類共 1,171 筆連結紀錄。本站收錄可供公開查證的來源，部分資安與個資主題改列防護及通報管道。</p></section>
+</main>
+<footer class="wrap"><a href="https://sectools.tw/">© SecTools.tw</a><span>僅使用公開來源，分享前請移除個資。</span><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="https://github.com/stwater20/OSINT/issues">回報問題</a></footer></body></html>

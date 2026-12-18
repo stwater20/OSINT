@@ -1,6 +1,5 @@
-const { groups, sources, links, guides, intents, directIntents } = JSON.parse(
-  $("#records").textContent,
-);
+const { groups, sources, links, guides, intents, directIntents, chapters } =
+  JSON.parse($("#records").textContent);
 const byId = new Map(sources.map((r) => [r.id, r]));
 const tw = document.body.classList.contains("taiwan");
 const search = $("#query"),
@@ -50,13 +49,28 @@ const aliases = {
   房屋價格: "房價",
   圖片: "影像",
 };
-const related = (r) =>
-  links
+const related = (r) => {
+  const c = chapters[r.chapter];
+  if (c) {
+    const ordered = c.ids,
+      i = ordered.indexOf(r.id);
+    const nearby = [
+      ordered[(i + 1) % ordered.length],
+      ordered[(i + ordered.length - 1) % ordered.length],
+    ];
+    return [...new Set(nearby.concat(c.anchors.slice(0, 2)))].map((id) => ({
+      r: byId.get(id),
+      why: nearby.includes(id) ? "同類工具" : "延伸查詢",
+    }));
+  }
+  return links
     .filter(([a, b]) => a === r.id || b === r.id)
     .map(([a, b, why]) => ({ r: byId.get(a === r.id ? b : a), why }));
+};
 const groupName = (g) => groups[g][0];
 const fulltext = (r) =>
   [
+    chapters[r.chapter]?.english,
     r.topic,
     r.access,
     r.name,
@@ -74,7 +88,8 @@ const normalize = (s) =>
   s.normalize("NFKC").toLowerCase().replaceAll("臺", "台");
 const index = new Map(sources.map((r) => [r, normalize(fulltext(r))]));
 const modes = all(".modes button");
-let mode = "graph",
+let graphPage = 0,
+  mode = "graph",
   topic = "",
   fav = false,
   cat = null,
@@ -99,8 +114,14 @@ function favorite(r) {
 // Match questions locally. Prefer the most specific phrase and keep ordinary multi-keyword searches.
 const compactText = (value) =>
   normalize(value).replace(/[\s?？。，、！!「」]/gu, "");
-const questionMap = new Map(intents.map((item) => [item.topic, item]));
-const patterns = [...directIntents, ...intents]
+const questionMap = new Map(
+  [...intents, ...chapters].map((item) => [item.topic, item]),
+);
+const chapterPatterns = chapters.map((c) => ({
+  ...c,
+  keywords: [c.topic, ...c.keywords.split(" ")],
+}));
+const patterns = [...directIntents, ...intents, ...chapterPatterns]
   .flatMap((item) =>
     [...item.keywords, ...(item.title ? [item.title] : [])].map((keyword) => ({
       term: compactText(keyword),
@@ -115,14 +136,23 @@ function findIntent(q) {
     /有沒有|到底|請問|怎麼|如何|幫我|想知道|查詢|這一?[張間家]|能不能|我想|看一下|有沒|能查|可以|的|過|嗎|呢|了/g,
     "",
   );
-  return patterns.find(
-    ({ term }) => value.includes(term) || plain.includes(term),
+  return patterns.find(({ term }) =>
+    term.length <= 3 && /^[a-z]+$/.test(term)
+      ? value === term
+      : value.includes(term) || plain.includes(term),
   )?.item;
 }
 function filter() {
   const q = normalize(search.value.trim()),
     words = q.split(/\s+/);
   const intent = findIntent(q);
+  const shortQuery = /^[a-z]{1,3}$/.test(q)
+    ? new RegExp("\\b" + q + "\\b")
+    : null;
+  const matchedChapter = chapters.find(
+    (c) => normalize(c.english) === q || normalize(c.topic) === q,
+  );
+
   const scores = new Map();
   const local = q.includes("台灣") && !q.includes("國外");
   const exact =
@@ -140,6 +170,20 @@ function filter() {
     if (!q && !fav && cat === null && r.group >= 6 !== tw) return false;
     const text = index.get(r);
     const priority = intent?.ids.indexOf(r.id) ?? -1;
+    const c = chapters[r.chapter];
+    if (c && (matchedChapter === c || (intent?.slug === c.slug && !exact))) {
+      scores.set(
+        r,
+        normalize(r.name) === q
+          ? -10
+          : normalize(r.task).includes(q)
+            ? -4
+            : normalize(r.name).includes(q)
+              ? -3
+              : 0,
+      );
+      return true;
+    }
     if (
       priority >= 0 &&
       !exact &&
@@ -153,12 +197,16 @@ function filter() {
     if (
       !words.every(
         (w) =>
-          (w === "ai" ? /\bai\b/.test(text) : text.includes(w)) ||
+          (shortQuery ? shortQuery.test(text) : text.includes(w)) ||
           (aliases[w] && text.includes(normalize(aliases[w]))),
       )
     )
       return false;
     if (q) {
+      if (normalize(r.name) === q) {
+        scores.set(r, -30);
+        return true;
+      }
       const rank = [r.name, r.topic, r.task, r.keywords, r.tip].findIndex((f) =>
         normalize(f).includes(q),
       );
@@ -167,7 +215,12 @@ function filter() {
     return true;
   });
   if (q) results.sort((a, b) => scores.get(a) - scores.get(b));
-  const guide = questionMap.get(topic || intent?.topic || results[0]?.topic);
+  const guide = questionMap.get(
+    topic ||
+      (intent && results.some((r) => r.topic === intent.topic)
+        ? intent.topic
+        : results[0]?.topic),
+  );
   const match = $("#match");
   match.hidden = !(
     guide &&
@@ -228,6 +281,7 @@ function sync() {
   );
 }
 function browse() {
+  graphPage = 0;
   selected = null;
   trail = [];
   detail.hidden = true;
@@ -260,9 +314,9 @@ function show(r, push = true) {
   detail.innerHTML = `<button class="goBack">${icon("back")}返回${trail.length ? "上一筆" : mode === "guide" ? "查證路線" : mode === "tree" ? "分類樹" : "目錄"}</button>
  <div class="itemHead ${tone}"><span class="tile">${icon(r.icon)}</span><span>${category} · ${r.topic}</span>
  <button class="star" aria-label="收藏這筆資源" aria-pressed="${liked(r)}">${icon("bookmark")}</button></div>
- <h2>${r.name}</h2><strong>${r.task}</strong><div class="accessTag">${r.access} · ${new URL(r.url).hostname}</div><p>${r.tip}</p>
+ <h2>${r.name}</h2><strong>${r.task}</strong><div class="accessTag">${r.access} · ${new URL(r.url).hostname}</div><p>${r.tip || chapters[r.chapter].answer}</p>${r.check === "待複核" ? "<small>自動連線未能確認，可能需要在瀏覽器完成驗證。</small>" : ""}
  <a class="primary" href="${r.url}" target="_blank" rel="noopener noreferrer">前往網站</a>
- <h3>可交叉查證的來源</h3>
+ <h3>${r.chapter === undefined ? "可交叉查證的來源" : "同類工具與延伸查詢"}</h3>
  ${related(r)
    .map(
      ({ r: x, why }) =>
@@ -273,7 +327,8 @@ function show(r, push = true) {
   const help = document.createElement("a");
   help.href = "topics/" + question.slug + ".html";
   help.className = "more";
-  help.textContent = "查看" + r.topic + "查詢範例";
+  help.textContent =
+    "查看" + r.topic + (r.chapter === undefined ? "查詢範例" : "完整分類");
   $("#detail .primary").after(help);
   $("#detail .star").onclick = () => favorite(r);
   $("#detail .goBack").onclick = back;
@@ -487,7 +542,27 @@ for (const btn of modes)
     if (stacked.matches) $("#map").scrollIntoView({ block: "nearest" });
   };
 
+const pager = $(".paging");
+function paginate(items) {
+  if (items.length <= 10) return items;
+  const count = Math.ceil(items.length / 8);
+  graphPage = Math.min(graphPage, count - 1);
+  pager.hidden = false;
+  $(".paging span").textContent = graphPage + 1 + " / " + count;
+  $("#prevPage").disabled = graphPage === 0;
+  $("#nextPage").disabled = graphPage >= count - 1;
+  return items.slice(graphPage * 8, graphPage * 8 + 8);
+}
+$("#prevPage").onclick = () => {
+  graphPage--;
+  draw();
+};
+$("#nextPage").onclick = () => {
+  graphPage++;
+  draw();
+};
 function draw() {
+  pager.hidden = true;
   const active = selected ? "graph" : mode;
   modes.forEach((btn) =>
     btn.setAttribute("aria-pressed", active === btn.dataset.mode),
@@ -508,7 +583,8 @@ function draw() {
     "dense",
     selected
       ? related(selected).length > 6
-      : (directResults && results.length > 6) ||
+      : ((directResults || topic) && results.length > 6) ||
+          (cat !== null && !topic && topicList(results).length > 6) ||
           unique(results, "group").length > 6,
   );
   world.replaceChildren();
@@ -571,7 +647,7 @@ function draw() {
       (searching && unique(results, "group").length === 1 && !directResults))
   ) {
     const g = results[0].group,
-      branches = topicList(results),
+      branches = paginate(topicList(results)),
       coords = spokes(branches.length);
     node(center, groupName(g), "core hub " + groups[g][2], back, "返回");
     branches.forEach((t, i) => {
@@ -587,7 +663,8 @@ function draw() {
     });
     hint.textContent = "點選子題查看資源";
   } else if (topic || directResults) {
-    const coords = spokes(results.length);
+    const pageItems = paginate(results),
+      coords = spokes(pageItems.length);
     node(
       center,
       cat !== null ? topic || groupName(cat) : fav ? "我的收藏" : "搜尋結果",
@@ -595,7 +672,7 @@ function draw() {
       back,
       "返回",
     );
-    results.forEach((r, i) => {
+    pageItems.forEach((r, i) => {
       branch(center, coords[i], r.group, true);
       node(
         coords[i],
@@ -611,7 +688,7 @@ function draw() {
     const root = searching ? (fav ? "收藏" : "搜尋") : tw ? "台灣" : "OSINT";
     node(
       center,
-      '<img alt="" src="mark.svg?v=6"><b>' + root + "</b>",
+      '<img alt="" src="mark.svg?v=7"><b>' + root + "</b>",
       "core origin",
       reset,
       "回到全部資源",
@@ -645,7 +722,7 @@ function draw() {
         label + " · " + members.length,
       );
       if (compact.matches || searching || gs.length !== 6) return;
-      const branches = topicList(members),
+      const branches = topicList(members).slice(0, 5),
         coords = leaves(i, branches.length);
       branches.forEach((t, j) => {
         branch(pos, coords[j], g);
@@ -658,7 +735,7 @@ function draw() {
         );
       });
     });
-    hint.textContent = "點選分類或資源探索關聯";
+    hint.innerHTML = `點分類展開全部子題　<a href="framework.html">OSINT Framework 33 類</a>`;
   }
 }
 $("#fit").onclick = fit;

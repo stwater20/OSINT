@@ -1,0 +1,1307 @@
+{
+  "name": "OSINT Framework",
+  "count": 1171,
+  "children": [
+    {
+      "name": "Username",
+      "count": 19,
+      "children": [
+        {
+          "name": "Username Search Engines",
+          "count": 12,
+          "children": []
+        },
+        {
+          "name": "Specific Sites",
+          "count": 7,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Email Address",
+      "count": 30,
+      "children": [
+        {
+          "name": "Email Search",
+          "count": 13,
+          "children": []
+        },
+        {
+          "name": "Common Email Formats",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "Email Verification",
+          "count": 10,
+          "children": []
+        },
+        {
+          "name": "Breach Data",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "Mail Blacklists",
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Domain Name",
+      "count": 146,
+      "children": [
+        {
+          "name": "Whois Records",
+          "count": 18,
+          "children": []
+        },
+        {
+          "name": "Subdomains",
+          "count": 19,
+          "children": []
+        },
+        {
+          "name": "Discovery",
+          "count": 14,
+          "children": []
+        },
+        {
+          "name": "Certificate Search",
+          "count": 8,
+          "children": []
+        },
+        {
+          "name": "PassiveDNS",
+          "count": 3,
+          "children": []
+        },
+        {
+          "name": "Reputation",
+          "count": 19,
+          "children": []
+        },
+        {
+          "name": "Domain Blacklists",
+          "count": 13,
+          "children": []
+        },
+        {
+          "name": "Typosquatting",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "Analytics",
+          "count": 20,
+          "children": []
+        },
+        {
+          "name": "URL Expanders",
+          "count": 5,
+          "children": []
+        },
+        {
+          "name": "Change Detection",
+          "count": 7,
+          "children": []
+        },
+        {
+          "name": "Social Analysis",
+          "count": 1,
+          "children": []
+        },
+        {
+          "name": "DNSSEC",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "Vulnerabilities",
+          "count": 5,
+          "children": [
+            {
+              "name": "Scanners",
+              "count": 3,
+              "children": []
+            },
+            {
+              "name": "Disclosure Sites",
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Tools",
+          "count": 6,
+          "children": []
+        },
+        {
+          "name": "Report Malicious Sites",
+          "count": 2,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Cloud Infrastructure",
+      "count": 23,
+      "children": [
+        {
+          "name": "AWS Enumeration",
+          "count": 3,
+          "children": []
+        },
+        {
+          "name": "Azure/GCP Discovery",
+          "count": 5,
+          "children": []
+        },
+        {
+          "name": "S3/Blob Storage",
+          "count": 5,
+          "children": []
+        },
+        {
+          "name": "Cloud Configuration Analysis",
+          "count": 5,
+          "children": []
+        },
+        {
+          "name": "SaaS Footprinting",
+          "count": 5,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "IP & MAC Address",
+      "count": 56,
+      "children": [
+        {
+          "name": "Geolocation",
+          "count": 8,
+          "children": []
+        },
+        {
+          "name": "Host / Port Discovery",
+          "count": 13,
+          "children": []
+        },
+        {
+          "name": "IPv4",
+          "count": 8,
+          "children": []
+        },
+        {
+          "name": "IPv6",
+          "count": 1,
+          "children": []
+        },
+        {
+          "name": "BGP",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "Reputation",
+          "count": 3,
+          "children": []
+        },
+        {
+          "name": "Blacklists",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "Neighbor Domains",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "Protected by Cloud Services",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "Wireless Network Info",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "Network Analysis Tools",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "IP Loggers",
+          "count": 3,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Images / Videos / Docs",
+      "count": 94,
+      "children": [
+        {
+          "name": "Images",
+          "count": 56,
+          "children": [
+            {
+              "name": "Search",
+              "count": 23,
+              "children": []
+            },
+            {
+              "name": "Instagram",
+              "count": 5,
+              "children": []
+            },
+            {
+              "name": "Flickr",
+              "count": 5,
+              "children": []
+            },
+            {
+              "name": "Metadata",
+              "count": 17,
+              "children": []
+            },
+            {
+              "name": "Forensics",
+              "count": 2,
+              "children": []
+            },
+            {
+              "name": "OCR",
+              "count": 3,
+              "children": []
+            },
+            {
+              "name": "Tools",
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Videos",
+          "count": 19,
+          "children": [
+            {
+              "name": "Search",
+              "count": 12,
+              "children": []
+            },
+            {
+              "name": "Analyze / Record",
+              "count": 7,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Webcams",
+          "count": 3,
+          "children": []
+        },
+        {
+          "name": "Documents",
+          "count": 12,
+          "children": [
+            {
+              "name": "Search",
+              "count": 11,
+              "children": [
+                {
+                  "name": "Common GoogleDorks",
+                  "count": 6,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Paste Sites",
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Fonts",
+          "count": 4,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Social Networks",
+      "count": 71,
+      "children": [
+        {
+          "name": "Facebook",
+          "count": 5,
+          "children": [
+            {
+              "name": "Search",
+              "count": 5,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Fediverse/Mastodon",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "Instagram",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "Twitter",
+          "count": 25,
+          "children": [
+            {
+              "name": "Search",
+              "count": 6,
+              "children": []
+            },
+            {
+              "name": "Analytics",
+              "count": 12,
+              "children": [
+                {
+                  "name": "Profile",
+                  "count": 4,
+                  "children": []
+                },
+                {
+                  "name": "Hashtag",
+                  "count": 2,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Location / Mapping",
+              "count": 4,
+              "children": []
+            },
+            {
+              "name": "Archive / Deleted Tweets",
+              "count": 3,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Reddit",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "LinkedIn",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "TikTok",
+          "count": 5,
+          "children": []
+        },
+        {
+          "name": "Bluesky",
+          "count": 1,
+          "children": []
+        },
+        {
+          "name": "Threads",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "Steam, Discord & Gaming Networks",
+          "count": 1,
+          "children": []
+        },
+        {
+          "name": "Other Social Networks",
+          "count": 12,
+          "children": []
+        },
+        {
+          "name": "Search",
+          "count": 4,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Instant Messaging",
+      "count": 21,
+      "children": [
+        {
+          "name": "Chat Archive Analysis",
+          "count": 1,
+          "children": []
+        },
+        {
+          "name": "Discord",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "Resources",
+          "count": 1,
+          "children": []
+        },
+        {
+          "name": "Signal / Phone Lookup",
+          "count": 1,
+          "children": []
+        },
+        {
+          "name": "Slack",
+          "count": 3,
+          "children": []
+        },
+        {
+          "name": "Telegram",
+          "count": 5,
+          "children": []
+        },
+        {
+          "name": "WeChat / LINE",
+          "count": 6,
+          "children": []
+        },
+        {
+          "name": "WhatsApp",
+          "count": 2,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "People Search Engines",
+      "count": 21,
+      "children": [
+        {
+          "name": "General People Search",
+          "count": 16,
+          "children": []
+        },
+        {
+          "name": "Registries",
+          "count": 5,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Dating",
+      "count": 13,
+      "children": []
+    },
+    {
+      "name": "Telephone Numbers",
+      "count": 21,
+      "children": [
+        {
+          "name": "Voicemail",
+          "count": 1,
+          "children": []
+        },
+        {
+          "name": "International",
+          "count": 2,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Public Records",
+      "count": 49,
+      "children": [
+        {
+          "name": "Property Records",
+          "count": 5,
+          "children": []
+        },
+        {
+          "name": "Court / Criminal Records",
+          "count": 19,
+          "children": []
+        },
+        {
+          "name": "Government Records",
+          "count": 3,
+          "children": []
+        },
+        {
+          "name": "Financial / Tax Resources",
+          "count": 3,
+          "children": []
+        },
+        {
+          "name": "Birth Records",
+          "count": 1,
+          "children": []
+        },
+        {
+          "name": "Death Records",
+          "count": 3,
+          "children": []
+        },
+        {
+          "name": "US County Data",
+          "count": 1,
+          "children": []
+        },
+        {
+          "name": "US Voter Records",
+          "count": 1,
+          "children": []
+        },
+        {
+          "name": "Patent Records",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "US Political Records",
+          "count": 5,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Compliance & Risk Intelligence",
+      "count": 19,
+      "children": [
+        {
+          "name": "Sanctions Screening",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "KYC / AML Tools",
+          "count": 3,
+          "children": []
+        },
+        {
+          "name": "Beneficial Ownership Lookup",
+          "count": 3,
+          "children": []
+        },
+        {
+          "name": "Sanctions / PEP",
+          "count": 3,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Business Records",
+      "count": 32,
+      "children": [
+        {
+          "name": "Annual Reports",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "General Info & News",
+          "count": 6,
+          "children": []
+        },
+        {
+          "name": "Company Profiles",
+          "count": 15,
+          "children": []
+        },
+        {
+          "name": "Employee Profiles & Resumes",
+          "count": 5,
+          "children": []
+        },
+        {
+          "name": "Additional Resources",
+          "count": 2,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Transportation",
+      "count": 26,
+      "children": [
+        {
+          "name": "Vehicle Records",
+          "count": 9,
+          "children": []
+        },
+        {
+          "name": "Air Traffic Records",
+          "count": 6,
+          "children": []
+        },
+        {
+          "name": "Marine Records",
+          "count": 6,
+          "children": []
+        },
+        {
+          "name": "Railway Records",
+          "count": 3,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Geolocation Tools / Maps",
+      "count": 48,
+      "children": [
+        {
+          "name": "Geolocation Tools",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "Coordinates",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "Map Reporting Tools",
+          "count": 5,
+          "children": []
+        },
+        {
+          "name": "Mobile Coverage",
+          "count": 4,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Search Engines",
+      "count": 77,
+      "children": [
+        {
+          "name": "General Search",
+          "count": 16,
+          "children": []
+        },
+        {
+          "name": "Meta Search",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "Code Search",
+          "count": 6,
+          "children": []
+        },
+        {
+          "name": "FTP Search",
+          "count": 3,
+          "children": []
+        },
+        {
+          "name": "Academic / Publication Search",
+          "count": 20,
+          "children": []
+        },
+        {
+          "name": "News Search",
+          "count": 13,
+          "children": []
+        },
+        {
+          "name": "Other Search",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "Search Tools",
+          "count": 10,
+          "children": []
+        },
+        {
+          "name": "Search Engine Guides",
+          "count": 3,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Online Communities",
+      "count": 17,
+      "children": [
+        {
+          "name": "Blog Search Engines",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "Discord Servers",
+          "count": 3,
+          "children": []
+        },
+        {
+          "name": "Forum Search Engines",
+          "count": 5,
+          "children": []
+        },
+        {
+          "name": "IRC Search",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "Reddit Communities",
+          "count": 3,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Archives",
+      "count": 23,
+      "children": [
+        {
+          "name": "Web",
+          "count": 15,
+          "children": []
+        },
+        {
+          "name": "Data Leaks",
+          "count": 3,
+          "children": []
+        },
+        {
+          "name": "Public Datasets",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "Other Media",
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Language Translation",
+      "count": 16,
+      "children": [
+        {
+          "name": "Text",
+          "count": 11,
+          "children": []
+        },
+        {
+          "name": "Pictures",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "Videos",
+          "count": 0,
+          "children": []
+        },
+        {
+          "name": "Analysis",
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Mobile OSINT",
+      "count": 31,
+      "children": [
+        {
+          "name": "Android",
+          "count": 22,
+          "children": [
+            {
+              "name": "Emulation Tools",
+              "count": 4,
+              "children": []
+            },
+            {
+              "name": "Apps",
+              "count": 18,
+              "children": [
+                {
+                  "name": "Social Networking",
+                  "count": 4,
+                  "children": []
+                },
+                {
+                  "name": "Instant Messaging",
+                  "count": 8,
+                  "children": []
+                },
+                {
+                  "name": "Pictures",
+                  "count": 2,
+                  "children": []
+                },
+                {
+                  "name": "Streaming Video",
+                  "count": 3,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "App Analysis",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "Device Forensics",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "iOS",
+          "count": 3,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Dark Web",
+      "count": 18,
+      "children": [
+        {
+          "name": "General Info",
+          "count": 3,
+          "children": []
+        },
+        {
+          "name": "Clients",
+          "count": 3,
+          "children": []
+        },
+        {
+          "name": "Discovery",
+          "count": 7,
+          "children": []
+        },
+        {
+          "name": "TOR Search",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "TOR Directories",
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Disinformation & Media Verification",
+      "count": 19,
+      "children": [
+        {
+          "name": "Deepfake Detection",
+          "count": 8,
+          "children": []
+        },
+        {
+          "name": "Fact-checking Tools",
+          "count": 6,
+          "children": []
+        },
+        {
+          "name": "Reverse Media Search",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "Source Verification",
+          "count": 3,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Blockchain & Cryptocurrency",
+      "count": 34,
+      "children": [
+        {
+          "name": "Bitcoin",
+          "count": 7,
+          "children": []
+        },
+        {
+          "name": "Chain Analysis Platforms",
+          "count": 9,
+          "children": []
+        },
+        {
+          "name": "DeFi & DEX Tracing",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "Ethereum",
+          "count": 1,
+          "children": []
+        },
+        {
+          "name": "Mixer Tracking",
+          "count": 5,
+          "children": []
+        },
+        {
+          "name": "Monero",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "Multi-Chain Explorers",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "NFT Provenance",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "Privacy Coin Analysis",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "Wallet Clustering & Address Analysis",
+          "count": 2,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Classifieds",
+      "count": 11,
+      "children": []
+    },
+    {
+      "name": "Encoding / Decoding",
+      "count": 18,
+      "children": [
+        {
+          "name": "Barcodes / QR",
+          "count": 1,
+          "children": []
+        },
+        {
+          "name": "Javascript",
+          "count": 6,
+          "children": []
+        },
+        {
+          "name": "PHP",
+          "count": 1,
+          "children": []
+        },
+        {
+          "name": "XOR",
+          "count": 8,
+          "children": [
+            {
+              "name": "Unix",
+              "count": 3,
+              "children": []
+            },
+            {
+              "name": "Windows",
+              "count": 1,
+              "children": []
+            },
+            {
+              "name": "Python",
+              "count": 4,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tools",
+      "count": 35,
+      "children": [
+        {
+          "name": "OSINT Automation",
+          "count": 18,
+          "children": []
+        },
+        {
+          "name": "Graph Visualization",
+          "count": 1,
+          "children": []
+        },
+        {
+          "name": "Pentesting Recon",
+          "count": 1,
+          "children": []
+        },
+        {
+          "name": "Virtual Machines",
+          "count": 8,
+          "children": []
+        },
+        {
+          "name": "Wordlist",
+          "count": 4,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "AI Tools",
+      "count": 19,
+      "children": [
+        {
+          "name": "AI Detectors",
+          "count": 11,
+          "children": []
+        },
+        {
+          "name": "LLMs",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "LLM Enabled Tools",
+          "count": 4,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Malicious File Analysis",
+      "count": 33,
+      "children": [
+        {
+          "name": "Search",
+          "count": 6,
+          "children": []
+        },
+        {
+          "name": "Hosted Automated Analysis",
+          "count": 19,
+          "children": [
+            {
+              "name": "Office Files",
+              "count": 2,
+              "children": []
+            },
+            {
+              "name": "PDFs",
+              "count": 1,
+              "children": []
+            },
+            {
+              "name": "Android",
+              "count": 2,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Office Files",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "PDFs",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "PCAPs",
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Cyber Threat Intelligence",
+      "count": 62,
+      "children": [
+        {
+          "name": "Advisories",
+          "count": 10,
+          "children": []
+        },
+        {
+          "name": "Attack Surface / Security Testing",
+          "count": 1,
+          "children": []
+        },
+        {
+          "name": "Default Passwords",
+          "count": 7,
+          "children": []
+        },
+        {
+          "name": "Exploits",
+          "count": 2,
+          "children": []
+        },
+        {
+          "name": "IOC Tools",
+          "count": 7,
+          "children": []
+        },
+        {
+          "name": "Phishing",
+          "count": 4,
+          "children": []
+        },
+        {
+          "name": "Terrorism & Extremism",
+          "count": 9,
+          "children": [
+            {
+              "name": "Academic Research",
+              "count": 2,
+              "children": []
+            },
+            {
+              "name": "Research Centers",
+              "count": 3,
+              "children": []
+            },
+            {
+              "name": "Sanctions & Watchlists",
+              "count": 3,
+              "children": []
+            },
+            {
+              "name": "Terrorist Financing",
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Threat Feeds & Platforms",
+          "count": 19,
+          "children": []
+        },
+        {
+          "name": "TTPs",
+          "count": 3,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "OpSec",
+      "count": 47,
+      "children": [
+        {
+          "name": "Persona Creation",
+          "count": 5,
+          "children": []
+        },
+        {
+          "name": "Anonymous Browsing",
+          "count": 28,
+          "children": [
+            {
+              "name": "TOR",
+              "count": 3,
+              "children": []
+            },
+            {
+              "name": "Anonymous VPNs",
+              "count": 1,
+              "children": []
+            },
+            {
+              "name": "Spoof User-Agent",
+              "count": 3,
+              "children": []
+            },
+            {
+              "name": "VPN Tests",
+              "count": 10,
+              "children": []
+            },
+            {
+              "name": "Browser Tests",
+              "count": 4,
+              "children": []
+            },
+            {
+              "name": "Proxy Tests",
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Privacy / Clean Up",
+          "count": 12,
+          "children": []
+        },
+        {
+          "name": "Metadata / Style",
+          "count": 2,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Documentation / Evidence Capture",
+      "count": 15,
+      "children": [
+        {
+          "name": "Web Browsing",
+          "count": 9,
+          "children": []
+        },
+        {
+          "name": "Screen Capture",
+          "count": 3,
+          "children": []
+        },
+        {
+          "name": "Map Locations",
+          "count": 2,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Training",
+      "count": 7,
+      "children": [
+        {
+          "name": "Games",
+          "count": 2,
+          "children": []
+        }
+      ]
+    }
+  ],
+  "uniqueUrls": 1111
+}

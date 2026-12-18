@@ -1,12 +1,13 @@
 import { mkdirSync, readFileSync, writeFileSync as write } from "node:fs";
 import { sections } from "./sections.mjs";
-import { groups, sources, links } from "./catalog.mjs";
+import { groups, sources, links, chapters, framework } from "./catalog.mjs";
 import { guides } from "./guides.mjs";
 import { questions, intents, directIntents } from "./questions.mjs";
 import icon from "./icons.js";
 const base = "https://" + readFileSync("CNAME", "utf8").trim() + "/";
 const nav = {
   index: "資源探索",
+  framework: "分類總覽",
   learn: "實戰手冊",
   cases: "每日挑戰",
   desk: "分析工作臺",
@@ -29,10 +30,20 @@ const hints = [
 ];
 function page(id, title, desc, inner = "", question = null) {
   const root = question ? "../" : "",
-    section = question ? (question.group >= 6 ? "台灣資料" : "全球情報") : "";
+    section = question
+      ? question.original
+        ? "分類總覽"
+        : question.group >= 6
+          ? "台灣資料"
+          : "全球情報"
+      : "";
   const directory = !inner,
     tw = id === "taiwan" || question?.group >= 6,
-    current = directory || question ? "index" : id;
+    current = question?.original
+      ? "framework"
+      : directory || question
+        ? "index"
+        : id;
   const url = base + (id === "index" ? "" : id + ".html");
   urls.push(url);
   const full = (question ? question.topic + "｜" : "") + title + "｜OSINT Lab";
@@ -49,7 +60,15 @@ function page(id, title, desc, inner = "", question = null) {
       "@type": "BreadcrumbList",
       itemListElement: [
         ["OSINT Lab", base],
-        [section, base + (tw ? "taiwan.html" : "#topics")],
+        [
+          section,
+          base +
+            (question.original
+              ? "framework.html"
+              : tw
+                ? "taiwan.html"
+                : "#topics"),
+        ],
         [title, url],
       ].map(([name, item], i) => ({
         "@type": "ListItem",
@@ -79,10 +98,10 @@ function page(id, title, desc, inner = "", question = null) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${full}</title><meta name="description" content="${desc}"><link rel="canonical" href="${url}">
 <meta property="og:type" content="website"><meta property="og:title" content="${full}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${root}mark.svg?v=6"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=6">
-<script type="application/ld+json">${JSON.stringify(json)}</script><script defer src="${root}icons.js?v=6"></script><script defer src="${root}app.js?v=6"></script>${directory ? '<script defer src="explore.js?v=6"></script>' : ""}</head>
+<link rel="icon" href="${root}mark.svg?v=7"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=7">
+<script type="application/ld+json">${JSON.stringify(json)}</script><script defer src="${root}icons.js?v=7"></script><script defer src="${root}app.js?v=7"></script>${directory ? '<script defer src="explore.js?v=7"></script>' : ""}</head>
 <body class="${question ? "question" : id} ${directory ? "directory" : "inside"}">
-<header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=6" width="35" alt="">OSINT Lab</a>
+<header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=7" width="35" alt="">OSINT Lab</a>
 <nav id="nav">${Object.entries(nav)
       .map(
         ([k, n]) =>
@@ -96,7 +115,7 @@ ${
   directory
     ? `<form id="search" role="search">${icon("search")}<input id="query" type="search" autocomplete="off" aria-label="搜尋全部 ${sources.length} 筆資源" placeholder="${tw ? "例　公司有違反勞基法嗎？" : "例　這張照片哪裡來的？"}"><button>搜尋</button></form>
 <div class="quick">試試看${hints[+tw].map((s) => "<button>" + s + "</button>").join("")}</div>`
-    : `<p>${question ? groups[question.group][0] + " · 查詢指南" : desc}</p>`
+    : `<p>${question ? question.original?.name || groups[question.group][0] + " · 查詢指南" : desc}</p>`
 }
 </div></div></section>
 ${directory ? catalog(tw) + questionList(tw) : '<section class="wrap content">' + inner + "</section>"}
@@ -105,10 +124,15 @@ ${directory ? catalog(tw) + questionList(tw) : '<section class="wrap content">' 
   );
 }
 function catalog(tw) {
+  const position = new Map(),
+    counts = new Map();
+  for (const r of sources) {
+    const rank = counts.get(r.group) || 0;
+    position.set(r, rank);
+    counts.set(r.group, rank + 1);
+  }
   const ordered = [...sources].sort(
-    (a, b) =>
-      sources.filter((r) => r.group === a.group).indexOf(a) -
-      sources.filter((r) => r.group === b.group).indexOf(b),
+    (a, b) => position.get(a) - position.get(b),
   );
   return `<div class="wrap workspace" id="workspace">
 <aside class="panel" id="shelf">
@@ -129,14 +153,15 @@ ${ordered
 <section id="map" class="panel" aria-label="知識圖譜">
 <div class="bar"><div class="modes" role="group" aria-label="探索方式"><button data-mode="graph" aria-pressed="true">${icon("network")}知識圖譜</button><button data-mode="tree" aria-pressed="false">${icon("list")}分類樹</button><button data-mode="guide" aria-pressed="false">${icon("book")}查證路線</button></div><button id="back" hidden>${icon("back")}返回</button><div class="controls">${button("minus", "minus", "縮小")}${button("plus", "plus", "放大")}${button("fit", "fit", "重設位置")}</div></div>
 <div id="outline" hidden></div><div id="viewport"><div id="world"></div></div>
+<div class="paging" hidden><button id="prevPage">上一頁</button><span></span><button id="nextPage">下一頁</button></div>
 <div id="mapHint">點選分類或資源探索關聯</div>
 </section>
 <section class="panel" id="detail" aria-label="資源說明" hidden></section>
-</div><script type="application/json" id="records">${JSON.stringify({ sources, groups, links, guides, intents, directIntents }).replaceAll("<", "\\u003c")}</script>`;
+</div><script type="application/json" id="records">${JSON.stringify({ sources, groups, links, guides, intents, directIntents, chapters: chapters.map(({ original, ...c }) => ({ ...c, english: original.name })) }).replaceAll("<", "\\u003c")}</script>`;
 }
 function questionList(tw) {
   const items = questions.filter((q) => q.group >= 6 === tw);
-  return `<section class="wrap qa" id="topics"><h2>你想查什麼？</h2><div class="questionLinks">${items.map((q) => `<a href="topics/${q.slug}.html" class="${groups[q.group][2]}"><span>${q.topic}</span>${q.title}${icon("next")}</a>`).join("")}</div></section>`;
+  return `<section class="wrap qa" id="topics"><div class="qaHeading"><h2>你想查什麼？</h2><a href="framework.html">OSINT Framework 全 33 類 ${icon("next")}</a></div><div class="questionLinks">${items.map((q) => `<a href="topics/${q.slug}.html" class="${groups[q.group][2]}"><span>${q.topic}</span>${q.title}${icon("next")}</a>`).join("")}</div></section>`;
 }
 function topicPage(q) {
   const { group, topic, answer, example, title, slug, ids } = q,
@@ -157,6 +182,60 @@ function topicPage(q) {
   const body = `${trail}<h1>${title}</h1><p>${answer}</p><div class="example"><b>實際查一次</b><p>${example}</p></div><h2>可以用哪些工具？</h2>${list}<h2>接著查</h2>${others.map((x) => `<a class="more" href="${x.slug}.html">${x.title}</a>`).join("")}<a class="more" href="${home}">搜尋其他工具</a>`;
   page("topics/" + slug, title, answer, body, q);
 }
+const sourceById = new Map(sources.map((r) => [r.id, r]));
+function categoryTree(nodes, tools, path = []) {
+  if (!nodes.length) return "";
+  return `<ul>${nodes
+    .map((n) => {
+      const next = [...path, n.name];
+      const matches = tools.filter((t) => t.path === next.join(" / "));
+      return `<li>${esc(n.name)} <small>${n.count}</small>${matches.map((t) => `<a href="#${t.id}">${esc(t.name)}</a>`).join("")}${categoryTree(n.children, tools, next)}</li>`;
+    })
+    .join("")}</ul>`;
+}
+const credits = `<p class="credits">分類與部分連結整理自 <a href="https://osintframework.com/">OSINT Framework</a>（<a href="https://github.com/lockfale/OSINT-Framework">原始專案</a>，<a href="FRAMEWORK-LICENSE.txt">MIT 授權</a>）。原站分類共 ${framework.count.toLocaleString("en-US")} 筆連結紀錄。本站收錄可供公開查證的來源，部分資安與個資主題改列防護及通報管道。</p>`;
+function frameworkIndex() {
+  return `<section class="fw">
+<h2>OSINT Framework 的 33 個分類</h2><p>從手上的線索開始，或輸入想查的工具。站內共 ${sources.length} 個不同網址，包含另列的<a href="taiwan.html">台灣公開資料</a>和<a href="./#topics">查詢指南</a>。</p>
+<div class="fwSearch">${icon("search")}<input id="fwQuery" type="search" placeholder="試試看　電話、Email、IG、比特幣" aria-label="搜尋 33 個分類與工具"><span id="fwCount" aria-live="polite"></span></div>
+<div class="fwGrid">${chapters
+    .map((c, i) => {
+      const tools = [...c.ids, ...c.anchors].map((id) => sourceById.get(id));
+      return `<a href="topics/${c.slug}.html" class="fwLink ${groups[c.group][2]}" data-terms="${esc(c.keywords + " " + c.original.children.map((x) => x.name).join(" ") + " " + tools.map((t) => t.name + " " + t.task).join(" "))}"><span class="tile">${icon(groups[c.group][1])}</span><span><b>${c.topic}</b><small>${esc(c.original.name)}</small></span><em>${tools.length}</em>${icon("next")}<p>${c.title}</p></a>`;
+    })
+    .join(
+      "",
+    )}</div><p id="fwEmpty" hidden>沒有符合的分類。<a href="./">搜尋全部資源</a></p>${credits}</section>`;
+}
+function chapterPage(c) {
+  const { slug, topic, title, answer, group, original, anchors, ids } = c;
+  const tools = ids.map((id) => sourceById.get(id));
+  const sections = [
+    ["本站補充", tools.filter((t) => !t.path)],
+    ["原站選錄", tools.filter((t) => t.path)],
+    ["交叉查證", anchors.map((id) => sourceById.get(id))],
+  ];
+  const listing = sections
+    .filter(([, rows]) => rows.length)
+    .map(
+      ([label, rows]) =>
+        `<h2>${label} <small>${rows.length}</small></h2>${rows.map((r) => `<div class="reference" id="${r.id}"><div><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a><p>${esc(r.task)}</p><small>${esc(r.path || new URL(r.url).hostname)} · ${r.access}${r.check === "待複核" ? " · 連線待確認" : ""}</small></div><a href="../#tool=${r.id}" aria-label="查看 ${esc(r.name)} 的關聯">${icon("network")} 關聯</a></div>`).join("")}`,
+    )
+    .join("");
+  const other = chapters.filter((x) => x.group === group && x !== c);
+  const body = `<div class="crumb"><a href="../">OSINT Lab</a>${icon("next")}<a href="../framework.html">分類總覽</a>${icon("next")}${topic}</div>
+<h1>${title}</h1><p>${answer}</p><a class="browseTopic" href="../#topic=${encodeURIComponent(topic)}">在圖譜探索${topic} ${icon("next")}</a>
+<details class="referenceTree"><summary>對照原站分類 · ${original.count} 筆連結紀錄</summary>
+<p>下方數字是原站分支的條目數，點工具名稱可跳到本站說明。本站選錄 ${tools.filter((t) => t.path).length} 筆，另補充 ${tools.filter((t) => !t.path).length} 筆來源。「連線待確認」表示自動檢查受到限制或未取得一般頁面。</p>${categoryTree(original.children, tools) || esc(original.name)}</details>
+${listing}<h2>接著查</h2>${other.map((x) => `<a class="more" href="${x.slug}.html">${x.title}</a>`).join("")}<a class="more" href="../framework.html">返回所有 33 類</a>${credits.replace("FRAMEWORK-LICENSE.txt", "../FRAMEWORK-LICENSE.txt")}`;
+  page("topics/" + slug, title, answer, body, c);
+}
+page(
+  "framework",
+  "OSINT Framework 繁體中文分類與工具目錄",
+  "從帳號、網域、社群與公開紀錄，到影像查證、區塊鏈和數位證據，依 33 個分類找工具。",
+  frameworkIndex(),
+);
 page(
   "index",
   "OSINT 工具搜尋與知識圖譜，查照片來源、衛星影像與歷史網頁",
@@ -170,6 +249,7 @@ page(
 for (const [id, desc, html] of sections) page(id, nav[id], desc, html);
 mkdirSync("topics", { recursive: true });
 questions.forEach(topicPage);
+chapters.forEach(chapterPage);
 write(
   "robots.txt",
   "User-agent: *\nAllow: /\nSitemap: " + base + "sitemap.xml\n",

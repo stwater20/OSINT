@@ -94,3 +94,85 @@ for (let g = 0; g < groups.length; g++) {
     .size;
   if (!n || n > 5) throw Error("Check branch count for " + g);
 }
+// The imported taxonomy contains names and counts only. Destinations are individually curated.
+export const framework = JSON.parse(
+  readFileSync("framework-tree.json", "utf8"),
+);
+export const chapters = lines("framework.txt").map((line, i) => {
+  const [slug, topic, category, title, answer, keywords, refs] =
+    line.split("|");
+  const group = Number(category);
+  const original = framework.children[i];
+  const anchors = refs.split(" ");
+  if (
+    !original ||
+    group >= 6 ||
+    !groups[group] ||
+    topics.includes(topic) ||
+    !answer ||
+    !title ||
+    anchors.some((id) => !ids.has(id))
+  )
+    throw Error(line);
+  return {
+    slug: "fw-" + slug,
+    topic,
+    group,
+    title,
+    answer,
+    keywords,
+    anchors,
+    original,
+    ids: [],
+  };
+});
+if (
+  chapters.length !== framework.children.length ||
+  new Set(chapters.map((c) => c.topic)).size !== chapters.length
+)
+  throw Error("Framework categories");
+for (const row of lines("framework-sources.txt")) {
+  const [number, id, name, address, task, access, path, check] = row.split("|");
+  const chapter = Number(number),
+    c = chapters[chapter],
+    url = new URL("https://" + address).href;
+  if (
+    !c ||
+    !task ||
+    !check ||
+    urls.has(url) ||
+    ids.has(id) ||
+    !/^ref[0-9_]+$/.test(id) ||
+    /[<>"]/.test(row)
+  )
+    throw Error(row);
+  ids.add(id);
+  urls.add(url);
+  c.ids.push(id);
+  const { group, topic } = c;
+  const short =
+    name.length <= 15
+      ? name
+      : name
+          .replace(/\s*[-–(].*$/, "")
+          .slice(0, 14)
+          .trim();
+  sources.push({
+    id,
+    chapter,
+    name,
+    short,
+    task,
+    group,
+    topic,
+    url,
+    access,
+    icon: groups[group][1],
+    path,
+    check,
+    keywords: path,
+    tip: "",
+  });
+}
+if (chapters.some((c) => c.ids.length < 2))
+  throw Error("Missing chapter sources");
