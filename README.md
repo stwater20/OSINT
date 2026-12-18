@@ -13,7 +13,17 @@ AI 查證頁只在使用者點擊後嘗試呼叫已就緒的瀏覽器 LanguageMo
 - [查證路線](https://osint.sectools.tw/#view=guide) 提供練習題、操作順序與判讀限制。開啟來源後按返回，可繼續閱讀下一步。
 - 查詢和工具代碼存放在網址片段，複製連結可分享目前查詢或單筆說明。分享前請檢查關鍵字有無敏感資訊。
 
+## 用問句搜尋
+
+搜尋可用「這張照片哪裡來的」、「我家附近會不會淹水」或「公司有沒有違反勞基法」。瀏覽器先比對本站編寫的用語，再搜尋資源內容。搜尋只在本站目錄找工具，實際紀錄需到原網站查詢。
+
+[照片來源](https://osint.sectools.tw/topics/reverse-image-search.html)、[歷史衛星影像](https://osint.sectools.tw/topics/satellite-history.html)和[公司登記與勞動裁罰](https://osint.sectools.tw/topics/taiwan-company.html)都有獨立的查詢指南。
+
 ## 本機維護
+
+- questions.txt 每行為子題、網址短名、問句、回答、例子、常見說法與優先來源 ID。questions.mjs 針對較具體的需求設定來源順序。建置會產生 topics/ 內的靜態頁、結構化資料、目錄連結與 sitemap.xml。
+- sky.svg 是首頁和內頁共用的插畫圖層。建置會將它放進各頁並調整背景圖片路徑，動態樣式與暫停狀態由 style.css 和 app.js 控制。
+
 
 - resources.txt（全球）和 taiwan.txt（台灣）每個子題以 # 開頭，依序為分類編號、子題名稱、搜尋別名，以 | 分隔。接著每行一筆資源，依序為唯一 ID、名稱、網址（省略 https://）、用途、操作與限制、關鍵字、使用方式、圖譜短名和圖示。
 - links.txt 每行填兩個 ID 和交叉查核理由，用空白分隔。每筆至少配對兩個不同來源。guides.mjs 以 ID 引用各路線中的步驟。建置時檢查重複來源、配對與路線引用，並檢查圖譜節點數量。

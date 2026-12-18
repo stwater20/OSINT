@@ -1,4 +1,4 @@
-const { groups, sources, links, guides } = JSON.parse(
+const { groups, sources, links, guides, intents, directIntents } = JSON.parse(
   $("#records").textContent,
 );
 const byId = new Map(sources.map((r) => [r.id, r]));
@@ -96,10 +96,39 @@ function favorite(r) {
     $("#detail .star").setAttribute("aria-pressed", liked(selected));
   else draw();
 }
+// Match questions locally. Prefer the most specific phrase and keep ordinary multi-keyword searches.
+const compactText = (value) =>
+  normalize(value).replace(/[\s?？。，、！!「」]/gu, "");
+const questionMap = new Map(intents.map((item) => [item.topic, item]));
+const patterns = [...directIntents, ...intents]
+  .flatMap((item) =>
+    [...item.keywords, ...(item.title ? [item.title] : [])].map((keyword) => ({
+      term: compactText(keyword),
+      item,
+    })),
+  )
+  .sort((a, b) => b.term.length - a.term.length);
+function findIntent(q) {
+  const value = compactText(q);
+  if (!value) return;
+  const plain = value.replace(
+    /有沒有|到底|請問|怎麼|如何|幫我|想知道|查詢|這一?[張間家]|能不能|我想|看一下|有沒|能查|可以|的|過|嗎|呢|了/g,
+    "",
+  );
+  return patterns.find(
+    ({ term }) => value.includes(term) || plain.includes(term),
+  )?.item;
+}
 function filter() {
   const q = normalize(search.value.trim()),
     words = q.split(/\s+/);
+  const intent = findIntent(q);
   const scores = new Map();
+  const local = q.includes("台灣") && !q.includes("國外");
+  const exact =
+    words.length > 1 &&
+    sources.some((r) => words.every((w) => index.get(r).includes(w)));
+
   results = sources.filter((r) => {
     if (
       (cat !== null && r.group !== cat) ||
@@ -110,6 +139,17 @@ function filter() {
       return false;
     if (!q && !fav && cat === null && r.group >= 6 !== tw) return false;
     const text = index.get(r);
+    const priority = intent?.ids.indexOf(r.id) ?? -1;
+    if (
+      priority >= 0 &&
+      !exact &&
+      (!local ||
+        r.group >= 6 ||
+        !intent.ids.some((id) => byId.get(id).group >= 6))
+    ) {
+      scores.set(r, priority - 20);
+      return true;
+    }
     if (
       !words.every(
         (w) =>
@@ -127,6 +167,17 @@ function filter() {
     return true;
   });
   if (q) results.sort((a, b) => scores.get(a) - scores.get(b));
+  const guide = questionMap.get(topic || intent?.topic || results[0]?.topic);
+  const match = $("#match");
+  match.hidden = !(
+    guide &&
+    results.some((r) => r.topic === guide.topic) &&
+    (q || topic)
+  );
+  if (!match.hidden) {
+    match.href = "topics/" + guide.slug + ".html";
+    match.innerHTML = icon("book") + "<span>" + guide.title + "</span>";
+  }
   const matches = new Set(results);
   for (const [id, c] of cards) {
     const r = byId.get(id);
@@ -218,6 +269,12 @@ function show(r, push = true) {
        `<button class="related" data-id="${x.id}"><span>${name(x)}<small>${why}</small></span>${icon("next")}</button>`,
    )
    .join("")}`;
+  const question = questionMap.get(r.topic);
+  const help = document.createElement("a");
+  help.href = "topics/" + question.slug + ".html";
+  help.className = "more";
+  help.textContent = "查看" + r.topic + "查詢範例";
+  $("#detail .primary").after(help);
   $("#detail .star").onclick = () => favorite(r);
   $("#detail .goBack").onclick = back;
   all(".related").forEach(
@@ -554,7 +611,7 @@ function draw() {
     const root = searching ? (fav ? "收藏" : "搜尋") : tw ? "台灣" : "OSINT";
     node(
       center,
-      '<img alt="" src="mark.svg?v=5"><b>' + root + "</b>",
+      '<img alt="" src="mark.svg?v=6"><b>' + root + "</b>",
       "core origin",
       reset,
       "回到全部資源",

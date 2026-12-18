@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資料清理｜怎麼把 PDF 表格轉成試算表？｜OSINT Lab</title><meta name="description" content="能選取文字的 PDF 可用 Tabula 抽表，掃描文件先做 OCR。匯出 CSV 後再核對總計與跨頁表頭。"><link rel="canonical" href="https://osint.sectools.tw/topics/pdf-tables.html">
+<meta property="og:type" content="website"><meta property="og:title" content="資料清理｜怎麼把 PDF 表格轉成試算表？｜OSINT Lab"><meta property="og:description" content="能選取文字的 PDF 可用 Tabula 抽表，掃描文件先做 OCR。匯出 CSV 後再核對總計與跨頁表頭。"><meta property="og:url" content="https://osint.sectools.tw/topics/pdf-tables.html"><meta property="og:image" content="https://osint.sectools.tw/share.png"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg?v=6"><link rel="preload" href="../assets/tide.webp" as="image"><link rel="stylesheet" href="../style.css?v=6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"資料清理｜怎麼把 PDF 表格轉成試算表？｜OSINT Lab","url":"https://osint.sectools.tw/topics/pdf-tables.html","description":"能選取文字的 PDF 可用 Tabula 抽表，掃描文件先做 OCR。匯出 CSV 後再核對總計與跨頁表頭。","inLanguage":"zh-Hant","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OSINT Lab","item":"https://osint.sectools.tw/"},{"@type":"ListItem","position":2,"name":"全球情報","item":"https://osint.sectools.tw/#topics"},{"@type":"ListItem","position":3,"name":"怎麼把 PDF 表格轉成試算表？","item":"https://osint.sectools.tw/topics/pdf-tables.html"}]},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenRefine","url":"https://openrefine.org/"},{"@type":"ListItem","position":2,"name":"Tabula","url":"https://tabula.technology/"},{"@type":"ListItem","position":3,"name":"OCRmyPDF","url":"https://ocrmypdf.readthedocs.io/"},{"@type":"ListItem","position":4,"name":"QGIS","url":"https://qgis.org/"}]}}</script><script defer src="../icons.js?v=6"></script><script defer src="../app.js?v=6"></script></head>
+<body class="question inside">
+<header><div class="wrap"><a class="brand" href="../"><img src="../mark.svg?v=6" width="35" alt="">OSINT Lab</a>
+<nav id="nav"><a href=".././" aria-current="page">資源探索</a><a href="../learn.html" >實戰手冊</a><a href="../cases.html" >每日挑戰</a><a href="../desk.html" >分析工作臺</a><a href="../ai.html" >AI 查證</a></nav>
+<div class="end"><button type="button" id="motion" aria-label="暫停動態" title="暫停動態"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 5v14m8-14v14"/></svg></button><a class="coffee" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener sponsored"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 8h14v6a6 6 0 01-6 6H9a6 6 0 01-6-6ZM17 9h2a3 3 0 010 6h-2M6 2v2m4-2v2m4-2v2"/></svg>請我喝咖啡</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6H21M3 12H21M3 18H21"/></svg></button></div></div></header>
+<main><section class="sky"><div class="art" aria-hidden="true"><svg viewBox="0 0 2172 724" xmlns="http://www.w3.org/2000/svg">
+<image href="../assets/tide.webp" width="2172" height="724"/>
+<defs>
+  <linearGradient id="skin" x1="0" x2="0.4" y2="1"><stop stop-color="#ecc9c2"/><stop offset=".6" stop-color="#f2dada"/><stop offset="1" stop-color="#edced0"/></linearGradient>
+  <linearGradient id="fins" x1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#8ff4ff"/><stop offset="1" stop-color="#219cc5"/></linearGradient>
+  <radialGradient id="pearl"><stop stop-color="#fff"/><stop offset=".23" stop-color="#fffccd" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <g id="minnow" stroke="white" stroke-width="1">
+    <path d="M-18 0Q-34-13-42-9Q-33-2-33 0Q-36 8-43 12Q-27 9-18 0Z" fill="url(#fins)"/>
+    <path d="M-21 0Q-3-14 16-3L20 0Q7 11-21 0Z" fill="url(#fins)"/>
+    <path d="M-3-5L-12-11L7-6M-4 1L-13 9L3 3" fill="#fff8dd"/>
+    <circle cx="10" cy="-1" r="1.5" fill="#2689ae" stroke="none"/>
+  </g>
+  <g id="bubble" stroke="#fff" fill="#b9fdff" fill-opacity=".35"><circle r="7"/><path d="M-4 0Q-4-4 0-4" stroke-width="2" fill="none"/></g>
+</defs>
+<g transform="translate(1300 150) scale(.2)">
+  <g class="eyelight" fill="#fff">
+    <circle cx="396" cy="459" r="15"/><circle cx="914" cy="222" r="14"/>
+    <circle cx="361" cy="507" r="8"/><circle cx="952" cy="265" r="9"/>
+  </g>
+  <g class="blink" fill="url(#skin)">
+    <path class="lid-left" d="M149 561Q292 324 455 415L515 463L483 531L348 615L250 610Z"/>
+    <path class="lid-right" d="M733 291Q852 106 1051 124L1150 165L1052 296L930 340L780 361Z"/>
+    <g fill="#482526">
+      <path class="lash-left" d="M161 523Q197 557 246 535Q351 509 491 470Q356 562 244 569Q210 570 177 599L201 561L147 553L194 548Z"/>
+      <path class="lash-right" d="M757 317Q912 291 1037 205Q1081 185 1091 144L1095 178L1145 157L1110 193L1151 196Q1104 213 1070 236Q954 321 757 317Z"/>
+    </g>
+  </g>
+</g>
+<g class="strands" fill="none" stroke-linecap="round">
+  <path d="M1648 370C1811 444 1993 97 2141 145" stroke="#f8fdff" stroke-width="3"/>
+  <path d="M1653 373C1835 424 1994 170 2177 130" stroke="#c4efff" stroke-width="2"/>
+  <path d="M1627 336C1832 319 1925 28 2114 41" stroke="#fff" stroke-width="1.8"/>
+</g>
+<g class="strand2" fill="none" stroke="#fff" stroke-width="2">
+  <path d="M1245 264C1182 334 1264 365 1196 435"/>
+  <path d="M1646 383C1787 515 2041 328 2176 300"/>
+</g>
+<circle class="jewel" cx="1545" cy="108" r="47" fill="url(#pearl)"/>
+<circle class="jewel drop" cx="1588" cy="310" r="17" fill="url(#pearl)"/>
+<path class="wake" d="M885 293C779 196 1169 131 1184 266S905 432 930 314" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 15 1 9 1 14 18 240"/>
+<g class="school">
+  <g class="swimmer"><use href="#minnow"/></g>
+  <g transform="translate(-55 19) scale(.67)"><g class="swimmer"><use href="#minnow"/></g></g>
+  <g transform="translate(-39 -18) scale(.5)"><g class="swimmer"><use href="#minnow"/></g></g>
+</g>
+<g class="bubbles">
+  <use href="#bubble" x="930" y="335"/><use href="#bubble" x="944" y="295"/>
+  <use href="#bubble" x="1157" y="359"/><use href="#bubble" x="1195" y="278"/>
+  <use href="#bubble" x="1004" y="350"/><use href="#bubble" x="904" y="310"/>
+</g>
+</svg>
+</div><div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="light"></div><div class="wrap"><div class="intro">
+<div class="topicLabel">資料清理</div>
+<p>分析與防護 · 查詢指南</p>
+</div></div></section>
+<section class="wrap content"><div class="crumb"><a href="../">OSINT Lab</a><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 5l7 7-7 7"/></svg><a href="../#topics">全球情報</a><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 5l7 7-7 7"/></svg>資料清理</div><h1>怎麼把 PDF 表格轉成試算表？</h1><p>能選取文字的 PDF 可用 Tabula 抽表，掃描文件先做 OCR。匯出 CSV 後再核對總計與跨頁表頭。</p><div class="example"><b>實際查一次</b><p>先挑一張同時有小數、負號和合併欄位的表格試轉。若總計與原檔不合，逐頁查看欄位是否錯位。</p></div><h2>可以用哪些工具？</h2><section class="sourceNote rose"><h3><span class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0"/></svg></span>Tabula<small>需安裝</small></h3><strong>從文字型 PDF 抽出資料表</strong><p>在本機匯入 PDF，框選表格後預覽 CSV。逐頁對總計、負號與跨欄表頭，純掃描檔要先辨識文字。</p><a href="https://tabula.technology/" target="_blank" rel="noopener noreferrer">前往Tabula</a><a href="../#tool=tabula">在知識圖譜查看關聯</a></section><section class="sourceNote rose"><h3><span class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0"/></svg></span>OCRmyPDF<small>需安裝</small></h3><strong>讓掃描公報可以搜尋文字</strong><p>在本機副本選對辨識語言，產生可搜尋的文字層。日期、小數點及相近字形應逐項對照掃描圖。</p><a href="https://ocrmypdf.readthedocs.io/" target="_blank" rel="noopener noreferrer">前往OCRmyPDF</a><a href="../#tool=ocr">在知識圖譜查看關聯</a></section><section class="sourceNote rose"><h3><span class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0"/></svg></span>OpenRefine<small>需安裝</small></h3><strong>合併表格中拼法不同的機構名稱</strong><p>用副本匯入 CSV，按名稱分面後檢查相似拼法。保留原值與轉換歷程，合併前以登記編號確認。</p><a href="https://openrefine.org/" target="_blank" rel="noopener noreferrer">前往OpenRefine</a><a href="../#tool=refine">在知識圖譜查看關聯</a></section><section class="sourceNote rose"><h3><span class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0"/></svg></span>QGIS<small>需安裝</small></h3><strong>把統計表與區域邊界疊在一起</strong><p>以行政區代碼連接統計表與地圖圖層，檢查未配對列、前導零及座標系統。保留邊界年份。</p><a href="https://qgis.org/" target="_blank" rel="noopener noreferrer">前往QGIS</a><a href="../#tool=qgis">在知識圖譜查看關聯</a></section><h2>接著查</h2><a class="more" href="security-updates.html">怎麼查手機或瀏覽器修了哪些安全問題？</a><a class="more" href="cyber-reports.html">怎麼找有統計依據的資安事件年報？</a><a class="more" href="relationship-map.html">怎麼把資料畫成關係圖或時間線？</a><a class="more" href="save-sources.html">怎麼保存網頁、引文和查證紀錄？</a><a class="more" href="../">搜尋其他工具</a></section>
+</main>
+<footer class="wrap"><a href="https://sectools.tw/">© SecTools.tw</a><span>僅使用公開來源，分享前請移除個資。</span><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="https://github.com/stwater20/OSINT/issues">回報問題</a></footer></body></html>
