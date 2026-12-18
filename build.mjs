@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync as write } from "node:fs";
 import { sections } from "./sections.mjs";
 import { groups, sources, links } from "./catalog.mjs";
+import { guides } from "./guides.mjs";
 import icon from "./icons.js";
 const base = "https://" + readFileSync("CNAME", "utf8").trim() + "/";
 const nav = {
@@ -15,7 +16,11 @@ const esc = (s) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 const button = (id, img, title) =>
   `<button type="button" id="${id}" aria-label="${title}" title="${title}">${icon(img)}</button>`;
-const birds = `<div class="birds" aria-hidden="true">${[0, 1, 2].map(() => '<svg viewBox="0 0 60 26"><path d="M1 6Q19 2 30 17Q43 2 59 5Q39 9 30 24Q21 10 1 6Z"/></svg>').join("")}</div>`;
+const stars =
+  '<div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>';
+for (const [, , steps] of guides)
+  for (const [id] of steps)
+    if (!sources.some((r) => r.id === id)) throw Error("Guide source " + id);
 const hints = [
   ["以圖搜圖", "衛星", "公司登記", "網頁時光機"],
   ["房價", "勞基法", "雨量", "標案"],
@@ -54,10 +59,10 @@ function page(id, title, desc, inner = "") {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${full}</title><meta name="description" content="${desc}"><link rel="canonical" href="${url}">
 <meta property="og:type" content="website"><meta property="og:title" content="${full}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="mark.svg"><link rel="preload" href="assets/summer.webp" as="image"><link rel="stylesheet" href="style.css?v=4">
-<script type="application/ld+json">${JSON.stringify(json)}</script><script defer src="icons.js?v=4"></script><script defer src="app.js?v=4"></script>${directory ? '<script defer src="explore.js?v=4"></script>' : ""}</head>
+<link rel="icon" href="mark.svg?v=5"><link rel="preload" href="assets/tide.webp" as="image"><link rel="stylesheet" href="style.css?v=5">
+<script type="application/ld+json">${JSON.stringify(json)}</script><script defer src="icons.js?v=5"></script><script defer src="app.js?v=5"></script>${directory ? '<script defer src="explore.js?v=5"></script>' : ""}</head>
 <body class="${id} ${directory ? "directory" : "inside"}">
-<header><div class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" alt="">OSINT Lab</a>
+<header><div class="wrap"><a class="brand" href="./"><img src="mark.svg?v=5" width="35" alt="">OSINT Lab</a>
 <nav id="nav">${Object.entries(nav)
       .map(
         ([k, n]) =>
@@ -65,11 +70,11 @@ function page(id, title, desc, inner = "") {
       )
       .join("")}</nav>
 <div class="end">${button("motion", "pause", "暫停動態")}<a class="coffee" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener sponsored">${icon("coffee")}請我喝咖啡</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單">${icon("menu")}</button></div></div></header>
-<main><section class="sky">${birds}<div class="light"></div><div class="wrap"><div class="intro">
+<main><section class="sky">${stars}<div class="light"></div><div class="wrap"><div class="intro">
 <h1>${directory ? (tw ? "台灣公開資料" : "開源情報探索") : nav[id]}</h1>
 ${
   directory
-    ? `<form id="search" role="search">${icon("search")}<input id="query" type="search" autocomplete="off" aria-label="搜尋全部資源" placeholder="搜尋 ${sources.length} 個資源、工具或關鍵字"><button>搜尋</button></form>
+    ? `<form id="search" role="search">${icon("search")}<input id="query" type="search" autocomplete="off" aria-label="搜尋全部資源" placeholder="搜尋 ${sources.length} 個工具與資料來源"><button>搜尋</button></form>
 <div class="quick">試試看${hints[+tw].map((s) => "<button>" + s + "</button>").join("")}</div>`
     : `<p>${desc}</p>`
 }
@@ -88,7 +93,7 @@ function catalog(tw) {
   return `<div class="wrap workspace" id="workspace">
 <aside class="panel" id="shelf">
 <div class="tabs"><a href="./" ${!tw ? 'aria-current="page"' : ""}>全球情報</a><a href="taiwan.html" ${tw ? 'aria-current="page"' : ""}>台灣資料</a><button id="favs" aria-pressed="false">${icon("bookmark")}收藏</button></div>
-<div class="bar"><h2 id="result" aria-live="polite">資源目錄</h2><button id="reset" hidden>顯示全部</button></div>
+<div class="bar"><h2 id="result" aria-live="polite">資源目錄</h2><button id="reset" hidden>重設</button><select id="access" aria-label="篩選使用方式"><option value="">使用方式</option>${[...new Set(sources.map((r) => r.access))].map((a) => `<option>${a}</option>`).join("")}</select></div>
 <div class="scroll" id="list">
 ${ordered
   .map(
@@ -96,23 +101,23 @@ ${ordered
       r,
     ) => `<article data-id="${r.id}" class="${groups[r.group][2]}" ${r.group >= 6 !== tw ? "hidden" : ""}>
 <span class="tile">${icon(r.icon)}</span>
-<div><a href="${esc(r.url)}" title="開啟 ${esc(r.name)}" class="direct" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a><button class="info" aria-label="查看 ${esc(r.name)} 的使用說明和關聯" title="查看使用說明與相關資源">${esc(r.task)}</button></div>
+<div><a href="${esc(r.url)}" title="開啟 ${esc(r.name)}" class="direct" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a><button class="info" aria-label="查看 ${esc(r.name)} 的使用說明和關聯" title="查看使用說明與相關資源">${esc(r.task)}</button><small class="meta">${r.topic} · ${r.access}</small></div>
 <button class="star" aria-label="收藏${esc(r.name)}" aria-pressed="false">${icon("bookmark")}</button></article>`,
   )
   .join("\n")}
 <p id="empty" hidden></p></div></aside>
 <section id="map" class="panel" aria-label="知識圖譜">
-<div class="bar"><h2>${icon("network")}知識圖譜</h2><button id="back" hidden>${icon("back")}返回</button><div class="controls">${button("minus", "minus", "縮小")}${button("plus", "plus", "放大")}${button("fit", "fit", "重設位置")}</div></div>
-<div id="viewport"><div id="world"></div></div>
+<div class="bar"><div class="modes" role="group" aria-label="探索方式"><button data-mode="graph" aria-pressed="true">${icon("network")}知識圖譜</button><button data-mode="tree" aria-pressed="false">${icon("list")}分類樹</button><button data-mode="guide" aria-pressed="false">${icon("book")}查證路線</button></div><button id="back" hidden>${icon("back")}返回</button><div class="controls">${button("minus", "minus", "縮小")}${button("plus", "plus", "放大")}${button("fit", "fit", "重設位置")}</div></div>
+<div id="outline" hidden></div><div id="viewport"><div id="world"></div></div>
 <div id="mapHint">點選分類或資源探索關聯</div>
 </section>
 <section class="panel" id="detail" aria-label="資源說明" hidden></section>
-</div><script type="application/json" id="records">${JSON.stringify({ sources, groups, links }).replaceAll("<", "\\u003c")}</script>`;
+</div><script type="application/json" id="records">${JSON.stringify({ sources, groups, links, guides }).replaceAll("<", "\\u003c")}</script>`;
 }
 page(
   "index",
   "OSINT 開源情報資源搜尋與知識圖譜",
-  "搜尋全球情報工具和台灣公開資料，透過知識圖譜找出能交叉查證的來源。",
+  `搜尋 ${sources.length} 個全球 OSINT 工具與台灣公開資料來源，透過分類樹、知識圖譜和查證路線，交叉比對衛星影像、新聞、企業登記與政府公告。`,
 );
 page(
   "taiwan",

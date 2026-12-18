@@ -1,4 +1,6 @@
-const { groups, sources, links } = JSON.parse($("#records").textContent);
+const { groups, sources, links, guides } = JSON.parse(
+  $("#records").textContent,
+);
 const byId = new Map(sources.map((r) => [r.id, r]));
 const tw = document.body.classList.contains("taiwan");
 const search = $("#query"),
@@ -8,6 +10,9 @@ const search = $("#query"),
 const stacked = matchMedia("(max-width: 960px)");
 const compact = matchMedia("(max-width: 760px)");
 const cells = all("article");
+const access = $("#access"),
+  outline = $("#outline"),
+  cards = new Map(cells.map((c) => [c.dataset.id, c]));
 const saved = new Set(load("saved", []));
 const boot = new URLSearchParams(location.hash.slice(1));
 if (tw && boot.has("saved")) {
@@ -23,16 +28,24 @@ if (tw && boot.has("saved")) {
     location.pathname + location.search + (boot.size ? "#" + boot : ""),
   );
 }
-search.value = boot.get("q") || "";
+
 const address = (r) => new URL(r.url).href;
 const name = (r) => (r.group < 6 ? r.name : r.short);
 const liked = (r) => saved.has(address(r));
 const aliases = {
   公司登記: "商工登記",
+  地理: "地圖",
+  衛星照片: "衛星",
+  反搜: "以圖搜圖",
+  搜圖: "以圖搜圖",
+  圖片搜尋: "以圖搜圖",
+  企業登記: "公司登記",
+  人工智慧: "AI 生成",
+  衛星地圖: "衛星",
   衛星圖: "衛星",
   地理位置: "地理定位",
   地圖定位: "地理定位",
-  台灣: "臺灣",
+
   照片: "圖片",
   房屋價格: "房價",
   圖片: "影像",
@@ -44,6 +57,8 @@ const related = (r) =>
 const groupName = (g) => groups[g][0];
 const fulltext = (r) =>
   [
+    r.topic,
+    r.access,
     r.name,
     r.task,
     r.short,
@@ -55,7 +70,13 @@ const fulltext = (r) =>
   ]
     .join(" ")
     .toLowerCase();
-let fav = false,
+const normalize = (s) =>
+  s.normalize("NFKC").toLowerCase().replaceAll("臺", "台");
+const index = new Map(sources.map((r) => [r, normalize(fulltext(r))]));
+const modes = all(".modes button");
+let mode = "graph",
+  topic = "",
+  fav = false,
   cat = null,
   selected = null,
   results = [],
@@ -76,27 +97,54 @@ function favorite(r) {
   else draw();
 }
 function filter() {
-  const q = search.value.trim().toLowerCase();
-  const words = q.split(/\s+/);
+  const q = normalize(search.value.trim()),
+    words = q.split(/\s+/);
+  const scores = new Map();
   results = sources.filter((r) => {
-    if (cat !== null && r.group !== cat) return false;
-    if (fav && !liked(r)) return false;
+    if (
+      (cat !== null && r.group !== cat) ||
+      (topic && r.topic !== topic) ||
+      (fav && !liked(r)) ||
+      (access.value && access.value !== r.access)
+    )
+      return false;
     if (!q && !fav && cat === null && r.group >= 6 !== tw) return false;
-    const text = fulltext(r);
-    return words.every(
-      (w) => text.includes(w) || (aliases[w] && text.includes(aliases[w])),
-    );
+    const text = index.get(r);
+    if (
+      !words.every(
+        (w) =>
+          (w === "ai" ? /\bai\b/.test(text) : text.includes(w)) ||
+          (aliases[w] && text.includes(normalize(aliases[w]))),
+      )
+    )
+      return false;
+    if (q) {
+      const rank = [r.name, r.topic, r.task, r.keywords, r.tip].findIndex((f) =>
+        normalize(f).includes(q),
+      );
+      scores.set(r, rank === -1 ? 6 : rank);
+    }
+    return true;
   });
-  cells.forEach((c) => {
-    const r = byId.get(c.dataset.id);
-    c.hidden = !results.includes(r);
+  if (q) results.sort((a, b) => scores.get(a) - scores.get(b));
+  const matches = new Set(results);
+  for (const [id, c] of cards) {
+    const r = byId.get(id);
+    c.hidden = !matches.has(r);
     c.querySelector(".star").setAttribute("aria-pressed", liked(r));
-  });
-  $("#workspace").classList.toggle("filtered", !!q || fav || cat !== null);
+  }
+  const list = $("#list");
+  if (q || cat !== null || fav || access.value)
+    for (const r of results) list.insertBefore(cards.get(r.id), $("#empty"));
+  else for (const c of cells) list.insertBefore(c, $("#empty"));
+  $("#workspace").classList.toggle(
+    "filtered",
+    !!q || fav || cat !== null || !!access.value,
+  );
   $("#list").scrollTop = 0;
   $("#result").textContent =
     (cat !== null
-      ? groupName(cat)
+      ? topic || groupName(cat)
       : fav
         ? "我的收藏"
         : q
@@ -104,7 +152,7 @@ function filter() {
           : "全部資源") +
     " · " +
     results.length;
-  $("#reset").hidden = !(cat !== null || q || fav);
+  $("#reset").hidden = !(cat !== null || q || fav || access.value);
   $("#favs").setAttribute("aria-pressed", fav);
   $(".tabs").classList.toggle("filtering", fav || !!q);
   $("#empty").hidden = !!results.length;
@@ -113,23 +161,39 @@ function filter() {
       ? "點一下資源旁的書籤，就可以加入收藏。"
       : "找不到符合的資源，試試其他關鍵字。";
 }
+function sync() {
+  const params = new URLSearchParams();
+  if (search.value.trim()) params.set("q", search.value.trim());
+  if (access.value) params.set("access", access.value);
+  if (fav) params.set("favorites", "1");
+  if (mode !== "graph") params.set("view", mode);
+  if (cat !== null) params.set("group", groupName(cat));
+  if (topic) params.set("topic", topic);
+  if (selected) params.set("tool", selected.id);
+  history.replaceState(
+    null,
+    "",
+    location.pathname + location.search + (params.size ? "#" + params : ""),
+  );
+}
 function browse() {
   selected = null;
   trail = [];
   detail.hidden = true;
   $("#shelf").hidden = false;
   filter();
+  sync();
   draw();
 }
 function reset() {
+  topic = access.value = "";
   search.value = "";
   cat = null;
   fav = false;
-  if (location.hash)
-    history.replaceState(null, "", location.pathname + location.search);
   browse();
 }
-function focusGroup(g) {
+function focusGroup(g, t = "") {
+  topic = t;
   cat = g;
   browse();
   revealSearch();
@@ -137,14 +201,15 @@ function focusGroup(g) {
 function show(r, push = true) {
   if (push && selected) trail.push(selected);
   selected = r;
+  sync();
   $("#shelf").hidden = true;
   detail.hidden = false;
   detail.scrollTop = 0;
   const [category, , tone] = groups[r.group];
-  detail.innerHTML = `<button class="goBack">${icon("back")}返回${trail.length ? "上一筆" : "目錄"}</button>
- <div class="itemHead ${tone}"><span class="tile">${icon(r.icon)}</span>${category}
+  detail.innerHTML = `<button class="goBack">${icon("back")}返回${trail.length ? "上一筆" : mode === "guide" ? "查證路線" : mode === "tree" ? "分類樹" : "目錄"}</button>
+ <div class="itemHead ${tone}"><span class="tile">${icon(r.icon)}</span><span>${category} · ${r.topic}</span>
  <button class="star" aria-label="收藏這筆資源" aria-pressed="${liked(r)}">${icon("bookmark")}</button></div>
- <h2>${r.name}</h2><strong>${r.task}</strong><p>${r.tip}</p>
+ <h2>${r.name}</h2><strong>${r.task}</strong><div class="accessTag">${r.access} · ${new URL(r.url).hostname}</div><p>${r.tip}</p>
  <a class="primary" href="${r.url}" target="_blank" rel="noopener noreferrer">前往網站</a>
  <h3>可交叉查證的來源</h3>
  ${related(r)
@@ -167,7 +232,15 @@ function back() {
     selected = null;
     detail.hidden = true;
     $("#shelf").hidden = false;
+    sync();
     draw();
+    if (stacked.matches) {
+      if (mode === "graph") revealSearch();
+      else $("#map").scrollIntoView({ block: "start" });
+    }
+  } else if (topic) {
+    topic = "";
+    browse();
   } else if (cat !== null) {
     cat = null;
     browse();
@@ -176,9 +249,9 @@ function back() {
 $("#back").onclick = back;
 $("#reset").onclick = reset;
 $("#favs").onclick = () => {
-  if (location.hash)
-    history.replaceState(null, "", location.pathname + location.search);
   fav = !fav;
+  topic = access.value = "";
+  mode = "graph";
   cat = null;
   search.value = "";
   browse();
@@ -195,27 +268,23 @@ function revealSearch() {
   else $("#workspace").scrollIntoView({ block: "nearest" });
 }
 function query() {
+  topic = "";
+  if (mode === "guide") mode = "graph";
   cat = null;
   fav = false;
   browse();
 }
+access.onchange = () => {
+  if (mode === "guide") mode = "graph";
+  browse();
+};
 search.oninput = () => {
-  if (location.hash)
-    history.replaceState(null, "", location.pathname + location.search);
   query();
 };
 $("#search").onsubmit = (e) => {
   e.preventDefault();
   search.blur();
   query();
-  const q = search.value.trim();
-  history.replaceState(
-    null,
-    "",
-    location.pathname +
-      location.search +
-      (q ? "#q=" + encodeURIComponent(q) : ""),
-  );
   revealSearch();
 };
 all(".quick button").forEach(
@@ -249,7 +318,7 @@ function leaves(index, n) {
           [10, 47],
           [10, 54],
           [10, 61],
-          [32, 39],
+          [32, 38],
         ]
       : [
           [30, 5],
@@ -306,14 +375,84 @@ function fit() {
   zoom = 1;
   position();
 }
-const label = (r) => (compact.matches ? r.short : name(r));
+const label = (r) => r.short;
+const unique = (rows, field) => [...new Set(rows.map((r) => r[field]))];
+const topicList = (rows) => unique(rows, "topic");
+let treeState = "";
+function renderOutline() {
+  const key = mode + ":" + results.map((r) => r.id).join(",");
+  if (key === treeState) return;
+  treeState = key;
+  outline.scrollTop = 0;
+  const toolButton = (r, note) =>
+    `<button class="step ${groups[r.group][2]}" data-tool="${r.id}"><span class="tile">${icon(r.icon)}</span><span><b>${r.name}</b><em>${r.access}</em><small>${note}</small></span>${icon("next")}</button>`;
+  if (mode === "guide") {
+    const ordered = tw ? [...guides.slice(-2), ...guides.slice(0, -2)] : guides;
+    outline.innerHTML = ordered
+      .map(
+        ([title, lead, steps, end], i) =>
+          `<details class="route"><summary><span>0${i + 1}</span>${title}</summary><p>${lead}</p>${steps.map(([id, note]) => toolButton(byId.get(id), note)).join("")}<p class="caution">${end}</p></details>`,
+      )
+      .join("");
+  } else {
+    const expanded = results.length <= 15;
+    outline.innerHTML =
+      unique(results, "group")
+        .map((g) => {
+          const rows = results.filter((r) => r.group === g);
+          const [title, img, color] = groups[g];
+          return `<details class="branch ${color}" ${expanded ? "open" : ""}><summary>${icon(img)}${title}<small>${rows.length}</small></summary><div>${topicList(
+            rows,
+          )
+            .map((t) => {
+              const tools = rows.filter((r) => r.topic === t);
+              return `<details ${expanded ? "open" : ""}><summary>${t}<small>${tools.length}</small></summary>${tools.map((r) => toolButton(r, r.task)).join("")}</details>`;
+            })
+            .join("")}</div></details>`;
+        })
+        .join("") || "<p>沒有符合的資源，請調整篩選。</p>";
+  }
+  outline
+    .querySelectorAll("[data-tool]")
+    .forEach((el) => (el.onclick = () => show(byId.get(el.dataset.tool))));
+}
+for (const btn of modes)
+  btn.onclick = () => {
+    mode = btn.dataset.mode;
+    if (selected) {
+      selected = null;
+      trail = [];
+      detail.hidden = true;
+      $("#shelf").hidden = false;
+    }
+    sync();
+    draw();
+    if (stacked.matches) $("#map").scrollIntoView({ block: "nearest" });
+  };
+
 function draw() {
+  const active = selected ? "graph" : mode;
+  modes.forEach((btn) =>
+    btn.setAttribute("aria-pressed", active === btn.dataset.mode),
+  );
+  const graph = active === "graph";
+  view.hidden = $("#mapHint").hidden = $(".controls").hidden = !graph;
+  outline.hidden = graph;
+  $("#back").hidden =
+    !selected && cat === null && !fav && !search.value.trim() && !access.value;
+  if (!graph) {
+    renderOutline();
+    return;
+  }
+  const searching = fav || !!search.value.trim() || !!access.value;
+  const directResults = searching && results.length <= 10;
   fit();
   world.classList.toggle(
     "dense",
     selected
       ? related(selected).length > 6
-      : new Set(results.map((r) => r.group)).size > 6,
+      : (directResults && results.length > 6) ||
+          unique(results, "group").length > 6,
   );
   world.replaceChildren();
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -343,8 +482,7 @@ function draw() {
     world.append(b);
   }
   const center = [50, 50];
-  const searching = fav || !!search.value.trim();
-  $("#back").hidden = !selected && cat === null && !searching;
+
   const hint = $("#mapHint");
   if (selected) {
     const peers = related(selected),
@@ -370,11 +508,32 @@ function draw() {
   } else if (!results.length) {
     node(center, "目前沒有符合的資源<br>清除篩選", "peer blue", reset);
     hint.textContent = "";
-  } else if (cat !== null || (searching && results.length <= 6)) {
+  } else if (
+    !topic &&
+    (cat !== null ||
+      (searching && unique(results, "group").length === 1 && !directResults))
+  ) {
+    const g = results[0].group,
+      branches = topicList(results),
+      coords = spokes(branches.length);
+    node(center, groupName(g), "core hub " + groups[g][2], back, "返回");
+    branches.forEach((t, i) => {
+      const items = results.filter((r) => r.topic === t);
+      branch(center, coords[i], g, true);
+      node(
+        coords[i],
+        `<b>${t}</b><small>${items.length} 個來源</small>`,
+        "peer " + groups[g][2],
+        () => focusGroup(g, t),
+        t,
+      );
+    });
+    hint.textContent = "點選子題查看資源";
+  } else if (topic || directResults) {
     const coords = spokes(results.length);
     node(
       center,
-      cat !== null ? groupName(cat) : fav ? "我的收藏" : "搜尋結果",
+      cat !== null ? topic || groupName(cat) : fav ? "我的收藏" : "搜尋結果",
       "core hub " + groups[cat ?? 0][2],
       back,
       "返回",
@@ -395,7 +554,7 @@ function draw() {
     const root = searching ? (fav ? "收藏" : "搜尋") : tw ? "台灣" : "OSINT";
     node(
       center,
-      '<img alt="" src="mark.svg"><b>' + root + "</b>",
+      '<img alt="" src="mark.svg?v=5"><b>' + root + "</b>",
       "core origin",
       reset,
       "回到全部資源",
@@ -419,21 +578,26 @@ function draw() {
       branch(center, pos, g, true);
       node(
         pos,
-        icon(ico) + "<b>" + label + "</b>",
+        icon(ico) +
+          "<b>" +
+          label +
+          "</b>" +
+          (searching ? " · " + members.length : ""),
         "hub " + tone,
         () => focusGroup(g),
         label + " · " + members.length,
       );
-      if (compact.matches || searching || members.length > 5) return;
-      const coords = leaves(i, members.length);
-      members.forEach((r, j) => {
+      if (compact.matches || searching || gs.length !== 6) return;
+      const branches = topicList(members),
+        coords = leaves(i, branches.length);
+      branches.forEach((t, j) => {
         branch(pos, coords[j], g);
         node(
           coords[j],
-          "<i></i>" + r.short,
+          "<i></i>" + t,
           "leaf " + tone,
-          () => show(r),
-          r.task,
+          () => focusGroup(g, t),
+          t + " · " + members.filter((r) => r.topic === t).length,
         );
       });
     });
@@ -473,14 +637,29 @@ view.onlostpointercapture =
     };
 compact.addEventListener("change", draw);
 stacked.addEventListener("change", fit);
-browse();
-// Arriving from the legacy domain or a shared search can be a fragment-only navigation.
-window.addEventListener("hashchange", () => {
+function restore() {
   const params = new URLSearchParams(location.hash.slice(1));
   if (tw && params.has("saved")) {
     location.reload();
     return;
   }
   search.value = params.get("q") || "";
-  query();
-});
+  fav = params.has("favorites");
+  access.value = params.get("access") || "";
+  mode = ["tree", "guide"].includes(params.get("view"))
+    ? params.get("view")
+    : "graph";
+  const g = groups.findIndex(([title]) => title === params.get("group"));
+  cat = g < 0 ? null : g;
+  topic =
+    sources.find(
+      (r) =>
+        r.topic === params.get("topic") && (cat === null || r.group === cat),
+    )?.topic || "";
+  if (topic) cat = sources.find((r) => r.topic === topic).group;
+  const tool = byId.get(params.get("tool"));
+  browse();
+  if (tool) show(tool);
+}
+restore();
+window.addEventListener("hashchange", restore);
