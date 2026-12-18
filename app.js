@@ -21,6 +21,14 @@ if ($("#query")) {
     favorites = new Set(load("saved", [])),
     cards = all("article");
   let group = "全部資源";
+  const tree = $("#tree");
+  $("#treeMode").onclick = () => {
+    tree.hidden = !tree.hidden;
+    $(".grid").hidden = !tree.hidden;
+    $("#treeMode").textContent = tree.hidden ? "資源樹" : "卡片";
+    $("#treeMode").setAttribute("aria-pressed", !tree.hidden);
+    update();
+  };
   function update() {
     const words = input.value.toLowerCase().trim().split(/\s+/);
     let count = 0;
@@ -41,6 +49,27 @@ if ($("#query")) {
     }
     $("#result").textContent = group + " · " + count;
     $("#empty").hidden = !!count;
+    if (!tree.hidden) {
+      tree.replaceChildren();
+      const branches = new Map();
+      for (const card of cards.filter((c) => !c.hidden)) {
+        const cat = card.dataset.cat;
+        if (!branches.has(cat)) {
+          const branch = document.createElement("details");
+          branch.className = "box";
+          branch.open =
+            !!input.value || group !== "全部資源" || branches.size === 0;
+          const summary = document.createElement("summary");
+          summary.textContent = cat;
+          branch.append(summary);
+          tree.append(branch);
+          branches.set(cat, branch);
+        }
+        const link = card.querySelector("a").cloneNode(true);
+        link.prepend(card.querySelector("strong").textContent + " · ");
+        branches.get(cat).append(link);
+      }
+    }
     all("[data-group]").forEach((b) =>
       b.setAttribute("aria-pressed", b.dataset.group === group),
     );
@@ -138,6 +167,23 @@ if ($("#note")) {
     $("#export").disabled = !notes.length;
     parent.replaceChildren(new Option("無引用", ""));
     notes.sort((a, b) => a.date.localeCompare(b.date));
+    const graph = $("#graph");
+    graph.textContent = notes.length
+      ? ""
+      : "加入證據後，原始來源會顯示在上層。";
+    function branch(parent, container) {
+      for (const n of notes.filter((n) => n.parent === parent)) {
+        const div = document.createElement("div");
+        const jump = document.createElement("button");
+        jump.textContent = n.title;
+        jump.onclick = () =>
+          document.getElementById(n.id).scrollIntoView({ block: "center" });
+        div.append(jump);
+        container.append(div);
+        branch(n.id, div);
+      }
+    }
+    branch("", graph);
     for (const n of notes) {
       parent.add(new Option(n.title, n.id));
       const el = document.createElement("div");
@@ -240,3 +286,13 @@ if ($("#review")) {
     }
   };
 }
+if ($("#zone"))
+  $("#zone").onsubmit = (e) => {
+    e.preventDefault();
+    const { stamp, offset } = Object.fromEntries(new FormData(e.target));
+    $("#zone p").textContent =
+      new Date(Date.parse(stamp + "Z") - Number(offset) * 3600000)
+        .toISOString()
+        .slice(0, 16)
+        .replace("T", " ") + " UTC";
+  };

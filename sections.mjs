@@ -142,7 +142,8 @@ export const sections = [
         ([n, p, t], i) =>
           `<details class="box" ${i === 0 ? "open" : ""}><summary>${String(i + 1).padStart(2, "0")}　${n}</summary><p>${p}</p><small>動手練習</small>${t}</details>`,
       )
-      .join("") + '<p><a href="cases.html">進入解謎挑戰 →</a></p>',
+      .join("") +
+      '<p><a href="cases.html">進入解謎挑戰 →</a></p><h2 class="tools">時間換算實驗</h2><form class="box" id="zone"><label>事件當地日期與時間<input type="datetime-local" name="stamp" value="2026-03-02T00:30" required></label><label>當時與 UTC 的時差（小時，可填 5.5）<input type="number" name="offset" required min="-12" max="14" step="0.25" value="8"></label><button class="primary">換算 UTC</button><p role="status"></p></form><h2 class="tools">案例與名詞</h2><details class="box"><summary>虛構案例 · 展館真的提前開幕嗎？</summary><p>報紙甲與乙都寫「五月開放」，內文卻連到同一篇新聞稿。館方六月的票務頁寫著「七月一日正式營運」。若把兩家報紙視為兩票，很容易誤判為五月。</p><p>檢查原新聞稿標題可見「五月開放團體預約」。兩組資料描述的是預約和營運，並不矛盾。現階段能確認的是館方公布的營運日。若要證明實際開門，仍需當天的現場紀錄。</p></details><details class="box"><summary>常見名詞 · OSINT、GEOINT、CTI、來源溯源</summary><p>OSINT（開源情報）指針對明確問題，從公開來源蒐集、分析並驗證後得到的情報。GEOINT（地理空間情報）結合位置、地形和影像來判讀事件。CTI（網路威脅情資）將威脅證據轉為防禦決策所需資訊。</p><p>來源溯源（provenance）追查資料最初由誰、在何時、以何種方法產生，以及它經歷過哪些變更與轉載。</p></details>',
   ],
   [
     "cases",
@@ -162,7 +163,7 @@ export const sections = [
   [
     "desk",
     "依事件日期建立證據時間線，標記引用關係。資料僅存於此瀏覽器，請勿輸入敏感資訊。",
-    `<div class="grid"><form class="box" id="note"><h2>新增證據</h2><label>事件日期<input type="date" name="date" required></label><label>標題<input name="title" required maxlength="90"></label><label>來源網址<input type="url" name="url" required pattern="https?://.+" placeholder="https://"></label><label>觀察與限制<textarea required name="body" rows="3"></textarea></label><label>評估<select name="rating"><option>待查證</option><option>可佐證</option><option>有矛盾</option></select></label><label>引用既有證據<select name="parent"></select></label><button class="primary">加入時間線</button></form><section><div class="top"><h2>時間線</h2><button id="export">匯出 Markdown ↓</button></div><div id="timeline"></div></section></div>`,
+    `<div class="grid"><form class="box" id="note"><h2>新增證據</h2><label>事件日期<input type="date" name="date" required></label><label>標題<input name="title" required maxlength="90"></label><label>來源網址<input type="url" name="url" required pattern="https?://.+" placeholder="https://"></label><label>觀察與限制<textarea required name="body" rows="3"></textarea></label><label>評估<select name="rating"><option>待查證</option><option>可佐證</option><option>有矛盾</option></select></label><label>引用既有證據<select name="parent"></select></label><button class="primary">加入時間線</button></form><section><div class="top"><h2>時間線</h2><button id="export">匯出 Markdown ↓</button></div><details class="box" open><summary>來源關聯圖</summary><div id="graph"></div></details><div id="timeline"></div></section></div>`,
   ],
   [
     "ai",

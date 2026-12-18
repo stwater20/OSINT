@@ -475,3 +475,43 @@ main.wrap {
 button:disabled {
   opacity: 0.5;
 }
+.modes {
+  display: flex;
+  gap: 14px;
+  font-size: 14px;
+}
+#treeMode,
+.tools {
+  color: var(--accent);
+}
+.tools {
+  margin-top: 28px;
+}
+#graph {
+  overflow: auto;
+  color: var(--sub);
+  margin-top: 15px;
+}
+#graph div,
+#tree a {
+  display: block;
+  margin-left: 6px;
+  border-left: 1px solid var(--line);
+  padding: 8px 0 4px 15px;
+}
+#graph button {
+  text-align: left;
+  min-width: 7em;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+#graph button:before,
+#tree a:before {
+  content: "─ ";
+  color: var(--sub);
+}
+@media (max-width: 420px) {
+  #result {
+    font-size: 17px;
+  }
+}
