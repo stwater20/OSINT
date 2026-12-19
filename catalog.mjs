@@ -235,3 +235,71 @@ for (const r of sources) {
   if (r.check && !["可連線", "已核對來源"].includes(r.check) && !r.fallback)
     throw Error("Missing access note " + r.id);
 }
+// Display requirements reported in the catalog separately from our estimate of effort.
+for (const r of sources) {
+  if (r.id === "ref26_21")
+    r.backup =
+      "https://www.oracle.com/virtualization/technologies/vm/downloads/virtualbox-downloads.html";
+  const fw = r.fw || {};
+  const install = fw.localInstall || r.access === "需安裝";
+  const cost = ["付費", "部分付費"].includes(r.access)
+    ? r.access
+    : {
+        free: "免費",
+        freemium: "部分付費",
+        "free/freemium": "部分付費",
+        paid: "付費",
+      }[fw.pricing] || "未確認";
+  const login = ["需登入", "部分需登入"].includes(r.access)
+    ? r.access
+    : fw.registration
+      ? "需註冊"
+      : "未確認";
+  const complex =
+    /命令列|命令行|腳本|程式碼|自行架設|開發環境|執行指令|command.line|self.hosted/i.test(
+      [r.task, r.tip, fw.bestFor].join(" "),
+    );
+  const reason = complex
+    ? "涉及程式或環境設定"
+    : install
+      ? "需安裝工具"
+      : login !== "未確認"
+        ? "有帳號門檻"
+        : r.fallback
+          ? "有存取限制"
+          : /資料集|下載|匯出|座標|欄位|圖層|中繼資料|metadata|dataset/i.test(
+                r.task + " " + (fw.input || ""),
+              )
+            ? "需處理資料或圖層"
+            : "以線上查閱為主";
+  const level = complex
+    ? "進階"
+    : reason === "以線上查閱為主"
+      ? "入門"
+      : "一般";
+  const candidates = sources.filter((x) => x.topic === r.topic && x !== r);
+  const score = (x) =>
+    Number(x.fallback != null) * 10 -
+    Number(
+      links.some(
+        ([a, b]) => (a === r.id && b === x.id) || (b === r.id && a === x.id),
+      ),
+    ) *
+      6 -
+    Number(x.fw?.pricing === "free") -
+    Number(x.access === "網頁") -
+    Number(
+      x.fw?.paths.some((p) =>
+        r.fw?.paths.some((q) => q.join("/") === p.join("/")),
+      ),
+    ) *
+      3;
+  candidates.sort((a, b) => score(a) - score(b));
+  const peers = [
+    ...new Set(
+      [r.fallback?.alternate, ...candidates.map((x) => x.id)].filter(Boolean),
+    ),
+  ].slice(0, 6);
+  if (!peers.length) throw Error("No comparison for " + r.id);
+  r.review = { cost, login, level, reason, install: !!install, peers };
+}

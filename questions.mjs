@@ -118,3 +118,118 @@ export const directIntents = shortcuts.map(([terms, order]) => {
   if (ids.some((id) => !sources.some((r) => r.id === id))) throw Error(order);
   return { topic, keywords: terms.split(" "), ids };
 });
+// Match a subject and a question even when conversational words separate them.
+export const everyday = [
+  [
+    "照片|圖片|相片|這張圖|圖像|梗圖",
+    "拍的地方|拍攝地點|在哪|哪裡|哪邊|哪拍|什麼地方|地點|哪個城市",
+    "lens streetview osm",
+    "找出照片拍攝地點",
+  ],
+  [
+    "照片|圖片|相片|圖檔",
+    "拍攝時間|幾點|哪天|何時|日期|哪一年|什麼時候拍",
+    "exif credentials",
+    "檢查照片的日期與原始資訊",
+  ],
+  [
+    "照片|圖片|相片|圖像|這張圖",
+    "人工智慧|ai|合成|生成|修過",
+    "credentials c2pa exif",
+    "檢查影像來源憑證與檔案資訊",
+  ],
+  [
+    "影片|短片|視頻|短影音",
+    "真假|原始|哪來|來源|最早|轉傳|拍的|舊|出處",
+    "invid vlc lens",
+    "拆出關鍵畫面，比對較早版本",
+  ],
+  [
+    "照片|圖片|相片|圖像|這張圖|梗圖|圖檔",
+    "出處|哪來|來源|最早|以前|舊|誰拍|真假|盜用|原圖|轉傳|出現",
+    "lens tineye commons",
+    "找更早出現的圖片版本",
+  ],
+  [
+    "網頁|網站|網址|頁面|文章|公告",
+    "改過|消失|以前|刪|舊|歷史|下架|改版|不見|過去|打不開",
+    "wayback archive",
+    "比對頁面存檔與時間",
+  ],
+  [
+    "網站|連結|網址|短網址|登入頁|網頁",
+    "安全|詐騙|假|釣魚|騙人|能點|敢點|可不可以點|有毒",
+    "ref13 ref2_65 ref74",
+    "先查安全警示，未列警示仍需核對官方網址",
+  ],
+  [
+    "網域|網站|網址",
+    "註冊|登記|到期|管理機構|誰買",
+    "ref10 ref12 ref11",
+    "核對網域登記與註冊機構",
+  ],
+  [
+    "公司|老闆|雇主|企業|上班|工廠",
+    "違法|違反|違規|開罰|勞檢|勞基法|欠薪|薪水|裁罰",
+    "labor business laws judgment",
+    "先核對裁罰紀錄，再確認公司全名",
+  ],
+  [
+    "公司|商家|店家|廠商|企業",
+    "合法|登記|統編|統一編號|成立|真的存在",
+    "business",
+    "核對台灣商工登記",
+  ],
+  [
+    "下雨|降雨|氣溫|天氣|雨量",
+    "昨天|過去|歷史|以前|當天|那天|上個月|哪天",
+    "weather nasa",
+    "回查當天的氣象觀測",
+  ],
+  [
+    "房子|我家|住家|附近|租屋|買房|這裡|這邊",
+    "淹水|積水|水災|洪水",
+    "flood weather",
+    "查看淹水潛勢與歷史雨量",
+  ],
+  [
+    "房子|附近|我家|社區|買房|房價",
+    "賣多少|成交|多少錢|實價|行情",
+    "price land",
+    "查實價登錄與地籍",
+  ],
+  [
+    "新聞|訊息|群組|群聊|轉發|家人|長輩|line|傳言",
+    "轉傳|真|假|騙|謠言|查證|可信",
+    "ref149 ref150 ref151 factcheck",
+    "比對已發布的事實查核結果",
+  ],
+  [
+    "信箱|email|電子郵件",
+    "洩漏|洩露|外流|外洩",
+    "ref1_25 ref207",
+    "核對自己的信箱是否涉及公開外洩事件",
+  ],
+  [
+    "飛機|班機|航班",
+    "延誤|取消|起飛|降落",
+    "ref96 iata airports",
+    "查看目前的航班狀態",
+  ],
+  [
+    "地圖|衛星|空拍",
+    "變化|歷史|以前|多年前|舊|過去|對比",
+    "nasa copernicus",
+    "比對不同日期的衛星影像",
+  ],
+].map(([subject, question, order, reason]) => {
+  const ids = order.split(" ");
+  if (ids.some((id) => !sources.some((r) => r.id === id))) throw Error(order);
+  return {
+    subject,
+    question,
+    ids,
+    reason,
+    topic: sources.find((r) => r.id === ids[0]).topic,
+  };
+});

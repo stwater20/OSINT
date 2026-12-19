@@ -36,6 +36,7 @@ def visit(item, path):
         return
     # Official redirects reviewed against the live destination; keep canonical URLs only.
     aliases = {
+        "https://familysearch.org/search/": "ref8_10",
         "https://beta.companieshouse.gov.uk/": "companies",
         "https://news.google.com/news/advanced_news_search?": "news",
     }

@@ -1,5 +1,13 @@
-const { groups, sources, links, guides, intents, directIntents, chapters } =
-  JSON.parse($("#records").textContent);
+const {
+  groups,
+  sources,
+  links,
+  guides,
+  intents,
+  directIntents,
+  chapters,
+  everyday,
+} = JSON.parse($("#records").textContent);
 const byId = new Map(sources.map((r) => [r.id, r]));
 const tw = document.body.classList.contains("taiwan");
 const search = $("#query"),
@@ -193,9 +201,97 @@ const patterns = [...directIntents, ...intents, ...chapterPatterns]
     })),
   )
   .sort((a, b) => b.term.length - a.term.length);
+function compareTools(r) {
+  const choices = r.review.peers.map((id) => byId.get(id));
+  openPanel(
+    "比較工具",
+    `<label class="comparePick">與 ${escapeText(r.name)} 一起比較<select id="peerPick"></select></label><div id="comparison"></div><p class="deskHint">難度依操作門檻估算。費用與登入標記取自目錄及原站資料，未確認的項目請查看服務條款。同類來源的收錄範圍可能不同。</p>`,
+  );
+  const picker = $("#peerPick");
+  for (const x of choices) picker.add(new Option(x.name, x.id));
+  function build() {
+    const el = $("#comparison");
+    el.replaceChildren();
+    for (const x of [r, byId.get(picker.value)]) {
+      const card = projects.put(el, "section", "");
+      const review = x.review;
+      projects.put(card, "h3", x.name);
+      projects.put(card, "p", x.task);
+      const dl = projects.put(card, "dl", "");
+      for (const [k, v] of [
+        ["操作難度", review.level + " · " + review.reason],
+        ["費用", review.cost],
+        ["帳號", review.login],
+        ["使用方式", review.install ? "需安裝" : x.access],
+        ["注意事項", x.fallback?.note || x.tip || chapters[x.chapter]?.answer],
+      ]) {
+        projects.put(dl, "dt", k);
+        projects.put(dl, "dd", v);
+      }
+      projects.put(card, "a", "完整說明").href = "tools/" + x.id + ".html";
+      if (x !== r)
+        projects.put(card, "button", "在圖譜開啟", () => {
+          panel.close();
+          show(x, true, true);
+        });
+    }
+  }
+  picker.onchange = build;
+  build();
+}
+function suggestQuestions(q, intent) {
+  const el = $("#searchHelp");
+  el.hidden = true;
+  el.replaceChildren();
+  if (!q) return;
+  if (intent?.reason && results.some((x) => intent.ids.includes(x.id))) {
+    el.hidden = false;
+    projects.put(el, "span", intent.reason);
+    const ids = intent.ids
+      .map((id) => byId.get(id))
+      .filter((x) => results.includes(x));
+    for (const r of ids.slice(0, 3))
+      projects.put(el, "button", r.short, () => show(r));
+  } else if (!results.length && !fav && !access.value) {
+    const input = compactText(q).slice(0, 120);
+    const pairs = (t) =>
+      new Set(
+        Array.from({ length: t.length - 1 }, (_, i) => t.slice(i, i + 2)),
+      );
+    const tokens = pairs(input);
+    const scored = new Map();
+    for (const { term, item } of patterns) {
+      const info = questionMap.get(item.topic);
+      const size = [...pairs(term)].filter((t) => tokens.has(t)).length;
+      if (!info || size < 1) continue;
+      const score = (2 * size) / (term.length + input.length);
+      if (score > (scored.get(info) || 0)) scored.set(info, score);
+    }
+    const list = [...scored].sort((a, b) => b[1] - a[1]).slice(0, 3);
+    el.hidden = false;
+    projects.put(el, "span", list.length ? "你可能想查" : "換一個常見問題試試");
+    for (const [info] of list.length
+      ? list
+      : intents.slice(0, 3).map((item) => [item]))
+      projects.put(el, "button", info.topic, () => {
+        search.value = info.title;
+        $("#search").requestSubmit();
+      });
+  }
+}
+
+const conversations = everyday.map((it) => ({
+  ...it,
+  subject: new RegExp(it.subject),
+  question: new RegExp(it.question),
+}));
 function findIntent(q) {
   const value = compactText(q);
   if (!value) return;
+  const match = conversations.find(
+    (it) => it.subject.test(value) && it.question.test(value),
+  );
+  if (match) return match;
   const plain = value.replace(
     /有沒有|到底|請問|怎麼|如何|幫我|想知道|查詢|這一?[張間家]|能不能|我想|看一下|有沒|能查|可以|的|過|嗎|呢|了/g,
     "",
@@ -208,6 +304,12 @@ function findIntent(q) {
 }
 function matchesAccess(r) {
   switch (access.value) {
+    case "simple":
+      return r.review.level === "入門";
+    case "free":
+      return r.review.cost === "免費";
+    case "account":
+      return r.review.login !== "未確認";
     case "framework":
       return !!r.fw;
     case "local":
@@ -309,6 +411,7 @@ function filter() {
     match.href = "topics/" + guide.slug + ".html";
     match.innerHTML = icon("book") + "<span>" + guide.title + "</span>";
   }
+  suggestQuestions(q, intent);
   const matches = new Set(results);
   for (const [id, c] of cards) {
     const r = byId.get(id);
@@ -354,6 +457,7 @@ function filter() {
 }
 function sync() {
   const params = new URLSearchParams();
+  if (projectId !== "inbox") params.set("project", projectId);
   if (search.value.trim()) params.set("q", search.value.trim());
   if (access.value) params.set("access", access.value);
   if (fav) params.set("favorites", "1");
@@ -512,6 +616,7 @@ function openPanel(title, body) {
   $("#panelTitle").textContent = title;
   $("#panelContent").innerHTML = body;
   if (!panel.open) panel.showModal();
+  panel.scrollTop = 0;
 }
 $("#closeDialog").onclick = () => panel.close();
 panel.onclick = (e) => {
@@ -703,6 +808,135 @@ $("#shareWalk").onclick = () => {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
 };
+let projectId = "inbox",
+  graphNoticeTimer;
+function openEvidence() {
+  const r = selected;
+  const parent = visits[visits[cursor].parent]?.r;
+  openPanel(
+    "記錄到專案",
+    `<div class="box attach">
+ <div class="rowActions"><select id="recordProject" aria-label="選擇調查專案"></select><button id="newRecordProject">建立專案</button></div>
+ <form id="quickProject" hidden><label>新專案名稱<input name="name" required maxlength="70"></label><button class="primary">建立並選用</button></form>
+ <h3 id="recordNodeName"></h3><div id="nodeNotes"></div>
+ <div class="rowActions"><button id="saveRoute">只存圖譜</button><a id="openDesk">前往工作臺</a></div>
+ <p class="deskHint">每次記錄會一併保存目前圖譜。只存於此瀏覽器，不會加入圖譜分享連結。</p>
+ <form id="nodeForm">` +
+      projects.fields +
+      `<button class="primary">儲存紀錄與圖譜</button></form></div>`,
+  );
+  const pick = $("#recordProject"),
+    form = $("#nodeForm");
+  projects.options(pick, projectId);
+  $("#recordNodeName").textContent = parent
+    ? parent.name + " → " + r.name
+    : r.name;
+  function display() {
+    const p = projects.get(pick.value);
+    $("#openDesk").href = "desk.html#project=" + p.id;
+    const list = $("#nodeNotes");
+    list.replaceChildren();
+    for (const n of p.notes.filter((n) => n.tool === r.id)) {
+      const d = projects.put(list, "details", "");
+      projects.put(d, "summary", n.date + " · " + n.title);
+      projects.put(
+        d,
+        "p",
+        [n.rating, "信心 " + n.confidence, n.body, n.reason]
+          .filter(Boolean)
+          .join(" · "),
+      );
+    }
+    const draft = Object.fromEntries(new FormData(form));
+    projects.prepare(
+      form,
+      p,
+      form.dataset.ready ? { ...draft, parent: "" } : {},
+    );
+    form.dataset.ready = "1";
+    form.elements.reason.placeholder = parent
+      ? "為什麼從上一站查到這裡？"
+      : "記下和調查問題的關係";
+  }
+  pick.onchange = display;
+  display();
+  const quick = $("#quickProject");
+  $("#newRecordProject").onclick = () => {
+    quick.hidden = !quick.hidden;
+    if (!quick.hidden) quick.elements.name.focus();
+  };
+  quick.onsubmit = (e) => {
+    e.preventDefault();
+    const id = projects.create(quick.elements.name.value);
+    if (!id) return;
+    projects.options(pick, id);
+    quick.hidden = true;
+    display();
+  };
+  function attach(withNote) {
+    const hash = snapshotHash();
+    const id = pick.value;
+    if (
+      !projects.change(id, (p) => {
+        let m = p.maps.find((m) => m.hash === hash);
+        if (!m) {
+          m = {
+            id: projects.uid(),
+            hash,
+            label:
+              visits.length === 1
+                ? r.name
+                : visits[0].r.short + " → " + r.short,
+            count: visits.length,
+            page: tw ? "taiwan.html" : "index.html",
+          };
+          p.maps.push(m);
+        }
+        if (withNote)
+          projects.addNote(p, form, {
+            tool: r.id,
+            toolName: r.name,
+            mapId: m.id,
+            from: parent?.name,
+          });
+      })
+    )
+      return;
+    projectId = id;
+    panel.close();
+    sync();
+    draw();
+    $("#graphNotice").textContent = withNote
+      ? "紀錄與圖譜已存入專案"
+      : "圖譜已存入專案";
+    clearTimeout(graphNoticeTimer);
+    graphNoticeTimer = setTimeout(
+      () => ($("#graphNotice").textContent = ""),
+      2500,
+    );
+    const flash = $("#recordNode span");
+    flash.textContent = "已儲存";
+    setTimeout(() => {
+      if (flash.textContent === "已儲存") flash.textContent = "記錄";
+    }, 1700);
+  }
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    attach(true);
+  };
+  $("#saveRoute").onclick = () => {
+    if (
+      ["title", "body", "url", "reason"].some((k) =>
+        form.elements[k].value.trim(),
+      ) &&
+      !confirm("只存圖譜會捨棄目前尚未儲存的紀錄，確定繼續？")
+    )
+      return;
+    attach(false);
+  };
+}
+$("#recordNode").onclick = openEvidence;
+
 function inspectCurrent() {
   if (!canvas.open) {
     detail.scrollTop = 0;
@@ -743,6 +977,7 @@ function pruneBranch() {
 function renderWalk() {
   const path = new Set(ancestry());
   const nodes = visits.map((visit, i) => ({ ...visit, i, children: [] }));
+  const notes = projects.get(projectId)?.notes || [];
   const seen = new Set(visits.map((v) => v.r));
   const candidates = related(selected).filter((x) => !seen.has(x.r));
   const first = visits.length === 1;
@@ -927,15 +1162,26 @@ function renderWalk() {
     b.title = r.name + " · " + r.task + "（" + why + "）";
     b.setAttribute(
       "aria-label",
-      (next ? "延伸到" : active ? "查看說明" : "回到") +
+      (next ? "延伸到" : active ? "記錄證據" : "回到") +
         r.name +
         "，" +
         caption,
     );
     b.innerHTML = `<span class="visitIcon">${icon(r.icon)}</span><span class="visitText"><b>${escapeText(display)}</b><small>${escapeText(caption)}</small></span>${next ? '<span class="endPort">' + icon("plus") + "</span>" : `<span class="visitNo">${active ? "目前 · " : ""}${String(i + 1).padStart(2, "0")}</span>`}`;
+    if (!next) {
+      const found = notes.filter((note) => note.tool === r.id);
+      if (found.length) {
+        const label = projects.put(b, "span", found.length + " 筆");
+        label.className = "evidenceBadge";
+        b.setAttribute(
+          "aria-label",
+          b.getAttribute("aria-label") + "，" + label.textContent + "紀錄",
+        );
+      }
+    }
     if (active) b.setAttribute("aria-current", "step");
     b.onclick = () =>
-      active ? inspectCurrent() : next ? show(r) : navigateVisit(i);
+      active ? openEvidence() : next ? show(r) : navigateVisit(i);
     b.onmouseenter = b.onfocus = () => edge?.classList.add("pointed");
     b.onmouseleave = b.onblur = () => edge?.classList.remove("pointed");
     world.append(b);
@@ -998,6 +1244,26 @@ function show(r, push = true, manual = false) {
   help.textContent =
     "查看" + r.topic + (r.chapter === undefined ? "查詢範例" : "完整分類");
   $("#detail .primary").after(help);
+  if (r.backup) {
+    const anchor = projects.put(detail, "a", "Oracle 官方下載備用頁");
+    anchor.href = r.backup;
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+    anchor.className = "more";
+    help.after(anchor);
+  }
+  const compare = projects.put(detail, "button", "", () => compareTools(r));
+  compare.className = "compareTool";
+  compare.textContent = [
+    r.review.level,
+    r.review.cost === "未確認" ? "費用未確認" : r.review.cost,
+    "比較同類工具",
+  ].join(" · ");
+  $("#detail .primary").before(compare);
+  const record = projects.put(detail, "button", "", openEvidence);
+  record.className = "recordEntry";
+  record.innerHTML = icon("file") + " 加入專案或記錄證據";
+  $("#detail .primary").after(record);
   $("#detail .star").onclick = () => favorite(r);
   $("#detail .goBack").onclick = back;
   all(".related").forEach(
@@ -1658,6 +1924,7 @@ function restore() {
     location.reload();
     return;
   }
+  projectId = projects.get(params.get("project"))?.id || "inbox";
   search.value = params.get("q") || "";
   fav = params.has("favorites");
   access.value = params.get("access") || "";
@@ -1685,6 +1952,7 @@ function restore() {
       : 0,
   );
   if (tool && !loadWalk(params, tool)) show(tool);
+  if (tool && params.has("compare")) compareTools(tool);
 }
 let graphResize;
 window.addEventListener("resize", () => {

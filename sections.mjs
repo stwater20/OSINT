@@ -1,3 +1,4 @@
+import { practice } from "./practice.mjs";
 import { reviewForm } from "./assistant.mjs";
 import icon from "./icons.js";
 const lessons = [
@@ -150,7 +151,7 @@ export const sections = [
   [
     "cases",
     "每天依本機日期輪替一題，也可以自由選案。以下情境均為虛構。",
-    `<div class="top"><h2 id="score"></h2><button id="today">回到今日題</button></div><div id="cases">${puzzles
+    `<a class="labJump" href="#practice">進入模擬調查室 · 4 個多步驟案例</a><div class="top"><h2 id="score"></h2><button id="today">回到今日題</button></div><div id="cases">${puzzles
       .map(
         ([t, q, a, key, h, why], i) =>
           `<section class="box puzzle" data-answer="${key}"><small>CASE 0${i + 1}</small><h2>${t}</h2><p>${q}</p>${a
@@ -160,12 +161,17 @@ export const sections = [
               "",
             )}<details><summary>查看提示</summary>${h}</details><p role="status"></p><div hidden>${why}</div></section>`,
       )
-      .join("")}</div>`,
+      .join("")}</div>${practice()}`,
   ],
   [
     "desk",
-    "依事件日期建立證據時間線，標記引用關係。資料僅存於此瀏覽器，請勿輸入敏感資訊。",
-    `<div class="grid"><form class="box" id="note"><h2>新增證據</h2><label>事件日期<input type="date" name="date" required></label><label>標題<input name="title" required maxlength="90"></label><label>來源網址<input type="url" name="url" required pattern="https?://.+" placeholder="https://"></label><label>觀察與限制<textarea required name="body" rows="3"></textarea></label><label>評估<select name="rating"><option>待查證</option><option>可佐證</option><option>有矛盾</option></select></label><label>引用既有證據<select name="parent"></select></label><button class="primary">加入時間線</button></form><section><div class="top"><h2>時間線</h2><button id="export">匯出 Markdown ↓</button></div><details class="box" open><summary>來源關聯圖</summary><div id="graph"></div></details><div id="timeline"></div></section></div>`,
+    "將查證問題、圖譜和證據整理成專案。資料只存在這個瀏覽器，請勿輸入敏感資訊。",
+    `<div class="projectHeader">
+    <div class="rowActions"><h2>調查專案</h2><select aria-label="切換專案" id="projectPick"></select><button id="addProject" class="primary">＋ 建立專案</button><button id="editProject">編輯</button><button id="removeProject">刪除</button></div>
+    <p id="projectQuestion"></p><div id="projectMaps"></div><a id="graphStart">${icon("network")} 從知識圖譜探索</a></div>
+    <dialog id="projectDialog"><form id="projectForm" class="box"><h2 id="manageTitle"></h2><label>專案名稱<input name="name" maxlength="70" required></label><label>想查證的問題<textarea rows="3" name="question" maxlength="500"></textarea></label><div class="rowActions"><button class="primary">儲存</button><button type="button" id="cancelProject">取消</button></div></form></dialog>
+    <div class="grid"><form class="box" id="note"><h2 id="noteTitle">新增紀錄</h2><p id="linkedTool"></p><div class="noteFields"></div><div class="rowActions"><button id="submitNote" class="primary">加入時間線</button><button id="cancelEdit" type="button">取消編輯</button></div></form>
+    <section><div class="top"><h2>時間線</h2><button id="export">匯出 Markdown</button></div><p class="deskHint">匯出包含此專案的私人紀錄，分享前請先檢查。</p><details class="box" open><summary>來源關聯圖</summary><div id="graph"></div></details><div id="timeline"></div></section></div>`,
   ],
   [
     "ai",

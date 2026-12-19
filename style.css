@@ -3335,3 +3335,517 @@ body:has(dialog[open]) {
     padding: 7px 3px;
   }
 }
+/* Shared project and evidence controls */
+.projectHeader {
+  background: linear-gradient(112deg, #eff9ff, #f3fbfa);
+  padding: 22px;
+  border: 1px solid #d9ebf6;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+.projectHeader h2 {
+  font-size: 21px;
+}
+.rowActions,
+.recordEntry,
+#projectMaps > div,
+#graphStart {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rowActions button:not(.primary),
+.recordEntry,
+#projectMaps button,
+.rowActions a,
+.toolReturn {
+  background: #eaf5fc;
+  border-radius: 12px;
+  color: #096893;
+  font-weight: 600;
+  padding: 9px 12px;
+  margin: 0;
+  font-size: 14px;
+}
+.rowActions select,
+#projectPick {
+  max-width: 100%;
+  min-width: 0;
+  flex: 1;
+  min-height: 42px;
+  width: auto;
+  background: white;
+  border: 1px solid #bed9e9;
+  border-radius: 12px;
+  padding: 9px 10px;
+  color: var(--ink);
+  margin: 0;
+}
+.rowActions button:hover,
+.recordEntry:hover,
+#projectMaps button:hover,
+.rowActions a:hover {
+  box-shadow: 0 0 0 2px #94d8ff;
+}
+.rowActions button.primary,
+#nodeForm .primary,
+.rowActions button:not(.primary) {
+  width: auto;
+  min-height: 40px;
+  margin: 0;
+  padding: 9px 14px;
+}
+#projectQuestion {
+  color: var(--muted);
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+#projectMaps > div {
+  justify-content: space-between;
+  border-top: 1px solid #d2e5f1;
+  padding: 6px 0;
+}
+#projectMaps a {
+  overflow-wrap: anywhere;
+  flex: 1;
+}
+#graphStart {
+  font-size: 15px;
+  font-weight: 650;
+  width: fit-content;
+}
+#graphStart .icon {
+  width: 17px;
+}
+#projectDialog {
+  width: min(480px, 92vw);
+}
+#projectForm {
+  padding: 24px;
+}
+#manageTitle,
+#recordNodeName {
+  margin: 0 0 16px;
+}
+#recordNodeName {
+  margin-top: 14px;
+}
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#note,
+.attach,
+#projectForm {
+  font-size: 14px;
+  line-height: 1.6;
+  min-width: 0;
+}
+#note :is(input, select, textarea),
+.attach :is(input, select, textarea) {
+  max-width: 100%;
+  color: var(--ink);
+  background: #fcfeff;
+}
+#projectForm input,
+#note input,
+.attach input,
+#note select,
+.attach select {
+  min-height: 41px;
+}
+.attach {
+  padding-bottom: 0;
+  border: none;
+}
+#nodeNotes details {
+  margin: 8px 0;
+  padding: 10px;
+  background: #f1f8fc;
+  border-radius: 12px;
+}
+#nodeNotes summary {
+  font-size: 14px;
+}
+#nodeNotes {
+  max-height: 175px;
+  overflow: auto;
+  margin: 7px 0;
+}
+#quickProject:not([hidden]) {
+  padding: 10px 0;
+}
+.deskHint,
+#graphDialog p.deskHint {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 12px 0;
+}
+.toolReturn {
+  display: block;
+  width: fit-content;
+  margin: 8px 0;
+}
+.recordEntry {
+  justify-content: center;
+  width: 100%;
+  margin-top: 9px;
+}
+.evidenceBadge {
+  position: absolute;
+  bottom: -9px;
+  right: 9px;
+  color: #106d5d;
+  background: #dff7ec;
+  border: 1px solid #8fddc9;
+  border-radius: 10px;
+  font-size: 11px;
+  padding: 1px 6px;
+  font-weight: 650;
+}
+@media (max-width: 1199px) {
+  #graphActions #recordNode span {
+    display: none;
+  }
+  #graphCount {
+    display: none;
+  }
+  #recordNode {
+    margin-left: auto;
+  }
+}
+@media (max-width: 650px) {
+  .projectHeader {
+    padding: 14px;
+  }
+  .projectHeader h2,
+  #projectPick {
+    flex-basis: 100%;
+  }
+  #graphActions #recordNode {
+    margin-left: 0;
+  }
+  #graphActions button {
+    padding: 8px 5px;
+    gap: 3px;
+  }
+  #graphActions {
+    padding-inline: 5px;
+    gap: 3px;
+  }
+  .rowActions {
+    gap: 6px;
+  }
+}
+@media (max-width: 370px) {
+  .duo {
+    grid-template-columns: 1fr;
+  }
+  #graphActions #recenter {
+    display: none;
+  }
+  #graphActions button .icon {
+    width: 14px;
+  }
+}
+
+#searchHelp {
+  font-size: 13px;
+  background: #eff9fb;
+  border-radius: 13px;
+  padding: 10px 12px;
+  margin: 2px 6px 5px;
+  color: #22577c;
+}
+#searchHelp span {
+  display: block;
+  margin-bottom: 6px;
+}
+#searchHelp button,
+.compareTool,
+#comparison button {
+  border-radius: 10px;
+  padding: 7px 9px;
+  font-size: 13px;
+  color: var(--ocean);
+  background: white;
+  font-weight: 600;
+  margin: 2px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#searchHelp button:hover,
+#comparison button:hover,
+.compareTool:hover {
+  background: #d4eefc;
+}
+#searchHelp {
+  max-height: 120px;
+  overflow: auto;
+  flex: none;
+}
+.compareTool {
+  background: #eaf6fc;
+  margin: 0 0 10px;
+}
+#graphDialog:has(#comparison) {
+  width: min(750px, 94vw);
+}
+.comparePick {
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.comparePick select {
+  max-width: 100%;
+  padding: 10px;
+  background: #edf7ff;
+  color: var(--ink);
+  border: none;
+  border-radius: 10px;
+}
+#comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+#comparison section {
+  padding: 17px;
+  background: #f1f8fc;
+  border-radius: 16px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#comparison dl {
+  margin: 15px 0;
+  line-height: 1.65;
+}
+#comparison dt {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+#comparison dd {
+  margin: 0;
+}
+#comparison h3 {
+  font-size: 17px;
+}
+#comparison a {
+  color: var(--ocean);
+  margin-right: 6px;
+}
+@media (max-width: 510px) {
+  #comparison {
+    gap: 6px;
+  }
+  #comparison section {
+    padding: 10px;
+    font-size: 13px;
+  }
+  #comparison h3 {
+    font-size: 14px;
+  }
+}
+
+/* Simulated investigations */
+.labJump,
+#suggestResource {
+  display: block;
+  color: var(--ocean);
+  background: #eff8ff;
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+#suggestResource {
+  font-size: 13px;
+  text-align: center;
+  margin: 14px 0;
+}
+.practice {
+  padding-top: 28px;
+  scroll-margin-top: 40px;
+  line-height: 1.65;
+}
+.practice > p,
+#practiceScore {
+  color: var(--muted);
+  font-size: 15px;
+}
+#labTabs,
+.answers,
+.labDots {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+#labTabs button,
+.answers button,
+.repeat {
+  background: #eff7fc;
+  color: var(--ink);
+  font-size: 15px;
+  border-radius: 12px;
+  padding: 9px 14px;
+}
+#labTabs button[aria-pressed="true"] {
+  background: var(--ocean);
+  color: white;
+}
+#labTabs button.completed:after {
+  content: " ✓";
+}
+.lab {
+  border: 1px solid #d7e7f1;
+  padding: clamp(14px, 3vw, 28px);
+  border-radius: 22px;
+  box-shadow: 0 10px 40px #1c587409;
+}
+.labDots span {
+  height: 4px;
+  flex: 1;
+  border-radius: 8px;
+  background: #e6f0f6;
+}
+.labDots span.reached {
+  background: #00acce;
+}
+.labStep aside {
+  background: linear-gradient(100deg, #eaf6ff, #effaf8);
+  border-radius: 16px;
+  margin: 18px 0;
+  padding: 18px;
+}
+.labStep aside b {
+  color: #13658c;
+  font-size: 14px;
+}
+.labStep aside p,
+.labFinish p {
+  margin: 8px 0;
+}
+.answers button {
+  flex: 1 1 225px;
+  background: white;
+  border: 1px solid #bcd9ea;
+  text-align: left;
+  line-height: 1.6;
+}
+.answers button:hover:not(:disabled) {
+  background: #f3fbff;
+  border-color: #0982bb;
+}
+.answers button[aria-pressed="true"] {
+  background: #fff3e8;
+  border-color: #ebc194;
+  opacity: 1;
+}
+.answers button[aria-pressed="true"].correct {
+  background: #effbf6;
+  border-color: #57c0a0;
+}
+.labStep p[role="status"] {
+  padding: 14px 0;
+}
+.labStep p[role="status"]:before {
+  content: attr(data-feedback) " · ";
+  font-weight: 750;
+  color: #0a719a;
+}
+.repeat {
+  margin-top: 16px;
+  color: var(--ocean);
+  background: none;
+  font-size: 14px;
+}
+.contribution {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 30px;
+}
+.contribution > * {
+  min-width: 0;
+}
+#proposal {
+  padding: 18px;
+  background: #edf8ff;
+  border-radius: 18px;
+  margin-top: 20px;
+}
+#proposal pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  margin: 16px 0;
+}
+#proposal .primary {
+  color: white;
+}
+@media (max-width: 680px) {
+  .contribution {
+    display: block;
+  }
+  #labTabs button {
+    flex: 1 1 110px;
+    font-size: 13px;
+  }
+}
+#graphNotice:not(:empty) {
+  position: absolute;
+  z-index: 4;
+  bottom: 63px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #075982;
+  color: #fff;
+  padding: 9px 16px;
+  font-size: 13px;
+  white-space: nowrap;
+  border-radius: 16px;
+  pointer-events: none;
+  box-shadow: 0 5px 16px #13384b20;
+}
+#nodeForm .primary {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  box-shadow: 0 0 0 6px #fff;
+}
+#graphDialog:has(.attach) .dialogHead {
+  position: sticky;
+  top: -22px;
+  z-index: 2;
+  background: white;
+  padding: 12px 0;
+  margin-bottom: 0;
+}
+#graphDialog:has(.attach) {
+  width: min(570px, 94vw);
+}
+#timeline .entry {
+  padding: 16px;
+  border: 1px solid #dcebf4;
+  border-radius: 16px;
+  background: #f8fcff;
+  margin-top: 12px;
+}
+#timeline .entry small {
+  margin: 0 0 6px;
+  color: #1b6c91;
+}
+#timeline .entry h3 {
+  margin-bottom: 8px;
+}
+@media (max-width: 390px) {
+  #graphDialog:has(.attach) .dialogHead {
+    top: -16px;
+  }
+}

@@ -12,6 +12,7 @@ function load(key, def) {
 function save(key, value) {
   try {
     localStorage.setItem(prefix + key, JSON.stringify(value));
+    return true;
   } catch {
     alert("本機儲存無法使用，離開頁面前請另存資料。");
   }
@@ -66,96 +67,6 @@ if ($("#cases")) {
   });
   $("#today").onclick = () => show(today);
   show(today);
-}
-if ($("#note")) {
-  const form = $("#note"),
-    parent = form.elements.parent;
-  let notes = load("notes", []);
-  function draw() {
-    $("#timeline").textContent = notes.length
-      ? ""
-      : "還沒有證據，新增第一筆就能開始整理。";
-    $("#export").disabled = !notes.length;
-    parent.replaceChildren(new Option("無引用", ""));
-    notes.sort((a, b) => a.date.localeCompare(b.date));
-    const graph = $("#graph");
-    graph.textContent = notes.length
-      ? ""
-      : "加入證據後，原始來源會顯示在上層。";
-    function branch(parent, container) {
-      for (const n of notes.filter((n) => n.parent === parent)) {
-        const div = document.createElement("div");
-        const jump = document.createElement("button");
-        jump.textContent = n.title;
-        jump.onclick = () =>
-          document.getElementById(n.id).scrollIntoView({ block: "center" });
-        div.append(jump);
-        container.append(div);
-        branch(n.id, div);
-      }
-    }
-    branch("", graph);
-    for (const n of notes) {
-      parent.add(new Option(n.title, n.id));
-      const el = document.createElement("div");
-      el.className = "box entry";
-      const add = (tag, t) => {
-        const e = document.createElement(tag);
-        e.textContent = t;
-        el.append(e);
-        return e;
-      };
-      add("small", n.date + " / " + n.rating);
-      add("h3", n.title);
-      const a = add("a", new URL(n.url).hostname);
-      a.href = n.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      add("p", n.body);
-      if (n.parent) {
-        const ref = notes.find((r) => r.id === n.parent);
-        const jump = add("button", "↳ 引用 " + ref.title);
-        jump.onclick = () =>
-          document.getElementById(ref.id).scrollIntoView({ block: "center" });
-      }
-      el.id = n.id;
-      add("button", "刪除").onclick = () => {
-        if (!confirm("刪除此筆證據並解除其他筆記對它的引用？")) return;
-        notes = notes.filter((x) => x.id !== n.id);
-        notes.forEach((x) => {
-          if (x.parent === n.id) x.parent = "";
-        });
-        save("notes", notes);
-        draw();
-      };
-      $("#timeline").append(el);
-    }
-  }
-  form.onsubmit = (e) => {
-    e.preventDefault();
-    const n = Object.fromEntries(new FormData(form));
-    n.id = String(Date.now());
-    notes.push(n);
-    save("notes", notes);
-    form.reset();
-    draw();
-  };
-  $("#export").onclick = () => {
-    const md = notes
-      .map(
-        (n, i) =>
-          `## [${i + 1}] ${n.date} ${n.title}\n\n${n.rating} · ${n.url}\n\n${n.body}\n\n${n.parent ? "引用 [" + (notes.findIndex((x) => x.id === n.parent) + 1) + "]" : ""}`,
-      )
-      .join("\n\n");
-    const a = document.createElement("a");
-    a.download = "osint-report.md";
-    a.href = URL.createObjectURL(
-      new Blob(["# OSINT 調查筆記\n\n" + md], { type: "text/markdown" }),
-    );
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  };
-  draw();
 }
 if ($("#review")) {
   const { models, scenarios } = JSON.parse($("#recipes").textContent);
@@ -315,4 +226,140 @@ if ($("#fwQuery")) {
   }
   input.oninput = updateFramework;
   updateFramework();
+}
+if ($("#practice")) {
+  const tabs = all("#labTabs button"),
+    labs = all(".lab"),
+    progress = load("labProgress", {});
+  function switchLab(i) {
+    const lab = labs[i],
+      steps = [...lab.querySelectorAll(".labStep")];
+    const step = progress[i] || 0;
+    labs.forEach((x, j) => {
+      x.hidden = i !== j;
+      tabs[j].setAttribute("aria-pressed", i === j);
+      tabs[j].classList.toggle(
+        "completed",
+        progress[j] === x.querySelectorAll(".labStep").length,
+      );
+    });
+    $("#practiceScore").textContent =
+      all("#labTabs .completed").length + " / " + labs.length + " 案";
+    lab.querySelector(".labFinish").hidden = step !== steps.length;
+    lab.querySelector(".labDots").replaceChildren(
+      ...steps.map((_, j) => {
+        const item = document.createElement("span");
+        item.className = step >= j ? "reached" : "";
+        return item;
+      }),
+    );
+    steps.forEach((item, j) => {
+      item.hidden = step !== j;
+      const feedback = item.querySelector("[role=status]"),
+        next = item.querySelector(".advance");
+      next.hidden = feedback.hidden = true;
+      const choices = [...item.querySelectorAll(".answers button")];
+      choices.forEach((b, k) => {
+        b.removeAttribute("aria-pressed");
+        b.disabled = false;
+        b.onclick = () => {
+          const correct = k === Number(item.dataset.key);
+          b.setAttribute("aria-pressed", "true");
+          b.classList.toggle("correct", correct);
+          feedback.hidden = false;
+          feedback.setAttribute(
+            "data-feedback",
+            correct ? "判讀正確" : "再想想",
+          );
+          b.disabled = true;
+          if (correct) {
+            next.hidden = false;
+            choices.forEach((x) => (x.disabled = true));
+            next.focus({ preventScroll: true });
+          }
+        };
+      });
+      next.onclick = () => {
+        progress[i] = j + 1;
+        save("labProgress", progress);
+        switchLab(i);
+        lab.scrollIntoView({ block: "nearest" });
+      };
+    });
+    lab.querySelector(".repeat").onclick = () => {
+      progress[i] = 0;
+      save("labProgress", progress);
+      switchLab(i);
+    };
+  }
+  tabs.forEach((tab, i) => (tab.onclick = () => switchLab(i)));
+  switchLab(0);
+}
+if ($("#recommend")) {
+  const form = $("#recommend"),
+    f = form.elements,
+    records = JSON.parse($("#directoryList").textContent);
+  const r = records.find(
+    (r) => r.id === new URLSearchParams(location.hash.slice(1)).get("tool"),
+  );
+  if (r) {
+    f.kind.selectedIndex = 1;
+    const safe = new URL(r.url);
+    safe.search = "";
+    safe.hash = "";
+    f.url.value = safe.href;
+    f.name.value = r.name;
+  }
+  const match = $("#duplicate");
+  const clean = (u) =>
+    u.hostname.replace(/^www\./, "") + u.pathname.replace(/\/$/, "");
+  function review() {
+    $("#proposal").hidden = true;
+    $("#proposal a").removeAttribute("href");
+    match.replaceChildren();
+    f.url.setCustomValidity("");
+    if (!f.url.value) return;
+    let url;
+    try {
+      url = new URL(f.url.value);
+    } catch {
+      return;
+    }
+    if (
+      !["https:", "http:"].includes(url.protocol) ||
+      url.username ||
+      url.password ||
+      url.search ||
+      url.hash
+    ) {
+      f.url.setCustomValidity(
+        "請使用公開的 HTTP 或 HTTPS 網址，移除帳密、查詢參數與片段。",
+      );
+      match.textContent = f.url.validationMessage;
+      return;
+    }
+    const prior = records.find((r) => clean(new URL(r.url)) === clean(url));
+    if (prior) {
+      const link = document.createElement("a");
+      link.href = "tools/" + prior.id + ".html";
+      link.textContent = prior.name;
+      match.append("已收錄相同路徑 · ", link, "。可選擇回報連結或更正說明。");
+    }
+  }
+  form.oninput = review;
+  review();
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    const title = "[" + data.kind + "] " + data.name;
+    const body = [data.url, data.detail, data.limits]
+      .filter(Boolean)
+      .join("\n\n");
+    $("#proposal pre").textContent = title + "\n\n" + body;
+    $("#proposal a").href =
+      "https://github.com/stwater20/OSINT/issues/new?" +
+      new URLSearchParams({ title, body });
+    $("#proposal").hidden = false;
+    $("#proposal").scrollIntoView({ block: "nearest" });
+  };
 }

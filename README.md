@@ -2,7 +2,7 @@
 
 [全球情報](https://osint.sectools.tw/) · [台灣公開資料](https://osint.sectools.tw/taiwan.html) · [實戰手冊](https://osint.sectools.tw/learn.html) · [每日挑戰](https://osint.sectools.tw/cases.html) · [分析工作臺](https://osint.sectools.tw/desk.html) · [AI 查證](https://osint.sectools.tw/ai.html) · [請我喝咖啡](https://buymeacoffee.com/stwater20)
 
-繁體中文的公開來源調查練習站。全球情報與台灣公開資料共用一套資源索引。按 / 聚焦搜尋框，輸入關鍵字可跨區搜尋。點名稱直接開啟來源，點用途或圖譜節點看使用方式和相關來源。不同來源之間的連線表示可一起查證的問題，仍需使用者逐項核對。每日挑戰依裝置日期從七題中輪替。收藏、答題進度和筆記由瀏覽器 localStorage 保存，清除網站資料後無法復原。工作臺可匯出 Markdown。
+繁體中文的公開來源調查練習站。全球情報與台灣公開資料共用一套資源索引。按 / 聚焦搜尋框，輸入關鍵字可跨區搜尋。點名稱直接開啟來源，點用途或圖譜節點看使用方式和相關來源。不同來源之間的連線表示可一起查證的問題，仍需使用者逐項核對。每日挑戰依裝置日期從七題中輪替。收藏、答題進度、專案和筆記由瀏覽器 localStorage 保存，清除網站資料後無法復原。工作臺可匯出 Markdown。
 
 AI 查證頁提供 8 種情境、5 個模型的提問範例和官方指南。內容只在頁內組合，按下複製後自行貼到所選服務。請勿輸入敏感資料，輸出應回到原始來源複核。
 
@@ -63,3 +63,19 @@ AI 查證頁提供 8 種情境、5 個模型的提問範例和官方指南。內
 tools/ 依穩定 ID 產生工具頁，guides/ 依查證路線產生步驟頁。以 `node build.mjs` 建置，接著執行 `python3 scripts/check-site.py` 檢查 sitemap、canonical、內部連結和結構化資料。網址片段只保存互動狀態，不加入 sitemap。
 
 已安裝 Playwright 與 Chromium 的環境可執行 `node scripts/check-graph.cjs`，檢查圖譜在不同寬度的排列、儲存、匯出與移除分支。
+
+## 專案與線索
+
+在圖譜點選目前節點或「記錄」，選擇專案並填寫證據、註解或待查問題。記錄會連回當下圖譜，另可只存圖譜。[分析工作臺](https://osint.sectools.tw/desk.html) 可建立不同專案、回到節點、編輯紀錄、追蹤引用及匯出報告。舊版筆記歸入「未分類筆記」。專案只存在本機瀏覽器，清除網站資料會失去紀錄。工作臺匯出包含專案私密內容，請自行檢視後再分享。圖譜的分享按鈕只保留公開工具路徑。
+
+## 搜尋與教學
+
+- 搜尋在瀏覽器內比對問題與用途，questions.mjs 中的 everyday 配對主題和意圖。沒找到結果時提供接近的子題。沒有將輸入送往 AI 服務。
+- 各工具頁可比較同類來源。費用和帳號依本站目錄及 Framework 資訊彙整，無標記代表未確認。難度為操作門檻估計，考量安裝、登入、資料處理與技術需求。比較對象優先採用已知替代入口，再依主題、原始分支與查證用途推薦。提供相近用途的工具範圍未必相同。
+- [模擬調查室](https://osint.sectools.tw/cases.html#practice) 包含四個三步驟案例，題目及解釋在 practice.mjs。使用者可重做各案。執行 `node scripts/check-workspace.cjs` 驗證問句、比較、證據、專案、案例和提案預覽，需要 Playwright 和 Chromium。
+
+## 目錄維護
+
+[推薦工具與回報](https://osint.sectools.tw/contribute.html) 先在本機檢查重複網址，再讓提案人確認是否公開提交 GitHub Issue。維護者仍需核對原始來源、用途及授權後再收錄。
+
+[每週檢查](https://github.com/stwater20/OSINT/actions/workflows/link-health.yml) 在每週日 21:23 UTC 排程，也能手動執行。檢查公開目錄網址，產生 link-health.csv 供複核，保留 30 天。也可在本機執行 `python3 scripts/check-links.py`。遇到 404 或 410 以 GET 再確認。拒絕存取、暫時故障和連線未確認各自分類。HTTP 成功回應無法證明內容正確，檢查結果不會自動改寫目錄。

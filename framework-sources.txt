@@ -523,7 +523,7 @@
 7|ref7_17|linelog2py|github.com/jyu0414/linelog2py|將本人匯出的 LINE 文字紀錄轉成結構資料|需安裝|WeChat / LINE|可連線
 7|ref7_18|LINE Message Analyzer|github.com/chonyy/line-message-analyzer|比較本人 LINE 備份中各時段的訊息數量|需安裝|WeChat / LINE|可連線
 8|ref8_8|Findmypast|www.findmypast.com/discover|利用舊報紙與人口普查資料考證家族史|付費|General People Search|存取受限
-8|ref8_10|FamilySearch|familysearch.org/search/|從歷史登記簿比對舊地名和歷史人物|網頁|General People Search|可連線
+8|ref8_10|FamilySearch|www.familysearch.org/en/search/|從歷史登記簿比對舊地名和歷史人物|網頁|General People Search|已核對來源
 8|ref8_11|Ancestry|www.ancestry.com/search/|用歷次人口普查和移民檔案交叉核對年代|部分付費|General People Search|存取受限
 9|ref9_1|Plenty of Fish|www.pof.com/|核對官方交友品牌網址及詐騙通報入口|部分需登入|Dating|可連線
 9|ref9_2|eHarmony|www.eharmony.com/|核對交友網站訂閱條款及官方服務範圍|部分需登入|Dating|可連線

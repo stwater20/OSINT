@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync as write } from "node:fs";
 import { sections } from "./sections.mjs";
 import { groups, sources, links, chapters, framework } from "./catalog.mjs";
 import { guides } from "./guides.mjs";
-import { questions, intents, directIntents } from "./questions.mjs";
+import { questions, intents, directIntents, everyday } from "./questions.mjs";
 import icon from "./icons.js";
 const base = "https://" + readFileSync("CNAME", "utf8").trim() + "/";
 const nav = {
@@ -124,11 +124,11 @@ function page(id, title, desc, inner = "", question = null) {
 <html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
-<meta property="og:type" content="website"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png?v=10"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${root}mark.svg?v=10"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=10">
-<script type="application/ld+json">${JSON.stringify(json).replaceAll("<", "\\u003c")}</script><script defer src="${root}icons.js?v=10"></script><script defer src="${root}app.js?v=10"></script>${directory ? '<script defer src="explore.js?v=10"></script>' : ""}</head>
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png?v=11"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${root}mark.svg?v=11"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=11">
+<script type="application/ld+json">${JSON.stringify(json).replaceAll("<", "\\u003c")}</script><script defer src="${root}icons.js?v=11"></script><script defer src="${root}app.js?v=11"></script>${directory || id === "desk" ? '<script defer src="projects.js?v=11"></script>' : ""}${directory ? '<script defer src="explore.js?v=11"></script>' : ""}</head>
 <body class="${question ? "question" : id} ${directory ? "directory" : "inside"}">
-<header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=10" width="35" alt="">OSINT Lab</a>
+<header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=11" width="35" alt="">OSINT Lab</a>
 <nav id="nav">${Object.entries(nav)
       .map(
         ([k, n]) =>
@@ -137,7 +137,7 @@ function page(id, title, desc, inner = "", question = null) {
       .join("")}</nav>
 <div class="end">${button("motion", "pause", "暫停動態")}<a class="coffee" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener sponsored">${icon("coffee")}請我喝咖啡</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單">${icon("menu")}</button></div></div></header>
 <main><section class="sky"><div class="art" aria-hidden="true">${art.replace("assets/tide.webp", root + "assets/tide.webp")}</div>${stars}<div class="light"></div><div class="wrap"><div class="intro">
-${question ? `<div class="topicLabel">${question.topic}</div>` : `<h1>${directory ? (tw ? "台灣公開資料" : "開源情報探索") : nav[id] || "資料來源與授權"}</h1>`}
+${question ? `<div class="topicLabel">${question.topic}</div>` : `<h1>${directory ? (tw ? "台灣公開資料" : "開源情報探索") : id === "contribute" ? "推薦工具與回報問題" : nav[id] || "資料來源與授權"}</h1>`}
 ${
   directory
     ? `<form id="search" role="search">${icon("search")}<input id="query" type="search" autocomplete="off" aria-label="搜尋全部 ${sources.length} 筆資源" placeholder="${tw ? "例　公司有違反勞基法嗎？" : "例　這張照片哪裡來的？"}"><button>搜尋</button></form>
@@ -147,7 +147,7 @@ ${
 </div></div></section>
 ${directory ? catalog(tw) + questionList(tw) : '<section class="wrap content">' + inner + "</section>"}
 </main>
-<footer class="wrap"><a href="https://sectools.tw/">© SecTools.tw</a><span>${tw ? "民間整理，資料以各機關公告為準。" : "僅使用公開來源，分享前請移除個資。"}</span><a href="${root}license.html">資料來源與授權</a><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="https://github.com/stwater20/OSINT/issues">回報問題</a></footer></body></html>`,
+<footer class="wrap"><a href="https://sectools.tw/">© SecTools.tw</a><span>${tw ? "民間整理，資料以各機關公告為準。" : "僅使用公開來源，分享前請移除個資。"}</span><a href="${root}license.html">資料來源與授權</a><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="${root}contribute.html">推薦工具與回報</a></footer></body></html>`,
   );
 }
 function catalog(tw) {
@@ -164,8 +164,8 @@ function catalog(tw) {
   return `<div class="wrap workspace" id="workspace">
 <aside class="panel" id="shelf">
 <div class="tabs"><a href="./" ${!tw ? 'aria-current="page"' : ""}>全球情報</a><a href="taiwan.html" ${tw ? 'aria-current="page"' : ""}>台灣資料</a><button id="favs" aria-pressed="false">${icon("bookmark")}收藏</button></div>
-<div class="bar"><h2 id="result" aria-live="polite">資源目錄</h2><button id="reset" hidden>重設</button><select id="access" aria-label="篩選來源或使用方式"><option value="">使用方式</option><optgroup label="來源"><option value="framework">原站收錄</option><option value="local">本站補充</option></optgroup><optgroup label="使用方式"><option value="api">提供 API</option>${[...new Set(sources.map((r) => r.access))].map((a) => `<option>${a}</option>`).join("")}</optgroup></select></div>
-<a id="match" hidden></a><div class="scroll" id="list">
+<div class="bar"><h2 id="result" aria-live="polite">資源目錄</h2><button id="reset" hidden>重設</button><select id="access" aria-label="篩選來源或使用方式"><option value="">使用方式</option><optgroup label="篩選條件"><option value="simple">入門工具</option><option value="free">標示免費</option><option value="account">需帳號</option></optgroup><optgroup label="來源"><option value="framework">原站收錄</option><option value="local">本站補充</option></optgroup><optgroup label="使用方式"><option value="api">提供 API</option>${[...new Set(sources.map((r) => r.access))].map((a) => `<option>${a}</option>`).join("")}</optgroup></select></div>
+<div id="searchHelp" hidden></div><a id="match" hidden></a><div class="scroll" id="list">
 ${ordered
   .map(
     (
@@ -176,7 +176,7 @@ ${ordered
 <button class="star" aria-label="收藏${esc(r.name)}" aria-pressed="false">${icon("bookmark")}</button></article>`,
   )
   .join("\n")}
-<p id="empty" hidden></p></div></aside>
+<p id="empty" hidden></p><a id="suggestResource" href="contribute.html">找不到合適的來源？推薦工具</a></div></aside>
 <section id="map" class="panel" aria-label="知識圖譜">
 <div class="bar"><div class="modes" role="group" aria-label="探索方式"><button data-mode="graph" aria-pressed="true">${icon("network")}知識圖譜</button><button data-mode="tree" aria-pressed="false">${icon("list")}分類樹</button><button data-mode="guide" aria-pressed="false">${icon("book")}查證路線</button></div><button id="back" hidden>${icon("back")}返回</button><div class="controls">${button("minus", "minus", "縮小")}<button id="scaleLabel" title="還原為 100%" aria-label="還原為百分之百">100%</button>${button("plus", "plus", "放大")}${button("fit", "fit", "顯示全圖")}<span></span>${button("expand", "expand", "放大畫布")}</div></div>
 <div id="graphTrail" role="group" aria-label="圖譜探索路徑" hidden></div>
@@ -184,12 +184,12 @@ ${ordered
 <div id="outline" hidden></div><div id="viewport"><div id="world"></div></div>
 <div class="paging" hidden><button id="prevPage">上一頁</button><span></span><button id="nextPage">下一頁</button></div>
 <div id="mapHint">點選分類或資源探索關聯</div>
-<div id="graphActions" hidden>
+<span role="status" id="graphNotice"></span><div id="graphActions" hidden>
 <button id="addTool">${icon("plus")}加入工具</button>
 <button id="suggest" aria-pressed="true">${icon("network")}<span>延伸建議</span></button>
 <button id="recenter" aria-label="定位目前工具" title="定位目前工具">${icon("locate")}</button>
 <span id="graphCount" aria-live="polite"></span>
-<button id="library">${icon("folder")}我的圖譜</button>
+<button id="recordNode" aria-label="專案與證據" title="專案與證據">${icon("file")}<span>記錄</span></button><button id="library">${icon("folder")}我的圖譜</button>
 <button id="shareWalk">${icon("share")}分享</button>
 </div>
 </section>
@@ -197,7 +197,7 @@ ${ordered
 <dialog id="graphDialog" aria-labelledby="panelTitle"><div class="dialogHead"><h2 id="panelTitle"></h2>${button("closeDialog", "close", "關閉")}</div><div id="panelContent"></div></dialog>
 
 <section class="panel" id="detail" aria-label="資源說明" hidden></section>
-</div><script type="application/json" id="records">${JSON.stringify({ sources, groups, links, guides, intents, directIntents, chapters: chapters.map(({ original, ...c }) => ({ ...c, english: original.name })) }).replaceAll("<", "\\u003c")}</script>`;
+</div><script type="application/json" id="records">${JSON.stringify({ sources, groups, links, guides, intents, directIntents, everyday, chapters: chapters.map(({ original, ...c }) => ({ ...c, english: original.name })) }).replaceAll("<", "\\u003c")}</script>`;
 }
 function questionList(tw) {
   const items = questions.filter((q) => q.group >= 6 === tw);
@@ -340,12 +340,15 @@ function toolPage(r) {
     host = new URL(r.url).hostname;
   const head = `<div class="crumb"><a href="../">OSINT Lab</a>${icon("next")}<a href="${home}">${r.topic}</a>${icon("next")}工具說明</div>
  <h1>${esc(r.name)}</h1><p class="toolGoal">${esc(r.task)}</p>
- <div class="toolActions"><a class="primary" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">前往 ${esc(host)}</a><a href="${origin}#tool=${r.id}">${icon("network")} 開啟關聯圖譜</a></div>`;
+ <div class="toolActions"><a class="primary" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">前往 ${esc(host)}</a><a href="${origin}#tool=${r.id}">${icon("network")} 開啟關聯圖譜</a>${r.backup ? `<a href="${r.backup}" target="_blank" rel="noopener noreferrer">Oracle 官方下載備用頁</a>` : ""}</div>`;
   const caution = r.fallback
     ? `<div class="restriction">本站檢查結果為「${r.check}」。${r.fallback.note} <a href="${r.fallback.alternate}.html">查看 ${esc(sourceById.get(r.fallback.alternate).name)}</a></div>`
     : "";
   const attributes = [
-    ["使用方式", r.access],
+    ["操作難度", r.review.level + " · " + r.review.reason],
+    ["費用", r.review.cost],
+    ["帳號", r.review.login],
+    ["使用方式", r.review.install ? "需安裝" : r.access],
     [
       "原站標示",
       [
@@ -379,9 +382,11 @@ function toolPage(r) {
     )
     .join("");
   const content = `<div class="toolContent">${head}${caution}${info}
+ <p class="deskHint">難度依安裝、帳號與資料處理步驟估算。費用和登入條件依目錄與原站標示，可能隨服務調整。</p>
+ <div class="toolActions"><a href="${origin}#tool=${r.id}&compare=1">比較同類工具</a><a href="${r.review.peers[0]}.html">另可參考 ${esc(sourceById.get(r.review.peers[0]).name)}</a></div>
  <h2>怎麼查${r.topic}？</h2><p>${esc(r.tip || q.answer)}</p>${examples}
  <a href="${home}">${q.title}</a>
- <h2>接著可以查什麼？</h2>${relatedNotes(r)}${branches}</div>`;
+ <h2>接著可以查什麼？</h2>${relatedNotes(r)}${branches}<a class="more" href="../contribute.html#tool=${r.id}">回報此工具的問題或更正使用限制</a></div>`;
   page(
     "tools/" + r.id,
     r.name + "｜" + r.task,
@@ -409,6 +414,25 @@ mkdirSync("tools", { recursive: true });
 mkdirSync("guides", { recursive: true });
 sources.forEach(toolPage);
 guides.forEach(guidePage);
+
+page(
+  "contribute",
+  "推薦工具與回報問題",
+  "推薦公開查證工具、補充使用限制，或回報目錄中打不開的連結。",
+  `<div class="contribution"><form class="box" id="recommend">
+ <h2>整理一筆建議</h2><p>送出前先在本機比對現有目錄。請只填公開資訊，移除個資、追蹤參數與登入憑證。</p>
+ <label>建議類型<select name="kind"><option>推薦新工具</option><option>回報連結問題</option><option>更正工具說明</option></select></label>
+ <label>工具名稱<input name="name" required maxlength="80"></label>
+ <label>官方網址<input type="url" name="url" required maxlength="400" placeholder="https://example.org/"></label>
+ <p id="duplicate" role="status"></p>
+ <label>用途或遇到的問題<textarea required maxlength="500" name="detail" rows="4" placeholder="它能回答什麼問題？如果連結失效，請附上看到的錯誤訊息。"></textarea></label>
+ <label>費用、登入限制或替代來源（選填）<input name="limits" maxlength="180"></label>
+ <button class="primary">預覽公開提案</button></form>
+ <aside class="box"><h2>我們怎麼挑工具？</h2><p>優先收錄有明確提供者、可解決具體查證問題，且有公開說明的來源。請指出適用的地區、費用與限制。</p><p>這裡會產生草稿。接著需登入 GitHub，在公開議題頁確認送出。維護者複核後才會加入目錄。</p>
+ <a href="https://github.com/stwater20/OSINT/issues" target="_blank" rel="noopener noreferrer">查看已提交的建議</a>
+ <section id="proposal" hidden><h3>公開內容預覽</h3><pre></pre><a class="primary" target="_blank" rel="noopener noreferrer">前往 GitHub 確認</a></section>
+ </aside></div><script type="application/json" id="directoryList">${JSON.stringify(sources.map(({ name, id, url }) => ({ name, id, url }))).replaceAll("<", "\\u003c")}</script>`,
+);
 
 page(
   "license",
