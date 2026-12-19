@@ -92,16 +92,18 @@ async function test(browser) {
     await p.goto(base + name + ".html");
     for (const width of [393, 430, 600, 760, 1024]) {
       await p.setViewportSize({ width, height: 844 });
-      const glyphs = await p
-        .locator("#world .mapIcon")
-        .evaluateAll(
-          (nodes) =>
-            nodes.filter(
-              (n) =>
-                n.offsetWidth &&
-                n.querySelector("svg")?.getBoundingClientRect().width > 0,
-            ).length,
+      // Crossing the compact breakpoint replaces the nodes on a media-query change.
+      // Read live nodes together after layout, not handles from the preceding frame.
+      const glyphs = await p.evaluate(async () => {
+        await new Promise((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(done)),
         );
+        return Array.from(document.querySelectorAll("#world .mapIcon")).filter(
+          (n) =>
+            n.offsetWidth &&
+            n.querySelector("svg")?.getBoundingClientRect().width > 0,
+        ).length;
+      });
       assert.equal(glyphs, 6, name + " glyphs at " + width);
     }
     const query = "sectools.tw";
