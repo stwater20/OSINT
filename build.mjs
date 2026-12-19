@@ -125,8 +125,8 @@ function page(id, title, desc, inner = "", question = null) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png?v=11"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${root}mark.svg?v=11"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=11">
-<script type="application/ld+json">${JSON.stringify(json).replaceAll("<", "\\u003c")}</script><script defer src="${root}icons.js?v=11"></script><script defer src="${root}app.js?v=11"></script>${directory || id === "desk" ? '<script defer src="projects.js?v=11"></script>' : ""}${directory ? '<script defer src="explore.js?v=11"></script>' : ""}</head>
+<link rel="icon" href="${root}mark.svg?v=11"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=12">
+<script type="application/ld+json">${JSON.stringify(json).replaceAll("<", "\\u003c")}</script><script defer src="${root}icons.js?v=11"></script><script defer src="${root}app.js?v=11"></script>${directory || id === "desk" ? '<script defer src="projects.js?v=11"></script>' : ""}${directory ? '<script defer src="explore.js?v=12"></script>' : ""}</head>
 <body class="${question ? "question" : id} ${directory ? "directory" : "inside"}">
 <header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=11" width="35" alt="">OSINT Lab</a>
 <nav id="nav">${Object.entries(nav)
@@ -176,7 +176,7 @@ ${ordered
 <button class="star" aria-label="收藏${esc(r.name)}" aria-pressed="false">${icon("bookmark")}</button></article>`,
   )
   .join("\n")}
-<p id="empty" hidden></p><a id="suggestResource" href="contribute.html">找不到合適的來源？推薦工具</a></div></aside>
+<div id="empty" hidden></div><a id="suggestResource" href="contribute.html">找不到合適的來源？推薦工具</a></div></aside>
 <section id="map" class="panel" aria-label="知識圖譜">
 <div class="bar"><div class="modes" role="group" aria-label="探索方式"><button data-mode="graph" aria-pressed="true">${icon("network")}知識圖譜</button><button data-mode="tree" aria-pressed="false">${icon("list")}分類樹</button><button data-mode="guide" aria-pressed="false">${icon("book")}查證路線</button></div><button id="back" hidden>${icon("back")}返回</button><div class="controls">${button("minus", "minus", "縮小")}<button id="scaleLabel" title="還原為 100%" aria-label="還原為百分之百">100%</button>${button("plus", "plus", "放大")}${button("fit", "fit", "顯示全圖")}<span></span>${button("expand", "expand", "放大畫布")}</div></div>
 <div id="graphTrail" role="group" aria-label="圖譜探索路徑" hidden></div>

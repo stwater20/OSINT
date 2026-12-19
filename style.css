@@ -3849,3 +3849,34 @@ body:has(dialog[open]) {
     top: -16px;
   }
 }
+#empty form button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 13px;
+  background: var(--ocean);
+  color: white;
+  padding: 10px;
+  width: 100%;
+  font-weight: 600;
+  margin-top: 10px;
+  font-size: 15px;
+}
+#empty form + form button {
+  color: var(--ocean);
+  background: #e1f2ff;
+}
+#empty form button:hover {
+  box-shadow: 0 0 0 3px #bbe1fc;
+}
+#empty form .icon {
+  width: 17px;
+}
+#empty small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 10px;
+  line-height: 1.55;
+}

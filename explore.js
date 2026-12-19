@@ -450,10 +450,42 @@ function filter() {
   $("#favs").setAttribute("aria-pressed", fav);
   $(".tabs").classList.toggle("filtering", fav || !!q);
   $("#empty").hidden = !!results.length;
-  $("#empty").textContent =
+  const empty = $("#empty");
+  empty.textContent =
     fav && !saved.size
       ? "點一下資源旁的書籤，就可以加入收藏。"
       : "找不到符合的資源，試試其他關鍵字。";
+  if (!results.length && q) {
+    empty.textContent =
+      access.value || fav || cat !== null
+        ? "在目前篩選條件下沒有結果。"
+        : "本站沒有符合的資源。";
+    function searchGoogle(label, terms) {
+      const form = document.createElement("form");
+      form.method = "get";
+      form.action = "https://www.google.com/search";
+      form.target = "_blank";
+      form.rel = "noopener noreferrer";
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = "q";
+      input.value = terms;
+      const submit = document.createElement("button");
+      submit.type = "submit";
+      submit.innerHTML = icon("search");
+      submit.append(label);
+      form.append(input, submit);
+      empty.append(form);
+    }
+    searchGoogle("用 Google 搜尋", search.value.trim());
+    if (tw)
+      searchGoogle("只搜尋政府網站", "site:gov.tw " + search.value.trim());
+    projects.put(
+      empty,
+      "small",
+      "按下才會在新分頁將關鍵字送到 Google。請先移除個資。",
+    );
+  }
 }
 function sync() {
   const params = new URLSearchParams();
@@ -1816,7 +1848,7 @@ function draw() {
     const root = searching ? (fav ? "收藏" : "搜尋") : tw ? "台灣" : "OSINT";
     node(
       center,
-      '<img alt="" src="mark.svg?v=10"><b>' + root + "</b>",
+      '<img alt="" src="mark.svg?v=11"><b>' + root + "</b>",
       "core origin",
       reset,
       "回到全部資源",
