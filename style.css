@@ -1645,106 +1645,101 @@ summary {
     text-shadow: 0 1px 8px #ffffffb0;
   }
 }
+/* Keep the face and its animated SVG details in the same coordinate system. */
 .art {
   position: absolute;
   inset: 0;
   z-index: -2;
   container-type: size;
   pointer-events: none;
+  background: linear-gradient(#9bcffa, #d9edfe);
 }
 .art > svg {
   display: block;
   position: absolute;
-  width: max(100cqw, 300cqh);
+  width: max(82cqw, 300cqh);
   height: auto;
-  left: 50%;
+  right: 0;
   top: 24%;
-  transform: translate(-50%, -24%);
+  transform: translateY(-24%);
+  mask-image: linear-gradient(90deg, transparent, black 18%);
+}
+@media (max-width: 1155px) {
+  .art > svg {
+    width: max(82cqw, 258cqh);
+    top: 0;
+    transform: none;
+    mask-image:
+      linear-gradient(black 84%, transparent),
+      linear-gradient(90deg, transparent, black 14%);
+    mask-composite: intersect;
+  }
 }
 @media (max-width: 760px) {
   .art > svg {
-    width: 300cqh;
+    width: max(100cqw, 243cqh);
     left: 58%;
-    top: 0;
     transform: translateX(-58%);
   }
 }
 @media (max-width: 550px) {
   .art > svg {
-    width: 675px;
-    left: 49%;
-    transform: translateX(-49%);
+    width: 560px;
+    mask-image: linear-gradient(black 82%, transparent);
+    left: 46%;
+    transform: translateX(-46%);
   }
 }
-.blink {
-  opacity: 0;
-  animation: blink 7.3s linear infinite;
+.stardust {
+  color: #fff9c9;
 }
-@keyframes blink {
+.stardust g:nth-child(even) {
+  color: #d8ffff;
+}
+.stardust use {
+  transform-origin: 0 0;
+  animation: starPulse 5.8s ease-in-out infinite;
+}
+@keyframes starPulse {
   0%,
-  34%,
-  37%,
-  81%,
-  84%,
+  63%,
   100% {
     opacity: 0;
+    transform: translateY(8px) scale(0.25) rotate(-18deg);
   }
-  34.6%,
-  36%,
-  81.6%,
-  83% {
+  78% {
     opacity: 1;
+    transform: translateY(0) scale(1.16) rotate(4deg);
+  }
+  88% {
+    opacity: 0.75;
+    transform: translateY(-4px) scale(0.85) rotate(7deg);
+  }
+  99% {
+    opacity: 0;
+    transform: translateY(-15px) scale(0.28) rotate(20deg);
   }
 }
-@supports (d: path("M0 0L1 1")) {
-  .lash-left {
-    animation: lashLeft 7.3s linear infinite;
-  }
-  .lash-right {
-    animation: lashRight 7.3s linear infinite;
-  }
-  @keyframes lashLeft {
-    0%,
-    34%,
-    37%,
-    81%,
-    84%,
-    100% {
-      d: path(
-        "M188 477Q210 495 246 450Q370 359 491 454Q356 391 244 520Q205 555 160 560L195 532L157 514L210 500Z"
-      );
-    }
-    34.8%,
-    36%,
-    81.8%,
-    83% {
-      d: path(
-        "M161 523Q197 557 246 535Q351 509 491 470Q356 562 244 569Q210 570 177 599L201 561L147 553L194 548Z"
-      );
-    }
-  }
-  @keyframes lashRight {
-    0%,
-    34%,
-    37%,
-    81%,
-    84%,
-    100% {
-      d: path(
-        "M757 317Q843 120 1037 144Q1077 159 1084 123L1095 151L1145 136L1110 172L1151 172Q1104 199 1070 195Q900 150 757 317Z"
-      );
-    }
-    34.8%,
-    36%,
-    81.8%,
-    83% {
-      d: path(
-        "M757 317Q912 291 1037 205Q1081 185 1091 144L1095 178L1145 157L1110 193L1151 196Q1104 213 1070 236Q954 321 757 317Z"
-      );
-    }
+.tideLight path {
+  stroke-width: 3px;
+  stroke-dasharray: 2 14 4 19 1 11 84 805;
+  animation: seaTrail 8s linear infinite;
+}
+.tideLight path:nth-child(even) {
+  animation-delay: -4.5s;
+  stroke-width: 2px;
+}
+.tideLight path:nth-child(n + 3) {
+  animation-duration: 10s;
+}
+@keyframes seaTrail {
+  to {
+    stroke-dashoffset: -940;
   }
 }
-.eyelight,
+.bubbles.oceanSpray use {
+  animation-duration: 5.6s;
+}
 .jewel {
   animation: shine 3.2s ease-in-out infinite alternate;
 }
@@ -2253,5 +2248,159 @@ summary {
 @media (max-width: 420px) {
   .referenceTree ul {
     padding-left: 13px;
+  }
+}
+
+#taxonomy,
+.outlineHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  margin: 14px 28px 0;
+}
+#taxonomy button {
+  border-radius: 14px;
+  padding: 5px 12px;
+  color: #506a7d;
+  border: 1px solid #d8eaf6;
+}
+#taxonomy [aria-pressed="true"] {
+  color: #076b9e;
+  background: #dff3ff;
+  border-color: #bfe9fc;
+}
+.outlineHeader {
+  justify-content: space-between;
+  margin: 4px 8px 14px;
+}
+#outline summary em {
+  font-size: 13px;
+  font-weight: 450;
+  font-style: normal;
+  margin-left: 12px;
+}
+#outline summary {
+  overflow-wrap: anywhere;
+}
+#outline a,
+.provenance a {
+  color: var(--ocean);
+}
+.provenance {
+  background: #f1f8fc;
+  border-radius: 14px;
+  padding: 13px 15px;
+  margin: 12px 0;
+  font-size: 14px;
+  color: #506a7d;
+}
+.provenance summary {
+  font-size: 15px;
+}
+.provenance a {
+  display: block;
+  overflow-wrap: anywhere;
+  margin: 5px 0;
+}
+.provenance dt {
+  font-weight: 600;
+  margin-top: 8px;
+}
+.provenance dd {
+  margin: 2px 0;
+  overflow-wrap: anywhere;
+}
+.license pre {
+  white-space: pre-wrap;
+  line-height: 1.65;
+}
+.license .box p {
+  margin: 14px 0;
+}
+@media (max-width: 760px) {
+  #taxonomy {
+    margin: 10px 12px 0;
+    font-size: 13px;
+  }
+  #outline summary em {
+    display: block;
+    margin-left: 0;
+    font-size: 12px;
+  }
+}
+#graphTrail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 9px 24px 0;
+  min-height: 28px;
+  font-size: 14px;
+}
+#graphTrail > *:not(svg) {
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#graphTrail .icon {
+  width: 13px;
+  height: 13px;
+  color: #86a3b6;
+  flex: none;
+}
+#graphTrail button {
+  color: var(--ocean);
+  font-weight: 600;
+}
+#graphTrail button:first-child {
+  flex: none;
+}
+#graphTrail button:hover {
+  text-decoration: underline;
+}
+#world > svg path.activeLine {
+  stroke-width: 3.2px;
+  opacity: 1;
+  stroke-dasharray: none;
+}
+.graphJump {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 12px;
+  color: var(--ocean);
+  background: #edf8ff;
+  font-size: 14px;
+  margin-top: 8px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.graphJump:hover {
+  background: #d9f2ff;
+}
+.graphJump .icon {
+  width: 18px;
+  flex: none;
+}
+.still .stardust use {
+  opacity: 0.45;
+}
+.still .tideLight {
+  opacity: 0.45;
+}
+@media (max-width: 760px) {
+  #graphTrail {
+    margin-inline: 12px;
+    font-size: 12px;
+    gap: 2px;
+  }
+  #taxonomy + #outline {
+    padding-inline: 7px;
+  }
+  .dense .peer {
+    line-height: 1.15;
   }
 }

@@ -176,3 +176,17 @@ for (const row of lines("framework-sources.txt")) {
 }
 if (chapters.some((c) => c.ids.length < 2))
   throw Error("Missing chapter sources");
+
+const upstream = JSON.parse(readFileSync("framework-meta.json", "utf8"));
+for (const r of sources) {
+  if (upstream[r.id]) r.fw = upstream[r.id];
+  if (r.path && !r.fw) throw Error("Missing upstream record " + r.id);
+}
+for (const [id, entry] of Object.entries(upstream)) {
+  if (
+    !ids.has(id) ||
+    !entry.paths.length ||
+    entry.paths.some(([i]) => !chapters[i])
+  )
+    throw Error("Invalid Framework reference " + id);
+}

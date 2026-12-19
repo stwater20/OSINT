@@ -1,7 +1,6 @@
 <svg viewBox="0 0 2172 724" xmlns="http://www.w3.org/2000/svg">
 <image href="assets/tide.webp" width="2172" height="724"/>
 <defs>
-  <linearGradient id="skin" x1="0" x2="0.4" y2="1"><stop stop-color="#ecc9c2"/><stop offset=".6" stop-color="#f2dada"/><stop offset="1" stop-color="#edced0"/></linearGradient>
   <linearGradient id="fins" x1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#8ff4ff"/><stop offset="1" stop-color="#219cc5"/></linearGradient>
   <radialGradient id="pearl"><stop stop-color="#fff"/><stop offset=".23" stop-color="#fffccd" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
   <g id="minnow" stroke="white" stroke-width="1">
@@ -11,20 +10,36 @@
     <circle cx="10" cy="-1" r="1.5" fill="#2689ae" stroke="none"/>
   </g>
   <g id="bubble" stroke="#fff" fill="#b9fdff" fill-opacity=".35"><circle r="7"/><path d="M-4 0Q-4-4 0-4" stroke-width="2" fill="none"/></g>
+  <g id="glint">
+    <circle r="40" fill="url(#pearl)" opacity=".76"/>
+    <path d="M0 -29 Q2 -2 21 0 Q2 2 0 29 Q-2 2 -21 0 Q-2 -2 0 -29" fill="currentColor"/>
+  </g>
+  <linearGradient id="tideLight"><stop stop-color="white" stop-opacity="0"/><stop offset=".4" stop-color="#f7ffff"/><stop offset=".7" stop-color="#9fffff"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
 </defs>
-<g transform="translate(1300 150) scale(.2)">
-  <g class="eyelight" fill="#fff">
-    <circle cx="396" cy="459" r="15"/><circle cx="914" cy="222" r="14"/>
-    <circle cx="361" cy="507" r="8"/><circle cx="952" cy="265" r="9"/>
-  </g>
-  <g class="blink" fill="url(#skin)">
-    <path class="lid-left" d="M149 561Q292 324 455 415L515 463L483 531L348 615L250 610Z"/>
-    <path class="lid-right" d="M733 291Q852 106 1051 124L1150 165L1052 296L930 340L780 361Z"/>
-    <g fill="#482526">
-      <path class="lash-left" d="M161 523Q197 557 246 535Q351 509 491 470Q356 562 244 569Q210 570 177 599L201 561L147 553L194 548Z"/>
-      <path class="lash-right" d="M757 317Q912 291 1037 205Q1081 185 1091 144L1095 178L1145 157L1110 193L1151 196Q1104 213 1070 236Q954 321 757 317Z"/>
-    </g>
-  </g>
+<g fill="none" stroke="url(#tideLight)" stroke-linecap="round" class="tideLight">
+  <path d="M560 372Q734 197 940 276T1232 128"/>
+  <path d="M732 236C820 483 1205 341 1265 36"/>
+  <path d="M1635 213C1806 395 1960 18 2210 86"/>
+  <path d="M1641 375C1820 544 1997 373 2200 187"/>
+</g>
+<g class="stardust">
+  <g transform="translate(701 242) scale(0.65)"><use href="#glint" style="animation-delay:-0.00s"/></g>
+  <g transform="translate(775 355) scale(0.5)"><use href="#glint" style="animation-delay:-1.37s"/></g>
+  <g transform="translate(873 194) scale(0.84)"><use href="#glint" style="animation-delay:-2.74s"/></g>
+  <g transform="translate(1024 116) scale(0.42)"><use href="#glint" style="animation-delay:-4.11s"/></g>
+  <g transform="translate(1118 337) scale(0.66)"><use href="#glint" style="animation-delay:-5.48s"/></g>
+  <g transform="translate(1185 181) scale(0.38)"><use href="#glint" style="animation-delay:-6.85s"/></g>
+  <g transform="translate(1206 74) scale(0.9)"><use href="#glint" style="animation-delay:-8.22s"/></g>
+  <g transform="translate(1180 397) scale(0.52)"><use href="#glint" style="animation-delay:-9.59s"/></g>
+  <g transform="translate(1696 151) scale(0.72)"><use href="#glint" style="animation-delay:-10.96s"/></g>
+  <g transform="translate(1780 240) scale(0.61)"><use href="#glint" style="animation-delay:-12.33s"/></g>
+  <g transform="translate(1889 146) scale(0.42)"><use href="#glint" style="animation-delay:-13.70s"/></g>
+  <g transform="translate(2014 283) scale(1)"><use href="#glint" style="animation-delay:-15.07s"/></g>
+  <g transform="translate(2076 74) scale(0.46)"><use href="#glint" style="animation-delay:-16.44s"/></g>
+  <g transform="translate(1950 381) scale(0.57)"><use href="#glint" style="animation-delay:-17.81s"/></g>
+  <g transform="translate(1742 424) scale(0.82)"><use href="#glint" style="animation-delay:-19.18s"/></g>
+  <g transform="translate(801 131) scale(0.51)"><use href="#glint" style="animation-delay:-20.55s"/></g>
+  <g transform="translate(1539 104) scale(0.8)"><use href="#glint" style="animation-delay:-21.92s"/></g>
 </g>
 <g class="strands" fill="none" stroke-linecap="round">
   <path d="M1648 370C1811 444 1993 97 2141 145" stroke="#f8fdff" stroke-width="3"/>
@@ -47,5 +62,10 @@
   <use href="#bubble" x="930" y="335"/><use href="#bubble" x="944" y="295"/>
   <use href="#bubble" x="1157" y="359"/><use href="#bubble" x="1195" y="278"/>
   <use href="#bubble" x="1004" y="350"/><use href="#bubble" x="904" y="310"/>
+</g>
+<g class="bubbles oceanSpray">
+  <use href="#bubble" x="753" y="326"/><use href="#bubble" x="789" y="373"/>
+  <use href="#bubble" x="1713" y="292"/><use href="#bubble" x="1896" y="354"/>
+  <use href="#bubble" x="2014" y="309"/><use href="#bubble" x="2051" y="422"/>
 </g>
 </svg>

@@ -49,19 +49,45 @@ const aliases = {
   房屋價格: "房價",
   圖片: "影像",
 };
+// The same URL may appear in more than one original Framework branch.
+const routes = new Map();
+const pathKey = ([i, ...parts]) => [chapters[i].slug, ...parts].join("/");
+for (const r of sources) {
+  for (const path of r.fw?.paths || []) {
+    const key = pathKey(path);
+    if (!routes.has(key)) {
+      const [i, ...parts] = path;
+      routes.set(key, {
+        title: chapters[i].topic,
+        label: parts.join(" / ") || chapters[i].english,
+        ids: new Set(),
+      });
+    }
+    routes.get(key).ids.add(r.id);
+  }
+}
+let routeKey = "";
 const related = (r) => {
   const c = chapters[r.chapter];
   if (c) {
-    const ordered = c.ids,
-      i = ordered.indexOf(r.id);
-    const nearby = [
-      ordered[(i + 1) % ordered.length],
-      ordered[(i + ordered.length - 1) % ordered.length],
-    ];
-    return [...new Set(nearby.concat(c.anchors.slice(0, 2)))].map((id) => ({
-      r: byId.get(id),
-      why: nearby.includes(id) ? "同類工具" : "延伸查詢",
-    }));
+    // Prefer actual shared paths to incidental order within a chapter.
+    const choices = new Map();
+    const add = (id, why) => {
+      if (id !== r.id && !choices.has(id))
+        choices.set(id, { r: byId.get(id), why });
+    };
+    for (const path of r.fw?.paths || []) {
+      for (const id of routes.get(pathKey(path)).ids) {
+        if (choices.size >= 3) break;
+        add(id, "同一原站分支");
+      }
+    }
+    for (const id of c.ids) {
+      if (choices.size >= 3) break;
+      add(id, "同類工具");
+    }
+    for (const id of c.anchors.slice(0, 2)) add(id, "延伸查詢");
+    return [...choices.values()];
   }
   return links
     .filter(([a, b]) => a === r.id || b === r.id)
@@ -71,6 +97,14 @@ const groupName = (g) => groups[g][0];
 const fulltext = (r) =>
   [
     chapters[r.chapter]?.english,
+    r.fw?.name,
+    r.fw?.paths
+      .map(([i, ...parts]) => [chapters[i].english, ...parts].join(" "))
+      .join(" "),
+    r.fw?.bestFor,
+    r.fw?.input,
+    r.fw?.output,
+
     r.topic,
     r.access,
     r.name,
@@ -87,7 +121,7 @@ const fulltext = (r) =>
 const normalize = (s) =>
   s.normalize("NFKC").toLowerCase().replaceAll("臺", "台");
 const index = new Map(sources.map((r) => [r, normalize(fulltext(r))]));
-const modes = all(".modes button");
+const modes = all("button[data-mode]");
 let graphPage = 0,
   mode = "graph",
   topic = "",
@@ -142,6 +176,18 @@ function findIntent(q) {
       : value.includes(term) || plain.includes(term),
   )?.item;
 }
+function matchesAccess(r) {
+  switch (access.value) {
+    case "framework":
+      return !!r.fw;
+    case "local":
+      return !r.fw;
+    case "api":
+      return !!r.fw?.api;
+    default:
+      return !access.value || access.value === r.access;
+  }
+}
 function filter() {
   const q = normalize(search.value.trim()),
     words = q.split(/\s+/);
@@ -161,13 +207,15 @@ function filter() {
 
   results = sources.filter((r) => {
     if (
+      (routeKey && !routes.get(routeKey).ids.has(r.id)) ||
       (cat !== null && r.group !== cat) ||
       (topic && r.topic !== topic) ||
       (fav && !liked(r)) ||
-      (access.value && access.value !== r.access)
+      !matchesAccess(r)
     )
       return false;
-    if (!q && !fav && cat === null && r.group >= 6 !== tw) return false;
+    if (!q && !fav && !routeKey && cat === null && r.group >= 6 !== tw)
+      return false;
     const text = index.get(r);
     const priority = intent?.ids.indexOf(r.id) ?? -1;
     const c = chapters[r.chapter];
@@ -238,25 +286,34 @@ function filter() {
     c.querySelector(".star").setAttribute("aria-pressed", liked(r));
   }
   const list = $("#list");
-  if (q || cat !== null || fav || access.value)
-    for (const r of results) list.insertBefore(cards.get(r.id), $("#empty"));
-  else for (const c of cells) list.insertBefore(c, $("#empty"));
+  // Reorder only visible matches and leave the default catalog interleaved.
+  const order = q
+    ? results.map((r) => cards.get(r.id))
+    : cells.filter((c) => !c.hidden);
+  const visible = list.querySelectorAll("article:not([hidden])");
+  if (order.some((card, i) => visible[i] !== card)) {
+    const fragment = document.createDocumentFragment();
+    for (const card of order) fragment.append(card);
+    list.insertBefore(fragment, $("#empty"));
+  }
   $("#workspace").classList.toggle(
     "filtered",
-    !!q || fav || cat !== null || !!access.value,
+    !!q || fav || cat !== null || !!access.value || !!routeKey,
   );
   $("#list").scrollTop = 0;
   $("#result").textContent =
-    (cat !== null
-      ? topic || groupName(cat)
-      : fav
-        ? "我的收藏"
-        : q
-          ? "搜尋結果"
-          : "全部資源") +
+    (routeKey
+      ? routes.get(routeKey).title
+      : cat !== null
+        ? topic || groupName(cat)
+        : fav
+          ? "我的收藏"
+          : q
+            ? "搜尋結果"
+            : "全部資源") +
     " · " +
     results.length;
-  $("#reset").hidden = !(cat !== null || q || fav || access.value);
+  $("#reset").hidden = !(cat !== null || q || fav || access.value || routeKey);
   $("#favs").setAttribute("aria-pressed", fav);
   $(".tabs").classList.toggle("filtering", fav || !!q);
   $("#empty").hidden = !!results.length;
@@ -273,6 +330,8 @@ function sync() {
   if (mode !== "graph") params.set("view", mode);
   if (cat !== null) params.set("group", groupName(cat));
   if (topic) params.set("topic", topic);
+  if (routeKey) params.set("branch", routeKey);
+  if (graphPage) params.set("page", graphPage + 1);
   if (selected) params.set("tool", selected.id);
   history.replaceState(
     null,
@@ -280,17 +339,18 @@ function sync() {
     location.pathname + location.search + (params.size ? "#" + params : ""),
   );
 }
-function browse() {
-  graphPage = 0;
+function browse(page = 0) {
+  graphPage = page;
   selected = null;
   trail = [];
   detail.hidden = true;
   $("#shelf").hidden = false;
   filter();
-  sync();
   draw();
+  sync();
 }
 function reset() {
+  routeKey = "";
   topic = access.value = "";
   search.value = "";
   cat = null;
@@ -298,10 +358,34 @@ function reset() {
   browse();
 }
 function focusGroup(g, t = "") {
+  routeKey = "";
   topic = t;
   cat = g;
   browse();
-  revealSearch();
+  revealMap();
+}
+const escapeText = (value) =>
+  String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+function provenance(r) {
+  const meta = r.fw;
+  if (!meta)
+    return '<div class="provenance"><a href="license.html">本站補充</a></div>';
+  const flags = [
+    { free: "免費", freemium: "部分付費", paid: "付費" }[meta.pricing],
+    meta.api && "提供 API",
+    meta.registration && "需註冊",
+    meta.localInstall && "需安裝",
+  ].filter(Boolean);
+  const rows = [
+    ["原站名稱", meta.name !== r.name && meta.name],
+    ["用途", meta.bestFor],
+    ["輸入", meta.input],
+    ["輸出", meta.output],
+  ].filter(([, value]) => value);
+  return `<details class="provenance"><summary>OSINT Framework</summary>${meta.paths.map(([i, ...path]) => `<a href="topics/${chapters[i].slug}.html#${r.id}">${escapeText([chapters[i].topic, ...path].join(" › "))}</a>`).join("")}<dl>${rows.map(([label, value]) => `<dt>${label}</dt><dd lang="en">${escapeText(value)}</dd>`).join("")}</dl>${flags.join(" · ")} </details>`;
 }
 function show(r, push = true) {
   if (push && selected) trail.push(selected);
@@ -311,18 +395,31 @@ function show(r, push = true) {
   detail.hidden = false;
   detail.scrollTop = 0;
   const [category, , tone] = groups[r.group];
-  detail.innerHTML = `<button class="goBack">${icon("back")}返回${trail.length ? "上一筆" : mode === "guide" ? "查證路線" : mode === "tree" ? "分類樹" : "目錄"}</button>
+  detail.innerHTML = `<button class="goBack">${icon("back")}返回${trail.length ? "上一筆" : mode === "guide" ? "查證路線" : mode === "framework" ? "Framework" : mode === "tree" ? "分類樹" : "目錄"}</button>
  <div class="itemHead ${tone}"><span class="tile">${icon(r.icon)}</span><span>${category} · ${r.topic}</span>
  <button class="star" aria-label="收藏這筆資源" aria-pressed="${liked(r)}">${icon("bookmark")}</button></div>
  <h2>${r.name}</h2><strong>${r.task}</strong><div class="accessTag">${r.access} · ${new URL(r.url).hostname}</div><p>${r.tip || chapters[r.chapter].answer}</p>${r.check === "待複核" ? "<small>自動連線未能確認，可能需要在瀏覽器完成驗證。</small>" : ""}
  <a class="primary" href="${r.url}" target="_blank" rel="noopener noreferrer">前往網站</a>
- <h3>${r.chapter === undefined ? "可交叉查證的來源" : "同類工具與延伸查詢"}</h3>
+ ${provenance(r)}<h3>${r.chapter === undefined ? "可交叉查證的來源" : "同類工具與延伸查詢"}</h3>
  ${related(r)
    .map(
      ({ r: x, why }) =>
        `<button class="related" data-id="${x.id}"><span>${name(x)}<small>${why}</small></span>${icon("next")}</button>`,
    )
    .join("")}`;
+  if (r.fw) {
+    const panel = detail.querySelector(".provenance");
+    for (const path of r.fw.paths) {
+      const key = pathKey(path),
+        route = routes.get(key);
+      const button = document.createElement("button");
+      button.className = "graphJump";
+      button.innerHTML = icon("network");
+      button.append("探索分支 · " + route.label + "（" + route.ids.size + "）");
+      button.onclick = () => openRoute(key);
+      panel.before(button);
+    }
+  }
   const question = questionMap.get(r.topic);
   const help = document.createElement("a");
   help.href = "topics/" + question.slug + ".html";
@@ -347,7 +444,7 @@ function back() {
     sync();
     draw();
     if (stacked.matches) {
-      if (mode === "graph") revealSearch();
+      if (mode === "graph") revealMap();
       else $("#map").scrollIntoView({ block: "start" });
     }
   } else if (topic) {
@@ -356,11 +453,24 @@ function back() {
   } else if (cat !== null) {
     cat = null;
     browse();
+  } else if (routeKey) {
+    const previous = routeKey;
+    mode = "framework";
+    reset();
+    const btn = all("#outline [data-route]").find(
+      (el) => el.dataset.route === previous,
+    );
+    if (btn) {
+      for (let el = btn.parentElement; el !== outline; el = el.parentElement)
+        if (el.tagName === "DETAILS") el.open = true;
+      btn.scrollIntoView({ block: "nearest" });
+    }
   } else reset();
 }
 $("#back").onclick = back;
 $("#reset").onclick = reset;
 $("#favs").onclick = () => {
+  routeKey = "";
   fav = !fav;
   topic = access.value = "";
   mode = "graph";
@@ -375,11 +485,25 @@ for (const card of cells) {
     if (!e.target.closest(".star,a")) show(r);
   };
 }
+function revealMap() {
+  if (stacked.matches) $("#map").scrollIntoView({ block: "nearest" });
+}
+function openRoute(key) {
+  if (!routes.has(key)) return;
+  routeKey = key;
+  cat = null;
+  fav = false;
+  search.value = topic = access.value = "";
+  mode = "graph";
+  browse();
+  revealMap();
+}
 function revealSearch() {
   if (stacked.matches) $("#workspace").scrollIntoView({ block: "start" });
   else $("#workspace").scrollIntoView({ block: "nearest" });
 }
 function query() {
+  routeKey = "";
   topic = "";
   if (mode === "guide") mode = "graph";
   cat = null;
@@ -412,6 +536,21 @@ document.addEventListener("keydown", (e) => {
     search.focus();
   }
   if (e.key === "Escape" && e.target !== search) back();
+  if (
+    e.target.closest("#map") &&
+    !e.ctrlKey &&
+    !e.metaKey &&
+    !e.altKey &&
+    !view.hidden
+  ) {
+    if (e.key === "+" || e.key === "=") scaleBy(0.2);
+    if (e.key === "-") scaleBy(-0.2);
+    if (e.key === "0") fit();
+    if (e.key === "ArrowRight" && !pager.hidden && !$("#nextPage").disabled)
+      $("#nextPage").click();
+    if (e.key === "ArrowLeft" && !pager.hidden && !$("#prevPage").disabled)
+      $("#prevPage").click();
+  }
 });
 // Coordinates in percentages. Corner branches mirror to keep labels clear of each other.
 const slots = [
@@ -498,7 +637,41 @@ function renderOutline() {
   outline.scrollTop = 0;
   const toolButton = (r, note) =>
     `<button class="step ${groups[r.group][2]}" data-tool="${r.id}"><span class="tile">${icon(r.icon)}</span><span><b>${r.name}</b><em>${r.access}</em><small>${note}</small></span>${icon("next")}</button>`;
-  if (mode === "guide") {
+  if (mode === "framework") {
+    const entries = chapters.map((c, i) => {
+      const branches = new Map(),
+        keys = new Map(),
+        uniqueIds = new Set();
+      for (const r of results) {
+        const paths = r.fw?.paths.filter(([index]) => index === i) || [];
+        const labels = paths.map((path) => {
+          const key = pathKey(path),
+            label = routes.get(key).label;
+          keys.set(label, key);
+          return label;
+        });
+        if (!labels.length && r.chapter === i) labels.push("本站補充");
+        for (const label of new Set(labels)) {
+          if (!branches.has(label)) branches.set(label, []);
+          branches.get(label).push(r);
+          uniqueIds.add(r.id);
+        }
+      }
+      if (!uniqueIds.size) return "";
+      const supplements = branches.get("本站補充");
+      if (supplements) {
+        branches.delete("本站補充");
+        branches.set("本站補充", supplements);
+      }
+      const open = results.length <= 15 ? "open" : "";
+      const [, img, color] = groups[c.group];
+      return `<details class="branch ${color}" ${open}><summary>${icon(img)}<span>${c.topic}<em>${escapeText(c.english)}</em></span><small>${uniqueIds.size}</small></summary><div><a class="more" href="topics/${c.slug}.html">查看分類說明</a>${[...branches].map(([label, rows]) => `<details ${open}><summary>${escapeText(label)}<small>${rows.length}</small></summary>${keys.has(label) ? `<button class="graphJump" data-route="${escapeText(keys.get(label)).replaceAll('"', "&quot;")}">${icon("network")}在圖譜展開整個分支</button>` : ""}${rows.map((r) => toolButton(r, r.task)).join("")}</details>`).join("")}</div></details>`;
+    });
+    outline.innerHTML =
+      `<div class="outlineHeader"><b>OSINT Framework</b><a href="framework.html">全部 33 類</a></div>` +
+      (entries.join("") ||
+        "<p>此範圍沒有對應分支。<a href='./#view=framework'>瀏覽全球分類</a></p>");
+  } else if (mode === "guide") {
     const ordered = tw ? [...guides.slice(-2), ...guides.slice(0, -2)] : guides;
     outline.innerHTML = ordered
       .map(
@@ -524,6 +697,9 @@ function renderOutline() {
         })
         .join("") || "<p>沒有符合的資源，請調整篩選。</p>";
   }
+  all("#outline [data-route]").forEach(
+    (b) => (b.onclick = () => openRoute(b.dataset.route)),
+  );
   outline
     .querySelectorAll("[data-tool]")
     .forEach((el) => (el.onclick = () => show(byId.get(el.dataset.tool))));
@@ -531,6 +707,16 @@ function renderOutline() {
 for (const btn of modes)
   btn.onclick = () => {
     mode = btn.dataset.mode;
+    if (
+      mode === "framework" &&
+      tw &&
+      !search.value.trim() &&
+      !fav &&
+      !routeKey
+    ) {
+      location.href = "./#view=framework";
+      return;
+    }
     if (selected) {
       selected = null;
       trail = [];
@@ -544,7 +730,10 @@ for (const btn of modes)
 
 const pager = $(".paging");
 function paginate(items) {
-  if (items.length <= 10) return items;
+  if (items.length <= 10) {
+    graphPage = 0;
+    return items;
+  }
   const count = Math.ceil(items.length / 8);
   graphPage = Math.min(graphPage, count - 1);
   pager.hidden = false;
@@ -556,28 +745,84 @@ function paginate(items) {
 $("#prevPage").onclick = () => {
   graphPage--;
   draw();
+  sync();
 };
 $("#nextPage").onclick = () => {
   graphPage++;
   draw();
+  sync();
 };
+function renderTrail(graph) {
+  const bar = $("#graphTrail");
+  bar.replaceChildren();
+  bar.hidden = !graph || !(selected || topic || cat !== null || routeKey);
+  if (bar.hidden) return;
+  const add = (text, click) => {
+    const el = document.createElement(click ? "button" : "span");
+    el.textContent = text;
+    el.title = text;
+    if (click) el.onclick = click;
+    if (bar.childElementCount)
+      bar.insertAdjacentHTML("beforeend", icon("next"));
+    bar.append(el);
+  };
+  add("總覽", () => {
+    mode = "graph";
+    reset();
+    revealMap();
+  });
+  if (routeKey) {
+    const route = routes.get(routeKey);
+    add(route.title, () => {
+      selected = null;
+      trail = [];
+      detail.hidden = true;
+      $("#shelf").hidden = false;
+      back();
+    });
+    add(route.label, selected ? () => openRoute(routeKey) : null);
+  } else {
+    const g = selected?.group ?? cat,
+      subject = selected?.topic || topic;
+    const jump = (t) => {
+      if (selected && !results.includes(selected)) {
+        fav = false;
+        search.value = access.value = "";
+      }
+      mode = "graph";
+      focusGroup(g, t);
+    };
+    if (g !== null) add(groupName(g), subject ? () => jump("") : null);
+    if (subject) add(subject, selected ? () => jump(subject) : null);
+  }
+  if (selected) add(selected.name);
+}
 function draw() {
   pager.hidden = true;
   const active = selected ? "graph" : mode;
-  modes.forEach((btn) =>
-    btn.setAttribute("aria-pressed", active === btn.dataset.mode),
-  );
+  $("#taxonomy").hidden = !["tree", "framework"].includes(active);
+  modes.forEach((btn) => {
+    const current =
+      active === "framework" && btn.closest(".modes") ? "tree" : active;
+    btn.setAttribute("aria-pressed", current === btn.dataset.mode);
+  });
   const graph = active === "graph";
+  renderTrail(graph);
   view.hidden = $("#mapHint").hidden = $(".controls").hidden = !graph;
   outline.hidden = graph;
   $("#back").hidden =
-    !selected && cat === null && !fav && !search.value.trim() && !access.value;
+    !selected &&
+    !routeKey &&
+    cat === null &&
+    !fav &&
+    !search.value.trim() &&
+    !access.value;
   if (!graph) {
     renderOutline();
     return;
   }
   const searching = fav || !!search.value.trim() || !!access.value;
-  const directResults = searching && results.length <= 10;
+  const directResults = !!routeKey || (searching && results.length <= 10);
   fit();
   world.classList.toggle(
     "dense",
@@ -611,6 +856,24 @@ function draw() {
     b.style.top = y + "%";
     b.innerHTML = html;
     if (fn) b.onclick = fn;
+    if (!cls.startsWith("core")) {
+      const tone = cls.split(" ").at(-1);
+      const lines = svg.querySelectorAll("path");
+      const path = lines[lines.length - 1];
+      const edges = [path];
+      function mark(on) {
+        const family = cls.startsWith("hub")
+          ? svg.getElementsByClassName(tone)
+          : edges;
+        for (const line of family) line?.classList.toggle("activeLine", on);
+        if (cls.startsWith("leaf"))
+          svg
+            .querySelector(".major." + tone)
+            ?.classList.toggle("activeLine", on);
+      }
+      b.onmouseenter = b.onfocus = () => mark(true);
+      b.onmouseleave = b.onblur = () => mark(false);
+    }
     if (title) b.title = title;
     world.append(b);
   }
@@ -634,7 +897,7 @@ function draw() {
         `<b>${label(r)}</b><small>${why}</small>`,
         "peer " + groups[r.group][2],
         () => show(r),
-        r.name,
+        why + " · " + r.task,
       );
     });
     hint.textContent = "點選相關來源，繼續交叉查證";
@@ -667,7 +930,13 @@ function draw() {
       coords = spokes(pageItems.length);
     node(
       center,
-      cat !== null ? topic || groupName(cat) : fav ? "我的收藏" : "搜尋結果",
+      routeKey
+        ? routes.get(routeKey).title
+        : cat !== null
+          ? topic || groupName(cat)
+          : fav
+            ? "我的收藏"
+            : "搜尋結果",
       "core hub " + groups[cat ?? 0][2],
       back,
       "返回",
@@ -688,7 +957,7 @@ function draw() {
     const root = searching ? (fav ? "收藏" : "搜尋") : tw ? "台灣" : "OSINT";
     node(
       center,
-      '<img alt="" src="mark.svg?v=7"><b>' + root + "</b>",
+      '<img alt="" src="mark.svg?v=8"><b>' + root + "</b>",
       "core origin",
       reset,
       "回到全部資源",
@@ -780,7 +1049,7 @@ function restore() {
   search.value = params.get("q") || "";
   fav = params.has("favorites");
   access.value = params.get("access") || "";
-  mode = ["tree", "guide"].includes(params.get("view"))
+  mode = ["tree", "framework", "guide"].includes(params.get("view"))
     ? params.get("view")
     : "graph";
   const g = groups.findIndex(([title]) => title === params.get("group"));
@@ -792,7 +1061,17 @@ function restore() {
     )?.topic || "";
   if (topic) cat = sources.find((r) => r.topic === topic).group;
   const tool = byId.get(params.get("tool"));
-  browse();
+  routeKey = routes.has(params.get("branch")) ? params.get("branch") : "";
+  if (routeKey) {
+    cat = null;
+    topic = "";
+  }
+  const page = Number(params.get("page"));
+  browse(
+    Number.isInteger(page) && page > 0 && page <= Math.ceil(sources.length / 8)
+      ? page - 1
+      : 0,
+  );
   if (tool) show(tool);
 }
 restore();

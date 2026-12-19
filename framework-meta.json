@@ -1,0 +1,3898 @@
+{
+  "ref0_4": {
+    "paths": [
+      [
+        0,
+        "Username Search Engines"
+      ]
+    ],
+    "name": "Namechk",
+    "pricing": "free",
+    "bestFor": "Quick username availability check across social media and domains",
+    "input": "Username or domain name",
+    "output": "Availability status across 100+ platforms and domain extensions"
+  },
+  "ref0_6": {
+    "paths": [
+      [
+        0,
+        "Username Search Engines"
+      ]
+    ],
+    "name": "NameCheckup",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Username and domain availability checking with WHOIS info",
+    "input": "Username or domain name",
+    "output": "Availability status across social platforms and domain extensions, with WHOIS data"
+  },
+  "ref0_15": {
+    "paths": [
+      [
+        0,
+        "Specific Sites"
+      ]
+    ],
+    "name": "Keybase",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Looking up verified social accounts, PGP keys, and crypto wallets tied to a username",
+    "input": "Username",
+    "output": "User profile showing verified identities across platforms, PGP keys, cryptocurrency addresses, and devices"
+  },
+  "ref1_22": {
+    "paths": [
+      [
+        1,
+        "Email Verification"
+      ]
+    ],
+    "name": "Disposable Email Domains (T)",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Detecting disposable and temporary email addresses during verification",
+    "input": "Domain name to check against the blocklist",
+    "output": "Match result against the disposable email domain blocklist"
+  },
+  "ref1_25": {
+    "paths": [
+      [
+        1,
+        "Breach Data"
+      ]
+    ],
+    "name": "Have I been pwned?",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true
+  },
+  "ref2_65": {
+    "paths": [
+      [
+        2,
+        "Reputation"
+      ]
+    ],
+    "name": "Trend Micro Site Safety Center",
+    "pricing": "free",
+    "bestFor": "Website safety verification, malware/phishing detection, threat assessment",
+    "input": "Website URL",
+    "output": "Safety rating, category classification, threat indicators, historical data"
+  },
+  "trends": {
+    "paths": [
+      [
+        2,
+        "Social Analysis"
+      ],
+      [
+        16,
+        "Search Tools"
+      ]
+    ],
+    "name": "Google Trends",
+    "pricing": "free",
+    "bestFor": "Search trend analysis and keyword research",
+    "input": "Keywords or domains",
+    "output": "Trend data and comparative interest graphs"
+  },
+  "ref2_144": {
+    "paths": [
+      [
+        2,
+        "Report Malicious Sites"
+      ]
+    ],
+    "name": "Windows Defender Security Intelligence (WDSI)",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Reporting malicious sites to Microsoft and checking URL threat status",
+    "input": "URLs",
+    "output": "Threat status and submission confirmation"
+  },
+  "ref4_24": {
+    "paths": [
+      [
+        4,
+        "IPv4"
+      ]
+    ],
+    "name": "IPv4 CIDR Report",
+    "pricing": "free",
+    "bestFor": "CIDR block analysis and subnet enumeration",
+    "input": "CIDR block",
+    "output": "IP ranges, subnet breakdown"
+  },
+  "ref4_29": {
+    "paths": [
+      [
+        4,
+        "IPv6"
+      ]
+    ],
+    "name": "IPv6 CIDR Report",
+    "pricing": "free",
+    "bestFor": "IPv6 CIDR block analysis",
+    "input": "IPv6 CIDR block",
+    "output": "IPv6 ranges, subnet breakdown"
+  },
+  "lens": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Search"
+      ]
+    ],
+    "name": "Google Images",
+    "pricing": "free",
+    "bestFor": "Broad reverse image search and source discovery",
+    "input": "Image upload or image URL",
+    "output": "Visually similar images, matching pages, and indexed source sites"
+  },
+  "ref5_1": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Search"
+      ]
+    ],
+    "name": "Bing Images",
+    "pricing": "free",
+    "bestFor": "Cropped reverse-image matching and visual component analysis",
+    "input": "Image upload, image URL, or cropped image region",
+    "output": "Matching images, related pages, and object-level visual matches"
+  },
+  "ref5_5": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Search"
+      ]
+    ],
+    "name": "Yandex Images",
+    "pricing": "free",
+    "bestFor": "Finding non-Western image sources and modified variants",
+    "input": "Image upload or image URL",
+    "output": "Similar images, likely originals, and source webpages"
+  },
+  "ref5_6": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Search"
+      ]
+    ],
+    "name": "Baidu Images",
+    "pricing": "free",
+    "bestFor": "China-specific image source discovery",
+    "input": "Image upload or image URL",
+    "output": "Visually similar images from Chinese websites and platforms"
+  },
+  "ref5_8": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Search"
+      ]
+    ],
+    "name": "Imgur Search",
+    "pricing": "freemium",
+    "bestFor": "Locating reposted images and public gallery content on Imgur",
+    "input": "Keyword, tag, or user/gallery query",
+    "output": "Public image posts, albums, and account-linked media results"
+  },
+  "ref5_9": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Search"
+      ]
+    ],
+    "name": "Photobucket",
+    "pricing": "freemium",
+    "bestFor": "Finding legacy hosted images and user gallery artifacts",
+    "input": "Keyword, user, or gallery search",
+    "output": "Public image galleries and hosted photo assets"
+  },
+  "ref5_15": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Search"
+      ]
+    ],
+    "name": "RevEye Reverse Image Search (T)",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Multi-engine reverse image pivoting from a single browser action",
+    "input": "Right-click target image in browser",
+    "output": "Parallel reverse-search results in configured engines"
+  },
+  "ref5_16": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Search"
+      ]
+    ],
+    "name": "SmugMug Search",
+    "pricing": "freemium",
+    "bestFor": "Finding public photographer portfolios and gallery artifacts",
+    "input": "Keyword, gallery, or photographer search",
+    "output": "Public albums, image sets, and profile-linked photo collections"
+  },
+  "ref5_20": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Search"
+      ]
+    ],
+    "name": "SauceNAO",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Tracing image origins and duplicate postings",
+    "input": "Image upload or image URL",
+    "output": "Likely source links, matching images, and similarity metrics"
+  },
+  "ref50": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Instagram"
+      ],
+      [
+        20,
+        "Android",
+        "Apps",
+        "Pictures"
+      ]
+    ],
+    "name": "Instagram",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Social profiling and image discovery",
+    "input": "Usernames, hashtags, locations",
+    "output": "Profiles, posts, location signals, and network context"
+  },
+  "ref5_33": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Metadata"
+      ]
+    ],
+    "name": "ExifEditor",
+    "pricing": "free",
+    "bestFor": "Fast EXIF inspection and metadata cleanup in-browser",
+    "input": "Image files (JPEG/PNG)",
+    "output": "Displayed EXIF fields and optionally edited image file"
+  },
+  "exif": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Metadata"
+      ]
+    ],
+    "name": "ExifTool (T)",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Comprehensive multi-format metadata extraction",
+    "input": "Image, video, audio, and document files",
+    "output": "Structured metadata fields and optional file metadata updates"
+  },
+  "ref5_37": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Metadata"
+      ]
+    ],
+    "name": "GeoSetter",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Bulk geolocation metadata review and correction",
+    "input": "Image files with embedded or missing location metadata",
+    "output": "Updated geotags and metadata-enhanced image sets"
+  },
+  "ref5_39": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Metadata"
+      ]
+    ],
+    "name": "JPEGsnoop (T)",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "JPEG forensic analysis and tamper signal detection",
+    "input": "JPEG and supported media/document files",
+    "output": "Compression signatures, structure details, and edit indicators"
+  },
+  "ref5_43": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Metadata"
+      ]
+    ],
+    "name": "Exiv2 (T)",
+    "pricing": "free",
+    "localInstall": true,
+    "api": true,
+    "bestFor": "Programmatic metadata parsing and editing pipelines",
+    "input": "Image files with embedded metadata",
+    "output": "Metadata dumps and optional metadata writes"
+  },
+  "media": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Metadata"
+      ]
+    ],
+    "name": "MediaInfo (T)",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Media codec and container metadata profiling",
+    "input": "Video and audio files",
+    "output": "Codec, bitrate, duration, stream, and tag metadata"
+  },
+  "ref5_45": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Metadata"
+      ]
+    ],
+    "name": "Apache Tika (T)",
+    "pricing": "free",
+    "localInstall": true,
+    "api": true,
+    "bestFor": "Scalable metadata extraction across heterogeneous document sets",
+    "input": "Documents, archives, media, and structured file types",
+    "output": "Normalized metadata fields and extracted text content"
+  },
+  "ref5_47": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Metadata"
+      ]
+    ],
+    "name": "Hachoir (T)"
+  },
+  "ref5_48": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Metadata"
+      ]
+    ],
+    "name": "C2PA Verify"
+  },
+  "ref5_49": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Metadata"
+      ]
+    ],
+    "name": "Metadata2Go"
+  },
+  "ref5_51": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "Forensics"
+      ]
+    ],
+    "name": "Forensically"
+  },
+  "ref5_52": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "OCR"
+      ],
+      [
+        19,
+        "Pictures"
+      ]
+    ],
+    "name": "i2OCR",
+    "pricing": "free",
+    "bestFor": "Multilingual OCR extraction without account creation",
+    "input": "Images and PDFs",
+    "output": "Extracted text and converted document output"
+  },
+  "ref5_53": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "OCR"
+      ],
+      [
+        19,
+        "Pictures"
+      ]
+    ],
+    "name": "New OCR",
+    "pricing": "free",
+    "bestFor": "General-purpose OCR from scanned pages and images",
+    "input": "Images and PDF files",
+    "output": "Machine-readable extracted text"
+  },
+  "ref5_54": {
+    "paths": [
+      [
+        5,
+        "Images",
+        "OCR"
+      ],
+      [
+        19,
+        "Pictures"
+      ]
+    ],
+    "name": "Online OCR",
+    "pricing": "freemium",
+    "bestFor": "Quick OCR to Word, Excel, or plain text",
+    "input": "Image files and PDFs",
+    "output": "DOCX, XLSX, and plain-text conversions"
+  },
+  "ref5_56": {
+    "paths": [
+      [
+        5,
+        "Videos",
+        "Search"
+      ]
+    ],
+    "name": "Google Videos"
+  },
+  "ref5_57": {
+    "paths": [
+      [
+        5,
+        "Videos",
+        "Search"
+      ]
+    ],
+    "name": "Bing Videos"
+  },
+  "ref5_58": {
+    "paths": [
+      [
+        5,
+        "Videos",
+        "Search"
+      ]
+    ],
+    "name": "Internet Archive Videos"
+  },
+  "ref5_60": {
+    "paths": [
+      [
+        5,
+        "Videos",
+        "Search"
+      ]
+    ],
+    "name": "Dogpile"
+  },
+  "ref5_68": {
+    "paths": [
+      [
+        5,
+        "Videos",
+        "Analyze / Record"
+      ]
+    ],
+    "name": "Print YouTube StoryBoard Instructions"
+  },
+  "ref5_70": {
+    "paths": [
+      [
+        5,
+        "Videos",
+        "Analyze / Record"
+      ]
+    ],
+    "name": "Frame by Frame for YouTube (T)"
+  },
+  "ref5_72": {
+    "paths": [
+      [
+        5,
+        "Videos",
+        "Analyze / Record"
+      ]
+    ],
+    "name": "YouTube Data Tools"
+  },
+  "ref5_77": {
+    "paths": [
+      [
+        5,
+        "Webcams"
+      ]
+    ],
+    "name": "EarthCam"
+  },
+  "ref5_84": {
+    "paths": [
+      [
+        5,
+        "Documents",
+        "Search"
+      ]
+    ],
+    "name": "Scribd"
+  },
+  "ref5_90": {
+    "paths": [
+      [
+        5,
+        "Fonts"
+      ],
+      [
+        19,
+        "Analysis"
+      ]
+    ],
+    "name": "What The Font",
+    "pricing": "free",
+    "bestFor": "Identifying unknown fonts from screenshots or photos",
+    "input": "Image containing text glyphs",
+    "output": "Likely font matches and related font-family suggestions"
+  },
+  "ref5_91": {
+    "paths": [
+      [
+        5,
+        "Fonts"
+      ]
+    ],
+    "name": "Font Squirrel"
+  },
+  "ref6_21": {
+    "paths": [
+      [
+        6,
+        "Twitter",
+        "Analytics",
+        "Hashtag"
+      ]
+    ],
+    "name": "RiteTag",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Hashtag trend analysis and campaign tag selection",
+    "input": "Keywords, draft text, or media captions",
+    "output": "Suggested hashtags with trend and visibility indicators"
+  },
+  "ref6_32": {
+    "paths": [
+      [
+        6,
+        "Twitter",
+        "Location / Mapping"
+      ]
+    ],
+    "name": "Fedica",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Cross-platform social analytics and tracking",
+    "input": "Connected social accounts or profile targets",
+    "output": "Engagement metrics, trend data, and audience analytics"
+  },
+  "ref6_38": {
+    "paths": [
+      [
+        6,
+        "Reddit"
+      ]
+    ],
+    "name": "subreddits",
+    "pricing": "free",
+    "bestFor": "Topic-based subreddit discovery",
+    "input": "Topic keywords or category browsing",
+    "output": "Lists of relevant subreddits and navigation paths"
+  },
+  "ref6_49": {
+    "paths": [
+      [
+        6,
+        "Bluesky"
+      ]
+    ],
+    "name": "Treeverse (T)",
+    "pricing": "free",
+    "bestFor": "Conversation structure mapping",
+    "input": "Post or thread URLs",
+    "output": "Hierarchical thread trees with participant and reply context"
+  },
+  "ref6_50": {
+    "paths": [
+      [
+        6,
+        "Threads"
+      ]
+    ],
+    "name": "Bellingcat Meta Content Library",
+    "pricing": "free",
+    "registration": true,
+    "api": true,
+    "bestFor": "Meta platform archive research for eligible organizations",
+    "input": "Approved research queries and archive search filters",
+    "output": "Searchable public-content archive results and metadata"
+  },
+  "ref6_57": {
+    "paths": [
+      [
+        6,
+        "Other Social Networks"
+      ]
+    ],
+    "name": "Tumblr",
+    "pricing": "free",
+    "bestFor": "Finding content and user profiles by tag or keyword across Tumblr",
+    "input": "Search terms, tags, or keywords",
+    "output": "Public posts, blog content, hashtags, user profiles, and engagement data"
+  },
+  "ref6_67": {
+    "paths": [
+      [
+        6,
+        "Search"
+      ]
+    ],
+    "name": "Social Searcher",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Cross-platform social media content search",
+    "input": "Keywords, hashtags, or usernames",
+    "output": "Posts, profiles, hashtags, and metadata from multiple social networks"
+  },
+  "ref6_69": {
+    "paths": [
+      [
+        6,
+        "Search"
+      ]
+    ],
+    "name": "Talkwalker Social Media Search (R)",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Enterprise-grade social media monitoring and trend analysis",
+    "input": "Keywords, brands, or topics",
+    "output": "Mentions, sentiment scores, influencer data, campaign metrics, and trending insights"
+  },
+  "ref7_1": {
+    "paths": [
+      [
+        7,
+        "Discord"
+      ]
+    ],
+    "name": "Disboard",
+    "pricing": "free",
+    "bestFor": "Discovering public Discord communities and server metadata",
+    "input": "Keyword, category, or tag searches",
+    "output": "Indexed public Discord server listings with invite links and tags"
+  },
+  "ref7_11": {
+    "paths": [
+      [
+        7,
+        "Telegram"
+      ]
+    ],
+    "name": "TGStat",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Telegram channel trend analysis and engagement benchmarking",
+    "input": "Channel names, keywords, and Telegram entity identifiers",
+    "output": "Audience metrics, posting statistics, and channel ranking insights"
+  },
+  "ref7_13": {
+    "paths": [
+      [
+        7,
+        "WeChat / LINE"
+      ]
+    ],
+    "name": "Sogou WeChat Search",
+    "pricing": "free",
+    "bestFor": "Discovering public WeChat posts and organization presence",
+    "input": "Chinese keywords, account names, or article titles",
+    "output": "Indexed WeChat article pages and related account search results"
+  },
+  "ref9_11": {
+    "paths": [
+      [
+        9
+      ]
+    ],
+    "name": "Meetup",
+    "pricing": "free",
+    "registration": true,
+    "api": true,
+    "bestFor": "Interest-based in-person social discovery through events and groups",
+    "input": "Topics, location, and group preferences",
+    "output": "Group listings, event calendars, and participant profiles"
+  },
+  "ref10_1": {
+    "paths": [
+      [
+        10,
+        "International"
+      ]
+    ],
+    "name": "Numbering Plans",
+    "pricing": "free",
+    "bestFor": "Telephony standards and numbering-plan validation",
+    "input": "Country code, number range, or prefix",
+    "output": "Numbering-plan structure, carrier/routing metadata, and dialing references"
+  },
+  "ref10_20": {
+    "paths": [
+      [
+        10
+      ]
+    ],
+    "name": "Hiya (R$)",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Spam classification and caller-ID enrichment on mobile workflows",
+    "input": "Phone number",
+    "output": "Caller identity signals, spam ratings, and reputation context"
+  },
+  "ref11_1": {
+    "paths": [
+      [
+        11,
+        "Property Records"
+      ]
+    ],
+    "name": "Regrid (US Only)",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Parcel mapping and property boundaries",
+    "input": "Address, parcel number, or map coordinates",
+    "output": "Parcel maps, ownership, assessment data"
+  },
+  "ref11_4": {
+    "paths": [
+      [
+        11,
+        "Property Records"
+      ]
+    ],
+    "name": "Redfin",
+    "pricing": "free",
+    "bestFor": "Property history and market data",
+    "input": "Address or property ID",
+    "output": "Sale history, price trends, tax info"
+  },
+  "ref11_6": {
+    "paths": [
+      [
+        11,
+        "Court / Criminal Records"
+      ]
+    ],
+    "name": "World Legal Information Institute",
+    "pricing": "free",
+    "bestFor": "International legal research",
+    "input": "Jurisdiction, case name, statute",
+    "output": "Court decisions, laws, regulations"
+  },
+  "ref11_15": {
+    "paths": [
+      [
+        11,
+        "Court / Criminal Records"
+      ]
+    ],
+    "name": "Caselaw Access Project",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Historical legal opinion research",
+    "input": "Case name, court, year range",
+    "output": "Full text opinions, citations"
+  },
+  "ref11_16": {
+    "paths": [
+      [
+        11,
+        "Court / Criminal Records"
+      ]
+    ],
+    "name": "CourtListener",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Federal court opinion and docket search",
+    "input": "Case name, docket number, judge",
+    "output": "Opinions, dockets, documents"
+  },
+  "ref11_17": {
+    "paths": [
+      [
+        11,
+        "Court / Criminal Records"
+      ]
+    ],
+    "name": "Docket Alarm",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Litigation docket tracking",
+    "input": "Case name or docket number",
+    "output": "Docket filings, case status"
+  },
+  "ref11_19": {
+    "paths": [
+      [
+        11,
+        "Court / Criminal Records"
+      ]
+    ],
+    "name": "PACER",
+    "pricing": "paid",
+    "registration": true,
+    "bestFor": "Official federal court documents",
+    "input": "Case number, party name",
+    "output": "Court documents, dockets, filings"
+  },
+  "ref11_20": {
+    "paths": [
+      [
+        11,
+        "Court / Criminal Records"
+      ]
+    ],
+    "name": "Free Law RECAP Archive",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Free federal court documents",
+    "input": "Docket number or case name",
+    "output": "Court documents, PACER filings"
+  },
+  "ref11_21": {
+    "paths": [
+      [
+        11,
+        "Court / Criminal Records"
+      ]
+    ],
+    "name": "UniCourt",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Multi-state litigation search",
+    "input": "Case name, parties, docket number",
+    "output": "Dockets, filings, case details"
+  },
+  "ref11_25": {
+    "paths": [
+      [
+        11,
+        "Government Records"
+      ]
+    ],
+    "name": "Gov Data Canada",
+    "pricing": "free",
+    "bestFor": "Canadian federal public data",
+    "input": "Dataset name, keyword",
+    "output": "Open datasets, addresses, business data"
+  },
+  "ref11_28": {
+    "paths": [
+      [
+        11,
+        "Financial / Tax Resources"
+      ]
+    ],
+    "name": "VAT Research",
+    "pricing": "free",
+    "bestFor": "Dutch VAT number verification",
+    "input": "VAT number or company name",
+    "output": "VAT status, registration, business info"
+  },
+  "ref11_32": {
+    "paths": [
+      [
+        11,
+        "Death Records"
+      ]
+    ],
+    "name": "Find A Grave",
+    "pricing": "free",
+    "bestFor": "Cemetery and burial record search",
+    "input": "Name, cemetery, location",
+    "output": "Grave location, photos, dates"
+  },
+  "ref11_33": {
+    "paths": [
+      [
+        11,
+        "Death Records"
+      ]
+    ],
+    "name": "GraveInfo",
+    "pricing": "freemium",
+    "bestFor": "GPS cemetery mapping",
+    "input": "Name, cemetery, location",
+    "output": "Grave location, coordinates, photos"
+  },
+  "ref11_34": {
+    "paths": [
+      [
+        11,
+        "US County Data"
+      ]
+    ],
+    "name": "NACo County Explorer",
+    "pricing": "free",
+    "bestFor": "County-level demographic analysis",
+    "input": "County name, data indicator",
+    "output": "Demographics, economics, health, education"
+  },
+  "ref11_36": {
+    "paths": [
+      [
+        11,
+        "Patent Records"
+      ]
+    ],
+    "name": "US Patent Office Search",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "US patent search",
+    "input": "Patent number, inventor name, keyword",
+    "output": "Patent documents, claims, assignee info"
+  },
+  "gpatent": {
+    "paths": [
+      [
+        11,
+        "Patent Records"
+      ]
+    ],
+    "name": "Google Patent Search",
+    "pricing": "free",
+    "bestFor": "International patent research",
+    "input": "Patent number, inventor, keyword, CPC",
+    "output": "Patent docs, citations, families"
+  },
+  "ref11_38": {
+    "paths": [
+      [
+        11,
+        "US Political Records"
+      ]
+    ],
+    "name": "Political MoneyLine",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Campaign finance and lobbying tracking",
+    "input": "Candidate name, donor, committee",
+    "output": "Contributions, expenditures, disclosures"
+  },
+  "ref11_41": {
+    "paths": [
+      [
+        11,
+        "US Political Records"
+      ]
+    ],
+    "name": "US Federal Election Commission",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Federal campaign finance records",
+    "input": "Candidate, committee, donor name",
+    "output": "Contributions, expenditures, disclosures"
+  },
+  "ref11_42": {
+    "paths": [
+      [
+        11,
+        "US Political Records"
+      ],
+      [
+        12,
+        "Sanctions / PEP"
+      ]
+    ],
+    "name": "Every Politician",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Global politician data and positions",
+    "input": "Politician name, country, position",
+    "output": "Bio, positions, affiliations, contact"
+  },
+  "ref11_44": {
+    "paths": [
+      [
+        11
+      ],
+      [
+        12
+      ]
+    ],
+    "name": "The World Bank Open Data Catalog",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Development data and statistics",
+    "input": "Country, indicator, dataset name",
+    "output": "Economic, social, health data"
+  },
+  "ref11_46": {
+    "paths": [
+      [
+        11
+      ],
+      [
+        12
+      ]
+    ],
+    "name": "GOVDATA - Das Datenportal für Deutschland (German)",
+    "pricing": "free",
+    "bestFor": "German administrative data",
+    "input": "Dataset name, keyword, category",
+    "output": "Open datasets, metadata, downloads"
+  },
+  "ref11_47": {
+    "paths": [
+      [
+        11
+      ]
+    ],
+    "name": "Open-Data-Portal München (German)",
+    "pricing": "free",
+    "bestFor": "Munich municipal administrative data",
+    "input": "Dataset name, category, keyword",
+    "output": "City datasets, statistics, services"
+  },
+  "ref11_48": {
+    "paths": [
+      [
+        11
+      ]
+    ],
+    "name": "Searchable FCC ID Database",
+    "pricing": "free",
+    "bestFor": "Electronics device certification lookup",
+    "input": "FCC ID, device model, manufacturer",
+    "output": "Device specs, manuals, test reports, photos"
+  },
+  "ref12_0": {
+    "paths": [
+      [
+        12,
+        "Sanctions Screening"
+      ],
+      [
+        29,
+        "Terrorism & Extremism",
+        "Sanctions & Watchlists"
+      ]
+    ],
+    "name": "OpenSanctions",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Bulk sanctions and PEP screening across consolidated global watchlists",
+    "input": "Person or entity name",
+    "output": "Entity profiles with sanctions designations, PEP flags, and source metadata"
+  },
+  "ref12_1": {
+    "paths": [
+      [
+        12,
+        "Sanctions Screening"
+      ],
+      [
+        23,
+        "Mixer Tracking"
+      ],
+      [
+        29,
+        "Terrorism & Extremism",
+        "Sanctions & Watchlists"
+      ]
+    ],
+    "name": "OFAC Sanctions List Search",
+    "pricing": "free",
+    "bestFor": "Checking individuals or entities against U.S. sanctions programs",
+    "input": "Name, address, entity type, ID number, or sanctions program",
+    "output": "Matched records with name, sanctions program, list designation, and confidence score"
+  },
+  "ref12_3": {
+    "paths": [
+      [
+        12,
+        "Sanctions Screening"
+      ]
+    ],
+    "name": "dilisense",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Commercial AML/KYC sanctions screening and PEP checks",
+    "input": "Name, date of birth, citizenship, or other identifying information",
+    "output": "Match results with entity details, list sources, and confidence scores"
+  },
+  "ref12_4": {
+    "paths": [
+      [
+        12,
+        "KYC / AML Tools"
+      ]
+    ],
+    "name": "NameScan",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Quick free sanctions and PEP screening with adverse media checks",
+    "input": "Individual or business name",
+    "output": "Screening reports with sanctions matches, PEP flags, and adverse media hits"
+  },
+  "companies": {
+    "paths": [
+      [
+        12,
+        "KYC / AML Tools"
+      ]
+    ],
+    "name": "Companies House (R)",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Looking up UK company details, officers, and filing history",
+    "input": "Company name, company number, or officer name",
+    "output": "Company profiles, registered addresses, officer appointments, filing history, and document images"
+  },
+  "ref12_7": {
+    "paths": [
+      [
+        12,
+        "Beneficial Ownership Lookup"
+      ]
+    ],
+    "name": "OpenOwnership",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Investigating beneficial ownership of corporate entities across jurisdictions",
+    "input": "Company name, jurisdiction, or person name",
+    "output": "Beneficial ownership chains, corporate structures, and linked entities across registers"
+  },
+  "ref12_8": {
+    "paths": [
+      [
+        12,
+        "Beneficial Ownership Lookup"
+      ]
+    ],
+    "name": "ICIJ Offshore Leaks Database",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Tracing offshore company structures and hidden ownership from leaked documents",
+    "input": "Person name, company name, address, or jurisdiction",
+    "output": "Entity records, officer relationships, intermediary connections, and network graphs"
+  },
+  "ref12_9": {
+    "paths": [
+      [
+        12,
+        "Beneficial Ownership Lookup"
+      ]
+    ],
+    "name": "OCCRP Aleph (R)",
+    "pricing": "free",
+    "registration": true,
+    "api": true,
+    "bestFor": "Cross-referencing persons and companies across public records, leaks, and investigative datasets",
+    "input": "Person name, company name, or document keywords",
+    "output": "Entity profiles, linked datasets, document matches, and relationship mappings"
+  },
+  "ref12_15": {
+    "paths": [
+      [
+        12
+      ]
+    ],
+    "name": "Searchable FCC ID Database"
+  },
+  "ref13_0": {
+    "paths": [
+      [
+        13,
+        "Annual Reports"
+      ]
+    ],
+    "name": "AnnualReports.com",
+    "pricing": "free",
+    "bestFor": "Locating and downloading public company annual reports",
+    "input": "Company name or ticker symbol",
+    "output": "Annual reports, sustainability reports, and proxy statements"
+  },
+  "ref13_4": {
+    "paths": [
+      [
+        13,
+        "General Info & News"
+      ]
+    ],
+    "name": "Commercial Register - Worldwide",
+    "pricing": "free",
+    "bestFor": "Searching Swiss corporate registry for businesses registered in St. Gallen",
+    "input": "Company name or registration number",
+    "output": "Business registration details, legal form, registered address"
+  },
+  "ref13_7": {
+    "paths": [
+      [
+        13,
+        "General Info & News"
+      ]
+    ],
+    "name": "UK Companies",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Looking up UK-registered company details, officers, and filing history",
+    "input": "Company name or registration number",
+    "output": "Registration details, officers, filing history, and charges"
+  },
+  "ref13_8": {
+    "paths": [
+      [
+        13,
+        "General Info & News"
+      ]
+    ],
+    "name": "Global EDGE Resource Directory",
+    "pricing": "free",
+    "bestFor": "Finding international business intelligence resources and databases by topic",
+    "input": "Topic or resource category (browsed from directory)",
+    "output": "Curated links to international business data sources, reports, and tools"
+  },
+  "ref13_9": {
+    "paths": [
+      [
+        13,
+        "General Info & News"
+      ]
+    ],
+    "name": "Google Finance",
+    "pricing": "free",
+    "bestFor": "Quick financial overview, stock data, and news for public companies",
+    "input": "Company name or stock ticker",
+    "output": "Stock price, financial summaries, news, and related companies"
+  },
+  "opencorp": {
+    "paths": [
+      [
+        13,
+        "Company Profiles"
+      ]
+    ],
+    "name": "OpenCorporates",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Cross-jurisdictional company research and corporate network mapping",
+    "input": "Company name, registration number, or officer name",
+    "output": "Company registration details, officers, filings, and jurisdictional data"
+  },
+  "ref13_13": {
+    "paths": [
+      [
+        13,
+        "Company Profiles"
+      ]
+    ],
+    "name": "Buzzfile",
+    "pricing": "freemium",
+    "bestFor": "US business lookup by name, location, or industry classification",
+    "input": "Company name, location, or SIC code",
+    "output": "Business profiles with contacts, employee count, and revenue estimates"
+  },
+  "ref13_14": {
+    "paths": [
+      [
+        13,
+        "Company Profiles"
+      ]
+    ],
+    "name": "LittleSis",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Mapping power relationships between corporations, politicians, and elites",
+    "input": "Person name, organization, or entity",
+    "output": "Relationship graphs, board memberships, political donations, and affiliations"
+  },
+  "ref13_15": {
+    "paths": [
+      [
+        13,
+        "Company Profiles"
+      ]
+    ],
+    "name": "Rusprofile",
+    "pricing": "freemium",
+    "bestFor": "Researching Russian companies, directors, and legal entity registration",
+    "input": "Company name, INN (tax ID), or OGRN (registration number)",
+    "output": "Registration details, directors, financial data, and legal filings for Russian entities"
+  },
+  "ref13_18": {
+    "paths": [
+      [
+        13,
+        "Company Profiles"
+      ]
+    ],
+    "name": "Europages",
+    "pricing": "free",
+    "bestFor": "Finding European suppliers, manufacturers, and B2B companies by industry",
+    "input": "Company name, product, or industry sector",
+    "output": "Company listings with contact information, products, and certifications"
+  },
+  "ref13_20": {
+    "paths": [
+      [
+        13,
+        "Company Profiles"
+      ]
+    ],
+    "name": "Vault",
+    "pricing": "freemium",
+    "bestFor": "Company culture research, salary benchmarking, and employee sentiment analysis",
+    "input": "Company name or industry",
+    "output": "Company profiles, employee reviews, rankings, and salary data"
+  },
+  "ref13_21": {
+    "paths": [
+      [
+        13,
+        "Company Profiles"
+      ]
+    ],
+    "name": "Companies In The UK",
+    "pricing": "free",
+    "bestFor": "Quick UK company lookup with simplified Companies House data",
+    "input": "Company name or registration number",
+    "output": "Company registration details, status, address, and SIC codes"
+  },
+  "ref13_24": {
+    "paths": [
+      [
+        13,
+        "Company Profiles"
+      ]
+    ],
+    "name": "Crunchbase",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Startup funding research, investor mapping, and executive tracking",
+    "input": "Company name, person name, or investor name",
+    "output": "Funding history, investors, acquisitions, team profiles, and news"
+  },
+  "ref48": {
+    "paths": [
+      [
+        13,
+        "Employee Profiles & Resumes"
+      ],
+      [
+        20,
+        "Android",
+        "Apps",
+        "Social Networking"
+      ]
+    ],
+    "name": "LinkedIn",
+    "pricing": "freemium",
+    "registration": true,
+    "bestFor": "Professional background research, employee enumeration, and corporate structure mapping",
+    "input": "Person name, company name, or job title",
+    "output": "Professional profiles, employment history, connections, company pages, and job listings",
+    "api": true
+  },
+  "ref13_28": {
+    "paths": [
+      [
+        13,
+        "Employee Profiles & Resumes"
+      ]
+    ],
+    "name": "XING (R)",
+    "pricing": "freemium",
+    "registration": true,
+    "bestFor": "Professional background research for German and European contacts",
+    "input": "Person name or company name",
+    "output": "Professional profiles, employment history, company pages, and connections"
+  },
+  "ref13_31": {
+    "paths": [
+      [
+        13,
+        "Additional Resources"
+      ]
+    ],
+    "name": "VAT Number Validation",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Validating EU VAT registration numbers and identifying registered businesses",
+    "input": "EU VAT number (country code + number)",
+    "output": "VAT registration validity, company name, and registered address"
+  },
+  "ref14_1": {
+    "paths": [
+      [
+        14,
+        "Vehicle Records"
+      ]
+    ],
+    "name": "NHTSA Vehicle API",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "VIN decoding and US vehicle specification checks",
+    "input": "17-character VIN (full or partial with wildcards)",
+    "output": "Make, model, year, manufacturer, engine details, and related data"
+  },
+  "ref14_3": {
+    "paths": [
+      [
+        14,
+        "Vehicle Records"
+      ]
+    ],
+    "name": "carVertical VIN Decoder",
+    "pricing": "paid",
+    "registration": true,
+    "bestFor": "Cross-border vehicle history and ownership verification",
+    "input": "VIN or vehicle registration number",
+    "output": "Vehicle specs, accident history, theft records, and ownership changes"
+  },
+  "ref14_4": {
+    "paths": [
+      [
+        14,
+        "Vehicle Records"
+      ]
+    ],
+    "name": "autoDNA VIN Lookup",
+    "pricing": "freemium",
+    "registration": true,
+    "bestFor": "VIN-based damage, ownership, and service history checks",
+    "input": "17-character VIN",
+    "output": "Inspection, damage, repair, ownership, and mileage records"
+  },
+  "ref14_6": {
+    "paths": [
+      [
+        14,
+        "Vehicle Records"
+      ]
+    ],
+    "name": "AutoRef (EU)",
+    "pricing": "freemium",
+    "registration": true,
+    "bestFor": "EU vehicle specification lookup and plate-to-VIN workflows",
+    "input": "European VIN or license plate number",
+    "output": "Vehicle make, model, engine, registration, and technical profile data"
+  },
+  "ref14_9": {
+    "paths": [
+      [
+        14,
+        "Air Traffic Records"
+      ]
+    ],
+    "name": "Flightradar24.com",
+    "pricing": "freemium",
+    "bestFor": "Aircraft movement monitoring and flight status intelligence",
+    "input": "Flight number, aircraft registration, or airport code",
+    "output": "Real-time position, altitude, speed, routing, and departure/arrival status"
+  },
+  "ref14_13": {
+    "paths": [
+      [
+        14,
+        "Air Traffic Records"
+      ]
+    ],
+    "name": "OpenAIP World Aeronautical Database",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Airspace and airfield intelligence with reusable open data",
+    "input": "Airfield name, coordinates, or airspace criteria",
+    "output": "Runway, frequency, elevation, navaid, and airspace structure data"
+  },
+  "ref14_15": {
+    "paths": [
+      [
+        14,
+        "Marine Records"
+      ]
+    ],
+    "name": "Vessel Tracker",
+    "pricing": "paid",
+    "api": true,
+    "bestFor": "Maritime routing, vessel monitoring, and compliance investigations",
+    "input": "Vessel name, IMO, MMSI, or route context",
+    "output": "Live position, course, speed, destination, and vessel profile metadata"
+  },
+  "ref14_17": {
+    "paths": [
+      [
+        14,
+        "Marine Records"
+      ]
+    ],
+    "name": "OpenSeaMap - The free nautical chart",
+    "pricing": "free",
+    "bestFor": "Nautical geolocation and maritime infrastructure mapping",
+    "input": "Coordinates, port name, or map area",
+    "output": "Nautical chart overlays, navigational aids, port/marina, and depth context"
+  },
+  "ref14_18": {
+    "paths": [
+      [
+        14,
+        "Marine Records"
+      ]
+    ],
+    "name": "Vessel Finder",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Worldwide ship tracking and port-call timeline analysis",
+    "input": "Vessel name, IMO, MMSI, or geographic area",
+    "output": "Live vessel tracks, destination status, and historical route context"
+  },
+  "ref14_19": {
+    "paths": [
+      [
+        14,
+        "Marine Records"
+      ]
+    ],
+    "name": "Global Fishing Watch",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Illegal fishing detection and fisheries activity intelligence",
+    "input": "Vessel name/IMO, geography, and date range",
+    "output": "Fishing effort maps, vessel profiles, transshipment, and port visit patterns"
+  },
+  "ref14_21": {
+    "paths": [
+      [
+        14,
+        "Railway Records"
+      ]
+    ],
+    "name": "Deutsche Bahn Open-Data-Portal (German)",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "German rail infrastructure and schedule intelligence",
+    "input": "Station ID, route query, or timetable parameters",
+    "output": "Station metadata, track/network data, timetables, and service status"
+  },
+  "ref14_22": {
+    "paths": [
+      [
+        14,
+        "Railway Records"
+      ],
+      [
+        15
+      ]
+    ],
+    "name": "OpenRailwayMap",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Rail infrastructure mapping and line characteristic analysis",
+    "input": "Map coordinates, region, or railway line context",
+    "output": "Track layouts, rail types, electrification, speed classes, and map overlays"
+  },
+  "ref14_23": {
+    "paths": [
+      [
+        14,
+        "Railway Records"
+      ]
+    ],
+    "name": "Treinposities (Dutch trains)",
+    "pricing": "free",
+    "bestFor": "Real-time and historical Dutch train tracking",
+    "input": "Train series number, rolling stock number, or map interaction",
+    "output": "Real-time train positions, speed, delay indicators, historical movement data, and scheduled routing"
+  },
+  "ref14_24": {
+    "paths": [
+      [
+        14
+      ]
+    ],
+    "name": "Satellite Tracking",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Space object and satellite movement monitoring",
+    "input": "Satellite name, NORAD ID, or orbital element query",
+    "output": "Orbital position, pass timing, altitude, and trajectory context"
+  },
+  "ref14_25": {
+    "paths": [
+      [
+        14
+      ]
+    ],
+    "name": "Track-Trace",
+    "pricing": "free",
+    "bestFor": "Package tracking and supply-chain movement checks",
+    "input": "Tracking number and optional carrier selection",
+    "output": "Shipment milestones, current location, route progress, and delivery status"
+  },
+  "ref15_0": {
+    "paths": [
+      [
+        15,
+        "Geolocation Tools"
+      ]
+    ],
+    "name": "Astrometry",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Geolocating night sky photos by star patterns",
+    "input": "Astronomical image",
+    "output": "Solved coordinates, orientation, and object annotations"
+  },
+  "suncalc": {
+    "paths": [
+      [
+        15,
+        "Geolocation Tools"
+      ]
+    ],
+    "name": "SunCalc",
+    "pricing": "free",
+    "bestFor": "Shadow-based time and location validation",
+    "input": "Date/time and coordinates",
+    "output": "Sun azimuth/elevation and daylight phase data"
+  },
+  "ref15_6": {
+    "paths": [
+      [
+        15,
+        "Coordinates"
+      ]
+    ],
+    "name": "Batch Geocoding",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Converting large address datasets to coordinates",
+    "input": "Address list (CSV/text)",
+    "output": "Coordinates with match quality metadata"
+  },
+  "ref15_7": {
+    "paths": [
+      [
+        15,
+        "Coordinates"
+      ]
+    ],
+    "name": "Batch Reverse Geocoding",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Converting large coordinate sets into addresses",
+    "input": "Latitude/longitude list",
+    "output": "Address records, admin boundaries, and place labels"
+  },
+  "ref15_13": {
+    "paths": [
+      [
+        15,
+        "Mobile Coverage"
+      ]
+    ],
+    "name": "OpenSignal",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Comparing cellular signal quality by carrier and location",
+    "input": "Location and carrier filters",
+    "output": "Coverage heatmaps, speed stats, and signal indicators"
+  },
+  "streetview": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "Google Maps",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "General geolocation, routing, and POI correlation",
+    "input": "Address, coordinates, or place query",
+    "output": "Map views, directions, and POI results"
+  },
+  "ref15_18": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "Bing Maps",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "General geolocation and route context with Microsoft map data",
+    "input": "Address, place name, or coordinates",
+    "output": "Map views, routes, and nearby POI results"
+  },
+  "ref15_19": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "HERE Maps",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Commercial-grade map and route analysis",
+    "input": "Address, coordinates, or route parameters",
+    "output": "Maps, directions, traffic, and location context"
+  },
+  "osm": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "OpenStreetMap",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Open basemap and geospatial reference without vendor lock-in",
+    "input": "Location query or coordinates",
+    "output": "Map features, POIs, and open geodata layers"
+  },
+  "ref15_24": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "Flash Earth",
+    "pricing": "free",
+    "bestFor": "Fast satellite and weather imagery review",
+    "input": "Map position and time controls",
+    "output": "Recent satellite/weather imagery views"
+  },
+  "ref15_25": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "Historic Aerials",
+    "pricing": "freemium",
+    "registration": true,
+    "bestFor": "Comparing land and infrastructure changes over decades",
+    "input": "Location and year filters",
+    "output": "Time-series aerial imagery and map overlays"
+  },
+  "ref15_28": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "Yandex.Maps",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Geolocation research in Russia/CIS where western maps are weaker",
+    "input": "Address/place query or coordinates",
+    "output": "Map imagery, routes, and regional POI context"
+  },
+  "earth": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "Google Earth",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Historical satellite and terrain review in 3D",
+    "input": "Location, polygons, and time slider controls",
+    "output": "3D imagery, overlays, and historical context"
+  },
+  "ref15_30": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "Baidu Maps",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Geolocation and POI discovery in mainland China",
+    "input": "Address, place name, or coordinates",
+    "output": "Map layers, routes, POIs, and location context"
+  },
+  "ref15_31": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "Corona",
+    "pricing": "free",
+    "registration": true,
+    "bestFor": "Cold War-era historical imagery analysis",
+    "input": "Location and archive filters",
+    "output": "Historical satellite imagery and metadata"
+  },
+  "ref15_32": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "Naver (Korean)",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Geolocation and POI analysis in South Korea",
+    "input": "Address/place query or coordinates",
+    "output": "Map layers, routes, local business/POI data"
+  },
+  "earthx": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "EarthExplorer",
+    "pricing": "free",
+    "registration": true,
+    "bestFor": "Downloading historical and multispectral satellite datasets",
+    "input": "AOI, date range, and dataset criteria",
+    "output": "Search results with downloadable geospatial scenes"
+  },
+  "ref15_36": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "OpenStreetCam",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Street-level image review outside mainstream Street View coverage",
+    "input": "Location and route filters",
+    "output": "Crowdsourced geotagged street imagery"
+  },
+  "ref15_38": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "Hivemapper",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Street-level imagery in areas with limited mainstream coverage",
+    "input": "Location query",
+    "output": "Crowdsourced map and imagery tiles"
+  },
+  "landsat": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "LandsatLook Viewer",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Long-term environmental and infrastructure change detection",
+    "input": "Location/date filters and band selections",
+    "output": "Rendered Landsat scenes and metadata"
+  },
+  "ref15_40": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "NEXRAD Data Inventory Search",
+    "pricing": "free",
+    "registration": true,
+    "api": true,
+    "bestFor": "Locating radar archives for weather-event correlation",
+    "input": "Radar station, date, and query filters",
+    "output": "Inventory records and radar dataset references"
+  },
+  "ref15_41": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "MapQuest",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Route analysis and multi-stop planning",
+    "input": "Origin, destination, and stop list",
+    "output": "Turn-by-turn routes and distance metrics"
+  },
+  "ref15_44": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "Hiking & Biking Map",
+    "pricing": "free",
+    "bestFor": "Outdoor trail and route reconnaissance",
+    "input": "Location or route area",
+    "output": "Trail-focused map overlays and terrain context"
+  },
+  "esri": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "Wayback Imagery",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Recent-era imagery change detection across archived basemap releases",
+    "input": "Location and imagery version selection",
+    "output": "Historical basemap snapshots by release date"
+  },
+  "ref15_47": {
+    "paths": [
+      [
+        15
+      ]
+    ],
+    "name": "SkyFi.com - Satellite Open Data (R)",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Finding open and commercial satellite scenes from one interface",
+    "input": "AOI, date range, and scene filters",
+    "output": "Scene search results with preview and ordering options"
+  },
+  "ref16_0": {
+    "paths": [
+      [
+        16,
+        "General Search"
+      ]
+    ],
+    "name": "Google",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "General web OSINT, historical information via cache, broad searches with operators",
+    "input": "Keywords, search operators (site:, intitle:, inurl:, filetype:, cache:, etc.)",
+    "output": "Ranked web pages, snippets, images, news, cached pages"
+  },
+  "ref16_1": {
+    "paths": [
+      [
+        16,
+        "General Search"
+      ]
+    ],
+    "name": "Bing",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Alternative to Google, regional results, academic content, supplementary searches",
+    "input": "Keywords, search operators (site:, intitle:, filetype:, inurl:, AND, NOT, etc.)",
+    "output": "Ranked web pages, images, news, videos, answers"
+  },
+  "ddg": {
+    "paths": [
+      [
+        16,
+        "General Search"
+      ]
+    ],
+    "name": "DuckDuckGo",
+    "pricing": "free/freemium",
+    "bestFor": "Privacy-preserving searches, tracking-free OSINT research, European results",
+    "input": "Keywords, basic search operators (site:, intitle:, filetype:), natural language",
+    "output": "Ranked web pages with privacy-protecting anonymous view option"
+  },
+  "ref16_4": {
+    "paths": [
+      [
+        16,
+        "General Search"
+      ]
+    ],
+    "name": "StartPage",
+    "pricing": "free/freemium",
+    "bestFor": "Privacy-preserving Google searches, anonymous browsing through proxy",
+    "input": "Keywords, Google operators (forwarded through proxy)",
+    "output": "Google/Bing results returned anonymously without trackers"
+  },
+  "ref16_5": {
+    "paths": [
+      [
+        16,
+        "General Search"
+      ]
+    ],
+    "name": "Yandex",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Russian/post-Soviet OSINT, faster breach board indexing, regional coverage",
+    "input": "Keywords, advanced operators (inurl:, url:, \"\", *, |, lang:, mime:, etc.)",
+    "output": "Ranked web pages with regional focus, Russian content prioritized"
+  },
+  "ref16_6": {
+    "paths": [
+      [
+        16,
+        "General Search"
+      ]
+    ],
+    "name": "Baidu",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Chinese language OSINT, Chinese market research, regional search coverage",
+    "input": "Keywords, operators (inurl:, intitle:, site:, filetype:), language and time filters",
+    "output": "Ranked web pages, images, news, knowledge graph, trending queries"
+  },
+  "google": {
+    "paths": [
+      [
+        16,
+        "General Search"
+      ]
+    ],
+    "name": "Google Advanced Search",
+    "pricing": "free",
+    "bestFor": "Guided advanced searches, learning Google operators, constructing complex queries visually",
+    "input": "Form-based parameters (date range, language, file type, domain, safe search, reading level)",
+    "output": "Ranked web pages matching advanced filters"
+  },
+  "ref16_12": {
+    "paths": [
+      [
+        16,
+        "General Search"
+      ]
+    ],
+    "name": "Mojeek",
+    "pricing": "free/freemium",
+    "api": true,
+    "bestFor": "Privacy-preserving searches, independent index not reliant on Google/Bing",
+    "input": "Keywords, advanced operators (site:, intitle:, inurl:, etc.)",
+    "output": "Web results from independent Mojeek index in JSON/XML via API"
+  },
+  "ref16_13": {
+    "paths": [
+      [
+        16,
+        "General Search"
+      ]
+    ],
+    "name": "Swisscows",
+    "pricing": "free/freemium",
+    "bestFor": "Privacy-conscious searches, family-safe content filtering, Swiss data residency requirement",
+    "input": "Keywords, natural language queries with semantic understanding",
+    "output": "Ranked web results with optional content filtering, image/video search with filtering"
+  },
+  "ref16_14": {
+    "paths": [
+      [
+        16,
+        "General Search"
+      ]
+    ],
+    "name": "Brave",
+    "pricing": "free/freemium",
+    "api": true,
+    "bestFor": "Privacy-preserving searches, custom filtering via Goggles, enterprises needing zero data retention",
+    "input": "Keywords, Goggle rules for custom filtering",
+    "output": "Ranked web results with optional custom filtering via Goggles"
+  },
+  "ref16_17": {
+    "paths": [
+      [
+        16,
+        "Meta Search"
+      ]
+    ],
+    "name": "eTools.ch",
+    "pricing": "free",
+    "bestFor": "Privacy-preserving meta searches, quick result aggregation from multiple engines",
+    "input": "Keywords, basic search operators",
+    "output": "Aggregated results from 14 sources in parallel"
+  },
+  "ref16_27": {
+    "paths": [
+      [
+        16,
+        "Academic / Publication Search"
+      ]
+    ],
+    "name": "PubPeer",
+    "pricing": "free",
+    "bestFor": "Verifying scientific publication credibility and finding post-publication corrections or retractions",
+    "input": "DOI, paper title, or author name",
+    "output": "Peer comments, flags, and discussion threads attached to the publication"
+  },
+  "ref16_28": {
+    "paths": [
+      [
+        16,
+        "Academic / Publication Search"
+      ]
+    ],
+    "name": "Bielefeld Academic Search Engine",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Broad academic literature search across open-access and institutional repositories",
+    "input": "Author, title, keyword, DOI, or subject",
+    "output": "Academic papers, theses, and research documents with metadata and links"
+  },
+  "scholar": {
+    "paths": [
+      [
+        16,
+        "Academic / Publication Search"
+      ]
+    ],
+    "name": "Google Scholar",
+    "pricing": "free",
+    "bestFor": "Comprehensive academic literature discovery with citation tracking across all disciplines",
+    "input": "Author, paper title, keyword, or institution",
+    "output": "Academic publications with citation counts, links to full text, and related work"
+  },
+  "ref16_30": {
+    "paths": [
+      [
+        16,
+        "Academic / Publication Search"
+      ]
+    ],
+    "name": "PubMed - National Center for Biotechnology Information",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Biomedical, clinical, and life sciences literature research with high-quality metadata",
+    "input": "Author, MeSH term, keyword, PMID, or DOI",
+    "output": "Citation records with abstracts, MeSH terms, and links to full-text sources"
+  },
+  "ref16_31": {
+    "paths": [
+      [
+        16,
+        "Academic / Publication Search"
+      ]
+    ],
+    "name": "Open Library",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Finding and borrowing digitized books, especially out-of-print or historical publications",
+    "input": "Title, author, ISBN, or subject",
+    "output": "Book records with metadata, cover images, and links to borrowable or readable editions"
+  },
+  "ref16_32": {
+    "paths": [
+      [
+        16,
+        "Academic / Publication Search"
+      ]
+    ],
+    "name": "JURN",
+    "pricing": "free",
+    "bestFor": "Open-access academic article discovery in arts, humanities, and social sciences",
+    "input": "Keyword, author, or subject",
+    "output": "Links to freely accessible academic articles across indexed journals"
+  },
+  "ref16_33": {
+    "paths": [
+      [
+        16,
+        "Academic / Publication Search"
+      ]
+    ],
+    "name": "UK National Archives",
+    "pricing": "free",
+    "bestFor": "UK historical records, government documents, and legal archives research",
+    "input": "Person name, place, date, or record reference",
+    "output": "Archive catalog entries with descriptions, dates, and ordering information for physical or digital access"
+  },
+  "ref16_38": {
+    "paths": [
+      [
+        16,
+        "Academic / Publication Search"
+      ]
+    ],
+    "name": "Science Direct",
+    "pricing": "freemium",
+    "bestFor": "Scientific and technical literature search across Elsevier's extensive journal catalog",
+    "input": "Author, title, keyword, DOI, or journal name",
+    "output": "Article records with abstracts; full text requires subscription or per-article purchase"
+  },
+  "ref16_41": {
+    "paths": [
+      [
+        16,
+        "Academic / Publication Search"
+      ]
+    ],
+    "name": "Copyscape Plagiarism Checker",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Detecting plagiarism and tracing where specific text or content has been copied or republished online",
+    "input": "URL or pasted text",
+    "output": "List of web pages containing matching or similar text with percentage match scores"
+  },
+  "ref16_42": {
+    "paths": [
+      [
+        16,
+        "Academic / Publication Search"
+      ]
+    ],
+    "name": "Lazy Scholar (T)",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Finding free full-text access to paywalled academic papers without institutional subscription",
+    "input": "Paywalled journal article URL or DOI (via browser extension)",
+    "output": "Links to free legal full-text versions of the paper from open-access sources"
+  },
+  "ref16_43": {
+    "paths": [
+      [
+        16,
+        "Academic / Publication Search"
+      ]
+    ],
+    "name": "Open Access Scholarly Journals",
+    "pricing": "free",
+    "bestFor": "Accessing open-access peer-reviewed research in biomedical and natural sciences",
+    "input": "Article title, author, or journal name",
+    "output": "Freely accessible full-text research articles in PDF and HTML formats"
+  },
+  "ref16_44": {
+    "paths": [
+      [
+        16,
+        "Academic / Publication Search"
+      ]
+    ],
+    "name": "The Open Syllabus Project"
+  },
+  "ref16_45": {
+    "paths": [
+      [
+        16,
+        "Academic / Publication Search"
+      ]
+    ],
+    "name": "Science Publications"
+  },
+  "arxiv": {
+    "paths": [
+      [
+        16,
+        "Academic / Publication Search"
+      ]
+    ],
+    "name": "arXiv.org"
+  },
+  "ref16_48": {
+    "paths": [
+      [
+        16,
+        "News Search"
+      ]
+    ],
+    "name": "Flipboard"
+  },
+  "ref16_50": {
+    "paths": [
+      [
+        16,
+        "News Search"
+      ]
+    ],
+    "name": "NewspaperARCHIVE.com"
+  },
+  "ref16_51": {
+    "paths": [
+      [
+        16,
+        "News Search"
+      ]
+    ],
+    "name": "PressReader.com"
+  },
+  "ref16_52": {
+    "paths": [
+      [
+        16,
+        "News Search"
+      ]
+    ],
+    "name": "Newspaper Map"
+  },
+  "ref16_53": {
+    "paths": [
+      [
+        16,
+        "News Search"
+      ]
+    ],
+    "name": "NewsBrief"
+  },
+  "ref16_54": {
+    "paths": [
+      [
+        16,
+        "News Search"
+      ]
+    ],
+    "name": "AllYouCanRead.com"
+  },
+  "ref16_55": {
+    "paths": [
+      [
+        16,
+        "News Search"
+      ]
+    ],
+    "name": "World News"
+  },
+  "ref16_56": {
+    "paths": [
+      [
+        16,
+        "News Search"
+      ]
+    ],
+    "name": "NewsNow.co.uk"
+  },
+  "ref16_58": {
+    "paths": [
+      [
+        16,
+        "News Search"
+      ]
+    ],
+    "name": "Inshorts"
+  },
+  "ref16_60": {
+    "paths": [
+      [
+        16,
+        "Other Search"
+      ]
+    ],
+    "name": "Colossus International Engine List"
+  },
+  "zenodo": {
+    "paths": [
+      [
+        16,
+        "Other Search"
+      ]
+    ],
+    "name": "Zenodo"
+  },
+  "ref16_67": {
+    "paths": [
+      [
+        16,
+        "Search Tools"
+      ]
+    ],
+    "name": "Google Alerts"
+  },
+  "ref16_68": {
+    "paths": [
+      [
+        16,
+        "Search Tools"
+      ]
+    ],
+    "name": "Google Custom Search Engine"
+  },
+  "ref17_2": {
+    "paths": [
+      [
+        17,
+        "Discord Servers"
+      ]
+    ],
+    "name": "Discord Bot List",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Discord bot discovery and ecosystem mapping",
+    "input": "Bot names, keywords, and categories",
+    "output": "Bot profiles with descriptions, ratings, and invite metadata"
+  },
+  "ref17_4": {
+    "paths": [
+      [
+        17,
+        "Discord Servers"
+      ]
+    ],
+    "name": "Top.gg",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Discord bot ranking analysis and app discovery",
+    "input": "Bot names, tags, and search filters",
+    "output": "Bot listings with popularity, server counts, and profile details"
+  },
+  "ref17_5": {
+    "paths": [
+      [
+        17,
+        "Forum Search Engines"
+      ]
+    ],
+    "name": "BoardReader",
+    "pricing": "free",
+    "bestFor": "Finding forum threads and topic-centric discussion history",
+    "input": "Keywords, forum names, and topical queries",
+    "output": "Indexed posts and thread references with source links"
+  },
+  "ref17_7": {
+    "paths": [
+      [
+        17,
+        "Forum Search Engines"
+      ]
+    ],
+    "name": "Craigslist Forums",
+    "pricing": "free",
+    "bestFor": "Reviewing Craigslist community discussions and regional forum activity",
+    "input": "Forum categories, keywords, and regional navigation",
+    "output": "Forum threads, post content, and timing context"
+  },
+  "ref17_8": {
+    "paths": [
+      [
+        17,
+        "Forum Search Engines"
+      ]
+    ],
+    "name": "Delphi Forum Search",
+    "pricing": "freemium",
+    "bestFor": "Niche forum discovery and historical community thread review",
+    "input": "Forum names, categories, and keywords",
+    "output": "Forum listings, thread titles, and message pages"
+  },
+  "ref17_9": {
+    "paths": [
+      [
+        17,
+        "Forum Search Engines"
+      ]
+    ],
+    "name": "Google Groups Search",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Researching archived mailing-list and discussion-group content",
+    "input": "Keywords, group names, authors, and date ranges",
+    "output": "Thread messages and group-level discussion results"
+  },
+  "ref17_13": {
+    "paths": [
+      [
+        17,
+        "IRC Search"
+      ]
+    ],
+    "name": "netsplit.de",
+    "pricing": "free",
+    "bestFor": "Passive IRC channel discovery and network trend checks",
+    "input": "Channel names, keywords, and network filters",
+    "output": "Channel listings with network and user-count context"
+  },
+  "ref18_1": {
+    "paths": [
+      [
+        18,
+        "Web"
+      ],
+      [
+        31,
+        "Web Browsing"
+      ]
+    ],
+    "name": "Archive.is",
+    "pricing": "free",
+    "bestFor": "Capturing and retrieving snapshots of volatile web pages",
+    "input": "URL",
+    "output": "Archived page copy with permanent archive URL"
+  },
+  "ref18_5": {
+    "paths": [
+      [
+        18,
+        "Web"
+      ]
+    ],
+    "name": "Common Crawl",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Large-scale historical web content mining and corpus analysis",
+    "input": "CC index query, URL, domain, or WARC request",
+    "output": "Raw crawl records, metadata indexes, and extracted web content"
+  },
+  "wayback": {
+    "paths": [
+      [
+        18,
+        "Web"
+      ]
+    ],
+    "name": "Internet Archive: Wayback Machine",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Historical website analysis and deleted content recovery",
+    "input": "URL or domain",
+    "output": "Archived web page snapshots with timestamps"
+  },
+  "ref18_7": {
+    "paths": [
+      [
+        18,
+        "Web"
+      ]
+    ],
+    "name": "PDF My URL",
+    "pricing": "freemium",
+    "bestFor": "Generating quick PDF evidence captures of web pages",
+    "input": "URL",
+    "output": "PDF snapshot of page content"
+  },
+  "ref18_9": {
+    "paths": [
+      [
+        18,
+        "Web"
+      ]
+    ],
+    "name": "Wayback Machine Chrome Extension",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Fast archive lookups while browsing dead or changed pages",
+    "input": "Current tab URL or missing page request",
+    "output": "Direct Wayback snapshot links from browser context"
+  },
+  "ref18_11": {
+    "paths": [
+      [
+        18,
+        "Web"
+      ]
+    ],
+    "name": "UK Web Archive",
+    "pricing": "free",
+    "bestFor": "Accessing preserved UK web content and historical domain captures",
+    "input": "URL, title, topic, or keyword",
+    "output": "Archived UK website records and preserved snapshots"
+  },
+  "ref18_12": {
+    "paths": [
+      [
+        18,
+        "Web"
+      ]
+    ],
+    "name": "Waybackpack (T)",
+    "pricing": "free",
+    "localInstall": true,
+    "api": true,
+    "bestFor": "Batch export of historical snapshots for offline analysis",
+    "input": "Domain/URL and optional date filters",
+    "output": "Downloaded archive files and URL/capture lists"
+  },
+  "ref18_19": {
+    "paths": [
+      [
+        18,
+        "Public Datasets"
+      ]
+    ],
+    "name": "Stanford Large Network Dataset Collection",
+    "pricing": "free",
+    "bestFor": "Network analysis modeling and graph-based OSINT experimentation",
+    "input": "Dataset selection request",
+    "output": "Downloadable graph datasets and documentation"
+  },
+  "ref18_20": {
+    "paths": [
+      [
+        18,
+        "Public Datasets"
+      ]
+    ],
+    "name": "UCI Spambase Data Set",
+    "pricing": "free",
+    "bestFor": "Email spam model benchmarking and feature-engineering practice",
+    "input": "Dataset page access or download request",
+    "output": "Tabular spam classification dataset and metadata"
+  },
+  "ref18_22": {
+    "paths": [
+      [
+        18,
+        "Other Media"
+      ]
+    ],
+    "name": "TV Closed Caption Search",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Finding broadcast mentions by keyword and time period",
+    "input": "Keyword, program, channel, or date range",
+    "output": "Matching TV clips, transcripts, and broadcast metadata"
+  },
+  "ref19_0": {
+    "paths": [
+      [
+        19,
+        "Text"
+      ]
+    ],
+    "name": "Bing Translate",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Quick translation of text and webpages",
+    "input": "Text or website URL",
+    "output": "Translated text or translated webpage content"
+  },
+  "ref19_1": {
+    "paths": [
+      [
+        19,
+        "Text"
+      ]
+    ],
+    "name": "Cambridge Dictionary",
+    "pricing": "free",
+    "bestFor": "Word-level translation and bilingual dictionary lookups",
+    "input": "Words and short phrases",
+    "output": "Definitions, pronunciations, and translated equivalents"
+  },
+  "ref19_2": {
+    "paths": [
+      [
+        19,
+        "Text"
+      ]
+    ],
+    "name": "DeepL Translator",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "High-accuracy translation of documents and technical text",
+    "input": "Text or supported documents",
+    "output": "Translated text or translated document"
+  },
+  "ref19_4": {
+    "paths": [
+      [
+        19,
+        "Text"
+      ]
+    ],
+    "name": "Google Input Tools",
+    "pricing": "free",
+    "bestFor": "Typing non-Latin scripts and transliterated input",
+    "input": "Keyboard text and transliteration input",
+    "output": "Text in target language script"
+  },
+  "ref19_5": {
+    "paths": [
+      [
+        19,
+        "Text"
+      ]
+    ],
+    "name": "Google Translate",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Quick translation across broad language coverage",
+    "input": "Text, documents, speech, or website URL",
+    "output": "Translated text, speech output, or translated webpage"
+  },
+  "ref19_7": {
+    "paths": [
+      [
+        19,
+        "Text"
+      ]
+    ],
+    "name": "Slangit - The Slang Dictionary",
+    "pricing": "free",
+    "bestFor": "Understanding current online slang and acronym usage",
+    "input": "Slang term or abbreviation",
+    "output": "Definition and usage context"
+  },
+  "ref19_8": {
+    "paths": [
+      [
+        19,
+        "Text"
+      ]
+    ],
+    "name": "Urban Dictionary",
+    "pricing": "free",
+    "bestFor": "Interpreting emerging slang and culture-driven terms",
+    "input": "Slang terms or phrases",
+    "output": "Community-submitted definitions and examples"
+  },
+  "ref19_9": {
+    "paths": [
+      [
+        19,
+        "Text"
+      ]
+    ],
+    "name": "Wiktionary",
+    "pricing": "free",
+    "bestFor": "Word definitions, etymology, and multilingual term translation",
+    "input": "Words and phrases",
+    "output": "Definitions, pronunciations, etymology, and translation sections"
+  },
+  "ref19_10": {
+    "paths": [
+      [
+        19,
+        "Text"
+      ]
+    ],
+    "name": "Word Reference",
+    "pricing": "free",
+    "bestFor": "Word-level translation with conjugation and usage context",
+    "input": "Words and short phrases",
+    "output": "Translations, definitions, conjugation tables, and examples"
+  },
+  "ref19_13": {
+    "paths": [
+      [
+        19,
+        "Pictures"
+      ]
+    ],
+    "name": "Online OCR (SodaPDF)",
+    "pricing": "freemium",
+    "bestFor": "OCR conversion of scanned PDFs for editing",
+    "input": "PDF and image files",
+    "output": "Searchable PDF and extracted text"
+  },
+  "ref20_0": {
+    "paths": [
+      [
+        20,
+        "Android",
+        "Emulation Tools"
+      ]
+    ],
+    "name": "Genymotion (T)",
+    "pricing": "freemium",
+    "registration": true,
+    "localInstall": true,
+    "api": true,
+    "bestFor": "Testing mobile apps, forensic analysis, multi-device simulation",
+    "input": "APK files, app bundles",
+    "output": "Runtime behavior, app data artifacts, system logs"
+  },
+  "ref20_1": {
+    "paths": [
+      [
+        20,
+        "Android",
+        "Emulation Tools"
+      ]
+    ],
+    "name": "BlueStacks 2 (T)",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Quick Android testing, forensic artifact extraction, app analysis",
+    "input": "APK files, installed apps",
+    "output": "App data, SQLite databases, shared preferences, file system artifacts"
+  },
+  "ref20_8": {
+    "paths": [
+      [
+        20,
+        "Android",
+        "Apps",
+        "Instant Messaging"
+      ]
+    ],
+    "name": "Signal Private Messenger (T)",
+    "pricing": "free",
+    "registration": true,
+    "localInstall": true,
+    "bestFor": "Identity verification, account discovery via phone/email, community research",
+    "input": "Phone numbers, email addresses, usernames",
+    "output": "Account existence, profile names, avatar images"
+  },
+  "ref20_10": {
+    "paths": [
+      [
+        20,
+        "Android",
+        "Apps",
+        "Instant Messaging"
+      ]
+    ],
+    "name": "Telegram (T)",
+    "pricing": "free",
+    "registration": true,
+    "localInstall": true,
+    "api": true
+  },
+  "ref20_12": {
+    "paths": [
+      [
+        20,
+        "Android",
+        "Apps",
+        "Instant Messaging"
+      ]
+    ],
+    "name": "WhatsApp Messenger (T)",
+    "pricing": "free",
+    "registration": true,
+    "localInstall": true,
+    "bestFor": "User verification, profile discovery, status updates, contact verification",
+    "input": "Phone numbers, WhatsApp IDs",
+    "output": "User profiles, status messages, profile pictures, last-seen timestamps, online status"
+  },
+  "ref20_15": {
+    "paths": [
+      [
+        20,
+        "Android",
+        "Apps",
+        "Instant Messaging"
+      ]
+    ],
+    "name": "LINE (T)",
+    "pricing": "free",
+    "registration": true,
+    "localInstall": true,
+    "api": true,
+    "bestFor": "Asian market user discovery, profile analysis, account verification",
+    "input": "User IDs, phone numbers, LINE accounts",
+    "output": "User profiles, status messages, timeline data, friends list"
+  },
+  "ref20_26": {
+    "paths": [
+      [
+        20,
+        "Device Forensics"
+      ]
+    ],
+    "name": "Autopsy",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Mobile forensic artifact extraction, database analysis, file system recovery, evidence analysis",
+    "input": "Device backups, disk images, app databases, file systems",
+    "output": "SQLite databases, app data, deleted files, timeline analysis, forensic artifacts"
+  },
+  "ref22_0": {
+    "paths": [
+      [
+        22,
+        "Deepfake Detection"
+      ]
+    ],
+    "name": "DeepFake-Detect",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Research-grade deepfake detection model experimentation",
+    "input": "Image or video files",
+    "output": "Real/fake classification scores"
+  },
+  "ref22_3": {
+    "paths": [
+      [
+        22,
+        "Deepfake Detection"
+      ]
+    ],
+    "name": "DeepfakeBench",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Comparing deepfake detector performance across common benchmarks",
+    "input": "Deepfake datasets and benchmark configs",
+    "output": "Evaluation metrics such as AUC and model comparisons"
+  },
+  "invid": {
+    "paths": [
+      [
+        22,
+        "Deepfake Detection"
+      ]
+    ],
+    "name": "InVID-WeVerify Verification Plugin",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Social media image/video verification workflows",
+    "input": "Web pages, social posts, images, and videos",
+    "output": "Verification artifacts, reverse-search pivots, and extracted media context"
+  },
+  "ref22_7": {
+    "paths": [
+      [
+        22,
+        "Deepfake Detection"
+      ]
+    ],
+    "name": "TruthScan Deepfake Detector",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Operational deepfake triage with enterprise-grade reporting",
+    "input": "Uploaded audio/video files",
+    "output": "Probability scores, forensic indicators, and analysis reports"
+  },
+  "ref22_8": {
+    "paths": [
+      [
+        22,
+        "Fact-checking Tools"
+      ]
+    ],
+    "name": "Duke Reporters' Lab",
+    "pricing": "free",
+    "bestFor": "Finding and benchmarking fact-checking organizations worldwide",
+    "input": "Research queries on fact-checking organizations and projects",
+    "output": "Directories, datasets, and reports on fact-checking initiatives"
+  },
+  "ref22_10": {
+    "paths": [
+      [
+        22,
+        "Fact-checking Tools"
+      ]
+    ],
+    "name": "PolitiFact",
+    "pricing": "free",
+    "bestFor": "Verifying political statements and tracing source-backed ratings",
+    "input": "Public claims from politicians and media figures",
+    "output": "Structured fact-check articles and truth ratings"
+  },
+  "ref22_11": {
+    "paths": [
+      [
+        22,
+        "Fact-checking Tools"
+      ]
+    ],
+    "name": "SciCheck",
+    "pricing": "free",
+    "bestFor": "Validating scientific and medical claims in public discourse",
+    "input": "Scientific or health-related claims",
+    "output": "Evidence-backed explanatory fact-check articles"
+  },
+  "snopes": {
+    "paths": [
+      [
+        22,
+        "Fact-checking Tools"
+      ]
+    ],
+    "name": "Snopes",
+    "pricing": "free",
+    "bestFor": "Rapid validation of widely shared rumors and internet folklore",
+    "input": "Rumors, claims, memes, and circulating stories",
+    "output": "Investigative write-ups with verdicts and citation trails"
+  },
+  "ref22_13": {
+    "paths": [
+      [
+        22,
+        "Fact-checking Tools"
+      ]
+    ],
+    "name": "Stop Fake Tools",
+    "pricing": "free",
+    "bestFor": "Investigating Ukraine-focused propaganda and disinformation narratives",
+    "input": "Claims, narratives, and media artifacts related to regional information operations",
+    "output": "Debunks, context analysis, and educational guidance"
+  },
+  "tineye": {
+    "paths": [
+      [
+        22,
+        "Reverse Media Search"
+      ]
+    ],
+    "name": "TinEye Reverse Image Search",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Tracing original publication and reuse of visual media",
+    "input": "Uploaded image or direct image URL",
+    "output": "Matched occurrences, oldest-known instances, and related variants"
+  },
+  "ref22_17": {
+    "paths": [
+      [
+        22,
+        "Source Verification"
+      ]
+    ],
+    "name": "Verification Handbook",
+    "pricing": "free",
+    "bestFor": "Learning repeatable verification workflows for UGC and breaking news",
+    "input": "Verification learning needs and workflow questions",
+    "output": "Structured guidance, case studies, and checklists"
+  },
+  "ref23_2": {
+    "paths": [
+      [
+        23,
+        "Bitcoin"
+      ]
+    ],
+    "name": "Blockonomics",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Bitcoin payment integration and address monitoring for developers",
+    "input": "Bitcoin address, webhook configuration, or payment tracking setup",
+    "output": "Balance notifications, transaction alerts via email/webhook, payment confirmations"
+  },
+  "ref23_10": {
+    "paths": [
+      [
+        23,
+        "Chain Analysis Platforms"
+      ],
+      [
+        23,
+        "Multi-Chain Explorers"
+      ],
+      [
+        23,
+        "Wallet Clustering & Address Analysis"
+      ]
+    ],
+    "name": "Blockchair",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Cross-chain address and transaction search with privacy-friendly interface",
+    "input": "Blockchain address, transaction hash, or advanced SQL-like query across chains",
+    "output": "Transaction history, balance data, token transfers, smart contract events, cross-chain analytics"
+  },
+  "ref23_11": {
+    "paths": [
+      [
+        23,
+        "Chain Analysis Platforms"
+      ]
+    ],
+    "name": "Blockscan",
+    "pricing": "freemium",
+    "bestFor": "EVM-chain portfolio aggregation and cross-chain transaction tracking",
+    "input": "Wallet address across EVM chains or transaction hash",
+    "output": "Portfolio balances across chains, transaction history, token holdings, DeFi position tracking"
+  },
+  "ref23_12": {
+    "paths": [
+      [
+        23,
+        "Chain Analysis Platforms"
+      ],
+      [
+        23,
+        "Ethereum"
+      ]
+    ],
+    "name": "Etherscan",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Ethereum and EVM transaction analysis, smart contract inspection, token tracking",
+    "input": "Ethereum address, transaction hash, smart contract address, token contract",
+    "output": "Transaction details, smart contract source code, token transfers, holder lists, gas analytics"
+  },
+  "ref23_16": {
+    "paths": [
+      [
+        23,
+        "DeFi & DEX Tracing"
+      ]
+    ],
+    "name": "DefiLlama",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "DeFi protocol TVL comparison and yield aggregation across chains",
+    "input": "Protocol name, chain identifier, or yield pool search",
+    "output": "TVL rankings, historical TVL charts, protocol fees, revenue data, yield opportunities, stablecoin supply"
+  },
+  "ref23_17": {
+    "paths": [
+      [
+        23,
+        "DeFi & DEX Tracing"
+      ]
+    ],
+    "name": "Dune Analytics",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Custom blockchain data analysis and dashboard creation via SQL queries",
+    "input": "SQL queries against blockchain tables; custom dashboard specifications",
+    "output": "Query results, custom visualizations, shareable dashboards, blockchain analytics insights"
+  },
+  "ref23_26": {
+    "paths": [
+      [
+        23,
+        "Multi-Chain Explorers"
+      ]
+    ],
+    "name": "Bitquery Explorer",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Advanced cross-chain data querying and real-time blockchain event tracking",
+    "input": "Blockchain query via GraphQL (address, transaction, token, smart contract), or web interface search",
+    "output": "Transaction data, token transfer history, DEX trades, smart contract events, real-time streaming via WebSocket"
+  },
+  "ref23_28": {
+    "paths": [
+      [
+        23,
+        "NFT Provenance"
+      ]
+    ],
+    "name": "Etherscan NFT Tracker",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Ethereum NFT transaction tracking and collection analysis",
+    "input": "NFT contract address, collection name, or transaction hash",
+    "output": "NFT transaction history, collection floor prices, holder distribution, trading volume, minting data"
+  },
+  "ref23_29": {
+    "paths": [
+      [
+        23,
+        "NFT Provenance"
+      ]
+    ],
+    "name": "OpenSea",
+    "pricing": "freemium",
+    "bestFor": "Multi-chain NFT trading history and collection-level analysis",
+    "input": "NFT collection address, wallet address, or transaction search",
+    "output": "Trading history, collection floor prices, holder analysis, transaction data, offer history"
+  },
+  "ref24_1": {
+    "paths": [
+      [
+        24
+      ]
+    ],
+    "name": "Kijiji - Canada Classifieds",
+    "pricing": "free",
+    "bestFor": "Canadian classified investigations, vehicle/property fraud research, locating subjects via listings",
+    "input": "Search keywords, category, location",
+    "output": "Classified listings with seller info, pricing, photos, and contact options"
+  },
+  "ref24_2": {
+    "paths": [
+      [
+        24
+      ]
+    ],
+    "name": "Quikr - India Classifieds",
+    "pricing": "free",
+    "bestFor": "Indian classifieds investigations, tracking subjects through local listings, fraud research",
+    "input": "Search keywords, category, city",
+    "output": "Classified listings with seller profile, phone number (on contact), and item details"
+  },
+  "ref24_3": {
+    "paths": [
+      [
+        24
+      ]
+    ],
+    "name": "eBay",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Seller profile research, username cross-referencing, item provenance tracking, fraud investigation",
+    "input": "Username, item keywords, seller ID",
+    "output": "Seller feedback history, active and completed listings, buyer/seller ratings, and account details"
+  },
+  "ref24_4": {
+    "paths": [
+      [
+        24
+      ]
+    ],
+    "name": "OfferUp",
+    "pricing": "free",
+    "bestFor": "Local US marketplace investigations, seller profile research, connecting listings to individuals",
+    "input": "Item keywords, location, seller profile link",
+    "output": "Seller listings with photos, pricing, profile ratings, and buyer/seller reviews"
+  },
+  "ref24_8": {
+    "paths": [
+      [
+        24
+      ]
+    ],
+    "name": "Search Tempest",
+    "pricing": "freemium",
+    "bestFor": "Multi-city Craigslist investigations, nationwide item or person search across classifieds",
+    "input": "Keywords, ZIP code or city, radius, category, price range",
+    "output": "Aggregated Craigslist listings from all cities within the selected radius"
+  },
+  "ref24_10": {
+    "paths": [
+      [
+        24
+      ]
+    ],
+    "name": "Kleinanzeigen.de",
+    "pricing": "free",
+    "bestFor": "German classifieds investigations, German-speaking subject research, vehicle and property fraud research",
+    "input": "Search keywords, category, German city/region",
+    "output": "Classified listings with seller profiles, contact options, and listing history"
+  },
+  "ref25_0": {
+    "paths": [
+      [
+        25,
+        "Barcodes / QR"
+      ]
+    ],
+    "name": "ClearImage Barcode Reader",
+    "pricing": "free",
+    "bestFor": "Barcode and QR code decoding from uploaded files",
+    "input": "Image files and PDFs containing barcode or QR symbols",
+    "output": "Decoded barcode and QR payload values"
+  },
+  "ref25_1": {
+    "paths": [
+      [
+        25,
+        "Javascript"
+      ]
+    ],
+    "name": "JS Beautifier",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Fast readability improvements for packed JavaScript",
+    "input": "Minified or obfuscated JavaScript source text",
+    "output": "Formatted JavaScript with normalized structure and spacing"
+  },
+  "ref25_16": {
+    "paths": [
+      [
+        25
+      ]
+    ],
+    "name": "CyberChef",
+    "pricing": "free",
+    "localInstall": true,
+    "api": true,
+    "bestFor": "Building and replaying multi-step decode and transform recipes",
+    "input": "Text, binary, hex, Base64, and structured payloads",
+    "output": "Transformed output for each selected operation chain"
+  },
+  "ref26_5": {
+    "paths": [
+      [
+        26,
+        "OSINT Automation"
+      ]
+    ],
+    "name": "IFTTT",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Automation and notification workflows for social media monitoring",
+    "input": "Multiple app integrations (triggers from services like Twitter/X, webhooks, RSS)",
+    "output": "Automated actions across connected apps (Slack, email, data logging)"
+  },
+  "ref26_13": {
+    "paths": [
+      [
+        26,
+        "OSINT Automation"
+      ]
+    ],
+    "name": "Microsoft Flow",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Orchestrating OSINT workflows across multiple platforms/APIs",
+    "input": "Multiple connector inputs (email, web APIs, databases, spreadsheets)",
+    "output": "Automated workflow results, notifications, report exports"
+  },
+  "ref26_21": {
+    "paths": [
+      [
+        26,
+        "Virtual Machines"
+      ]
+    ],
+    "name": "VirtualBox (T)",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Desktop and server virtualization; OSINT lab environments",
+    "input": "ISO files, VM disk images (VDI, VMDK, VHD)",
+    "output": "Virtualized OS environment"
+  },
+  "ref27_0": {
+    "paths": [
+      [
+        27,
+        "AI Detectors"
+      ]
+    ],
+    "name": "AI or Not",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Detecting AI-generated images and audio in disinformation investigations and media verification",
+    "input": "Image file or URL, audio file",
+    "output": "AI vs. human classification score with confidence percentage"
+  },
+  "ref27_1": {
+    "paths": [
+      [
+        27,
+        "AI Detectors"
+      ]
+    ],
+    "name": "Copyleaks",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Detecting AI-written reports, verifying authenticity of documents, plagiarism analysis",
+    "input": "Text, document upload, or URL",
+    "output": "Plagiarism percentage, AI content probability, and matched source links"
+  },
+  "ref27_2": {
+    "paths": [
+      [
+        27,
+        "AI Detectors"
+      ]
+    ],
+    "name": "Decopy AI Image Detector",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Detecting AI-generated profile photos, fake news images, and synthetic media",
+    "input": "Image file or URL",
+    "output": "AI generation probability score with model identification hints"
+  },
+  "ref27_3": {
+    "paths": [
+      [
+        27,
+        "AI Detectors"
+      ]
+    ],
+    "name": "DeepAI AI Image Detector",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "AI-generated image detection, media verification in OSINT investigations",
+    "input": "Image URL or file upload",
+    "output": "AI likelihood score and classification result"
+  },
+  "ref27_4": {
+    "paths": [
+      [
+        27,
+        "AI Detectors"
+      ]
+    ],
+    "name": "GPTZero",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Detecting AI-written intelligence reports, academic fraud, and synthetic narrative content",
+    "input": "Text (minimum 250 characters recommended)",
+    "output": "Overall AI probability score, perplexity/burstiness analysis, and highlighted AI-generated sentences"
+  },
+  "ref27_5": {
+    "paths": [
+      [
+        27,
+        "AI Detectors"
+      ]
+    ],
+    "name": "Grammarly AI Detector",
+    "pricing": "free",
+    "bestFor": "Detecting AI-written content in social media profiles, reports, and messages",
+    "input": "Text up to 10,000 characters",
+    "output": "AI vs. human content percentage with highlighted sentences"
+  },
+  "ref27_6": {
+    "paths": [
+      [
+        27,
+        "AI Detectors"
+      ]
+    ],
+    "name": "Hive AI Generated Content Detection",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "High-volume AI content detection, bulk media verification in large investigation datasets",
+    "input": "Text, image, or video content via API or web demo",
+    "output": "AI generation probability scores for text, image, and video content"
+  },
+  "ref27_8": {
+    "paths": [
+      [
+        27,
+        "AI Detectors"
+      ]
+    ],
+    "name": "Illuminarty",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "AI image detection with model attribution, deepfake and synthetic media investigation",
+    "input": "Image file upload or URL",
+    "output": "AI generation probability and suspected generating model (Midjourney, DALL-E, SD, etc.)"
+  },
+  "ref27_10": {
+    "paths": [
+      [
+        27,
+        "AI Detectors"
+      ]
+    ],
+    "name": "WasItAI",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "Quick AI content checks for text and images during media verification",
+    "input": "Text or image file",
+    "output": "AI-generated probability classification"
+  },
+  "ref27_11": {
+    "paths": [
+      [
+        27,
+        "LLMs"
+      ]
+    ],
+    "name": "DeepSeek",
+    "pricing": "freemium",
+    "api": true,
+    "bestFor": "Document summarization, OSINT data analysis, translation, and pattern identification in collected data",
+    "input": "Text prompts, documents, queries",
+    "output": "AI-generated analysis, summaries, translations, and responses"
+  },
+  "ref27_12": {
+    "paths": [
+      [
+        27,
+        "LLMs"
+      ]
+    ],
+    "name": "DuckDuckGo AI Chat",
+    "pricing": "free",
+    "bestFor": "Privacy-preserving AI assistance for OSINT tasks, anonymous LLM queries",
+    "input": "Text prompts and questions",
+    "output": "AI-generated responses with privacy protections in place"
+  },
+  "ref27_13": {
+    "paths": [
+      [
+        27,
+        "LLMs"
+      ]
+    ],
+    "name": "Microsoft Copilot",
+    "pricing": "free",
+    "api": true,
+    "bestFor": "OSINT data summarization, research assistance, document drafting with web search context",
+    "input": "Text prompts with optional web search queries",
+    "output": "AI-generated responses with cited web sources and follow-up suggestions"
+  },
+  "ref27_14": {
+    "paths": [
+      [
+        27,
+        "LLMs"
+      ]
+    ],
+    "name": "Ollama",
+    "pricing": "free",
+    "localInstall": true,
+    "api": true,
+    "bestFor": "Private AI analysis of sensitive OSINT data, local document processing without cloud exposure",
+    "input": "Text prompts, documents (via integration), API calls",
+    "output": "LLM-generated responses using locally running open-source models"
+  },
+  "ref27_17": {
+    "paths": [
+      [
+        27,
+        "LLM Enabled Tools"
+      ]
+    ],
+    "name": "World Monitor",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Geopolitical OSINT, global event monitoring, early warning intelligence gathering",
+    "input": "Topic, region, or entity keywords for monitoring",
+    "output": "Curated news events with AI-generated context, risk scoring, and trend analysis"
+  },
+  "ref27_18": {
+    "paths": [
+      [
+        27,
+        "LLM Enabled Tools"
+      ]
+    ],
+    "name": "You.com",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "AI-assisted web research, summarizing search results, multi-source research aggregation",
+    "input": "Search queries or conversational prompts",
+    "output": "AI-generated answers with cited web sources, images, news, and follow-up research paths"
+  },
+  "ref29_2": {
+    "paths": [
+      [
+        29,
+        "Advisories"
+      ]
+    ],
+    "name": "NVD - NIST"
+  },
+  "ref29_3": {
+    "paths": [
+      [
+        29,
+        "Advisories"
+      ]
+    ],
+    "name": "OSV Vulnerability Library"
+  },
+  "cve": {
+    "paths": [
+      [
+        29,
+        "Advisories"
+      ]
+    ],
+    "name": "CVE - MITRE"
+  },
+  "ref29_38": {
+    "paths": [
+      [
+        29,
+        "Terrorism & Extremism",
+        "Sanctions & Watchlists"
+      ]
+    ],
+    "name": "UN Security Council Consolidated List",
+    "pricing": "free",
+    "bestFor": "UN sanctions verification",
+    "input": "Person or entity name",
+    "output": "UN designation status"
+  },
+  "ref30_10": {
+    "paths": [
+      [
+        30,
+        "Anonymous Browsing",
+        "Spoof User-Agent"
+      ]
+    ],
+    "name": "WhatIsMyBrowser.com",
+    "pricing": "free",
+    "bestFor": "Verifying browser fingerprint and user-agent visibility during OSINT sessions",
+    "input": "No input required (detects current browser automatically)",
+    "output": "Browser name, version, OS, plugins, and shareable detection link"
+  },
+  "ref30_22": {
+    "paths": [
+      [
+        30,
+        "Anonymous Browsing",
+        "Browser Tests"
+      ]
+    ],
+    "name": "Browser Statistics",
+    "pricing": "free",
+    "bestFor": "Selecting realistic browser user agents, understanding browser fingerprint believability",
+    "input": "No input required (static reference data)",
+    "output": "Browser market share percentages by browser family and version"
+  },
+  "ref30_27": {
+    "paths": [
+      [
+        30,
+        "Anonymous Browsing"
+      ]
+    ],
+    "name": "NoScript (T)",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Browser hardening, preventing JavaScript-based fingerprinting and tracking during OSINT",
+    "input": "Browser extension installation",
+    "output": "Selective script blocking with per-site whitelist control"
+  },
+  "ref30_33": {
+    "paths": [
+      [
+        30,
+        "Privacy / Clean Up"
+      ]
+    ],
+    "name": "Privacy Guides",
+    "pricing": "free",
+    "bestFor": "Selecting privacy tools, building an OSINT operational security toolkit",
+    "input": "No input required (reference guide)",
+    "output": "Curated tool recommendations with evaluation criteria and comparison tables"
+  },
+  "ref30_34": {
+    "paths": [
+      [
+        30,
+        "Privacy / Clean Up"
+      ]
+    ],
+    "name": "Just Delete Me",
+    "pricing": "free",
+    "bestFor": "Removing digital footprint, deleting OSINT research accounts, cleaning up persona accounts",
+    "input": "Service name search",
+    "output": "Direct deletion link, difficulty rating (easy/medium/hard/impossible), and deletion instructions"
+  },
+  "ref30_39": {
+    "paths": [
+      [
+        30,
+        "Privacy / Clean Up"
+      ]
+    ],
+    "name": "Privacy Tools",
+    "pricing": "free",
+    "bestFor": "Privacy tool discovery, OPSEC toolkit building",
+    "input": "No input required (reference directory)",
+    "output": "Curated lists of privacy-respecting tools by category with brief descriptions"
+  },
+  "ref30_40": {
+    "paths": [
+      [
+        30,
+        "Privacy / Clean Up"
+      ]
+    ],
+    "name": "Panopticlick",
+    "pricing": "free",
+    "bestFor": "Measuring browser fingerprint uniqueness, testing tracker blocking effectiveness",
+    "input": "No input required (automatic browser fingerprint analysis)",
+    "output": "Fingerprint uniqueness score, tracker blocking assessment, and detailed fingerprint components"
+  },
+  "ref30_44": {
+    "paths": [
+      [
+        30,
+        "Privacy / Clean Up"
+      ]
+    ],
+    "name": "Awesome Opt-Out Guide 2026",
+    "pricing": "free",
+    "bestFor": "Data broker removal, comprehensive opt-out across multiple platforms and services",
+    "input": "No input required (reference repository)",
+    "output": "Categorized opt-out links, templates, and step-by-step removal instructions"
+  },
+  "ref30_46": {
+    "paths": [
+      [
+        30,
+        "Metadata / Style"
+      ]
+    ],
+    "name": "MAT2 (T)",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Removing EXIF/metadata from files before publication, cleaning documents prior to evidence submission or sharing",
+    "input": "Files (PDF, DOCX, JPEG, PNG, MP3, etc.)",
+    "output": "Metadata-stripped clean copies of input files"
+  },
+  "ref31_0": {
+    "paths": [
+      [
+        31,
+        "Web Browsing"
+      ]
+    ],
+    "name": "Forensic OSINT (T)",
+    "pricing": "free",
+    "localInstall": true,
+    "api": true,
+    "bestFor": "Evidence capture, legal documentation, case-level review",
+    "input": "Website URL",
+    "output": "Full-page screenshots with metadata, timestamps, and case organization"
+  },
+  "ref31_5": {
+    "paths": [
+      [
+        31,
+        "Web Browsing"
+      ]
+    ],
+    "name": "Web Page Saver",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Document preservation, offline access, evidence capture",
+    "input": "Webpage URL",
+    "output": "Single HTML file (.html/.mhtml) with embedded resources"
+  },
+  "ref31_7": {
+    "paths": [
+      [
+        31,
+        "Web Browsing"
+      ]
+    ],
+    "name": "Full Page Screen Capture Chrome Extension (T)",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Full-page documentation, scrollable content capture, visual evidence",
+    "input": "Website URL",
+    "output": "PNG/JPG/PDF screenshots with export options"
+  },
+  "ref31_10": {
+    "paths": [
+      [
+        31,
+        "Screen Capture"
+      ]
+    ],
+    "name": "ShareX (T)",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Screenshot documentation, screen recording, quick sharing",
+    "input": "Screen region or full screen",
+    "output": "PNG/JPG/GIF screenshots, MP4/WebM videos with audio"
+  },
+  "ref31_11": {
+    "paths": [
+      [
+        31,
+        "Screen Capture"
+      ]
+    ],
+    "name": "Greenshot (T)",
+    "pricing": "free",
+    "localInstall": true,
+    "bestFor": "Screenshot capture, annotation, web page documentation",
+    "input": "Screen region or full page",
+    "output": "PNG/JPG/GIF screenshots with annotations and highlight options"
+  },
+  "ref31_13": {
+    "paths": [
+      [
+        31,
+        "Map Locations"
+      ]
+    ],
+    "name": "ZeeMaps",
+    "pricing": "paid",
+    "registration": true,
+    "api": true,
+    "bestFor": "Location mapping, investigation visualization, crowdsourced data collection",
+    "input": "Locations via search, spreadsheet, CSV, KML, or GeoRSS",
+    "output": "Interactive maps with markers, routes, reports, and data aggregation"
+  },
+  "timeline": {
+    "paths": [
+      [
+        31
+      ]
+    ],
+    "name": "Timeline JS3",
+    "pricing": "free",
+    "localInstall": true,
+    "api": true,
+    "bestFor": "Event documentation, chronological narrative, historical timeline creation",
+    "input": "Google Sheet or JSON data",
+    "output": "Interactive web timeline with multimedia support (Twitter, Flickr, YouTube, maps, etc.)"
+  },
+  "ref32_0": {
+    "paths": [
+      [
+        32,
+        "Games"
+      ]
+    ],
+    "name": "GeoGuesser",
+    "pricing": "freemium",
+    "registration": true,
+    "api": true,
+    "bestFor": "Geolocation skills, visual intelligence analysis, landmark identification",
+    "input": "Street View imagery, map interface",
+    "output": "Accuracy score, location guess feedback, player rankings"
+  },
+  "ref32_1": {
+    "paths": [
+      [
+        32,
+        "Games"
+      ]
+    ],
+    "name": "Verif!cation Quiz Bot",
+    "pricing": "free",
+    "registration": true,
+    "bestFor": "Community OSINT challenges, image verification techniques, collaborative research",
+    "input": "Shared images and verification questions from quizmasters",
+    "output": "Community discussion threads, solution walkthroughs, and learning outcomes"
+  },
+  "ref32_2": {
+    "paths": [
+      [
+        32
+      ]
+    ],
+    "name": "Forensic OSINT KB Guides",
+    "pricing": "freemium",
+    "registration": true,
+    "bestFor": "Digital evidence preservation, chain-of-custody documentation, court-ready OSINT reporting",
+    "input": "Target URLs or digital media requiring forensic capture",
+    "output": "Timestamped artifacts, metadata analysis guidance, preserved evidence workflows"
+  }
+}

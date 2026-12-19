@@ -38,9 +38,12 @@ AI 查證頁只在使用者點擊後嘗試呼叫已就緒的瀏覽器 LanguageMo
 
 [分類總覽](https://osint.sectools.tw/framework.html) 依照 [OSINT Framework](https://osintframework.com/) 的 33 個主類別建立中英文索引。2026-12-19 整理時，原站共有 1,171 筆連結紀錄及 1,111 個不重複網址。本站保留原站的分類分支與數量供比較，另行挑選適合公開查證的網址。包含帳密攻擊、入侵偵察與惡意程式規避等用途的工具不提供操作入口，相關分類以安全檢查、事件通報和公開研究為主。
 
-此次新增 425 個網址，包含 205 筆原站選錄與 220 筆補充，加上原有 160 個入口，共 585 個網址。來源可能需要帳號、付費或受地區限制。連線待確認表示自動檢查未能取得一般頁面，連線成功也不能保證功能或內容長期有效。
+本站收錄 642 個網址，其中全球 612 個、台灣 30 個。按網址對照原站後，有 289 個工具出現在原站 114 條分類路徑，其餘 353 個為本站補充。相同網址在不同分支會分別呈現，搜尋清單只列一次。來源可能需要帳號、付費或受地區限制。連線待確認表示自動檢查未能取得一般頁面，連線成功也不能保證功能或內容長期有效。
 
 - framework-tree.json 保存原站分類名稱和各分支條目數。上游為 [lockfale/OSINT-Framework](https://github.com/lockfale/OSINT-Framework)，授權見 [FRAMEWORK-LICENSE.txt](FRAMEWORK-LICENSE.txt)。
 - framework.txt 每列依原站順序填入網址短名、繁中主題、主圖分類編號、問句、查核提醒、搜尋用語、延伸查詢 ID。
-- framework-sources.txt 每列為主題序號、固定 ID、名稱、網址、用途、使用條件、原站分支、連線檢查結果。原站分支空白代表補充來源。更動請保留原有 ID，並重新驗證外部連結。
-- 主目錄的 238 組人工配對、分類中相鄰工具的推薦，以及各主題的延伸資料有不同意義。相鄰工具只代表同類，無法證明彼此的資料獨立。
+- framework-sources.txt 每列為主題序號、固定 ID、名稱、網址、用途、使用條件、原站分支、連線檢查結果。原站分支欄位記錄編輯時的分類，實際歸屬依 framework-meta.json 的網址比對結果。更動請保留原有 ID，並重新驗證外部連結。
+- [原站分類樹](https://osint.sectools.tw/#view=framework) 可依原站選錄路徑開啟圖譜。圖譜上方的路徑可回到指定層級，複製網址也會保存目前的分支和頁碼。聚焦圖譜按鈕時，使用 +、-、0 縮放或重設，左右鍵翻頁。
+- 主目錄保留 238 組人工配對，延伸推薦會優先選取同一原站分支的工具。分支或主題相同不代表資料彼此獨立。
+- framework-meta.json 保留已選錄網址的原站分支、用途、輸入輸出和使用條件。從[固定版本](https://github.com/lockfale/OSINT-Framework/blob/08720d5b594cb7513d7ec81f8e70c400375a85fc/public/arf.json)取得 arf.json 後，執行 `python3 scripts/import-framework.py /path/to/arf.json` 和 `node build.mjs` 重建。更新版本時需複核來源與分類樹，再更新雜湊和授權頁所列版本。
+- [資料來源與授權](https://osint.sectools.tw/license.html) 保留 Justin Nordine 的 MIT 聲明和全文。外部服務另有各自條款。

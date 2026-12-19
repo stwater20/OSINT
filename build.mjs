@@ -80,16 +80,17 @@ function page(id, title, desc, inner = "", question = null) {
   if (directory || question)
     json.mainEntity = {
       "@type": "ItemList",
-      itemListElement: sources
-        .filter((r) =>
-          question ? r.topic === question.topic : r.group >= 6 === tw,
-        )
-        .map((r, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          name: r.name,
-          url: r.url,
-        })),
+      itemListElement: (question?.original
+        ? chapterSources(question).all
+        : sources.filter((r) =>
+            question ? r.topic === question.topic : r.group >= 6 === tw,
+          )
+      ).map((r, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: r.name,
+        url: r.url,
+      })),
     };
   write(
     id + ".html",
@@ -97,11 +98,11 @@ function page(id, title, desc, inner = "", question = null) {
 <html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${full}</title><meta name="description" content="${desc}"><link rel="canonical" href="${url}">
-<meta property="og:type" content="website"><meta property="og:title" content="${full}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${root}mark.svg?v=7"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=7">
-<script type="application/ld+json">${JSON.stringify(json)}</script><script defer src="${root}icons.js?v=7"></script><script defer src="${root}app.js?v=7"></script>${directory ? '<script defer src="explore.js?v=7"></script>' : ""}</head>
+<meta property="og:type" content="website"><meta property="og:title" content="${full}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png?v=8"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${root}mark.svg?v=8"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=8">
+<script type="application/ld+json">${JSON.stringify(json)}</script><script defer src="${root}icons.js?v=8"></script><script defer src="${root}app.js?v=8"></script>${directory ? '<script defer src="explore.js?v=8"></script>' : ""}</head>
 <body class="${question ? "question" : id} ${directory ? "directory" : "inside"}">
-<header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=7" width="35" alt="">OSINT Lab</a>
+<header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=8" width="35" alt="">OSINT Lab</a>
 <nav id="nav">${Object.entries(nav)
       .map(
         ([k, n]) =>
@@ -110,7 +111,7 @@ function page(id, title, desc, inner = "", question = null) {
       .join("")}</nav>
 <div class="end">${button("motion", "pause", "暫停動態")}<a class="coffee" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener sponsored">${icon("coffee")}請我喝咖啡</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單">${icon("menu")}</button></div></div></header>
 <main><section class="sky"><div class="art" aria-hidden="true">${art.replace("assets/tide.webp", root + "assets/tide.webp")}</div>${stars}<div class="light"></div><div class="wrap"><div class="intro">
-${question ? `<div class="topicLabel">${question.topic}</div>` : `<h1>${directory ? (tw ? "台灣公開資料" : "開源情報探索") : nav[id]}</h1>`}
+${question ? `<div class="topicLabel">${question.topic}</div>` : `<h1>${directory ? (tw ? "台灣公開資料" : "開源情報探索") : nav[id] || "資料來源與授權"}</h1>`}
 ${
   directory
     ? `<form id="search" role="search">${icon("search")}<input id="query" type="search" autocomplete="off" aria-label="搜尋全部 ${sources.length} 筆資源" placeholder="${tw ? "例　公司有違反勞基法嗎？" : "例　這張照片哪裡來的？"}"><button>搜尋</button></form>
@@ -120,7 +121,7 @@ ${
 </div></div></section>
 ${directory ? catalog(tw) + questionList(tw) : '<section class="wrap content">' + inner + "</section>"}
 </main>
-<footer class="wrap"><a href="https://sectools.tw/">© SecTools.tw</a><span>${tw ? "民間整理，資料以各機關公告為準。" : "僅使用公開來源，分享前請移除個資。"}</span><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="https://github.com/stwater20/OSINT/issues">回報問題</a></footer></body></html>`,
+<footer class="wrap"><a href="https://sectools.tw/">© SecTools.tw</a><span>${tw ? "民間整理，資料以各機關公告為準。" : "僅使用公開來源，分享前請移除個資。"}</span><a href="${root}license.html">OSINT Framework · MIT</a><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="https://github.com/stwater20/OSINT/issues">回報問題</a></footer></body></html>`,
   );
 }
 function catalog(tw) {
@@ -137,7 +138,7 @@ function catalog(tw) {
   return `<div class="wrap workspace" id="workspace">
 <aside class="panel" id="shelf">
 <div class="tabs"><a href="./" ${!tw ? 'aria-current="page"' : ""}>全球情報</a><a href="taiwan.html" ${tw ? 'aria-current="page"' : ""}>台灣資料</a><button id="favs" aria-pressed="false">${icon("bookmark")}收藏</button></div>
-<div class="bar"><h2 id="result" aria-live="polite">資源目錄</h2><button id="reset" hidden>重設</button><select id="access" aria-label="篩選使用方式"><option value="">使用方式</option>${[...new Set(sources.map((r) => r.access))].map((a) => `<option>${a}</option>`).join("")}</select></div>
+<div class="bar"><h2 id="result" aria-live="polite">資源目錄</h2><button id="reset" hidden>重設</button><select id="access" aria-label="篩選來源或使用方式"><option value="">使用方式</option><optgroup label="來源"><option value="framework">原站收錄</option><option value="local">本站補充</option></optgroup><optgroup label="使用方式"><option value="api">提供 API</option>${[...new Set(sources.map((r) => r.access))].map((a) => `<option>${a}</option>`).join("")}</optgroup></select></div>
 <a id="match" hidden></a><div class="scroll" id="list">
 ${ordered
   .map(
@@ -152,6 +153,8 @@ ${ordered
 <p id="empty" hidden></p></div></aside>
 <section id="map" class="panel" aria-label="知識圖譜">
 <div class="bar"><div class="modes" role="group" aria-label="探索方式"><button data-mode="graph" aria-pressed="true">${icon("network")}知識圖譜</button><button data-mode="tree" aria-pressed="false">${icon("list")}分類樹</button><button data-mode="guide" aria-pressed="false">${icon("book")}查證路線</button></div><button id="back" hidden>${icon("back")}返回</button><div class="controls">${button("minus", "minus", "縮小")}${button("plus", "plus", "放大")}${button("fit", "fit", "重設位置")}</div></div>
+<div id="graphTrail" role="group" aria-label="圖譜探索路徑" hidden></div>
+<div id="taxonomy" hidden role="group" aria-label="分類依據"><button data-mode="tree">本站分類</button><button data-mode="framework">OSINT Framework</button></div>
 <div id="outline" hidden></div><div id="viewport"><div id="world"></div></div>
 <div class="paging" hidden><button id="prevPage">上一頁</button><span></span><button id="nextPage">下一頁</button></div>
 <div id="mapHint">點選分類或資源探索關聯</div>
@@ -188,48 +191,80 @@ function categoryTree(nodes, tools, path = []) {
   return `<ul>${nodes
     .map((n) => {
       const next = [...path, n.name];
-      const matches = tools.filter((t) => t.path === next.join(" / "));
+      const matches = tools.filter((t) =>
+        t.branches?.includes(next.join(" / ")),
+      );
       return `<li>${esc(n.name)} <small>${n.count}</small>${matches.map((t) => `<a href="#${t.id}">${esc(t.name)}</a>`).join("")}${categoryTree(n.children, tools, next)}</li>`;
     })
     .join("")}</ul>`;
 }
+const originals = sources.filter((r) => r.fw);
+const chapterSources = (c) => {
+  const selected = originals.flatMap((r) => {
+    const paths = r.fw.paths.filter(([i]) => chapters[i] === c);
+    return paths.length
+      ? [
+          {
+            ...r,
+            branches: paths.map(
+              (p) => p.slice(1).join(" / ") || c.original.name,
+            ),
+          },
+        ]
+      : [];
+  });
+  const ids = new Set(selected.map((r) => r.id));
+  const extra = c.ids
+    .filter((id) => !ids.has(id))
+    .map((id) => sourceById.get(id));
+  const more = c.anchors
+    .filter((id) => !ids.has(id) && !c.ids.includes(id))
+    .map((id) => sourceById.get(id));
+  return { selected, extra, more, all: [...selected, ...extra, ...more] };
+};
 const credits = `<p class="credits">分類與部分連結整理自 <a href="https://osintframework.com/">OSINT Framework</a>（<a href="https://github.com/lockfale/OSINT-Framework">原始專案</a>，<a href="FRAMEWORK-LICENSE.txt">MIT 授權</a>）。原站分類共 ${framework.count.toLocaleString("en-US")} 筆連結紀錄。本站收錄可供公開查證的來源，部分資安與個資主題改列防護及通報管道。</p>`;
 function frameworkIndex() {
   return `<section class="fw">
-<h2>OSINT Framework 的 33 個分類</h2><p>從手上的線索開始，或輸入想查的工具。站內共 ${sources.length} 個不同網址，包含另列的<a href="taiwan.html">台灣公開資料</a>和<a href="./#topics">查詢指南</a>。</p>
+<h2>OSINT Framework 的 33 個分類</h2><a class="browseTopic" href="./#view=framework">在分類樹展開原站分支 ${icon("next")}</a><p>從手上的線索開始，或輸入想查的工具。站內共 ${sources.length} 個不同網址，包含另列的<a href="taiwan.html">台灣公開資料</a>和<a href="./#topics">查詢指南</a>。</p>
 <div class="fwSearch">${icon("search")}<input id="fwQuery" type="search" placeholder="試試看　電話、Email、IG、比特幣" aria-label="搜尋 33 個分類與工具"><span id="fwCount" aria-live="polite"></span></div>
 <div class="fwGrid">${chapters
     .map((c, i) => {
-      const tools = [...c.ids, ...c.anchors].map((id) => sourceById.get(id));
-      return `<a href="topics/${c.slug}.html" class="fwLink ${groups[c.group][2]}" data-terms="${esc(c.keywords + " " + c.original.children.map((x) => x.name).join(" ") + " " + tools.map((t) => t.name + " " + t.task).join(" "))}"><span class="tile">${icon(groups[c.group][1])}</span><span><b>${c.topic}</b><small>${esc(c.original.name)}</small></span><em>${tools.length}</em>${icon("next")}<p>${c.title}</p></a>`;
+      const tools = chapterSources(c).all;
+      return `<a href="topics/${c.slug}.html" class="fwLink ${groups[c.group][2]}" data-terms="${esc(c.keywords + " " + c.original.children.map((x) => x.name).join(" ") + " " + tools.map((t) => [t.name, t.task, t.fw?.name, t.branches].join(" ")).join(" "))}"><span class="tile">${icon(groups[c.group][1])}</span><span><b>${c.topic}</b><small>${esc(c.original.name)}</small></span><em>${tools.length}</em>${icon("next")}<p>${c.title}</p></a>`;
     })
     .join(
       "",
     )}</div><p id="fwEmpty" hidden>沒有符合的分類。<a href="./">搜尋全部資源</a></p>${credits}</section>`;
 }
 function chapterPage(c) {
-  const { slug, topic, title, answer, group, original, anchors, ids } = c;
-  const tools = ids.map((id) => sourceById.get(id));
+  const { slug, topic, title, answer, group, original } = c;
+  const { selected, extra, more } = chapterSources(c);
   const sections = [
-    ["本站補充", tools.filter((t) => !t.path)],
-    ["原站選錄", tools.filter((t) => t.path)],
-    ["交叉查證", anchors.map((id) => sourceById.get(id))],
+    ["原站選錄", selected],
+    ["本站補充", extra],
+    ["交叉查證", more],
   ];
   const listing = sections
     .filter(([, rows]) => rows.length)
     .map(
       ([label, rows]) =>
-        `<h2>${label} <small>${rows.length}</small></h2>${rows.map((r) => `<div class="reference" id="${r.id}"><div><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a><p>${esc(r.task)}</p><small>${esc(r.path || new URL(r.url).hostname)} · ${r.access}${r.check === "待複核" ? " · 連線待確認" : ""}</small></div><a href="../#tool=${r.id}" aria-label="查看 ${esc(r.name)} 的關聯">${icon("network")} 關聯</a></div>`).join("")}`,
+        `<h2>${label} <small>${rows.length}</small></h2>${rows.map((r) => `<div class="reference" id="${r.id}"><div><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a><p>${esc(r.task)}</p><small>${esc(r.branches?.join(" · ") || new URL(r.url).hostname)} · ${r.access}${r.check === "待複核" ? " · 連線待確認" : ""}</small></div><a href="../#tool=${r.id}" aria-label="查看 ${esc(r.name)} 的關聯">${icon("network")} 關聯</a></div>`).join("")}`,
     )
     .join("");
   const other = chapters.filter((x) => x.group === group && x !== c);
   const body = `<div class="crumb"><a href="../">OSINT Lab</a>${icon("next")}<a href="../framework.html">分類總覽</a>${icon("next")}${topic}</div>
 <h1>${title}</h1><p>${answer}</p><a class="browseTopic" href="../#topic=${encodeURIComponent(topic)}">在圖譜探索${topic} ${icon("next")}</a>
 <details class="referenceTree"><summary>對照原站分類 · ${original.count} 筆連結紀錄</summary>
-<p>下方數字是原站分支的條目數，點工具名稱可跳到本站說明。本站選錄 ${tools.filter((t) => t.path).length} 筆，另補充 ${tools.filter((t) => !t.path).length} 筆來源。「連線待確認」表示自動檢查受到限制或未取得一般頁面。</p>${categoryTree(original.children, tools) || esc(original.name)}</details>
+<p>下方數字是原站分支的條目數，點工具名稱可跳到本站說明。本站選錄 ${selected.length} 筆，另補充 ${extra.length} 筆來源。「連線待確認」表示自動檢查受到限制或未取得一般頁面。</p>${categoryTree(original.children, selected) || esc(original.name)}</details>
 ${listing}<h2>接著查</h2>${other.map((x) => `<a class="more" href="${x.slug}.html">${x.title}</a>`).join("")}<a class="more" href="../framework.html">返回所有 33 類</a>${credits.replace("FRAMEWORK-LICENSE.txt", "../FRAMEWORK-LICENSE.txt")}`;
   page("topics/" + slug, title, answer, body, c);
 }
+page(
+  "license",
+  "資料來源與授權",
+  "OSINT Lab 的資料整理方式、OSINT Framework 原始版本與 MIT 授權。",
+  `<section class="box"><h2>OSINT Framework</h2><p>分類與部分工具資料取自 Justin Nordine 的 <a href="https://osintframework.com/">OSINT Framework</a>。<a href="https://github.com/lockfale/OSINT-Framework/blob/08720d5b594cb7513d7ec81f8e70c400375a85fc/public/arf.json">此版本</a>含 ${framework.children.length} 個主分類、${framework.count.toLocaleString("en-US")} 筆連結紀錄。同一網址可能出現在多條路徑。</p><p>本站整理繁體中文用途與查詢範例，對應原站 ${originals.length} 個不同網址，另有 ${sources.length - originals.length} 個補充來源。<a href="./#view=framework">瀏覽原站分類</a>時可查看選錄分支、英文用途和使用條件。部分主題僅提供防護或通報資源。</p><p>授權適用於原專案。外部服務、資料與商標仍依各提供者的條款使用。收費和註冊要求可能變動。</p><h2><a href="FRAMEWORK-LICENSE.txt">MIT License</a></h2><pre lang="en">${esc(readFileSync("FRAMEWORK-LICENSE.txt", "utf8"))}</pre></section>`,
+);
 page(
   "framework",
   "OSINT Framework 繁體中文分類與工具目錄",

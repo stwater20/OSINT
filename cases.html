@@ -2,17 +2,16 @@
 <html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>每日挑戰｜OSINT Lab</title><meta name="description" content="每天依本機日期輪替一題，也可以自由選案。以下情境均為虛構。"><link rel="canonical" href="https://osint.sectools.tw/cases.html">
-<meta property="og:type" content="website"><meta property="og:title" content="每日挑戰｜OSINT Lab"><meta property="og:description" content="每天依本機日期輪替一題，也可以自由選案。以下情境均為虛構。"><meta property="og:url" content="https://osint.sectools.tw/cases.html"><meta property="og:image" content="https://osint.sectools.tw/share.png"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="mark.svg?v=7"><link rel="preload" href="assets/tide.webp" as="image"><link rel="stylesheet" href="style.css?v=7">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"每日挑戰｜OSINT Lab","url":"https://osint.sectools.tw/cases.html","description":"每天依本機日期輪替一題，也可以自由選案。以下情境均為虛構。","inLanguage":"zh-Hant"}</script><script defer src="icons.js?v=7"></script><script defer src="app.js?v=7"></script></head>
+<meta property="og:type" content="website"><meta property="og:title" content="每日挑戰｜OSINT Lab"><meta property="og:description" content="每天依本機日期輪替一題，也可以自由選案。以下情境均為虛構。"><meta property="og:url" content="https://osint.sectools.tw/cases.html"><meta property="og:image" content="https://osint.sectools.tw/share.png?v=8"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg?v=8"><link rel="preload" href="assets/tide.webp" as="image"><link rel="stylesheet" href="style.css?v=8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"每日挑戰｜OSINT Lab","url":"https://osint.sectools.tw/cases.html","description":"每天依本機日期輪替一題，也可以自由選案。以下情境均為虛構。","inLanguage":"zh-Hant"}</script><script defer src="icons.js?v=8"></script><script defer src="app.js?v=8"></script></head>
 <body class="cases inside">
-<header><div class="wrap"><a class="brand" href="./"><img src="mark.svg?v=7" width="35" alt="">OSINT Lab</a>
+<header><div class="wrap"><a class="brand" href="./"><img src="mark.svg?v=8" width="35" alt="">OSINT Lab</a>
 <nav id="nav"><a href="./" >資源探索</a><a href="framework.html" >分類總覽</a><a href="learn.html" >實戰手冊</a><a href="cases.html" aria-current="page">每日挑戰</a><a href="desk.html" >分析工作臺</a><a href="ai.html" >AI 查證</a></nav>
 <div class="end"><button type="button" id="motion" aria-label="暫停動態" title="暫停動態"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 5v14m8-14v14"/></svg></button><a class="coffee" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener sponsored"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 8h14v6a6 6 0 01-6 6H9a6 6 0 01-6-6ZM17 9h2a3 3 0 010 6h-2M6 2v2m4-2v2m4-2v2"/></svg>請我喝咖啡</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6H21M3 12H21M3 18H21"/></svg></button></div></div></header>
 <main><section class="sky"><div class="art" aria-hidden="true"><svg viewBox="0 0 2172 724" xmlns="http://www.w3.org/2000/svg">
 <image href="assets/tide.webp" width="2172" height="724"/>
 <defs>
-  <linearGradient id="skin" x1="0" x2="0.4" y2="1"><stop stop-color="#ecc9c2"/><stop offset=".6" stop-color="#f2dada"/><stop offset="1" stop-color="#edced0"/></linearGradient>
   <linearGradient id="fins" x1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#8ff4ff"/><stop offset="1" stop-color="#219cc5"/></linearGradient>
   <radialGradient id="pearl"><stop stop-color="#fff"/><stop offset=".23" stop-color="#fffccd" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
   <g id="minnow" stroke="white" stroke-width="1">
@@ -22,20 +21,36 @@
     <circle cx="10" cy="-1" r="1.5" fill="#2689ae" stroke="none"/>
   </g>
   <g id="bubble" stroke="#fff" fill="#b9fdff" fill-opacity=".35"><circle r="7"/><path d="M-4 0Q-4-4 0-4" stroke-width="2" fill="none"/></g>
+  <g id="glint">
+    <circle r="40" fill="url(#pearl)" opacity=".76"/>
+    <path d="M0 -29 Q2 -2 21 0 Q2 2 0 29 Q-2 2 -21 0 Q-2 -2 0 -29" fill="currentColor"/>
+  </g>
+  <linearGradient id="tideLight"><stop stop-color="white" stop-opacity="0"/><stop offset=".4" stop-color="#f7ffff"/><stop offset=".7" stop-color="#9fffff"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
 </defs>
-<g transform="translate(1300 150) scale(.2)">
-  <g class="eyelight" fill="#fff">
-    <circle cx="396" cy="459" r="15"/><circle cx="914" cy="222" r="14"/>
-    <circle cx="361" cy="507" r="8"/><circle cx="952" cy="265" r="9"/>
-  </g>
-  <g class="blink" fill="url(#skin)">
-    <path class="lid-left" d="M149 561Q292 324 455 415L515 463L483 531L348 615L250 610Z"/>
-    <path class="lid-right" d="M733 291Q852 106 1051 124L1150 165L1052 296L930 340L780 361Z"/>
-    <g fill="#482526">
-      <path class="lash-left" d="M161 523Q197 557 246 535Q351 509 491 470Q356 562 244 569Q210 570 177 599L201 561L147 553L194 548Z"/>
-      <path class="lash-right" d="M757 317Q912 291 1037 205Q1081 185 1091 144L1095 178L1145 157L1110 193L1151 196Q1104 213 1070 236Q954 321 757 317Z"/>
-    </g>
-  </g>
+<g fill="none" stroke="url(#tideLight)" stroke-linecap="round" class="tideLight">
+  <path d="M560 372Q734 197 940 276T1232 128"/>
+  <path d="M732 236C820 483 1205 341 1265 36"/>
+  <path d="M1635 213C1806 395 1960 18 2210 86"/>
+  <path d="M1641 375C1820 544 1997 373 2200 187"/>
+</g>
+<g class="stardust">
+  <g transform="translate(701 242) scale(0.65)"><use href="#glint" style="animation-delay:-0.00s"/></g>
+  <g transform="translate(775 355) scale(0.5)"><use href="#glint" style="animation-delay:-1.37s"/></g>
+  <g transform="translate(873 194) scale(0.84)"><use href="#glint" style="animation-delay:-2.74s"/></g>
+  <g transform="translate(1024 116) scale(0.42)"><use href="#glint" style="animation-delay:-4.11s"/></g>
+  <g transform="translate(1118 337) scale(0.66)"><use href="#glint" style="animation-delay:-5.48s"/></g>
+  <g transform="translate(1185 181) scale(0.38)"><use href="#glint" style="animation-delay:-6.85s"/></g>
+  <g transform="translate(1206 74) scale(0.9)"><use href="#glint" style="animation-delay:-8.22s"/></g>
+  <g transform="translate(1180 397) scale(0.52)"><use href="#glint" style="animation-delay:-9.59s"/></g>
+  <g transform="translate(1696 151) scale(0.72)"><use href="#glint" style="animation-delay:-10.96s"/></g>
+  <g transform="translate(1780 240) scale(0.61)"><use href="#glint" style="animation-delay:-12.33s"/></g>
+  <g transform="translate(1889 146) scale(0.42)"><use href="#glint" style="animation-delay:-13.70s"/></g>
+  <g transform="translate(2014 283) scale(1)"><use href="#glint" style="animation-delay:-15.07s"/></g>
+  <g transform="translate(2076 74) scale(0.46)"><use href="#glint" style="animation-delay:-16.44s"/></g>
+  <g transform="translate(1950 381) scale(0.57)"><use href="#glint" style="animation-delay:-17.81s"/></g>
+  <g transform="translate(1742 424) scale(0.82)"><use href="#glint" style="animation-delay:-19.18s"/></g>
+  <g transform="translate(801 131) scale(0.51)"><use href="#glint" style="animation-delay:-20.55s"/></g>
+  <g transform="translate(1539 104) scale(0.8)"><use href="#glint" style="animation-delay:-21.92s"/></g>
 </g>
 <g class="strands" fill="none" stroke-linecap="round">
   <path d="M1648 370C1811 444 1993 97 2141 145" stroke="#f8fdff" stroke-width="3"/>
@@ -59,6 +74,11 @@
   <use href="#bubble" x="1157" y="359"/><use href="#bubble" x="1195" y="278"/>
   <use href="#bubble" x="1004" y="350"/><use href="#bubble" x="904" y="310"/>
 </g>
+<g class="bubbles oceanSpray">
+  <use href="#bubble" x="753" y="326"/><use href="#bubble" x="789" y="373"/>
+  <use href="#bubble" x="1713" y="292"/><use href="#bubble" x="1896" y="354"/>
+  <use href="#bubble" x="2014" y="309"/><use href="#bubble" x="2051" y="422"/>
+</g>
 </svg>
 </div><div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="light"></div><div class="wrap"><div class="intro">
 <h1>每日挑戰</h1>
@@ -66,4 +86,4 @@
 </div></div></section>
 <section class="wrap content"><div class="top"><h2 id="score"></h2><button id="today">回到今日題</button></div><div id="cases"><section class="box puzzle" data-answer="1"><small>CASE 01</small><h2>消失的開幕日</h2><p>舊展館網頁在 4 月 8 日快照仍顯示籌備中，4 月 15 日快照已顯示開放。能確定什麼？</p><button>4 月 15 日正式開幕</button><button>4 月 15 日網頁已寫開放</button><button>4 月 8 日尚未完工</button><details><summary>查看提示</summary>想想快照保存的是什麼。</details><p role="status"></p><div hidden>網頁狀態有紀錄，實際開幕日仍須查館方紀錄。</div></section><section class="box puzzle" data-answer="0"><small>CASE 02</small><h2>跨日的鐘聲</h2><p>甲記錄為 6 月 8 日 01:20 UTC+8。乙記錄為 6 月 7 日 17:35 UTC。哪個先發生？</p><button>甲早 15 分鐘</button><button>乙早 15 分鐘</button><button>同一時間</button><details><summary>查看提示</summary>把甲的時間減去八小時。</details><p role="status"></p><div hidden>甲換算後為 6 月 7 日 17:20 UTC，比乙早 15 分鐘。</div></section><section class="box puzzle" data-answer="2"><small>CASE 03</small><h2>三篇頭條</h2><p>甲乙都逐字引用同一份新聞稿。丙只轉述乙。共有幾個可追溯的原始消息來源？</p><button>3 個</button><button>2 個</button><button>1 個</button><details><summary>查看提示</summary>沿著每一條引文向上找。</details><p role="status"></p><div hidden>三條路徑都以同一份新聞稿為起點。</div></section><section class="box puzzle" data-answer="1"><small>CASE 04</small><h2>橋的另一端</h2><p>照片中河流向東，燈塔在下游右岸。地圖上方為北，應先查哪裡？</p><button>北岸</button><button>南岸</button><button>西側上游</button><details><summary>查看提示</summary>面朝下游判斷左右。</details><p role="status"></p><div hidden>面向東方時右手邊為南方。</div></section><section class="box puzzle" data-answer="0"><small>CASE 05</small><h2>被放大的成長</h2><p>去年 200 件中 10 件異常。今年 500 件中 20 件異常。異常比例如何改變？</p><button>下降 1 個百分點</button><button>上升 1 個百分點</button><button>上升一倍</button><details><summary>查看提示</summary>分別除以當年總件數。</details><p role="status"></p><div hidden>比例從 5% 降到 4%，件數和比例的方向相反。</div></section><section class="box puzzle" data-answer="2"><small>CASE 06</small><h2>相同的商標</h2><p>同一地區有兩家同名公司。要比對採購公告與登記資料，哪個欄位最有用？</p><button>公司簡稱</button><button>商標顏色</button><button>法人登記編號</button><details><summary>查看提示</summary>找能穩定識別主體的資料。</details><p role="status"></p><div hidden>在同一登記制度下，編號比名稱和外觀更能區分法人。</div></section><section class="box puzzle" data-answer="1"><small>CASE 07</small><h2>昨天的煙火</h2><p>貼文稱照片是昨晚首拍。三年前的報紙掃描本已出現完全相同的畫面。能推論什麼？</p><button>昨晚沒有煙火</button><button>這張照片早已存在</button><button>拍攝者是報社記者</button><details><summary>查看提示</summary>分清事件與配圖。</details><p role="status"></p><div hidden>舊照片可以推翻首拍說法，昨晚是否舉辦活動還要另查。</div></section></div></section>
 </main>
-<footer class="wrap"><a href="https://sectools.tw/">© SecTools.tw</a><span>僅使用公開來源，分享前請移除個資。</span><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="https://github.com/stwater20/OSINT/issues">回報問題</a></footer></body></html>
+<footer class="wrap"><a href="https://sectools.tw/">© SecTools.tw</a><span>僅使用公開來源，分享前請移除個資。</span><a href="license.html">OSINT Framework · MIT</a><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="https://github.com/stwater20/OSINT/issues">回報問題</a></footer></body></html>

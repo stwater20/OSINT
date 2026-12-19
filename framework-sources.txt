@@ -423,3 +423,60 @@
 32|ref221|Learn to Verify|verificationhandbook.com/book2/|閱讀數位內容查核案例|網頁||可連線
 32|ref32_0|GeoGuessr|www.geoguessr.com/|練習用地形特徵辨認公共地點|部分付費|Games|可連線
 32|ref32_2|Forensic OSINT KB Guides|www.forensicosint.com/osint-guide|閱讀公開資料查證的操作教學|部分付費|Training|可連線
+5|ref5_8|Imgur Search|imgur.com/search|找公開流傳的梗圖及上傳日期|部分付費|Images / Search|可連線
+5|ref5_9|Photobucket|photobucket.com/|核對自有相簿內保留的影像版本|部分付費|Images / Search|可連線
+5|ref5_16|SmugMug|www.smugmug.com/|比對攝影作品集的署名與圖說|部分付費|Images / Search|可連線
+5|ref5_33|ExifEditor|exifeditor.io|在分享副本上檢查照片的中繼資料|網頁|Images / Metadata|可連線
+5|ref5_39|JPEGsnoop|www.impulseadventure.com/photo/jpeg-snoop.html|比較 JPEG 檔案的壓縮與轉存特徵|需安裝|Images / Metadata|可連線
+5|ref5_48|C2PA Viewer|c2paviewer.com/|核對媒體檔案的內容憑證與聲明|網頁|Images / Metadata|可連線
+5|ref5_60|Dogpile|www.dogpile.com/|比較多個引擎收錄的影音資料|網頁|Videos / Search|待複核
+5|ref5_70|Frame by Frame|chrome.google.com/webstore/detail/frame-by-frame-for-youtub/elkadbdicdciddfkdpmaolomehalghio?hl=en-GB|逐格查看影片中的地標與畫面變化|網頁|Videos / Analyze / Record|可連線
+5|ref5_77|EarthCam|www.earthcam.com/|對照公開景點攝影機中的地標和天氣|網頁|Webcams|可連線
+6|ref6_38|Subreddits|subreddits.org/|尋找公開的主題討論板|網頁|Reddit|可連線
+6|ref6_49|Treeverse|treeverse.app/|檢視公開討論串的回覆分支|網頁|Bluesky|可連線
+6|ref6_50|Bellingcat Meta Content Library|bellingcat.gitbook.io/toolkit/more/all-tools/meta-content-library|查研究者申請 Meta 公開內容資料庫的條件|需登入|Threads|可連線
+6|ref6_69|Talkwalker|www.talkwalker.com/social-media-analytics-search|比較公開新聞與社群的品牌討論量|部分付費|Search|可連線
+9|ref9_11|Meetup|www.meetup.com/|確認公開活動的原始主辦頁及異動|需登入|Dating|可連線
+11|ref11_28|荷蘭稅務局|www.belastingdienst.nl/|查荷蘭增值稅和企業稅的官方指引|網頁|Financial / Tax Resources|可連線
+11|ref11_32|Find a Grave|www.findagrave.com/|比較歷史碑文和地方志的年代|網頁|Death Records|待複核
+11|ref11_33|BillionGraves|billiongraves.com/|以公開碑銘考證地方歷史紀錄|部分付費|Death Records|待複核
+11|ref11_38|OpenSecrets|www.opensecrets.org/|核對美國選舉經費與遊說統計|網頁|US Political Records|待複核
+11|ref11_42|EveryPolitician|everypolitician.org/|查歷史議會組成資料的收錄時段|網頁|US Political Records|可連線
+11|ref11_44|World Bank Data Catalog|datacatalog.worldbank.org/|查世界銀行資料集欄位與授權|網頁|Public Records|可連線
+12|ref12_15|FCC ID Search|fccid.io/|從產品上的認證號碼查公開送審資料|網頁|Compliance & Risk Intelligence|可連線
+13|ref13_7|GOV.UK Company Information|www.gov.uk/get-information-about-a-company|查英國政府提供的公司資料欄位|網頁|General Info & News|可連線
+13|ref13_13|Buzzfile|www.buzzfile.com/Home/Basic|比對美國企業的產業分類和規模|部分付費|Company Profiles|待複核
+13|ref13_14|LittleSis|littlesis.org/|核對機構間公開關係的原始引據|網頁|Company Profiles|可連線
+13|ref13_15|Rusprofile|www.rusprofile.ru/|查俄羅斯企業登記與狀態|部分付費|Company Profiles|可連線
+13|ref13_20|Vault|vault.com/|查業界概況與企業職涯資料|部分付費|Company Profiles|可連線
+13|ref13_21|Companies in the UK|www.companiesintheuk.co.uk/|核對英國企業申報摘要及名稱變更|網頁|Company Profiles|可連線
+14|ref14_6|AutoRef|www.autoref.eu/en|比較歐洲車型的技術規格|部分付費|Vehicle Records|可連線
+14|ref14_9|Flightradar24|www.flightradar24.com/|以民航班號查航班歷史和機場延誤|部分付費|Air Traffic Records|待複核
+14|ref14_15|VesselTracker|www.vesseltracker.com/|比對商港進出港與歷史航運資訊|付費|Marine Records|可連線
+14|ref14_18|VesselFinder|www.vesselfinder.com/|查公開商船規格與港口資訊|部分付費|Marine Records|待複核
+14|ref14_21|Deutsche Bahn Open Data|data.deutschebahn.com/opendata|找德國鐵路公開資料和車站資訊|網頁|Railway Records|可連線
+14|ref14_24|N2YO|www.n2yo.com/|核對民用衛星名稱、編號和軌道週期|網頁|Transportation|可連線
+15|ref15_6|Batch Geocoding|www.doogal.co.uk/BatchGeocoding|將公開景點名稱整理成地圖座標|部分付費|Coordinates|待複核
+15|ref15_7|Batch Reverse Geocoding|www.doogal.co.uk/BatchReverseGeocoding|將公開座標對應到行政區與地名|部分付費|Coordinates|待複核
+15|ref15_24|Zoom Earth|zoom.earth/|比對衛星雲圖、降雨與颱風路徑|網頁|Geolocation Tools / Maps|可連線
+15|ref15_31|CORONA Atlas|corona.cast.uark.edu/|查歷史衛星影像與地表變化|需登入|Geolocation Tools / Maps|可連線
+15|ref15_36|KartaView|kartaview.org/|比較不同年份的社群道路影像|網頁|Geolocation Tools / Maps|可連線
+16|ref16_32|JURN|www.jurn.org/|找開放取用的研究論文與出版物|網頁|Academic / Publication Search|可連線
+16|ref16_42|Lazy Scholar|lazyscholar.org/|查學術文章的全文和引用版本|需安裝|Academic / Publication Search|可連線
+16|ref16_43|PAGEPress|www.pagepress.org/|查開放取用的期刊與文章|網頁|Academic / Publication Search|可連線
+16|ref16_45|Science Publications|www.thescipub.com/|核對期刊文章的出版紀錄|網頁|Academic / Publication Search|可連線
+16|ref16_60|Search Engine Colossus|www.searchenginecolossus.com/|依國家和語言找當地搜尋引擎|網頁|Other Search|可連線
+17|ref17_4|Top.gg|top.gg/|比對公開社群的服務和功能說明|網頁|Discord Servers|待複核
+18|ref18_12|Waybackpack|github.com/jsvine/waybackpack|整理已公開的歷史網頁快照|需安裝|Web|可連線
+19|ref19_13|Soda PDF OCR|www.sodapdf.com/pdf-tools/ocr-pdf/|把外語掃描文件轉成可翻譯的文字|部分付費|Pictures|可連線
+20|ref20_26|Autopsy|www.autopsy.com/|在授權範圍內整理自有裝置的檔案時間線|需安裝|Device Forensics|可連線
+22|ref22_13|StopFake|www.stopfake.org/|查東歐相關傳言的主張與引用|網頁|Fact-checking Tools|可連線
+23|ref23_2|Blockonomics|www.blockonomics.co/|核對比特幣交易收據和確認狀態|部分付費|Bitcoin|待複核
+23|ref23_11|Blockscan|blockscan.com/|比較多條公開鏈的交易紀錄|部分付費|Chain Analysis Platforms|可連線
+23|ref23_26|Bitquery Explorer|explorer.bitquery.io/|查公開交易的鏈別與時間|部分付費|Multi-Chain Explorers|待複核
+27|ref27_17|World Monitor|www.worldmonitor.app/|對照公開事件地圖和新聞引據|部分付費|LLM Enabled Tools|可連線
+30|ref30_44|Opt-Out Manual|github.com/thumpersecure/opt-out-manual-2026|查個人資料移除管道和申請步驟|網頁|Privacy / Clean Up|可連線
+30|ref30_46|MAT2|0xacab.org/jvoisin/mat2|清理分享副本中的隱私欄位|需安裝|Metadata / Style|待複核
+31|ref31_0|Forensic OSINT|www.forensicosint.com/|查網頁證據擷取與保存功能|需安裝|Web Browsing|可連線
+31|ref31_5|Magnet Web Page Saver|www.magnetforensics.com/resources/web-page-saver/|保存公開網頁快照與擷取時間|需安裝|Web Browsing|可連線
+32|ref32_1|Quiztime|x.com/quiztime|練習公開照片的地點查核|需登入|Games|待複核

@@ -2,17 +2,16 @@
 <html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>資安公告｜怎麼查手機或瀏覽器修了哪些安全問題？｜OSINT Lab</title><meta name="description" content="找到裝置上的實際版本，再比對 Apple、Android 或 Firefox 官方安全性公告中的產品和發布日期。"><link rel="canonical" href="https://osint.sectools.tw/topics/security-updates.html">
-<meta property="og:type" content="website"><meta property="og:title" content="資安公告｜怎麼查手機或瀏覽器修了哪些安全問題？｜OSINT Lab"><meta property="og:description" content="找到裝置上的實際版本，再比對 Apple、Android 或 Firefox 官方安全性公告中的產品和發布日期。"><meta property="og:url" content="https://osint.sectools.tw/topics/security-updates.html"><meta property="og:image" content="https://osint.sectools.tw/share.png"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../mark.svg?v=7"><link rel="preload" href="../assets/tide.webp" as="image"><link rel="stylesheet" href="../style.css?v=7">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"資安公告｜怎麼查手機或瀏覽器修了哪些安全問題？｜OSINT Lab","url":"https://osint.sectools.tw/topics/security-updates.html","description":"找到裝置上的實際版本，再比對 Apple、Android 或 Firefox 官方安全性公告中的產品和發布日期。","inLanguage":"zh-Hant","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OSINT Lab","item":"https://osint.sectools.tw/"},{"@type":"ListItem","position":2,"name":"全球情報","item":"https://osint.sectools.tw/#topics"},{"@type":"ListItem","position":3,"name":"怎麼查手機或瀏覽器修了哪些安全問題？","item":"https://osint.sectools.tw/topics/security-updates.html"}]},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"CISA Advisories","url":"https://www.cisa.gov/news-events/cybersecurity-advisories"},{"@type":"ListItem","position":2,"name":"CVE Program","url":"https://www.cve.org/"},{"@type":"ListItem","position":3,"name":"Apple 安全性發布","url":"https://support.apple.com/zh-tw/100100"},{"@type":"ListItem","position":4,"name":"Android Security Bulletins","url":"https://source.android.com/docs/security/bulletin"},{"@type":"ListItem","position":5,"name":"Mozilla Security Advisories","url":"https://www.mozilla.org/en-US/security/advisories/"}]}}</script><script defer src="../icons.js?v=7"></script><script defer src="../app.js?v=7"></script></head>
+<meta property="og:type" content="website"><meta property="og:title" content="資安公告｜怎麼查手機或瀏覽器修了哪些安全問題？｜OSINT Lab"><meta property="og:description" content="找到裝置上的實際版本，再比對 Apple、Android 或 Firefox 官方安全性公告中的產品和發布日期。"><meta property="og:url" content="https://osint.sectools.tw/topics/security-updates.html"><meta property="og:image" content="https://osint.sectools.tw/share.png?v=8"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg?v=8"><link rel="preload" href="../assets/tide.webp" as="image"><link rel="stylesheet" href="../style.css?v=8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"資安公告｜怎麼查手機或瀏覽器修了哪些安全問題？｜OSINT Lab","url":"https://osint.sectools.tw/topics/security-updates.html","description":"找到裝置上的實際版本，再比對 Apple、Android 或 Firefox 官方安全性公告中的產品和發布日期。","inLanguage":"zh-Hant","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OSINT Lab","item":"https://osint.sectools.tw/"},{"@type":"ListItem","position":2,"name":"全球情報","item":"https://osint.sectools.tw/#topics"},{"@type":"ListItem","position":3,"name":"怎麼查手機或瀏覽器修了哪些安全問題？","item":"https://osint.sectools.tw/topics/security-updates.html"}]},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"CISA Advisories","url":"https://www.cisa.gov/news-events/cybersecurity-advisories"},{"@type":"ListItem","position":2,"name":"CVE Program","url":"https://www.cve.org/"},{"@type":"ListItem","position":3,"name":"Apple 安全性發布","url":"https://support.apple.com/zh-tw/100100"},{"@type":"ListItem","position":4,"name":"Android Security Bulletins","url":"https://source.android.com/docs/security/bulletin"},{"@type":"ListItem","position":5,"name":"Mozilla Security Advisories","url":"https://www.mozilla.org/en-US/security/advisories/"}]}}</script><script defer src="../icons.js?v=8"></script><script defer src="../app.js?v=8"></script></head>
 <body class="question inside">
-<header><div class="wrap"><a class="brand" href="../"><img src="../mark.svg?v=7" width="35" alt="">OSINT Lab</a>
+<header><div class="wrap"><a class="brand" href="../"><img src="../mark.svg?v=8" width="35" alt="">OSINT Lab</a>
 <nav id="nav"><a href=".././" aria-current="page">資源探索</a><a href="../framework.html" >分類總覽</a><a href="../learn.html" >實戰手冊</a><a href="../cases.html" >每日挑戰</a><a href="../desk.html" >分析工作臺</a><a href="../ai.html" >AI 查證</a></nav>
 <div class="end"><button type="button" id="motion" aria-label="暫停動態" title="暫停動態"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 5v14m8-14v14"/></svg></button><a class="coffee" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener sponsored"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 8h14v6a6 6 0 01-6 6H9a6 6 0 01-6-6ZM17 9h2a3 3 0 010 6h-2M6 2v2m4-2v2m4-2v2"/></svg>請我喝咖啡</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6H21M3 12H21M3 18H21"/></svg></button></div></div></header>
 <main><section class="sky"><div class="art" aria-hidden="true"><svg viewBox="0 0 2172 724" xmlns="http://www.w3.org/2000/svg">
 <image href="../assets/tide.webp" width="2172" height="724"/>
 <defs>
-  <linearGradient id="skin" x1="0" x2="0.4" y2="1"><stop stop-color="#ecc9c2"/><stop offset=".6" stop-color="#f2dada"/><stop offset="1" stop-color="#edced0"/></linearGradient>
   <linearGradient id="fins" x1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#8ff4ff"/><stop offset="1" stop-color="#219cc5"/></linearGradient>
   <radialGradient id="pearl"><stop stop-color="#fff"/><stop offset=".23" stop-color="#fffccd" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
   <g id="minnow" stroke="white" stroke-width="1">
@@ -22,20 +21,36 @@
     <circle cx="10" cy="-1" r="1.5" fill="#2689ae" stroke="none"/>
   </g>
   <g id="bubble" stroke="#fff" fill="#b9fdff" fill-opacity=".35"><circle r="7"/><path d="M-4 0Q-4-4 0-4" stroke-width="2" fill="none"/></g>
+  <g id="glint">
+    <circle r="40" fill="url(#pearl)" opacity=".76"/>
+    <path d="M0 -29 Q2 -2 21 0 Q2 2 0 29 Q-2 2 -21 0 Q-2 -2 0 -29" fill="currentColor"/>
+  </g>
+  <linearGradient id="tideLight"><stop stop-color="white" stop-opacity="0"/><stop offset=".4" stop-color="#f7ffff"/><stop offset=".7" stop-color="#9fffff"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
 </defs>
-<g transform="translate(1300 150) scale(.2)">
-  <g class="eyelight" fill="#fff">
-    <circle cx="396" cy="459" r="15"/><circle cx="914" cy="222" r="14"/>
-    <circle cx="361" cy="507" r="8"/><circle cx="952" cy="265" r="9"/>
-  </g>
-  <g class="blink" fill="url(#skin)">
-    <path class="lid-left" d="M149 561Q292 324 455 415L515 463L483 531L348 615L250 610Z"/>
-    <path class="lid-right" d="M733 291Q852 106 1051 124L1150 165L1052 296L930 340L780 361Z"/>
-    <g fill="#482526">
-      <path class="lash-left" d="M161 523Q197 557 246 535Q351 509 491 470Q356 562 244 569Q210 570 177 599L201 561L147 553L194 548Z"/>
-      <path class="lash-right" d="M757 317Q912 291 1037 205Q1081 185 1091 144L1095 178L1145 157L1110 193L1151 196Q1104 213 1070 236Q954 321 757 317Z"/>
-    </g>
-  </g>
+<g fill="none" stroke="url(#tideLight)" stroke-linecap="round" class="tideLight">
+  <path d="M560 372Q734 197 940 276T1232 128"/>
+  <path d="M732 236C820 483 1205 341 1265 36"/>
+  <path d="M1635 213C1806 395 1960 18 2210 86"/>
+  <path d="M1641 375C1820 544 1997 373 2200 187"/>
+</g>
+<g class="stardust">
+  <g transform="translate(701 242) scale(0.65)"><use href="#glint" style="animation-delay:-0.00s"/></g>
+  <g transform="translate(775 355) scale(0.5)"><use href="#glint" style="animation-delay:-1.37s"/></g>
+  <g transform="translate(873 194) scale(0.84)"><use href="#glint" style="animation-delay:-2.74s"/></g>
+  <g transform="translate(1024 116) scale(0.42)"><use href="#glint" style="animation-delay:-4.11s"/></g>
+  <g transform="translate(1118 337) scale(0.66)"><use href="#glint" style="animation-delay:-5.48s"/></g>
+  <g transform="translate(1185 181) scale(0.38)"><use href="#glint" style="animation-delay:-6.85s"/></g>
+  <g transform="translate(1206 74) scale(0.9)"><use href="#glint" style="animation-delay:-8.22s"/></g>
+  <g transform="translate(1180 397) scale(0.52)"><use href="#glint" style="animation-delay:-9.59s"/></g>
+  <g transform="translate(1696 151) scale(0.72)"><use href="#glint" style="animation-delay:-10.96s"/></g>
+  <g transform="translate(1780 240) scale(0.61)"><use href="#glint" style="animation-delay:-12.33s"/></g>
+  <g transform="translate(1889 146) scale(0.42)"><use href="#glint" style="animation-delay:-13.70s"/></g>
+  <g transform="translate(2014 283) scale(1)"><use href="#glint" style="animation-delay:-15.07s"/></g>
+  <g transform="translate(2076 74) scale(0.46)"><use href="#glint" style="animation-delay:-16.44s"/></g>
+  <g transform="translate(1950 381) scale(0.57)"><use href="#glint" style="animation-delay:-17.81s"/></g>
+  <g transform="translate(1742 424) scale(0.82)"><use href="#glint" style="animation-delay:-19.18s"/></g>
+  <g transform="translate(801 131) scale(0.51)"><use href="#glint" style="animation-delay:-20.55s"/></g>
+  <g transform="translate(1539 104) scale(0.8)"><use href="#glint" style="animation-delay:-21.92s"/></g>
 </g>
 <g class="strands" fill="none" stroke-linecap="round">
   <path d="M1648 370C1811 444 1993 97 2141 145" stroke="#f8fdff" stroke-width="3"/>
@@ -59,6 +74,11 @@
   <use href="#bubble" x="1157" y="359"/><use href="#bubble" x="1195" y="278"/>
   <use href="#bubble" x="1004" y="350"/><use href="#bubble" x="904" y="310"/>
 </g>
+<g class="bubbles oceanSpray">
+  <use href="#bubble" x="753" y="326"/><use href="#bubble" x="789" y="373"/>
+  <use href="#bubble" x="1713" y="292"/><use href="#bubble" x="1896" y="354"/>
+  <use href="#bubble" x="2014" y="309"/><use href="#bubble" x="2051" y="422"/>
+</g>
 </svg>
 </div><div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="light"></div><div class="wrap"><div class="intro">
 <div class="topicLabel">資安公告</div>
@@ -66,4 +86,4 @@
 </div></div></section>
 <section class="wrap content"><div class="crumb"><a href="../">OSINT Lab</a><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 5l7 7-7 7"/></svg><a href="../#topics">全球情報</a><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 5l7 7-7 7"/></svg>資安公告</div><h1>怎麼查手機或瀏覽器修了哪些安全問題？</h1><p>找到裝置上的實際版本，再比對 Apple、Android 或 Firefox 官方安全性公告中的產品和發布日期。</p><div class="example"><b>實際查一次</b><p>如果手機還在舊版系統，先找相同主版本的更新說明。逐項記錄公告編號和適用機型，避免混用不同版本的修補內容。</p></div><h2>可以用哪些工具？</h2><section class="sourceNote rose"><h3><span class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 2l9 4v6q-1 6-9 10-8-4-9-10V6zM8 12l3 3 5-6"/></svg></span>Apple 安全性發布<small>網頁</small></h3><strong>核對裝置系統的更新公告</strong><p>先比對系統版本和發布日期，選相符產品開啟公告。記下支援機型，舊分支的更新編號可能不同。</p><a href="https://support.apple.com/zh-tw/100100" target="_blank" rel="noopener noreferrer">前往Apple</a><a href="../#tool=apple">在知識圖譜查看關聯</a></section><section class="sourceNote rose"><h3><span class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 2l9 4v6q-1 6-9 10-8-4-9-10V6zM8 12l3 3 5-6"/></svg></span>Android Security Bulletins<small>網頁</small></h3><strong>比對每月 Android 修補等級</strong><p>先查年月與安全性修補等級，再確認裝置廠商發布說明。上游公告日和手機收到更新的日期可能不同。</p><a href="https://source.android.com/docs/security/bulletin" target="_blank" rel="noopener noreferrer">前往Android</a><a href="../#tool=android">在知識圖譜查看關聯</a></section><section class="sourceNote rose"><h3><span class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 2l9 4v6q-1 6-9 10-8-4-9-10V6zM8 12l3 3 5-6"/></svg></span>Mozilla Security Advisories<small>網頁</small></h3><strong>查 Firefox 更新說明</strong><p>選產品和版本，比對一般版與 ESR 維護版的公告。確認修正版號後再查看個別裝置的更新狀態。</p><a href="https://www.mozilla.org/en-US/security/advisories/" target="_blank" rel="noopener noreferrer">前往Mozilla</a><a href="../#tool=mozilla">在知識圖譜查看關聯</a></section><section class="sourceNote rose"><h3><span class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 2l9 4v6q-1 6-9 10-8-4-9-10V6zM8 12l3 3 5-6"/></svg></span>CISA Advisories<small>網頁</small></h3><strong>追蹤資安公告修訂</strong><p>比較首發與修訂日期，再回到供應商的公告確認受影響範圍。</p><a href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener noreferrer">前往CISA</a><a href="../#tool=cisa">在知識圖譜查看關聯</a></section><section class="sourceNote rose"><h3><span class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg></span>CVE Program<small>網頁</small></h3><strong>核對漏洞識別碼及引用</strong><p>按公開編號查看紀錄狀態與參考連結。單一編號不代表已發生攻擊。</p><a href="https://www.cve.org/" target="_blank" rel="noopener noreferrer">前往CVE Program</a><a href="../#tool=cve">在知識圖譜查看關聯</a></section><h2>接著查</h2><a class="more" href="cyber-reports.html">怎麼找有統計依據的資安事件年報？</a><a class="more" href="pdf-tables.html">怎麼把 PDF 表格轉成試算表？</a><a class="more" href="relationship-map.html">怎麼把資料畫成關係圖或時間線？</a><a class="more" href="save-sources.html">怎麼保存網頁、引文和查證紀錄？</a><a class="more" href="../">搜尋其他工具</a></section>
 </main>
-<footer class="wrap"><a href="https://sectools.tw/">© SecTools.tw</a><span>僅使用公開來源，分享前請移除個資。</span><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="https://github.com/stwater20/OSINT/issues">回報問題</a></footer></body></html>
+<footer class="wrap"><a href="https://sectools.tw/">© SecTools.tw</a><span>僅使用公開來源，分享前請移除個資。</span><a href="../license.html">OSINT Framework · MIT</a><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="https://github.com/stwater20/OSINT/issues">回報問題</a></footer></body></html>
