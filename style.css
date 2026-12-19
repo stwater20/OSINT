@@ -152,17 +152,17 @@ nav a[aria-current]:after {
   gap: 14px;
 }
 .coffee {
-  gap: 7px;
-  padding: 7px 15px;
-  background: linear-gradient(130deg, #f5fcffcc, #d8f2ffbf);
-  border: 1px solid #b9e2f4;
-  color: #155d80;
-  border-radius: 25px;
+  gap: 6px;
+  padding: 7px 8px;
+  background: transparent;
+  border: 0;
+  color: inherit;
   font-size: 14px;
-  font-weight: 550;
+  font-weight: 500;
 }
 .coffee:hover {
-  background: #cdeeff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 #motion,
 #menu,

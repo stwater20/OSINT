@@ -1,6 +1,6 @@
 # OSINT Lab 開源情報實驗室
 
-[English](https://osint.sectools.tw/en/) · [全球情報](https://osint.sectools.tw/) · [台灣公開資料](https://osint.sectools.tw/taiwan.html) · [數據圖表](https://osint.sectools.tw/charts.html) · [查詢教學](https://osint.sectools.tw/learn.html) · [每日挑戰](https://osint.sectools.tw/cases.html) · [查證筆記](https://osint.sectools.tw/desk.html) · [問 AI](https://osint.sectools.tw/ai.html) · [請我喝咖啡](https://ko-fi.com/stwater20)
+[English](https://osint.sectools.tw/en/) · [全球情報](https://osint.sectools.tw/) · [台灣公開資料](https://osint.sectools.tw/taiwan.html) · [數據圖表](https://osint.sectools.tw/charts.html) · [查詢教學](https://osint.sectools.tw/learn.html) · [每日挑戰](https://osint.sectools.tw/cases.html) · [查證筆記](https://osint.sectools.tw/desk.html) · [問 AI](https://osint.sectools.tw/ai.html) · [贊助一杯咖啡](https://sectools.tw/support)
 
 繁體中文與英文的公開來源調查練習站。同一瀏覽器的兩種語言共用筆記和收藏。全球情報與台灣公開資料共用一套資源索引。按 / 聚焦搜尋框，輸入關鍵字可跨區搜尋。點名稱或「怎麼查」看步驟，「開網站」會在新分頁打開原始來源。不同來源之間的連線表示可一起查證的問題，仍需使用者逐項核對。每日挑戰依裝置日期從七題中輪替。收藏、答題進度、專案和筆記由瀏覽器 localStorage 保存，清除網站資料後無法復原。工作臺可匯出 Markdown。
 

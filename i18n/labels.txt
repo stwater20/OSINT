@@ -9,7 +9,7 @@
 暫停動態|Pause motion
 透過|Use
 支持網站維護與資料整理|to support website maintenance and research
-請我喝咖啡|Support on Ko-fi
+贊助一杯咖啡|Sponsor a coffee
 選單|Menu
 查詢指南|Guide
 工具說明|Tool guide
