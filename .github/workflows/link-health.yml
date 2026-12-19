@@ -1,0 +1,27 @@
+name: Weekly catalog link review
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 21 * * 0'
+permissions:
+  contents: read
+concurrency:
+  group: catalog-link-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check public catalog links
+        run: python3 scripts/check-links.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: link-health
+          path: link-health.csv
+          retention-days: 30
+          if-no-files-found: error
