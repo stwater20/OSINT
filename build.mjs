@@ -147,7 +147,7 @@ ${
 </div></div></section>
 ${directory ? catalog(tw) + questionList(tw) : '<section class="wrap content">' + inner + "</section>"}
 </main>
-<footer class="wrap"><a href="https://sectools.tw/">© SecTools.tw</a><span>${tw ? "民間整理，資料以各機關公告為準。" : "僅使用公開來源，分享前請移除個資。"}</span><a href="${root}license.html">OSINT Framework · MIT</a><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="https://github.com/stwater20/OSINT/issues">回報問題</a></footer></body></html>`,
+<footer class="wrap"><a href="https://sectools.tw/">© SecTools.tw</a><span>${tw ? "民間整理，資料以各機關公告為準。" : "僅使用公開來源，分享前請移除個資。"}</span><a href="${root}license.html">資料來源與授權</a><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="https://github.com/stwater20/OSINT/issues">回報問題</a></footer></body></html>`,
   );
 }
 function catalog(tw) {
@@ -366,7 +366,7 @@ function toolPage(r) {
     .map(([name, v]) => `<dt>${name}</dt><dd>${esc(v)}</dd>`)
     .join("")}</dl>`;
   const branches = meta
-    ? `<h2>OSINT Framework 收錄路徑</h2>${meta.paths.map(([i, ...parts]) => `<a class="more" href="../topics/${chapters[i].slug}.html#${r.id}">${esc([chapters[i].topic, ...parts].join(" › "))}</a>`).join("")} <a href="../license.html">原始資料與 MIT 授權</a>`
+    ? `<h2>OSINT Framework 收錄路徑</h2>${meta.paths.map(([i, ...parts]) => `<a class="more" href="../topics/${chapters[i].slug}.html#${r.id}">${esc([chapters[i].topic, ...parts].join(" › "))}</a>`).join("")} <a href="../license.html#framework">原始資料與 MIT 授權</a>`
     : '<a href="../license.html">本站補充來源</a>';
   const examples = guides
     .flatMap(([title, , steps], i) =>
@@ -413,8 +413,14 @@ guides.forEach(guidePage);
 page(
   "license",
   "資料來源與授權",
-  "OSINT Lab 的資料整理方式、OSINT Framework 原始版本與 MIT 授權。",
-  `<section class="box"><h2>OSINT Framework</h2><p>分類與部分工具資料取自 Justin Nordine 的 <a href="https://osintframework.com/">OSINT Framework</a>。<a href="https://github.com/lockfale/OSINT-Framework/blob/08720d5b594cb7513d7ec81f8e70c400375a85fc/public/arf.json">此版本</a>含 ${framework.children.length} 個主分類、${framework.count.toLocaleString("en-US")} 筆連結紀錄。同一網址可能出現在多條路徑。</p><p>本站整理繁體中文用途與查詢範例，對應原站 ${originals.length} 個不同網址，另有 ${sources.length - originals.length} 個補充來源。<a href="./#view=framework">瀏覽原站分類</a>時可查看選錄分支、英文用途和使用條件。部分主題僅提供防護或通報資源。</p><p>「存取受限」表示本站檢查遭拒，未能驗證內容。需驗證、地區和流量限制另行標示。部分頁面透過公開索引核對，非即時可用性保證。</p><p>授權適用於原專案。外部服務、資料與商標仍依各提供者的條款使用。收費和註冊要求可能變動。</p><h2><a href="FRAMEWORK-LICENSE.txt">MIT License</a></h2><pre lang="en">${esc(readFileSync("FRAMEWORK-LICENSE.txt", "utf8"))}</pre></section>`,
+  "了解 OSINT Lab 的程式碼、圖文素材和 OSINT Framework 資料如何使用。",
+  `<section class="box" id="code"><h2>使用本站程式碼</h2>
+<p>OSINT Lab 的搜尋、知識圖譜、介面樣式與建置腳本等原創程式碼採 <a href="https://github.com/stwater20/OSINT/blob/main/LICENSE">MIT 授權</a>。你可以修改、散布或商用。複製程式碼或其中實質部分時，請保留著作權及授權聲明。</p>
+<details class="provenance"><summary>OSINT Lab 程式碼授權全文</summary><pre lang="en">${esc(readFileSync("LICENSE", "utf8"))}</pre></details></section>
+<section class="box" id="content"><h2>引用文章與使用圖像</h2><p>歡迎分享本站連結。原創繁中說明、案例、題庫、目錄選編、插畫、標誌和分享圖保留權利。即使出現在程式檔或產生的網頁中，這些內容也不在程式碼的 MIT 授權範圍內。</p><p>這不限制事實、單一網址或依法允許的使用。其他重製或轉載請先取得授權。程式碼授權不包含品牌或商標權。</p></section>
+<section class="box" id="framework"><h2>OSINT Framework 原始資料</h2><p>分類與部分工具資料取自 Justin Nordine 的 <a href="https://osintframework.com/">OSINT Framework</a>。<a href="https://github.com/lockfale/OSINT-Framework/blob/08720d5b594cb7513d7ec81f8e70c400375a85fc/public/arf.json">此版本</a>含 ${framework.children.length} 個主分類、${framework.count.toLocaleString("en-US")} 筆連結紀錄。同一網址可能出現在多條路徑。</p><p>本站整理繁體中文用途與查詢範例，對應原站 ${originals.length} 個不同網址，另有 ${sources.length - originals.length} 個補充來源。<a href="./#view=framework">瀏覽原站分類</a>時可查看選錄分支、英文用途和使用條件。部分主題僅提供防護或通報資源。</p><p>「存取受限」表示本站檢查遭拒，未能驗證內容。需驗證、地區和流量限制另行標示。部分頁面透過公開索引核對，非即時可用性保證。</p><p>原專案由 Justin Nordine 以 <a href="FRAMEWORK-LICENSE.txt">MIT 授權</a>釋出。重用其資料時，請保留原作者的著作權與授權聲明。</p>
+<details class="provenance"><summary>OSINT Framework 授權全文</summary><pre lang="en">${esc(readFileSync("FRAMEWORK-LICENSE.txt", "utf8"))}</pre></details></section>
+<section class="box"><h2>外部網站與開放資料</h2><p>工具目錄提供通往原始來源的連結。引用政府資料、下載影像或使用第三方服務前，請查閱各來源的授權與使用條款。收費和註冊要求可能變動。</p></section>`,
 );
 page(
   "framework",
