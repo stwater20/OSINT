@@ -188,7 +188,7 @@ function page(id, title, desc, inner = "", question = null) {
           `<a href="${root}${k === "index" ? "./" : k + ".html"}" ${k === current ? 'aria-current="page"' : ""}>${n}</a>`,
       )
       .join("")}</nav>
-<div class="end"><a id="language" href="${other}" hreflang="${en ? "zh-Hant" : "en"}" lang="${en ? "zh-Hant" : "en"}" aria-label="${en ? "Traditional Chinese" : "English"}">${en ? "&#32321;&#20013;" : "EN"}</a>${button("motion", "pause", "暫停動態")}<a class="coffee" title="透過 SecTools.tw 支持網站維護與資料整理" href="https://sectools.tw/support" target="_blank" rel="noopener sponsored">${icon("coffee")}小額贊助</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單">${icon("menu")}</button></div></div></header>
+<div class="end"><a id="language" href="${other}" hreflang="${en ? "zh-Hant" : "en"}" lang="${en ? "zh-Hant" : "en"}" aria-label="${en ? "Traditional Chinese" : "English"}">${en ? "&#32321;&#20013;" : "EN"}</a>${button("motion", "pause", "暫停動態")}<a class="coffee" title="透過 SecTools.tw 支持網站維護與資料整理" href="${en ? "https://sectools.tw/en/support" : "https://sectools.tw/support"}" target="_blank" rel="noopener sponsored">${icon("coffee")}小額贊助</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單">${icon("menu")}</button></div></div></header>
 <main><section class="sky"><div class="art" aria-hidden="true">${art.replace("assets/tide.webp", root + "assets/tide.webp")}</div>${stars}<div class="light"></div><div class="wrap"><div class="intro">
 ${question ? `<div class="topicLabel">${question.topic}</div>` : `<h1>${directory ? (tw ? "台灣公開資料" : "開源情報探索") : id === "contribute" ? "推薦工具與回報問題" : nav[id] || "資料來源與授權"}</h1>`}
 ${
