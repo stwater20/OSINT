@@ -131,6 +131,39 @@ if (
   new Set(chapters.map((c) => c.topic)).size !== chapters.length
 )
   throw Error("Framework categories");
+const domainIcons = {
+  ref10: "search",
+  ref11: "data",
+  ref12: "globe",
+  ref13: "shield",
+  ref14: "file",
+  ref15: "law",
+  ref16: "chart",
+  ref17: "check",
+  ref18: "book",
+  ref2_65: "shield",
+  ref2_115: "chart",
+  ref2_109: "chart",
+  ref2_121: "network",
+  ref2_126: "history",
+};
+const topicIcons = {
+  "fw-domain": "globe",
+  "fw-cloud": "cloud",
+  "fw-network": "network",
+  "fw-media": "gallery",
+  "fw-social": "network",
+  "fw-public-records": "law",
+  "fw-transport": "map",
+  "fw-geolocation": "pin",
+  "fw-engines": "search",
+  "fw-archives": "archive",
+  "fw-translation": "book",
+  "fw-verification": "check",
+  "fw-evidence": "file",
+  "fw-training": "book",
+  "fw-classifieds": "bag",
+};
 for (const row of lines("framework-sources.txt")) {
   const [number, id, name, address, task, access, path, check] = row.split("|");
   const chapter = Number(number),
@@ -167,7 +200,7 @@ for (const row of lines("framework-sources.txt")) {
     topic,
     url,
     access,
-    icon: groups[group][1],
+    icon: domainIcons[id] ?? topicIcons[c.slug] ?? groups[group][1],
     path,
     check,
     keywords: path,

@@ -124,11 +124,11 @@ function page(id, title, desc, inner = "", question = null) {
 <html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
-<meta property="og:type" content="website"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png?v=9"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${root}mark.svg?v=9"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=9">
-<script type="application/ld+json">${JSON.stringify(json).replaceAll("<", "\\u003c")}</script><script defer src="${root}icons.js?v=9"></script><script defer src="${root}app.js?v=9"></script>${directory ? '<script defer src="explore.js?v=9"></script>' : ""}</head>
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png?v=10"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${root}mark.svg?v=10"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=10">
+<script type="application/ld+json">${JSON.stringify(json).replaceAll("<", "\\u003c")}</script><script defer src="${root}icons.js?v=10"></script><script defer src="${root}app.js?v=10"></script>${directory ? '<script defer src="explore.js?v=10"></script>' : ""}</head>
 <body class="${question ? "question" : id} ${directory ? "directory" : "inside"}">
-<header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=9" width="35" alt="">OSINT Lab</a>
+<header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=10" width="35" alt="">OSINT Lab</a>
 <nav id="nav">${Object.entries(nav)
       .map(
         ([k, n]) =>
@@ -178,13 +178,24 @@ ${ordered
   .join("\n")}
 <p id="empty" hidden></p></div></aside>
 <section id="map" class="panel" aria-label="知識圖譜">
-<div class="bar"><div class="modes" role="group" aria-label="探索方式"><button data-mode="graph" aria-pressed="true">${icon("network")}知識圖譜</button><button data-mode="tree" aria-pressed="false">${icon("list")}分類樹</button><button data-mode="guide" aria-pressed="false">${icon("book")}查證路線</button></div><button id="back" hidden>${icon("back")}返回</button><div class="controls">${button("minus", "minus", "縮小")}${button("plus", "plus", "放大")}${button("fit", "fit", "重設位置")}</div></div>
+<div class="bar"><div class="modes" role="group" aria-label="探索方式"><button data-mode="graph" aria-pressed="true">${icon("network")}知識圖譜</button><button data-mode="tree" aria-pressed="false">${icon("list")}分類樹</button><button data-mode="guide" aria-pressed="false">${icon("book")}查證路線</button></div><button id="back" hidden>${icon("back")}返回</button><div class="controls">${button("minus", "minus", "縮小")}<button id="scaleLabel" title="還原為 100%" aria-label="還原為百分之百">100%</button>${button("plus", "plus", "放大")}${button("fit", "fit", "顯示全圖")}<span></span>${button("expand", "expand", "放大畫布")}</div></div>
 <div id="graphTrail" role="group" aria-label="圖譜探索路徑" hidden></div>
 <div id="taxonomy" hidden role="group" aria-label="分類依據"><button data-mode="tree">本站分類</button><button data-mode="framework">OSINT Framework</button></div>
 <div id="outline" hidden></div><div id="viewport"><div id="world"></div></div>
 <div class="paging" hidden><button id="prevPage">上一頁</button><span></span><button id="nextPage">下一頁</button></div>
 <div id="mapHint">點選分類或資源探索關聯</div>
+<div id="graphActions" hidden>
+<button id="addTool">${icon("plus")}加入工具</button>
+<button id="suggest" aria-pressed="true">${icon("network")}<span>延伸建議</span></button>
+<button id="recenter" aria-label="定位目前工具" title="定位目前工具">${icon("locate")}</button>
+<span id="graphCount" aria-live="polite"></span>
+<button id="library">${icon("folder")}我的圖譜</button>
+<button id="shareWalk">${icon("share")}分享</button>
+</div>
 </section>
+<dialog id="canvasDialog" aria-label="放大的知識圖譜"></dialog>
+<dialog id="graphDialog" aria-labelledby="panelTitle"><div class="dialogHead"><h2 id="panelTitle"></h2>${button("closeDialog", "close", "關閉")}</div><div id="panelContent"></div></dialog>
+
 <section class="panel" id="detail" aria-label="資源說明" hidden></section>
 </div><script type="application/json" id="records">${JSON.stringify({ sources, groups, links, guides, intents, directIntents, chapters: chapters.map(({ original, ...c }) => ({ ...c, english: original.name })) }).replaceAll("<", "\\u003c")}</script>`;
 }

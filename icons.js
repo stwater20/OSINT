@@ -1,5 +1,14 @@
 // Shared by the static page generator and the interactive graph.
 const symbols = {
+  expand: "M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5",
+  shrink: "M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5",
+  share:
+    "M8 9H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-3M12 15V2m-4 4 4-4 4 4",
+  locate:
+    "M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 1v4m0 14v4M1 12h4m14 0h4M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
+  folder:
+    "M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18",
+  dots: "M5 12h.6m6.1 0h.6m6.1 0h.6",
   coffee:
     "M3 8h14v6a6 6 0 01-6 6H9a6 6 0 01-6-6ZM17 9h2a3 3 0 010 6h-2M6 2v2m4-2v2m4-2v2",
   bookmark: "M6 3h12a1 1 0 011 1v17l-7-4.2L5 21V4a1 1 0 011-1Z",

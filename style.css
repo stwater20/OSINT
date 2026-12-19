@@ -2540,80 +2540,6 @@ summary {
     padding: 9px 5px;
   }
 }
-#graphTrail.steps {
-  overflow: auto;
-  scrollbar-width: thin;
-  padding-bottom: 3px;
-  min-height: 34px;
-}
-#graphTrail.steps > * {
-  flex: none;
-}
-#viewport.growing {
-  display: flex;
-  overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #b5d1df transparent;
-  overscroll-behavior-x: contain;
-}
-.growing #world {
-  position: relative;
-  flex: none;
-  margin: auto;
-}
-.growing .visit {
-  transform: translate(-50%, -50%);
-  position: absolute;
-  padding: 7px 10px;
-  min-width: 0;
-  width: 154px;
-  max-width: none;
-  height: 56px;
-  background: var(--soft);
-  color: var(--tone);
-  border-radius: 14px;
-  border: 1px solid var(--dot);
-  box-shadow: 0 3px 9px #294c7310;
-  line-height: 1.4;
-}
-.visit b,
-.visit small {
-  display: block;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 14px;
-}
-.visit small {
-  font-size: 12px;
-  font-weight: 500;
-}
-.growing .proposed {
-  background: #fff;
-  border-style: dashed;
-}
-.growing .current,
-.growing .visit:hover {
-  background: #096da5;
-  color: #fff;
-  box-shadow: 0 0 0 4px #d1eefb;
-  border-color: #096da5;
-}
-.growing #world path.suggested {
-  stroke-dasharray: 4 4;
-}
-.growing #world path.walked {
-  stroke: #168ac1;
-  stroke-width: 2.5px;
-  opacity: 1;
-}
-#mapHint button {
-  color: var(--ocean);
-  font-weight: 600;
-  padding: 4px 7px;
-  background: #e9f5fb;
-  border-radius: 8px;
-}
 .restriction {
   padding: 13px 15px;
   background: #fff5de;
@@ -2625,22 +2551,6 @@ summary {
 .restriction a {
   color: var(--ocean);
   font-weight: 650;
-}
-@media (max-width: 760px) {
-  .growing .visit {
-    width: 125px;
-    height: 51px;
-    padding: 6px;
-  }
-  .visit b {
-    font-size: 12px;
-  }
-  .visit small {
-    font-size: 11px;
-  }
-  #mapHint span {
-    display: block;
-  }
 }
 .meta a {
   color: inherit;
@@ -2715,5 +2625,713 @@ summary {
   }
   .toolContent .crumb {
     flex-wrap: wrap;
+  }
+}
+
+/* The compass and the exploration canvas share one set of nautical colors. */
+#map.hasGraph {
+  --map-shadow: 0 2px 4px #134d7410, 0 6px 18px #20486508;
+  background-color: #fafdff;
+  background-image:
+    radial-gradient(#a8c3d94d 0.85px, transparent 1px),
+    radial-gradient(ellipse at 50% 52%, #e2f3ff9c, transparent 68%);
+  background-size:
+    18px 18px,
+    100% 100%;
+}
+#map.hasGraph > .bar {
+  background: linear-gradient(#fcfeff 52%, transparent);
+  padding: 16px 18px 4px;
+}
+#map .controls {
+  gap: 0;
+  background: white;
+  border-radius: 14px;
+  box-shadow: var(--map-shadow);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#map .controls button {
+  border-radius: 10px;
+  color: #41627a;
+}
+#map .controls button:hover {
+  background: #eaf6fe;
+  color: var(--ocean);
+}
+#map .controls span {
+  width: 1px;
+  height: 16px;
+  background: #dce9ef;
+  margin: 0 3px;
+}
+#map .controls .icon {
+  width: 17px;
+  height: 17px;
+}
+#map #scaleLabel {
+  width: 42px;
+  font-weight: 650;
+}
+#map .controls #expand {
+  color: #076fa5;
+}
+#world > svg .major {
+  stroke-dasharray: none;
+  stroke-width: 1.9px;
+  opacity: 0.84;
+  animation: none;
+}
+#world > svg .activeLine {
+  stroke-width: 2.8px;
+  opacity: 1;
+}
+#world .origin {
+  position: absolute;
+  background: linear-gradient(150deg, white, #f4faff);
+  box-shadow:
+    0 5px 12px #5684b622,
+    0 0 0 5px #fffc,
+    0 0 0 6px #93c5e6aa;
+  border-color: #bcd7e6;
+}
+#world .origin:after {
+  content: "";
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    #507fa8aa 0 1.35deg,
+    transparent 1.35deg 9deg
+  );
+  mask-image: radial-gradient(circle closest-side, transparent 91%, black 92%);
+  pointer-events: none;
+}
+#world .origin img {
+  width: 43px;
+}
+#world .hub:not(.core) {
+  padding: 8px 11px 8px 9px;
+  gap: 7px;
+  border-radius: 16px;
+  background: linear-gradient(
+    110deg,
+    #fff,
+    color-mix(in srgb, var(--soft) 40%, white)
+  );
+  box-shadow:
+    var(--map-shadow),
+    inset 0 0 0 1px color-mix(in srgb, var(--dot) 46%, white);
+}
+.mapIcon,
+.visitIcon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--tone);
+}
+.mapIcon .icon,
+.visitIcon .icon {
+  width: 18px;
+  height: 18px;
+}
+#world .hub small {
+  background: var(--soft);
+  font-size: 11px;
+  line-height: 19px;
+  min-width: 19px;
+  padding-inline: 5px;
+  border-radius: 8px;
+  font-weight: 650;
+}
+#world .hub:hover {
+  background: var(--soft);
+}
+#mapHint {
+  padding: 8px 12px 13px;
+}
+#mapHint button {
+  border-radius: 10px;
+  color: var(--ocean);
+  font-size: 12px;
+  padding: 4px 9px;
+  font-weight: 600;
+}
+#mapHint button:hover {
+  background: #e4f2fb;
+}
+#mapHint .icon {
+  width: 16px;
+  height: 16px;
+}
+#graphTrail {
+  margin: 4px 22px 0;
+  font-size: 13px;
+}
+#graphTrail .icon {
+  color: #85a8bf;
+}
+#graphTrail button:hover {
+  color: #0074ab;
+  text-decoration: none;
+}
+#graphTrail.steps {
+  overflow: auto;
+  scrollbar-width: thin;
+  padding-bottom: 3px;
+  min-height: 32px;
+}
+#graphTrail.steps > * {
+  flex: none;
+}
+#viewport.growing {
+  display: flex;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b5d1df transparent;
+  overscroll-behavior-x: contain;
+  min-height: 0;
+}
+.growing #world {
+  position: relative;
+  flex: none;
+  margin: auto;
+}
+.growing .visit {
+  flex-direction: row;
+  transform: translate(-50%, -50%);
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: var(--card-width);
+  max-width: none;
+  height: var(--card-height);
+  padding: 10px 12px;
+  border-radius: 17px;
+  border: 1px solid color-mix(in srgb, var(--dot) 45%, white);
+  color: var(--ink);
+  background: #fff;
+  box-shadow: var(--map-shadow);
+  line-height: 1.4;
+  text-align: left;
+  transition:
+    box-shadow 0.16s ease,
+    border-color 0.16s ease,
+    scale 0.16s ease;
+}
+.visitText {
+  display: block;
+  min-width: 0;
+  flex: auto;
+}
+.visit b,
+.visit small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+.visit small {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.visitIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+}
+.growing .visit:focus-visible,
+.growing .visit:hover {
+  box-shadow:
+    0 5px 18px #1c6aa62b,
+    0 0 0 3px var(--soft);
+  border-color: var(--dot);
+  z-index: 2;
+}
+.visit .endPort,
+.visitNo {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: -6px;
+  top: -7px;
+  border: 2px solid #fff;
+  background: var(--soft);
+  color: var(--tone);
+  box-shadow: 0 1px 4px #23425720;
+  border-radius: 13px;
+  font-size: 11px;
+  font-weight: 650;
+}
+.visit .endPort {
+  width: 21px;
+  height: 21px;
+}
+.endPort .icon {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.5px;
+}
+.visitNo {
+  padding: 1px 8px;
+  font-variant-numeric: tabular-nums;
+  top: -10px;
+  right: 7px;
+}
+.growing .visited {
+  border-color: #76b2d5;
+  background: #f1faff;
+}
+.growing .current {
+  color: #fff;
+  border-color: #087cad;
+  background: linear-gradient(145deg, #168db6, #076da5 65%, #115987);
+  box-shadow:
+    0 0 0 4px #b2ddf482,
+    0 7px 20px #0b629738,
+    inset 0 1px #ffffff5e;
+}
+.current .visitIcon {
+  color: white;
+  background: #ffffff30;
+}
+.current .visitNo {
+  background: #e4f6ff;
+  color: #07669a;
+}
+.current small {
+  color: #e2f7ff;
+}
+.growing #world > svg path {
+  stroke: #8eafc3;
+  stroke-width: 2px;
+  stroke-linecap: round;
+}
+.growing #world > svg path.suggested {
+  stroke: var(--dot);
+  stroke-dasharray: 4 6;
+  opacity: 0.82;
+  stroke-width: 1.7px;
+}
+.growing #world > svg path.walked,
+.growing #world > svg path.pointed {
+  stroke: #168ac1;
+  stroke-width: 2.6px;
+  opacity: 1;
+}
+.growing #world > svg path.pointed {
+  animation: route 4s linear infinite;
+}
+#map.inspecting #mapHint,
+#graphActions,
+.legend,
+.legend span,
+#graphActions button,
+.dialogHead,
+.shareActions,
+#saveWalk,
+.matchTool,
+#savedWalks > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#map.inspecting #mapHint {
+  font-size: 12px;
+  justify-content: flex-end;
+  padding: 6px 20px 8px;
+  gap: 4px;
+}
+.legend {
+  margin-right: auto;
+  gap: 15px;
+}
+.legend span {
+  display: flex !important;
+  gap: 6px;
+}
+.legend span:before {
+  content: "";
+  width: 17px;
+  border-top: 2px solid #2a88b8;
+}
+.legend span + span:before {
+  border-top: 2px dashed #74a7bf;
+}
+#graphActions {
+  flex: none;
+  padding: 12px 19px;
+  border-top: 1px solid #dcebf4;
+  background: #ffffffeb;
+  gap: 7px;
+  font-size: 13px;
+}
+#graphActions button,
+#saveWalk button,
+#graphDialog .primary,
+.shareActions > * {
+  padding: 9px 12px;
+  color: var(--ocean);
+  background: #f2f8fc;
+  font-weight: 580;
+  border-radius: 12px;
+  gap: 6px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+#graphActions button:hover,
+.shareActions > *:hover {
+  background: #deeffa;
+}
+#graphActions button .icon {
+  width: 16px;
+  height: 16px;
+}
+#graphActions #addTool,
+#saveWalk .primary,
+#graphDialog .primary {
+  color: #fff;
+  background: #096fa5;
+}
+#graphActions #addTool:hover,
+#graphDialog .primary:hover {
+  background: #075782;
+}
+#graphActions #suggest[aria-pressed="true"] {
+  background: #e2f4ff;
+  box-shadow: inset 0 0 0 1px #b7e0fa;
+}
+#graphCount {
+  margin-inline: auto;
+  color: #618196;
+  font-size: 12px;
+}
+dialog {
+  padding: 0;
+  border: none;
+  overflow: auto;
+  color: var(--ink);
+  border-radius: 24px;
+  box-shadow: 0 15px 80px #052b4952;
+}
+dialog::backdrop {
+  background: #0e304850;
+  backdrop-filter: blur(6px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+#canvasDialog {
+  width: 96vw;
+  max-width: none;
+  height: 94dvh;
+  max-height: none;
+}
+#canvasDialog #map {
+  height: 100%;
+  width: 100%;
+  border-radius: 22px;
+}
+#graphDialog {
+  width: min(480px, 94vw);
+  max-width: none;
+  max-height: 86dvh;
+  background: white;
+  padding: 22px;
+}
+.dialogHead,
+.shareActions,
+#savedWalks > div {
+  justify-content: space-between;
+}
+.dialogHead {
+  margin-bottom: 15px;
+}
+.dialogHead h2 {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+#closeDialog {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: #eff6fa;
+  border-radius: 50%;
+  flex: none;
+}
+#panelContent p,
+#savedWalks {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #516f83;
+  margin: 10px 0 16px;
+}
+#panelContent input {
+  min-width: 0;
+  width: 100%;
+  height: 42px;
+  border: 1px solid #cbdeea;
+  border-radius: 12px;
+  padding-inline: 13px;
+  background: #f8fbfd;
+}
+#panelContent input:focus {
+  outline: 2px solid #8acca8;
+  outline-color: #7fbadd;
+}
+#mapStatus {
+  color: var(--ocean);
+}
+#toolMatches,
+#savedWalks {
+  margin-top: 13px;
+  max-height: 46dvh;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#savedWalks > div {
+  padding: 12px;
+  border-top: 1px solid #e2edf4;
+}
+#savedWalks a {
+  font-weight: 600;
+  color: var(--ocean);
+  overflow-wrap: anywhere;
+}
+#savedWalks button {
+  flex: none;
+}
+.shareActions {
+  margin-block: 15px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.matchTool {
+  border-radius: 13px;
+  text-align: left;
+  justify-content: space-between;
+  padding: 12px;
+  width: 100%;
+  font-size: 13px;
+  color: var(--ocean);
+}
+.matchTool:hover {
+  background: #f1f8fd;
+}
+.matchTool span + span {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+}
+.matchTool b,
+.matchTool small {
+  display: block;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.matchTool small {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+@media (max-width: 1240px) {
+  #world .hub:not(.core) {
+    font-size: 13px;
+    padding: 7px;
+    gap: 5px;
+  }
+  #world .hub small {
+    display: none;
+  }
+  #map .modes button {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 1100px) {
+  #map .modes .icon {
+    display: none;
+  }
+  #map.hasGraph > .bar {
+    padding-inline: 12px;
+  }
+  #graphActions {
+    padding: 10px;
+  }
+  #graphActions button {
+    padding: 8px;
+  }
+}
+@media (max-width: 760px) {
+  #map.hasGraph > .bar {
+    padding: 9px 10px 0;
+    gap: 6px;
+  }
+  #map .controls {
+    padding: 2px;
+  }
+  #map .controls button {
+    width: 26px;
+    height: 28px;
+  }
+  #map .controls span {
+    display: none;
+  }
+  #map .modes button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #map #scaleLabel {
+    display: none;
+  }
+  #graphTrail {
+    margin-inline: 12px;
+    color: #4f6b80;
+    font-size: 12px;
+  }
+  #world .hub:not(.core) {
+    font-size: 12px;
+    padding: 9px 7px;
+    gap: 5px;
+  }
+  .mapIcon {
+    width: 22px;
+    height: 24px;
+    border-radius: 8px;
+  }
+  .mapIcon .icon {
+    width: 16px;
+    height: 16px;
+  }
+  #world .origin img {
+    width: 29px;
+  }
+  #world .origin:after {
+    inset: -11px;
+  }
+  #map.inspecting {
+    height: clamp(480px, 68svh, 570px);
+  }
+  #map.inspecting #mapHint {
+    padding: 6px 10px;
+  }
+  .legend {
+    display: none;
+  }
+  #graphActions {
+    padding: 9px;
+    gap: 6px;
+    justify-content: space-between;
+  }
+  #graphActions button {
+    font-size: 12px;
+    padding: 8px 9px;
+    gap: 4px;
+  }
+  #suggest span,
+  #graphCount {
+    display: none;
+  }
+  #graphActions #addTool {
+    margin-right: auto;
+  }
+  .growing .visit {
+    gap: 6px;
+    padding: 8px;
+    border-radius: 13px;
+  }
+  .visitIcon {
+    width: 25px;
+    height: 27px;
+    border-radius: 9px;
+  }
+  .visitIcon .icon {
+    width: 16px;
+    height: 16px;
+  }
+  .visit b {
+    font-size: 13px;
+  }
+  .visit small {
+    font-size: 11px;
+  }
+  .visitNo {
+    font-size: 10px;
+    top: -11px;
+  }
+  #canvasDialog {
+    height: 100dvh;
+    width: 100vw;
+    border-radius: 0;
+  }
+}
+@media (max-width: 390px) {
+  #map .controls button {
+    width: 22px;
+  }
+  #map .modes button {
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+  #map.hasGraph > .bar {
+    padding-inline: 5px;
+    gap: 4px;
+  }
+  #graphActions button {
+    font-size: 11px;
+    padding: 8px 6px;
+  }
+  #graphActions {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  .mapIcon {
+    display: none;
+  }
+  #graphDialog {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .growing #world > svg path.pointed {
+    animation: none;
+  }
+}
+
+.growing .visit.slim {
+  padding: 7px;
+  gap: 5px;
+}
+.slim .visitIcon {
+  width: 23px;
+  height: 25px;
+  border-radius: 8px;
+}
+.slim .visitIcon .icon {
+  width: 15px;
+  height: 15px;
+}
+.slim b {
+  font-size: 12px;
+}
+.slim small {
+  font-size: 11px;
+}
+
+@media (max-width: 540px) {
+  #map.inspecting #mapHint {
+    justify-content: space-evenly;
+    padding-inline: 5px;
+  }
+  #map.inspecting #mapHint button {
+    padding: 7px 3px;
   }
 }
