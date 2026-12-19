@@ -190,3 +190,15 @@ for (const [id, entry] of Object.entries(upstream)) {
   )
     throw Error("Invalid Framework reference " + id);
 }
+
+for (const line of lines("access-notes.txt")) {
+  const [id, alternate, note] = line.split("|");
+  const source = sources.find((r) => r.id === id);
+  if (!source || !ids.has(alternate) || alternate === id || !note)
+    throw Error(line);
+  source.fallback = { alternate, note };
+}
+for (const r of sources) {
+  if (r.check && !["可連線", "已核對來源"].includes(r.check) && !r.fallback)
+    throw Error("Missing access note " + r.id);
+}

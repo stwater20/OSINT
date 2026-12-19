@@ -1,3 +1,5 @@
+import { reviewForm } from "./assistant.mjs";
+import icon from "./icons.js";
 const lessons = [
   [
     "把傳言變成問題",
@@ -167,7 +169,7 @@ export const sections = [
   ],
   [
     "ai",
-    "將主張和證據拆成可複核的問題。模型無法代替原文，請逐項核對引文。",
-    `<form class="box" id="review"><label>待查證主張<input name="claim" required maxlength="500"></label><label>證據摘錄（每行一則，請先移除個資）<textarea rows="5" name="sources" required maxlength="5000"></textarea></label><button class="primary">產生查證提示詞</button><div hidden id="promptArea"><label>可複製到自選模型，本站不會自動傳送內容<textarea rows="9" readonly id="promptText"></textarea></label><button type="button" id="local" class="primary">使用瀏覽器已安裝的 AI 分析</button><p id="answer" role="status"></p></div></form>`,
+    "挑選新聞、照片、影音或文件等素材，產生適合 ChatGPT、Claude、Gemini 等工具的查證提問。無須安裝。",
+    reviewForm(icon),
   ],
 ];

@@ -2,7 +2,7 @@
 0|ref1|Bluesky 帳號說明|bsky.social/about/faq|查網站網域作為帳號名稱的驗證方式|網頁||可連線
 0|ref2|Google 品牌帳戶|support.google.com/accounts/answer/7001996|確認自己管理的品牌帳戶|部分需登入||可連線
 0|ref3|Mastodon 個人頁驗證|docs.joinmastodon.org/user/profile/|辨認網站回連的驗證標記|網頁||可連線
-0|ref0_4|Namechk|namechk.com/|盤點品牌帳號的名稱是否已被使用|網頁|Username Search Engines|待複核
+0|ref0_4|Namechk|namechk.com/|盤點品牌帳號的名稱是否已被使用|網頁|Username Search Engines|已核對來源
 0|ref0_6|NameCheckup|namecheckup.com/|比對不同平台可用的品牌名稱|網頁|Username Search Engines|可連線
 0|ref0_15|Keybase|keybase.io/|查看使用者主動公開的身分連結|網頁|Specific Sites|可連線
 1|ref4|Google 郵件標頭說明|support.google.com/mail/answer/29436|查看自己收到的郵件原始標頭|網頁||可連線
@@ -10,7 +10,7 @@
 1|ref6|Outlook 郵件防護|support.microsoft.com/en-us/outlook|尋找垃圾郵件與偽冒寄件者的處理步驟|網頁||可連線
 1|ref7|DMARC.org|dmarc.org/overview/|理解寄件網域的驗證政策|網頁||可連線
 1|ref8|Google 郵件驗證|support.google.com/mail/answer/180707|檢查來信是否通過寄件驗證|網頁||可連線
-1|ref9|FTC 釣魚郵件指南|consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams|核對常見的假通知話術|網頁||待複核
+1|ref9|FTC 釣魚郵件指南|consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams|核對常見的假通知話術|網頁||可連線
 1|ref1_22|Disposable Email Domains|github.com/disposable-email-domains/disposable-email-domains|核對一次性電子信箱網域清單|需安裝|Email Verification|可連線
 1|ref1_25|Have I been pwned?|haveibeenpwned.com/|查自己的 Email 是否出現在已知外洩事件|部分付費|Breach Data|可連線
 2|ref10|ICANN Lookup|lookup.icann.org/en|查公開網域登記及註冊機構|網頁||可連線
@@ -19,9 +19,9 @@
 2|ref13|Google 安全瀏覽|transparencyreport.google.com/safe-browsing/search|查看網站是否被標記為危險|網頁||可連線
 2|ref14|Google 詐騙網站檢舉|safebrowsing.google.com/safebrowsing/report_phish/|提交疑似仿冒登入頁|網頁||可連線
 2|ref15|ICANN 申訴入口|www.icann.org/compliance/complaint|尋找網域登記相關申訴管道|網頁||可連線
-2|ref16|Cloudflare Radar|radar.cloudflare.com/|查各國網際網路流量趨勢|網頁||待複核
+2|ref16|Cloudflare Radar|radar.cloudflare.com/|查各國網際網路流量趨勢|網頁||已核對來源
 2|ref17|W3C Link Checker|validator.w3.org/checklink|檢查自己網站上的失效連結|網頁||可連線
-2|ref18|Mozilla 網站憑證指南|support.mozilla.org/en-US/kb/secure-website-certificate|讀取瀏覽器中的憑證發行者和效期|網頁||待複核
+2|ref18|Mozilla 網站憑證指南|support.mozilla.org/en-US/kb/secure-website-certificate|讀取瀏覽器中的憑證發行者和效期|網頁||已核對來源
 2|ref2_65|Trend Micro Site Safety Center|global.sitesafety.trendmicro.com/|查公開網址的網站安全分類|網頁|Reputation|可連線
 2|ref2_144|Windows Defender Security Intelligence (WDSI)|www.microsoft.com/en-us/wdsi|查微軟防護公告與誤判回報方式|網頁|Report Malicious Sites|可連線
 3|ref19|AWS Health|health.aws.amazon.com/health/status|核對 AWS 服務事故與區域時間線|網頁||可連線
@@ -48,7 +48,7 @@
 5|ref38|YouTube|www.youtube.com/|查原始頻道影片與上傳日期|網頁||可連線
 5|ref39|Vimeo|vimeo.com/|追查創作影片的出處與署名|網頁||可連線
 5|ref40|Google Fonts|fonts.google.com/|比對海報和網站使用的字型|網頁||可連線
-5|ref41|Library of Congress Prints|www.loc.gov/pictures/|查歷史照片的館藏編號|網頁||待複核
+5|ref41|Library of Congress Prints|www.loc.gov/pictures/|查歷史照片的館藏編號|網頁||已核對來源
 5|ref5_1|Bing Images|www.bing.com/images|用關鍵詞搜尋圖片並對照來源|網頁|Images / Search|可連線
 5|ref5_5|Yandex Images|yandex.com/images/|比對不同語言收錄的相似影像|網頁|Images / Search|可連線
 5|ref5_6|Baidu Images|image.baidu.com/|尋找簡體中文網頁上的公開配圖|網頁|Images / Search|可連線
@@ -70,7 +70,7 @@
 5|ref5_72|YouTube Data Tools|tools.digitalmethods.net/netvizz/youtube/|分析公開影片的發布資料|網頁|Videos / Analyze / Record|可連線
 5|ref5_84|Scribd|www.scribd.com/|查公開文件的標題和版本|網頁|Documents / Search|可連線
 5|ref5_90|WhatTheFont|www.myfonts.com/pages/whatthefont|從招牌照片辨識可能的字體|網頁|Fonts|可連線
-5|ref5_91|Font Squirrel|www.fontsquirrel.com/matcherator|比對圖片中的字型特徵|網頁|Fonts|待複核
+5|ref5_91|Font Squirrel|www.fontsquirrel.com/matcherator|比對圖片中的字型特徵|網頁|Fonts|已核對來源
 6|ref42|Meta 廣告檔案庫|www.facebook.com/ads/library/|比較 Facebook 和 Instagram 的公開廣告版本|網頁||可連線
 6|ref43|Google 廣告資訊公開中心|adstransparency.google.com/|核對廣告主與投放素材|網頁||可連線
 6|ref44|TikTok Commercial Content Library|library.tiktok.com/|查廣告主及可查地區的廣告期間|網頁||可連線
@@ -84,63 +84,63 @@
 6|ref52|Mastodon|joinmastodon.org/servers|查聯邦社群的站點規則|網頁||可連線
 6|ref6_21|RiteTag|ritetag.com/|查主題標籤的用法|部分付費|Twitter / Analytics / Hashtag|可連線
 6|ref6_32|Fedica|fedica.com/|分析自己管理的社群內容表現|部分付費|Twitter / Location / Mapping|可連線
-6|ref6_57|Tumblr|www.tumblr.com/tagged/search|用標籤搜尋公開文章|網頁|Other Social Networks|待複核
+6|ref6_57|Tumblr|www.tumblr.com/tagged/search|用標籤搜尋公開文章|網頁|Other Social Networks|已核對來源
 6|ref6_67|Social Searcher|www.social-searcher.com/|按主題查公開社群提及|部分付費|Search|可連線
 7|ref53|Discord Discover|discord.com/servers|查主動公開的社群伺服器|網頁||可連線
-7|ref54|Signal 支援中心|support.signal.org/|核對官方安全通知與隱私設定|部分需登入||待複核
+7|ref54|Signal 支援中心|support.signal.org/|核對官方安全通知與隱私設定|部分需登入||已核對來源
 7|ref55|LINE 查證|fact-checker.line.me/|核對通訊軟體流傳的訊息|網頁||可連線
 7|ref56|WhatsApp Help Center|faq.whatsapp.com/|查轉傳標記和詐騙回報方式|網頁||可連線
 7|ref57|Telegram FAQ|telegram.org/faq|分辨公開頻道與群組的差異|網頁||可連線
 7|ref58|Slack Help|slack.com/help|查自有工作區的資料匯出權限|部分需登入||可連線
 7|ref59|Discord Safety|discord.com/safety|確認冒名訊息與檢舉流程|網頁||可連線
-7|ref7_1|Disboard|disboard.org/|找對外開放的 Discord 社群說明|網頁|Discord|待複核
-7|ref7_11|TGStat|tgstat.com/|比較公開 Telegram 頻道的貼文傳播|部分付費|Telegram|待複核
+7|ref7_1|Disboard|disboard.org/|找對外開放的 Discord 社群說明|網頁|Discord|已核對來源
+7|ref7_11|TGStat|tgstat.com/|比較公開 Telegram 頻道的貼文傳播|部分付費|Telegram|存取受限
 7|ref7_13|搜狗微信|weixin.sogou.com/|找微信公眾號公開文章|網頁|WeChat / LINE|可連線
-8|ref60|ORCID|orcid.org/|用作者自填的研究識別碼區分同名作者|網頁||待複核
-8|ref61|VIAF|viaf.org/|查圖書館記錄的作者異名|網頁||待複核
-8|ref62|ISNI|isni.org/|比對公開創作者識別碼|網頁||待複核
-8|ref63|Library of Congress Authorities|id.loc.gov/authorities/names.html|比對館藏人名和團體標目|網頁||待複核
+8|ref60|ORCID|orcid.org/|用作者自填的研究識別碼區分同名作者|網頁||已核對來源
+8|ref61|VIAF|viaf.org/|查圖書館記錄的作者異名|網頁||已核對來源
+8|ref62|ISNI|isni.org/|比對公開創作者識別碼|網頁||存取受限
+8|ref63|Library of Congress Authorities|id.loc.gov/authorities/names.html|比對館藏人名和團體標目|網頁||存取受限
 8|ref64|Wikidata|www.wikidata.org/|查看公眾人物條目引據|網頁||可連線
-8|ref65|DBLP|dblp.org/|查資訊領域作者及公開著作|網頁||待複核
+8|ref65|DBLP|dblp.org/|查資訊領域作者及公開著作|網頁||已核對來源
 8|ref66|Semantic Scholar|www.semanticscholar.org/|核對研究作者和共同發表紀錄|部分需登入||可連線
 8|ref67|Open Library Authors|openlibrary.org/authors|查作者筆名和出版品|網頁||可連線
-8|ref68|Europe PMC|europepmc.org/|從論文機構及年份辨認研究作者|網頁||待複核
-9|ref69|FTC 交友詐騙指南|consumer.ftc.gov/articles/what-know-about-romance-scams|辨認假交往與要求匯款的話術|網頁||待複核
+8|ref68|Europe PMC|europepmc.org/|從論文機構及年份辨認研究作者|網頁||存取受限
+9|ref69|FTC 交友詐騙指南|consumer.ftc.gov/articles/what-know-about-romance-scams|辨認假交往與要求匯款的話術|網頁||可連線
 9|ref70|Tinder 安全中心|policies.tinder.com/safety/intl/en/|檢查交友安全建議及檢舉管道|網頁||可連線
 9|ref71|Bumble Safety|bumble.com/safety|查交友平台安全功能|網頁||可連線
-9|ref72|Hinge Help|help.hinge.co/|查冒用照片或假帳號回報方式|網頁||待複核
-9|ref73|Scamwatch Romance Scams|www.scamwatch.gov.au/types-of-scams/romance-scams|辨識交友轉投資的常見情境|網頁||待複核
+9|ref72|Hinge Help|help.hinge.co/|查冒用照片或假帳號回報方式|網頁||已核對來源
+9|ref73|Scamwatch Romance Scams|www.scamwatch.gov.au/types-of-scams/romance-scams|辨識交友轉投資的常見情境|網頁||已核對來源
 9|ref74|台灣 165 全民防騙網|165.npa.gov.tw/|查反詐騙公告及諮詢方式|網頁||可連線
-10|ref76|NANPA|www.nanpa.com/|比對北美電話區碼|網頁||待複核
-10|ref77|Ofcom Numbering|www.ofcom.org.uk/phones-and-broadband/phone-numbers/|查英國電話號段分配說明|網頁||待複核
-10|ref78|FCC 消費者中心|consumercomplaints.fcc.gov/|查美國來電顯示偽造申訴管道|網頁||待複核
+10|ref76|NANPA|www.nanpa.com/|比對北美電話區碼|網頁||已核對來源
+10|ref77|Ofcom Numbering|www.ofcom.org.uk/phones-and-broadband/phone-numbers/|查英國電話號段分配說明|網頁||已核對來源
+10|ref78|FCC 消費者中心|consumercomplaints.fcc.gov/|查美國來電顯示偽造申訴管道|網頁||已核對來源
 10|ref79|Whoscall|whoscall.com/zh-hant|辨識疑似垃圾和詐騙來電|網頁||可連線
 10|ref80|libphonenumber|github.com/google/libphonenumber|核對各地電話號碼格式|需安裝||可連線
 10|ref81|FTC Do Not Call|www.donotcall.gov/|查美國拒接行銷電話登錄規則|網頁||可連線
 10|ref10_1|Numbering Plans|www.numberingplans.com/?page=analysis&sub=phonenr|檢查電話號碼格式和國家|網頁|International|可連線
 10|ref10_20|Hiya|www.hiya.com/|查垃圾來電與冒名電話防範資訊|部分付費|Telephone Numbers|可連線
 11|ref82|英國法院判決|caselaw.nationalarchives.gov.uk/|查英國法院公布的裁判|網頁||可連線
-11|ref83|澳洲法律資料庫|www.austlii.edu.au/|查澳洲法規與判決|網頁||待複核
-11|ref84|加拿大 CanLII|www.canlii.org/en/|查加拿大法律及法院判決|網頁||待複核
-11|ref85|美國國會|www.congress.gov/|找美國法案和表決進度|網頁||待複核
+11|ref83|澳洲法律資料庫|www.austlii.edu.au/|查澳洲法規與判決|網頁||存取受限
+11|ref84|加拿大 CanLII|www.canlii.org/en/|查加拿大法律及法院判決|網頁||存取受限
+11|ref85|美國國會|www.congress.gov/|找美國法案和表決進度|網頁||已核對來源
 11|ref86|日本 e-Gov 法令檢索|laws.e-gov.go.jp/|查日本法條與修訂沿革|網頁||可連線
 11|ref11_1|Regrid (US Only)|regrid.com|查看美國地塊邊界和土地資料|部分付費|Property Records|可連線
-11|ref11_4|Redfin|redfin.com|參考美國住宅公開市場價格|網頁|Property Records|待複核
-11|ref11_6|World Legal Information Institute|worldlii.org|查各國法律和判例資料庫|網頁|Court / Criminal Records|待複核
+11|ref11_4|Redfin|redfin.com|參考美國住宅公開市場價格|網頁|Property Records|可連線
+11|ref11_6|World Legal Information Institute|worldlii.org|查各國法律和判例資料庫|網頁|Court / Criminal Records|存取受限
 11|ref11_15|Caselaw Access Project|case.law/|查美國歷史判例資料集|網頁|Court / Criminal Records|可連線
-11|ref11_16|CourtListener|courtlistener.com/|查美國法院裁判、卷宗與口頭辯論|網頁|Court / Criminal Records|待複核
+11|ref11_16|CourtListener|courtlistener.com/|查美國法院裁判、卷宗與口頭辯論|網頁|Court / Criminal Records|可連線
 11|ref11_17|Docket Alarm|docketalarm.com|追蹤美國公開案件的程序進度|部分付費|Court / Criminal Records|可連線
 11|ref11_19|PACER|pacer.uscourts.gov/|查美國聯邦法院案卷及收費規則|部分付費|Court / Criminal Records|可連線
-11|ref11_20|Free Law RECAP Archive|www.courtlistener.com/recap/|查看公開留存的聯邦法院文件|網頁|Court / Criminal Records|待複核
-11|ref11_21|UniCourt|unicourt.com/|查美國法院公開案卷索引|部分付費|Court / Criminal Records|待複核
+11|ref11_20|Free Law RECAP Archive|www.courtlistener.com/recap/|查看公開留存的聯邦法院文件|網頁|Court / Criminal Records|可連線
+11|ref11_21|UniCourt|unicourt.com/|查美國法院公開案卷索引|部分付費|Court / Criminal Records|需驗證
 11|ref11_25|Gov Data Canada|open.canada.ca/data/en/dataset|搜尋加拿大政府開放資料集|網頁|Government Records|可連線
 11|ref11_34|NACo County Explorer|explorer.naco.org/|比較美國郡級統計|網頁|US County Data|可連線
 11|ref11_36|US Patent Office Search|www.uspto.gov/patents/search|查美國專利檢索入口|網頁|Patent Records|可連線
 11|ref11_41|FEC|fec.gov/data|查美國政治獻金與競選支出統計|網頁|US Political Records|可連線
 11|ref11_46|GOVDATA - Das Datenportal für Deutschland (German)|www.govdata.de/|查德國政府公開資料|網頁|Public Records|可連線
 11|ref11_47|Open-Data-Portal München (German)|opendata.muenchen.de/|查慕尼黑地方統計及開放資料|網頁|Public Records|可連線
-11|ref11_48|Searchable FCC ID Database|www.fcc.gov/oet/ea/fccid|用產品標示的 FCC ID 找設備認證|網頁|Public Records|待複核
-12|ref87|FATF|www.fatf-gafi.org/|查國家相互評鑑與防制洗錢文件|網頁||待複核
+11|ref11_48|Searchable FCC ID Database|www.fcc.gov/oet/ea/fccid|用產品標示的 FCC ID 找設備認證|網頁|Public Records|存取受限
+12|ref87|FATF|www.fatf-gafi.org/|查國家相互評鑑與防制洗錢文件|網頁||已核對來源
 12|ref88|英國制裁名單|www.gov.uk/government/publications/the-uk-sanctions-list|查英國發布的名單與版本|網頁||可連線
 12|ref89|歐盟制裁地圖|www.sanctionsmap.eu/|依國別查歐盟制裁制度|網頁||可連線
 12|ref90|世界銀行停權名單|www.worldbank.org/en/projects-operations/procurement/debarred-firms|查世界銀行公告的採購停權期間|網頁||可連線
@@ -148,10 +148,10 @@
 12|ref12_1|OFAC Sanctions List Search|sanctionssearch.ofac.treas.gov/|查美國財政部公布的制裁名單|網頁|Sanctions Screening|可連線
 12|ref12_3|dilisense|dilisense.com/en|比對多份制裁與合規名單|部分付費|Sanctions Screening|可連線
 12|ref12_4|NameScan|namescan.io|查看制裁及政治公職名單的同名結果|部分付費|KYC / AML Tools|可連線
-12|ref12_7|OpenOwnership|www.openownership.org/en/|查實質受益權資料標準與示例|網頁|Beneficial Ownership Lookup|待複核
+12|ref12_7|OpenOwnership|www.openownership.org/en/|查實質受益權資料標準與示例|網頁|Beneficial Ownership Lookup|已核對來源
 12|ref12_8|ICIJ Offshore Leaks Database|offshoreleaks.icij.org/|查公開報導的境外公司資料來源|網頁|Beneficial Ownership Lookup|可連線
 12|ref12_9|OCCRP Aleph|aleph.occrp.org/|尋找跨國公司公開調查文件|需登入|Beneficial Ownership Lookup|可連線
-13|ref91|法國企業資料|annuaire-entreprises.data.gouv.fr/|以 SIREN 查法國企業|網頁||待複核
+13|ref91|法國企業資料|annuaire-entreprises.data.gouv.fr/|以 SIREN 查法國企業|網頁||已核對來源
 13|ref92|新加坡 Bizfile|www.bizfile.gov.sg/|查新加坡公司登記|網頁||可連線
 13|ref93|香港公司註冊處|www.cr.gov.hk/|查香港公司電子查冊方式|網頁||可連線
 13|ref94|德國企業登記|www.unternehmensregister.de/|查德國企業公告和財務揭露|網頁||可連線
@@ -159,13 +159,13 @@
 13|ref13_4|Commercial Register - Worldwide|www.sg.ch/recht/handelsregister-notariate.html|查瑞士聖加侖州商業登記|網頁|General Info & News|可連線
 13|ref13_8|Global EDGE Resource Directory|globaledge.msu.edu/global-resources|依國家找貿易和市場研究入口|網頁|General Info & News|可連線
 13|ref13_9|Google Finance|www.google.com/finance/|對照上市代碼和公開市場摘要|網頁|General Info & News|可連線
-13|ref13_18|Europages|www.europages.co.uk/|比較歐洲廠商刊登的產品類別|網頁|Company Profiles|待複核
+13|ref13_18|Europages|www.europages.co.uk/|比較歐洲廠商刊登的產品類別|網頁|Company Profiles|已核對來源
 13|ref13_24|Crunchbase|www.crunchbase.com/#/home/index|查新創公司公開融資與投資輪次|部分付費|Company Profiles|可連線
 13|ref13_28|XING|www.xing.com/|回查歐洲企業公開徵才資料|部分付費|Employee Profiles & Resumes|可連線
 13|ref13_31|VAT Number Validation|ec.europa.eu/taxation_customs/vies/?locale=en|核對歐盟跨境交易 VAT 號碼|網頁|Additional Resources|可連線
 14|ref95|美國 NTSB CAROL|data.ntsb.gov/carol-main-public/|查已公開的運輸事故調查報告|網頁||可連線
 14|ref96|美國航空統計|www.transtats.bts.gov/|查歷史航班準點與取消統計|網頁||可連線
-14|ref97|NHTSA Recalls|www.nhtsa.gov/recalls|查汽車召回批次和公告|網頁||待複核
+14|ref97|NHTSA Recalls|www.nhtsa.gov/recalls|查汽車召回批次和公告|網頁||已核對來源
 14|ref98|IMO|www.imo.org/|查國際海事公約和出版品|網頁||可連線
 14|ref99|Equasis|www.equasis.org/|查商船安全檢查和登記資訊|部分需登入||可連線
 14|ref100|Mobility Database|mobilitydatabase.org/|查公開大眾運輸時刻資料集|網頁||可連線
@@ -176,11 +176,11 @@
 14|ref14_17|OpenSeaMap|www.openseamap.org|核對港口和公開海圖地標|網頁|Marine Records|可連線
 14|ref14_19|Global Fishing Watch|globalfishingwatch.org|比較不同海域的彙總漁業活動|網頁|Marine Records|可連線
 14|ref14_22|OpenRailwayMap|www.openrailwaymap.org/|比對鐵路路線和車站名稱|網頁|Railway Records|可連線
-14|ref14_23|Treinposities (Dutch trains)|treinposities.nl/|查荷蘭列車路線與班次|網頁|Railway Records|待複核
+14|ref14_23|Treinposities (Dutch trains)|treinposities.nl/|查荷蘭列車路線與班次|網頁|Railway Records|存取受限
 14|ref14_25|Track-Trace|www.track-trace.com/|查詢自己持有單號的貨運進度|網頁|Transportation|可連線
 15|ref101|GPS Visualizer|www.gpsvisualizer.com/|繪製自己的 GPX 路線|網頁||可連線
 15|ref102|國土地理院地圖|maps.gsi.go.jp/|比對日本不同時期的航空照片|網頁||可連線
-15|ref103|USGS National Map|www.usgs.gov/programs/national-geospatial-program/national-map|查美國地形圖和高程資料|網頁||待複核
+15|ref103|USGS National Map|www.usgs.gov/programs/national-geospatial-program/national-map|查美國地形圖和高程資料|網頁||可連線
 15|ref104|MapCarta|mapcarta.com/|核對地名、自然景觀及周邊地標|網頁||可連線
 15|ref105|OpenAerialMap|openaerialmap.org/|找開放授權航照圖|網頁||可連線
 15|ref15_0|Astrometry|nova.astrometry.net/|以公開星空影像比對星座和視野|網頁|Geolocation Tools|可連線
@@ -193,36 +193,36 @@
 15|ref15_32|Naver (Korean)|map.naver.com/p/|比對韓文地名與街區配置|部分付費|Geolocation Tools / Maps|可連線
 15|ref15_38|Hivemapper|hivemapper.com/|參考社群道路影像涵蓋區域|部分付費|Geolocation Tools / Maps|可連線
 15|ref15_40|NEXRAD Data Inventory Search|www.ncdc.noaa.gov/nexradinv/|查美國氣象雷達歷史資料|需登入|Geolocation Tools / Maps|可連線
-15|ref15_41|MapQuest|www.mapquest.com/|比對北美道路與路線|網頁|Geolocation Tools / Maps|待複核
+15|ref15_41|MapQuest|www.mapquest.com/|比對北美道路與路線|網頁|Geolocation Tools / Maps|可連線
 15|ref15_44|Hiking & Biking Map|hikebikemap.org/|比對步道和自行車路線|網頁|Geolocation Tools / Maps|可連線
 15|ref15_47|SkyFi|app.skyfi.com/explore/open|查開放地球觀測影像涵蓋情況|部分付費|Geolocation Tools / Maps|可連線
 16|ref106|OpenAIRE Explore|explore.openaire.eu/|查歐洲開放研究、論文及研究計畫|網頁||可連線
-16|ref107|DOAJ|doaj.org/|搜尋開放取用期刊與文章|網頁||待複核
+16|ref107|DOAJ|doaj.org/|搜尋開放取用期刊與文章|網頁||已核對來源
 16|ref108|CORE|core.ac.uk/|查學術機構公開全文|網頁||可連線
 16|ref109|PubMed Central|pmc.ncbi.nlm.nih.gov/|查生命科學文獻公開全文及勘誤|網頁||可連線
 16|ref110|ERIC|eric.ed.gov/|查教育研究報告|網頁||可連線
 16|ref111|GitHub 開源專案|github.com/explore|尋找公開軟體專案與授權資訊|網頁||可連線
-16|ref112|DataCite Commons|commons.datacite.org/|查研究資料 DOI 關聯|網頁||待複核
+16|ref112|DataCite Commons|commons.datacite.org/|查研究資料 DOI 關聯|網頁||流量限制
 16|ref113|Google 搜尋說明|support.google.com/websearch/answer/2466433|比較精確詞句與搜尋篩選條件|網頁||可連線
 16|ref16_0|Google|www.google.com/?gws_rd=ssl|用完整標題和原句查公開網頁|網頁|General Search|可連線
 16|ref16_1|Bing|www.bing.com/|以第二套索引補查網站|網頁|General Search|可連線
-16|ref16_4|StartPage|www.startpage.com/|用替代搜尋入口交叉比對搜尋結果|網頁|General Search|待複核
+16|ref16_4|StartPage|www.startpage.com/|用替代搜尋入口交叉比對搜尋結果|網頁|General Search|需驗證
 16|ref16_5|Yandex|yandex.com/|查俄語和區域網站資料|網頁|General Search|可連線
 16|ref16_6|Baidu|www.baidu.com/|搜尋簡體中文原始報導|網頁|General Search|可連線
 16|ref16_12|Mojeek|mojeek.com/|用獨立網頁索引比對結果|網頁|General Search|可連線
 16|ref16_13|Swisscows|swisscows.com/en|查多語網頁與圖片|網頁|General Search|可連線
 16|ref16_14|Brave|search.brave.com/|比對獨立索引中的公開文件|網頁|General Search|可連線
 16|ref16_17|eTools.ch|www.etools.ch/|比較多個搜尋引擎彙整結果|網頁|Meta Search|可連線
-16|ref16_27|PubPeer|pubpeer.com/|查論文發表後的公開評論|網頁|Academic / Publication Search|待複核
-16|ref16_28|BASE|www.base-search.net/Search/Advanced|查學術機構典藏中的公開論文|網頁|Academic / Publication Search|待複核
+16|ref16_27|PubPeer|pubpeer.com/|查論文發表後的公開評論|網頁|Academic / Publication Search|已核對來源
+16|ref16_28|BASE|www.base-search.net/Search/Advanced|查學術機構典藏中的公開論文|網頁|Academic / Publication Search|需驗證
 16|ref16_30|PubMed|pubmed.ncbi.nlm.nih.gov/|用 PMID 查醫學研究摘要|網頁|Academic / Publication Search|可連線
 16|ref16_31|Open Library|openlibrary.org/|比較圖書版本與出版年份|網頁|Academic / Publication Search|可連線
 16|ref16_33|UK National Archives|discovery.nationalarchives.gov.uk/|查英國國家檔案館目錄|網頁|Academic / Publication Search|可連線
-16|ref16_38|Science Direct|www.sciencedirect.com/|核對期刊篇名、作者和發表資訊|部分付費|Academic / Publication Search|待複核
+16|ref16_38|Science Direct|www.sciencedirect.com/|核對期刊篇名、作者和發表資訊|部分付費|Academic / Publication Search|已核對來源
 16|ref16_41|Copyscape Plagiarism Checker|www.copyscape.com/|比較公開文章的相似段落|部分付費|Academic / Publication Search|可連線
 16|ref16_44|The Open Syllabus Project|www.opensyllabus.org/|查課程大綱與教材引用|網頁|Academic / Publication Search|可連線
 16|ref16_48|Flipboard|flipboard.com/|找媒體彙整的新聞主題|網頁|News Search|可連線
-16|ref16_50|NewspaperARCHIVE.com|newspaperarchive.com/|搜尋歷史報紙掃描檔|網頁|News Search|待複核
+16|ref16_50|NewspaperARCHIVE.com|newspaperarchive.com/|搜尋歷史報紙掃描檔|網頁|News Search|已核對來源
 16|ref16_51|PressReader.com|www.pressreader.com/|比較各地報紙版面|網頁|News Search|可連線
 16|ref16_52|Newspaper Map|newspapermap.com/|依地圖找地方新聞媒體|網頁|News Search|可連線
 16|ref16_53|NewsBrief|emm.newsbrief.eu/NewsBrief/clusteredition/en/latest.html|對照跨語言新聞事件群組|網頁|News Search|可連線
@@ -235,10 +235,10 @@
 17|ref114|Hacker News Search|hn.algolia.com/|以日期追溯科技議題的公開討論|網頁||可連線
 17|ref115|Stack Exchange|stackexchange.com/sites|查特定領域的公開問題與解答|網頁||可連線
 17|ref116|Discourse Meta|meta.discourse.org/|尋找公開論壇功能和管理說明|網頁||可連線
-17|ref117|Medium|medium.com/|查作者公開文章與出版日期|網頁||待複核
+17|ref117|Medium|medium.com/|查作者公開文章與出版日期|網頁||已核對來源
 17|ref118|WordPress Reader|wordpress.com/read|搜尋公開部落格文章|部分需登入||可連線
 17|ref119|PTT 網頁版|www.ptt.cc/bbs/index.html|從公開看板查討論原文|網頁||可連線
-17|ref120|Dcard|www.dcard.tw/f|比對公開討論的日期和補充說明|網頁||待複核
+17|ref120|Dcard|www.dcard.tw/f|比對公開討論的日期和補充說明|網頁||已核對來源
 17|ref121|Lemmy|join-lemmy.org/|找聯邦論壇的公開社群|網頁||可連線
 17|ref122|GitHub Discussions|docs.github.com/en/discussions|辨識開源專案討論串與正式公告的差別|網頁||可連線
 17|ref17_2|Discord Bot List|discord.bots.gg/|確認公開社群使用的機器人說明|網頁|Discord Servers|可連線
@@ -247,12 +247,12 @@
 17|ref17_8|Delphi Forum Search|www.delphiforums.com/|查公開主題論壇|部分付費|Forum Search Engines|可連線
 17|ref17_9|Google Groups Search|groups.google.com/forum/#!overview|搜尋公開討論群組的歷史文章|網頁|Forum Search Engines|可連線
 17|ref17_13|netsplit.de|netsplit.de/channels/search.php|查公開 IRC 頻道與網路名稱|網頁|IRC Search|可連線
-18|ref123|澳洲網頁典藏|webarchive.nla.gov.au/|回查澳洲網站存檔|網頁||待複核
+18|ref123|澳洲網頁典藏|webarchive.nla.gov.au/|回查澳洲網站存檔|網頁||需驗證
 18|ref124|加拿大政府網頁典藏|library-archives.canada.ca/eng/collection/research-help/internet-archives/Pages/web-archives.aspx|找加拿大政府舊網頁|網頁||可連線
 18|ref125|日本國會圖書館 WARP|warp.da.ndl.go.jp/|按機關搜尋日本歷史網站|網頁||可連線
 18|ref126|Arquivo.pt 搜尋說明|sobre.arquivo.pt/en/|了解葡萄牙網站典藏範圍|網頁||可連線
 18|ref127|DigitalNZ|digitalnz.org/|查紐西蘭歷史館藏|網頁||可連線
-18|ref128|DPLA|dp.la/|查美國公共圖書館典藏|網頁||待複核
+18|ref128|DPLA|dp.la/|查美國公共圖書館典藏|網頁||可連線
 18|ref129|香港公共圖書館多媒體資訊系統|mmis.hkpl.gov.hk/|查舊報紙和地方文獻|網頁||可連線
 18|ref130|臺灣記憶|tm.ncl.edu.tw/|查台灣老照片、地方志與歷史文件|網頁||可連線
 18|ref18_1|Archive.is|archive.is/|比較網頁快照與現在的版本|網頁|Web|可連線
@@ -267,23 +267,23 @@
 19|ref132|教育部重編國語辭典|dict.revised.moe.edu.tw/|查中文詞義和用例|網頁||可連線
 19|ref133|教育部異體字字典|dict.variants.moe.edu.tw/|查舊文件中的罕用字形|網頁||可連線
 19|ref134|Jisho|jisho.org/|查日文漢字讀音與詞義|網頁||可連線
-19|ref135|Forvo|forvo.com/|比較地名在不同語言中的發音|網頁||待複核
+19|ref135|Forvo|forvo.com/|比較地名在不同語言中的發音|網頁||已核對來源
 19|ref19_0|Bing Translate|translator.bing.com/|比對不同語種的機器翻譯|網頁|Text|可連線
-19|ref19_1|Cambridge Dictionary|dictionary.cambridge.org/|查英文詞義、音標和使用例句|網頁|Text|待複核
+19|ref19_1|Cambridge Dictionary|dictionary.cambridge.org/|查英文詞義、音標和使用例句|網頁|Text|已核對來源
 19|ref19_2|DeepL Translator|www.deepl.com/en/translator|對照整段外文的翻譯差異|部分付費|Text|可連線
 19|ref19_4|Google Input Tools|www.google.com/inputtools/|輸入不熟悉的文字和拼音|網頁|Text|可連線
 19|ref19_5|Google Translate|translate.google.com/|初步辨認外文和翻譯公開圖片|網頁|Text|可連線
 19|ref19_7|Slangit - The Slang Dictionary|slang.net/|解讀網路縮寫與俚語|網頁|Text|可連線
 19|ref19_8|Urban Dictionary|www.urbandictionary.com/|參考社群整理的非正式用法|網頁|Text|可連線
 19|ref19_9|Wiktionary|en.wiktionary.org/|查不同語言的詞源和變形|網頁|Text|可連線
-19|ref19_10|Word Reference|www.wordreference.com/|比較雙語例句和用詞討論|網頁|Text|待複核
+19|ref19_10|Word Reference|www.wordreference.com/|比較雙語例句和用詞討論|網頁|Text|已核對來源
 20|ref136|Google Play|play.google.com/store/apps|核對 Android 應用程式的開發商|網頁||可連線
 20|ref137|App Store|apps.apple.com/|查看 iOS 軟體的版本記錄和隱私標籤|網頁||可連線
 20|ref138|F-Droid|f-droid.org/|查開源 Android 軟體的版本與授權|網頁||可連線
-20|ref139|Apple 隱私報告|support.apple.com/zh-tw/102188|查看自己手機上的 App 隱私權報告|網頁||待複核
+20|ref139|Apple 隱私報告|support.apple.com/zh-tw/102188|查看自己手機上的 App 隱私權報告|網頁||可連線
 20|ref140|Android 隱私權|support.google.com/android/answer/9431959|查看自己手機的應用程式權限|網頁||可連線
 20|ref141|Android Studio|developer.android.com/studio|比對自有 App 在模擬裝置的畫面|需安裝||可連線
-20|ref142|Apple 平台安全|support.apple.com/guide/security/welcome/web|查裝置安全機制的公開說明|網頁||待複核
+20|ref142|Apple 平台安全|support.apple.com/guide/security/welcome/web|查裝置安全機制的公開說明|網頁||可連線
 20|ref20_0|Genymotion|www.genymotion.com/|在測試環境比較 Android 畫面|需安裝|Android / Emulation Tools|可連線
 20|ref20_1|BlueStacks|www.bluestacks.com/|比對不同裝置的應用程式介面|需安裝|Android / Emulation Tools|可連線
 20|ref20_8|Signal Private Messenger|signal.org/|核對 Signal 官方下載和功能說明|需安裝|Android / Apps / Instant Messaging|可連線
@@ -294,11 +294,11 @@
 21|ref144|Tor Research|research.torproject.org/|找匿名網路研究論文和研究倫理|網頁||可連線
 21|ref145|Europol 網路犯罪報告|www.europol.europa.eu/publications-events/main-reports|查暗網市場案件及年度犯罪趨勢|網頁||可連線
 21|ref146|美國司法部新聞稿|www.justice.gov/news|查公開的暗網案件起訴與裁判消息|網頁||可連線
-21|ref147|英國國家犯罪局|www.nationalcrimeagency.gov.uk/news|比對英國公布的跨境執法新聞|網頁||待複核
+21|ref147|英國國家犯罪局|www.nationalcrimeagency.gov.uk/news|比對英國公布的跨境執法新聞|網頁||可連線
 21|ref148|FBI IC3 年報|www.ic3.gov/AnnualReport/Reports|查網路犯罪案件和損失統計|網頁||可連線
 22|ref149|台灣事實查核中心|tfc-taiwan.org.tw/|搜尋台灣流傳的圖文和查核證據|網頁||可連線
 22|ref150|MyGoPen|www.mygopen.com/|查通訊軟體謠言的版本|網頁||可連線
-22|ref151|Cofacts 真的假的|cofacts.tw/|比對群組轉傳原句與回應引據|網頁||待複核
+22|ref151|Cofacts 真的假的|cofacts.tw/|比對群組轉傳原句與回應引據|網頁||已核對來源
 22|ref152|IFCN|www.poynter.org/ifcn/|核對查核機構的透明度原則|網頁||可連線
 22|ref153|BBC Verify|www.bbc.com/news/bbcverify|閱讀影像驗證報導和方法|網頁||可連線
 22|ref154|Bellingcat Resources|www.bellingcat.com/resources/|查公開事件查證案例與方法|網頁||可連線
@@ -313,36 +313,36 @@
 22|ref22_17|Verification Handbook|verificationhandbook.com/|研讀公開事件查證手冊|網頁|Source Verification|可連線
 23|ref157|Bitcoin Explorer|mempool.space/|依公開交易編號核對比特幣確認數|網頁||可連線
 23|ref158|Blockstream Explorer|blockstream.info/|比較比特幣區塊高度與時間|網頁||可連線
-23|ref159|Solana Explorer|explorer.solana.com/|查 Solana 交易是否確認|網頁||待複核
-23|ref160|Solscan|solscan.io/|查看 Solana 公開交易和代幣資料|網頁||待複核
+23|ref159|Solana Explorer|explorer.solana.com/|查 Solana 交易是否確認|網頁||已核對來源
+23|ref160|Solscan|solscan.io/|查看 Solana 公開交易和代幣資料|網頁||已核對來源
 23|ref161|PolygonScan|polygonscan.com/|確認 Polygon 公開交易狀態|網頁||可連線
 23|ref162|Arbiscan|arbiscan.io/|核對 Arbitrum 交易的區塊時間|網頁||可連線
-23|ref163|BaseScan|basescan.org/|查 Base 公開交易|網頁||待複核
-23|ref164|BscScan|bscscan.com/|查 BNB Smart Chain 轉帳紀錄|網頁||待複核
+23|ref163|BaseScan|basescan.org/|查 Base 公開交易|網頁||存取受限
+23|ref164|BscScan|bscscan.com/|查 BNB Smart Chain 轉帳紀錄|網頁||存取受限
 23|ref165|Ethereum.org|ethereum.org/en/developers/docs/transactions/|理解交易收據與手續費欄位|網頁||可連線
 23|ref166|Chainabuse|www.chainabuse.com/|查社群通報的詐騙類型與佐證|網頁||可連線
-23|ref23_10|Blockchair|blockchair.com/|查多條鏈上的公開交易確認|部分付費|Chain Analysis Platforms|待複核
+23|ref23_10|Blockchair|blockchair.com/|查多條鏈上的公開交易確認|部分付費|Chain Analysis Platforms|需驗證
 23|ref23_12|Etherscan|etherscan.io/|查以太坊交易收據和執行狀態|部分付費|Chain Analysis Platforms|可連線
-23|ref23_16|DefiLlama|defillama.com/|比較 DeFi 平台的公開統計|部分付費|DeFi & DEX Tracing|待複核
+23|ref23_16|DefiLlama|defillama.com/|比較 DeFi 平台的公開統計|部分付費|DeFi & DEX Tracing|已核對來源
 23|ref23_17|Dune Analytics|dune.com/|追查公開區塊鏈圖表的資料來源|部分付費|DeFi & DEX Tracing|可連線
-23|ref23_28|Etherscan NFT Tracker|etherscan.io/nft|查 NFT 鑄造和轉移紀錄|部分付費|NFT Provenance|待複核
+23|ref23_28|Etherscan NFT Tracker|etherscan.io/nft|查 NFT 鑄造和轉移紀錄|部分付費|NFT Provenance|存取受限
 23|ref23_29|OpenSea|opensea.io/|比對 NFT 收藏系列與公開合約|部分付費|NFT Provenance|可連線
 24|ref167|露天市集|www.ruten.com.tw/|比較公開商品規格和刊登價格|網頁||可連線
 24|ref168|Yahoo 拍賣|tw.bid.yahoo.com/|查二手商品型號與品況說明|網頁||可連線
-24|ref169|Carousell 台灣|tw.carousell.com/|比較同款二手商品的公開售價|網頁||待複核
+24|ref169|Carousell 台灣|tw.carousell.com/|比較同款二手商品的公開售價|網頁||已核對來源
 24|ref170|Mercari 日本|jp.mercari.com/|比較日本二手市場的物品狀態|網頁||可連線
-24|ref24_1|Kijiji - Canada Classifieds|www.kijiji.ca/|比較加拿大二手商品刊登價格|網頁|Classifieds|待複核
-24|ref24_2|Quikr - India Classifieds|www.quikr.com/|查印度分類廣告的行情|網頁|Classifieds|待複核
-24|ref24_3|eBay|www.ebay.com/|比較 eBay 商品條件和已售價格|網頁|Classifieds|待複核
-24|ref24_4|OfferUp|offerup.com/|參考美國二手商品市場|網頁|Classifieds|待複核
-24|ref24_8|Search Tempest|www.searchtempest.com/|比較多個地區的分類廣告|部分付費|Classifieds|待複核
+24|ref24_1|Kijiji - Canada Classifieds|www.kijiji.ca/|比較加拿大二手商品刊登價格|網頁|Classifieds|可連線
+24|ref24_2|Quikr - India Classifieds|www.quikr.com/|查印度分類廣告的行情|網頁|Classifieds|可連線
+24|ref24_3|eBay|www.ebay.com/|比較 eBay 商品條件和已售價格|網頁|Classifieds|已核對來源
+24|ref24_4|OfferUp|offerup.com/|參考美國二手商品市場|網頁|Classifieds|地區限制
+24|ref24_8|Search Tempest|www.searchtempest.com/|比較多個地區的分類廣告|部分付費|Classifieds|已核對來源
 24|ref24_10|Kleinanzeigen.de|www.kleinanzeigen.de/|查德國二手商品與分類廣告|網頁|Classifieds|可連線
-25|ref171|GS1 Verified|www.gs1.org/services/verified-by-gs1|查商品條碼的登記公司和產品名稱|網頁||待複核
+25|ref171|GS1 Verified|www2.gs1.org/services/verified-by-gs1|查商品條碼的登記公司和產品名稱|網頁||可連線
 25|ref172|ZXing Decoder|zxing.org/w/decode.jspx|讀取非敏感的 QR Code 文字|網頁||可連線
 25|ref173|Unicode 字碼表|www.unicode.org/charts/|比對外形相似的字元|網頁||可連線
 25|ref174|Unicode 字元查詢|util.unicode.org/UnicodeJsps/character.jsp|查字元名稱與字碼|網頁||可連線
 25|ref175|MDN URL 編碼|developer.mozilla.org/en-US/docs/Glossary/Percent-encoding|了解網址中的百分比編碼|網頁||可連線
-25|ref176|JSON Formatter|jsonformatter.curiousconcept.com/|檢查公開 JSON 文件格式|網頁||待複核
+25|ref176|JSON Formatter|jsonformatter.curiousconcept.com/|檢查公開 JSON 文件格式|網頁||已核對來源
 25|ref177|RFC 4648|www.rfc-editor.org/rfc/rfc4648|核對 Base64 等文字編碼規格|網頁||可連線
 25|ref25_0|ClearImage Barcode Reader|online-barcode-reader.inliteresearch.com/|辨識公開圖片中的商品條碼|網頁|Barcodes / QR|可連線
 25|ref25_1|JS Beautifier|beautifier.io/|排版公開程式碼以便閱讀|網頁|Javascript|可連線
@@ -352,7 +352,7 @@
 26|ref180|Jupyter|jupyter.org/|保留資料分析步驟和執行結果|需安裝||可連線
 26|ref181|yEd|www.yworks.com/products/yed|繪製組織、文件關聯圖|需安裝||可連線
 26|ref182|diagrams.net|app.diagrams.net/|整理公開事件的時序與來源|網頁||可連線
-26|ref183|Observable|observablehq.com/|建立可重現的互動資料圖|網頁||待複核
+26|ref183|Observable|observablehq.com/|建立可重現的互動資料圖|網頁||已核對來源
 26|ref184|UTM|mac.getutm.app/|建立隔離的軟體測試環境|需安裝||可連線
 26|ref185|LibreOffice|www.libreoffice.org/|離線整理資料表與引用註記|需安裝||可連線
 26|ref186|ZoteroBib|zbib.org/|製作引文及書目|網頁||可連線
@@ -365,7 +365,7 @@
 27|ref190|OpenAI Whisper|github.com/openai/whisper|將自有錄音轉成可校對文字|需安裝||可連線
 27|ref191|Google Fact Check Tools API|developers.google.com/fact-check/tools/api|查公開查核聲明的結構化欄位|網頁||可連線
 27|ref27_0|AI or Not|www.aiornot.com/|評估圖片可能含有的生成內容|部分付費|AI Detectors|可連線
-27|ref27_1|Copyleaks|copyleaks.com/|檢視文章相似性及生成內容提示|部分付費|AI Detectors|待複核
+27|ref27_1|Copyleaks|copyleaks.com/|檢視文章相似性及生成內容提示|部分付費|AI Detectors|已核對來源
 27|ref27_2|Decopy AI Image Detector|decopy.ai/ai-image-detector/|參考公開圖片的合成痕跡評估|部分付費|AI Detectors|可連線
 27|ref27_3|DeepAI AI Image Detector|deepai.org/ai-image-detector|比較生成圖片偵測器的輸出|部分付費|AI Detectors|可連線
 27|ref27_4|GPTZero|gptzero.me/|檢視文字生成判定及不確定性|部分付費|AI Detectors|可連線
@@ -379,10 +379,10 @@
 27|ref27_14|Ollama|ollama.com/|在本機執行模型整理筆記|需安裝|LLMs|可連線
 27|ref27_18|You.com|you.com/|依回答的引用回查來源|部分付費|LLM Enabled Tools|可連線
 28|ref192|Microsoft Defender 指南|support.microsoft.com/en-us/windows|搜尋 Windows 內建的檔案掃描及隔離說明|網頁||可連線
-28|ref193|ClamAV|docs.clamav.net/|查本機防毒掃描結果的含義|網頁||待複核
+28|ref193|ClamAV|docs.clamav.net/|查本機防毒掃描結果的含義|網頁||可連線
 28|ref194|EICAR|www.eicar.org/|了解防毒測試規範與目的|網頁||可連線
 28|ref195|Google Play Protect|support.google.com/googleplay/answer/2812853|查看手機上的應用程式安全提醒|網頁||可連線
-28|ref196|Apple 惡意程式防護|support.apple.com/guide/security/protecting-against-malware-sec469d47bd8/web|了解 macOS 的惡意程式保護|網頁||待複核
+28|ref196|Apple 惡意程式防護|support.apple.com/guide/security/protecting-against-malware-sec469d47bd8/web|了解 macOS 的惡意程式保護|網頁||可連線
 28|ref197|Adobe 安全性公告|helpx.adobe.com/security.html|比對 PDF 閱讀器更新和官方公告|網頁||可連線
 28|ref198|CISA StopRansomware|www.cisa.gov/stopransomware|查勒索事件通報與復原指引|網頁||可連線
 28|ref199|Microsoft 檔案送驗|www.microsoft.com/en-us/wdsi/filesubmission|查詢誤判檔案的官方申訴流程|網頁||可連線
@@ -391,16 +391,16 @@
 29|ref203|加拿大網路安全中心|www.cyber.gc.ca/en/alerts-advisories|查加拿大公開防護建議|網頁||可連線
 29|ref204|FIRST|www.first.org/|了解事件應變團隊和風險評分標準|網頁||可連線
 29|ref205|APWG|apwg.org/trendsreports/|查季度網路釣魚統計|網頁||可連線
-29|ref29_2|NVD - NIST|nvd.nist.gov/|依公告編號核對公開修補資訊|網頁|Advisories|待複核
+29|ref29_2|NVD - NIST|nvd.nist.gov/|依公告編號核對公開修補資訊|網頁|Advisories|可連線
 29|ref29_3|OSV Vulnerability Library|osv.dev/list|查開源套件的安全更新紀錄|網頁|Advisories|可連線
-29|ref29_38|UN Consolidated List|main.un.org/securitycouncil/en/content/un-sc-consolidated-list|比對聯合國安理會的正式公告|網頁|Terrorism & Extremism / Sanctions & Watchlists|待複核
+29|ref29_38|UN Consolidated List|main.un.org/securitycouncil/en/content/un-sc-consolidated-list|比對聯合國安理會的正式公告|網頁|Terrorism & Extremism / Sanctions & Watchlists|可連線
 30|ref206|EFF Surveillance Self-Defense|ssd.eff.org/|評估公開資料研究中的個人隱私風險|網頁||可連線
 30|ref207|Mozilla Monitor|monitor.mozilla.org/|查自己信箱的外洩通知|網頁||可連線
 30|ref208|Google 隱私權設定|myaccount.google.com/privacycheckup|檢查自己帳戶的資料分享範圍|部分需登入||可連線
-30|ref209|Apple 個人安全指南|support.apple.com/guide/personal-safety/welcome/web|檢查個人裝置上的分享權限|網頁||待複核
+30|ref209|Apple 個人安全指南|support.apple.com/guide/personal-safety/welcome/web|檢查個人裝置上的分享權限|網頁||可連線
 30|ref210|Google 移除個資指引|support.google.com/websearch/answer/9673730|了解如何提出個資搜尋結果移除要求|網頁||可連線
 30|ref30_10|WhatIsMyBrowser.com|www.whatismybrowser.com/|確認自己使用的瀏覽器版本|網頁|Anonymous Browsing / Spoof User-Agent|可連線
-30|ref30_22|Browser Statistics|www.w3schools.com/browsers/default.asp|讀取瀏覽器使用比例的樣本說明|網頁|Anonymous Browsing / Browser Tests|待複核
+30|ref30_22|Browser Statistics|www.w3schools.com/browsers/default.asp|讀取瀏覽器使用比例的樣本說明|網頁|Anonymous Browsing / Browser Tests|可連線
 30|ref30_27|NoScript|noscript.net/|管理自己瀏覽器的指令碼許可|需安裝|Anonymous Browsing|可連線
 30|ref30_33|Privacy Guides|www.privacyguides.org/en/|了解個人資料保護工具的取捨|網頁|Privacy / Clean Up|可連線
 30|ref30_34|Just Delete Me|backgroundchecks.org/justdeleteme/|找各服務刪除自己帳戶的方式|網頁|Privacy / Clean Up|可連線
@@ -408,7 +408,7 @@
 30|ref30_40|EFF Cover Your Tracks|panopticlick.eff.org/|檢查自己瀏覽器的追蹤防護|網頁|Privacy / Clean Up|可連線
 31|ref211|OBS Studio|obsproject.com/|錄製可公開頁面操作並附時間說明|需安裝||可連線
 31|ref212|WITNESS|www.witness.org/|查影像證據保存與同意原則|網頁||可連線
-31|ref213|Berkeley Protocol|www.ohchr.org/en/publications/policy-and-methodological-publications/berkeley-protocol-digital-open-source|查公開來源調查的紀錄標準|網頁||待複核
+31|ref213|Berkeley Protocol|humanrights.berkeley.edu/publications/berkeley-protocol-on-digital-open-source-investigations/|查公開來源調查的紀錄標準|網頁||可連線
 31|ref214|Webrecorder|webrecorder.net/|了解互動頁面典藏的格式與工具|網頁||可連線
 31|ref215|Obsidian|obsidian.md/|以本機筆記連結來源和事件|需安裝||可連線
 31|ref31_7|Full Page Screen Capture|github.com/mrcoles/full-page-screen-capture-chrome-extension|了解長網頁截圖工具|需安裝|Web Browsing|可連線
@@ -416,7 +416,7 @@
 31|ref31_11|Greenshot|getgreenshot.org/|在本機截圖並標示來源位置|需安裝|Screen Capture|可連線
 31|ref31_13|ZeeMaps|www.zeemaps.com/|整理事件地圖與引用地點|部分付費|Map Locations|可連線
 32|ref216|Google News Initiative|newsinitiative.withgoogle.com/resources/trainings/|練習新聞查證和資料搜尋|網頁||可連線
-32|ref217|GIJN|gijn.org/resource/|閱讀跨國調查的資料來源案例|網頁||待複核
+32|ref217|GIJN|gijn.org/resource/|閱讀跨國調查的資料來源案例|網頁||已核對來源
 32|ref218|DataJournalism.com|datajournalism.com/|查資料新聞教學與案例|網頁||可連線
 32|ref219|First Draft|firstdraftnews.org/|查媒體判讀的歷史教學素材|網頁||可連線
 32|ref220|Poynter News University|www.poynter.org/shop/|查新聞採訪和查證課程|網頁||可連線
@@ -429,7 +429,7 @@
 5|ref5_33|ExifEditor|exifeditor.io|在分享副本上檢查照片的中繼資料|網頁|Images / Metadata|可連線
 5|ref5_39|JPEGsnoop|www.impulseadventure.com/photo/jpeg-snoop.html|比較 JPEG 檔案的壓縮與轉存特徵|需安裝|Images / Metadata|可連線
 5|ref5_48|C2PA Viewer|c2paviewer.com/|核對媒體檔案的內容憑證與聲明|網頁|Images / Metadata|可連線
-5|ref5_60|Dogpile|www.dogpile.com/|比較多個引擎收錄的影音資料|網頁|Videos / Search|待複核
+5|ref5_60|Dogpile|www.dogpile.com/|比較多個引擎收錄的影音資料|網頁|Videos / Search|已核對來源
 5|ref5_70|Frame by Frame|chrome.google.com/webstore/detail/frame-by-frame-for-youtub/elkadbdicdciddfkdpmaolomehalghio?hl=en-GB|逐格查看影片中的地標與畫面變化|網頁|Videos / Analyze / Record|可連線
 5|ref5_77|EarthCam|www.earthcam.com/|對照公開景點攝影機中的地標和天氣|網頁|Webcams|可連線
 6|ref6_38|Subreddits|subreddits.org/|尋找公開的主題討論板|網頁|Reddit|可連線
@@ -438,26 +438,26 @@
 6|ref6_69|Talkwalker|www.talkwalker.com/social-media-analytics-search|比較公開新聞與社群的品牌討論量|部分付費|Search|可連線
 9|ref9_11|Meetup|www.meetup.com/|確認公開活動的原始主辦頁及異動|需登入|Dating|可連線
 11|ref11_28|荷蘭稅務局|www.belastingdienst.nl/|查荷蘭增值稅和企業稅的官方指引|網頁|Financial / Tax Resources|可連線
-11|ref11_32|Find a Grave|www.findagrave.com/|比較歷史碑文和地方志的年代|網頁|Death Records|待複核
-11|ref11_33|BillionGraves|billiongraves.com/|以公開碑銘考證地方歷史紀錄|部分付費|Death Records|待複核
-11|ref11_38|OpenSecrets|www.opensecrets.org/|核對美國選舉經費與遊說統計|網頁|US Political Records|待複核
+11|ref11_32|Find a Grave|www.findagrave.com/|比較歷史碑文和地方志的年代|網頁|Death Records|存取受限
+11|ref11_33|BillionGraves|billiongraves.com/|以公開碑銘考證地方歷史紀錄|部分付費|Death Records|已核對來源
+11|ref11_38|OpenSecrets|www.opensecrets.org/|核對美國選舉經費與遊說統計|網頁|US Political Records|存取受限
 11|ref11_42|EveryPolitician|everypolitician.org/|查歷史議會組成資料的收錄時段|網頁|US Political Records|可連線
 11|ref11_44|World Bank Data Catalog|datacatalog.worldbank.org/|查世界銀行資料集欄位與授權|網頁|Public Records|可連線
 12|ref12_15|FCC ID Search|fccid.io/|從產品上的認證號碼查公開送審資料|網頁|Compliance & Risk Intelligence|可連線
 13|ref13_7|GOV.UK Company Information|www.gov.uk/get-information-about-a-company|查英國政府提供的公司資料欄位|網頁|General Info & News|可連線
-13|ref13_13|Buzzfile|www.buzzfile.com/Home/Basic|比對美國企業的產業分類和規模|部分付費|Company Profiles|待複核
+13|ref13_13|Buzzfile|www.buzzfile.com/Home/Basic|比對美國企業的產業分類和規模|部分付費|Company Profiles|已核對來源
 13|ref13_14|LittleSis|littlesis.org/|核對機構間公開關係的原始引據|網頁|Company Profiles|可連線
 13|ref13_15|Rusprofile|www.rusprofile.ru/|查俄羅斯企業登記與狀態|部分付費|Company Profiles|可連線
 13|ref13_20|Vault|vault.com/|查業界概況與企業職涯資料|部分付費|Company Profiles|可連線
 13|ref13_21|Companies in the UK|www.companiesintheuk.co.uk/|核對英國企業申報摘要及名稱變更|網頁|Company Profiles|可連線
 14|ref14_6|AutoRef|www.autoref.eu/en|比較歐洲車型的技術規格|部分付費|Vehicle Records|可連線
-14|ref14_9|Flightradar24|www.flightradar24.com/|以民航班號查航班歷史和機場延誤|部分付費|Air Traffic Records|待複核
+14|ref14_9|Flightradar24|www.flightradar24.com/|以民航班號查航班歷史和機場延誤|部分付費|Air Traffic Records|已核對來源
 14|ref14_15|VesselTracker|www.vesseltracker.com/|比對商港進出港與歷史航運資訊|付費|Marine Records|可連線
-14|ref14_18|VesselFinder|www.vesselfinder.com/|查公開商船規格與港口資訊|部分付費|Marine Records|待複核
+14|ref14_18|VesselFinder|www.vesselfinder.com/|查公開商船規格與港口資訊|部分付費|Marine Records|可連線
 14|ref14_21|Deutsche Bahn Open Data|data.deutschebahn.com/opendata|找德國鐵路公開資料和車站資訊|網頁|Railway Records|可連線
 14|ref14_24|N2YO|www.n2yo.com/|核對民用衛星名稱、編號和軌道週期|網頁|Transportation|可連線
-15|ref15_6|Batch Geocoding|www.doogal.co.uk/BatchGeocoding|將公開景點名稱整理成地圖座標|部分付費|Coordinates|待複核
-15|ref15_7|Batch Reverse Geocoding|www.doogal.co.uk/BatchReverseGeocoding|將公開座標對應到行政區與地名|部分付費|Coordinates|待複核
+15|ref15_6|Batch Geocoding|www.doogal.co.uk/BatchGeocoding|將公開景點名稱整理成地圖座標|部分付費|Coordinates|已核對來源
+15|ref15_7|Batch Reverse Geocoding|www.doogal.co.uk/BatchReverseGeocoding|將公開座標對應到行政區與地名|部分付費|Coordinates|已核對來源
 15|ref15_24|Zoom Earth|zoom.earth/|比對衛星雲圖、降雨與颱風路徑|網頁|Geolocation Tools / Maps|可連線
 15|ref15_31|CORONA Atlas|corona.cast.uark.edu/|查歷史衛星影像與地表變化|需登入|Geolocation Tools / Maps|可連線
 15|ref15_36|KartaView|kartaview.org/|比較不同年份的社群道路影像|網頁|Geolocation Tools / Maps|可連線
@@ -466,17 +466,150 @@
 16|ref16_43|PAGEPress|www.pagepress.org/|查開放取用的期刊與文章|網頁|Academic / Publication Search|可連線
 16|ref16_45|Science Publications|www.thescipub.com/|核對期刊文章的出版紀錄|網頁|Academic / Publication Search|可連線
 16|ref16_60|Search Engine Colossus|www.searchenginecolossus.com/|依國家和語言找當地搜尋引擎|網頁|Other Search|可連線
-17|ref17_4|Top.gg|top.gg/|比對公開社群的服務和功能說明|網頁|Discord Servers|待複核
+17|ref17_4|Top.gg|top.gg/|比對公開社群的服務和功能說明|網頁|Discord Servers|已核對來源
 18|ref18_12|Waybackpack|github.com/jsvine/waybackpack|整理已公開的歷史網頁快照|需安裝|Web|可連線
 19|ref19_13|Soda PDF OCR|www.sodapdf.com/pdf-tools/ocr-pdf/|把外語掃描文件轉成可翻譯的文字|部分付費|Pictures|可連線
 20|ref20_26|Autopsy|www.autopsy.com/|在授權範圍內整理自有裝置的檔案時間線|需安裝|Device Forensics|可連線
 22|ref22_13|StopFake|www.stopfake.org/|查東歐相關傳言的主張與引用|網頁|Fact-checking Tools|可連線
-23|ref23_2|Blockonomics|www.blockonomics.co/|核對比特幣交易收據和確認狀態|部分付費|Bitcoin|待複核
+23|ref23_2|Blockonomics|www.blockonomics.co/|核對比特幣交易收據和確認狀態|部分付費|Bitcoin|可連線
 23|ref23_11|Blockscan|blockscan.com/|比較多條公開鏈的交易紀錄|部分付費|Chain Analysis Platforms|可連線
-23|ref23_26|Bitquery Explorer|explorer.bitquery.io/|查公開交易的鏈別與時間|部分付費|Multi-Chain Explorers|待複核
+23|ref23_26|Bitquery Explorer|explorer.bitquery.io/|查公開交易的鏈別與時間|部分付費|Multi-Chain Explorers|已核對來源
 27|ref27_17|World Monitor|www.worldmonitor.app/|對照公開事件地圖和新聞引據|部分付費|LLM Enabled Tools|可連線
 30|ref30_44|Opt-Out Manual|github.com/thumpersecure/opt-out-manual-2026|查個人資料移除管道和申請步驟|網頁|Privacy / Clean Up|可連線
-30|ref30_46|MAT2|0xacab.org/jvoisin/mat2|清理分享副本中的隱私欄位|需安裝|Metadata / Style|待複核
+30|ref30_46|MAT2|0xacab.org/jvoisin/mat2|清理分享副本中的隱私欄位|需安裝|Metadata / Style|已核對來源
 31|ref31_0|Forensic OSINT|www.forensicosint.com/|查網頁證據擷取與保存功能|需安裝|Web Browsing|可連線
 31|ref31_5|Magnet Web Page Saver|www.magnetforensics.com/resources/web-page-saver/|保存公開網頁快照與擷取時間|需安裝|Web Browsing|可連線
-32|ref32_1|Quiztime|x.com/quiztime|練習公開照片的地點查核|需登入|Games|待複核
+32|ref32_1|Quiztime|x.com/quiztime|練習公開照片的地點查核|需登入|Games|需瀏覽器確認
+0|ref0_16|MIT PGP Key Server|pgp.mit.edu/|比對作者公開簽署文件時公布的金鑰指紋|網頁|Specific Sites|可連線
+1|ref1_23|Disposable Email Domains List|disposable-emails.github.io/|查電子郵件網域是否屬於臨時信箱服務|網頁|Email Verification|可連線
+1|ref1_24|Burner Email Providers|github.com/wesbos/burner-email-providers|比對拋棄式信箱清單的來源及更新時間|需安裝|Email Verification|可連線
+2|ref2_3|SWITCH Internet Domains|www.nic.ch/whois/|查瑞士和列支敦斯登網域的官方登記狀態|網頁|Whois Records|可連線
+2|ref2_52|Google 憑證透明度歷史紀錄|www.certificate-transparency.org/known-logs|核對早期憑證日誌的名稱及營運者|網頁|Certificate Search|可連線
+2|ref2_63|URLVoid|www.urlvoid.com/|核對公開商店網址是否曾被多個服務警示|網頁|Reputation|可連線
+2|ref2_74|OpenText URL Reputation|www.brightcloud.com/tools/url-ip-lookup.php|查詢網址的安全分類和誤判申訴管道|網頁|Reputation|可連線
+2|ref2_79|Google Safe Browsing 開發文件|developers.google.com/safe-browsing/?csw=1|比較危險網站警示涵蓋哪些威脅|需登入|Reputation|可連線
+2|ref2_80|Cisco Talos|talosintelligence.com/|確認可疑郵件中公開網域的信譽評級|網頁|Reputation|可連線
+2|ref2_92|The Shadowserver Foundation|www.shadowserver.org/|查防禦研究報告與各地網路安全統計|網頁|Domain Blacklists|可連線
+2|ref2_101|Semrush|www.semrush.com/|比較不同網站的搜尋流量趨勢及關鍵字估計|付費|Analytics|可連線
+2|ref2_104|StatsCrop|www.statscrop.com/|比對網站公開流量估值與排名|網頁|Analytics|可連線
+2|ref2_109|Cisco Umbrella Popularity List|s3-us-west-1.amazonaws.com/umbrella-static/index.html|比較熱門網域榜單的收錄方式與日期|網頁|Analytics|可連線
+2|ref2_115|Similarweb|www.similarweb.com/|對照網站流量估算的地區分布與月份|部分付費|Analytics|可連線
+2|ref2_119|CheckShortURL|checkshorturl.com/|先確認公開短網址最後會指向的網站|網頁|URL Expanders|可連線
+2|ref2_121|WhereGoes|wheregoes.com/|檢查公開新聞連結經過哪些轉址|網頁|URL Expanders|可連線
+2|ref2_126|Follow That Page|www.followthatpage.com/|追蹤公開公告的文字修訂和更新時間|部分付費|Change Detection|可連線
+4|ref4_32|PeeringDB|www.peeringdb.com/advanced_search|核對網路交換中心的公開會員資料|網頁|BGP|可連線
+4|ref4_35|Tor Project ExoneraTor|exonerator.torproject.org/|確認自有網站紀錄是否可能來自共享出口|網頁|Reputation|可連線
+5|ref5_13|Creative Commons Search|search.creativecommons.org/|按授權類型找可重用的圖像和音訊|網頁|Images / Search|可連線
+5|ref5_14|CamFind|camfindapp.com/|辨識照片中的常見物件並擴充搜尋詞|部分付費|Images / Search|可連線
+5|ref5_19|Wolfram Image Identification|www.imageidentify.com/|比對照片中可能出現的物件類別|部分付費|Images / Search|可連線
+5|ref5_21|Picarta|picarta.ai/|以公開風景照取得地點假設並用地圖複核|部分付費|Images / Search|可連線
+5|ref5_46|oletools|github.com/decalage2/oletools|在本機檢視自有 Office 文件的屬性和巨集警示|需安裝|Images / Metadata|可連線
+5|ref5_61|YouTube Geo Search Tool|youtube.github.io/geo-search-tool/|查找公開標註地點的事件影片|網頁|Videos / Search|可連線
+5|ref5_65|MetaTube|github.com/JVT038/MetaTube|為已獲授權的影片整理標題與影音資料|網頁|Videos / Search|可連線
+5|ref5_66|Yahoo Video Search|video.search.yahoo.com/|跨影音平台比對相同標題與片段|網頁|Videos / Search|可連線
+5|ref5_71|TubeChop|tubechop.com/|標記有權使用的 YouTube 影片待查證片段|網頁|Videos / Analyze / Record|可連線
+6|ref6_18|Twitonomy|www.twitonomy.com/|比對授權帳號公開貼文的互動趨勢|需登入|Twitter / Analytics / Profile|可連線
+6|ref6_22|TAGSExplorer|tags.hawksey.info/tagsexplorer/|閱讀已保存的話題轉貼與回覆關係|網頁|Twitter / Analytics / Hashtag|可連線
+6|ref6_27|DMI-TCAT|github.com/digitalmethodsinitiative/dmi-tcat|研究獲授權社群資料集的話題變化|需安裝|Twitter / Analytics|可連線
+6|ref6_47|Unfurl|github.com/obsidianforensics/unfurl|將公開分享網址拆成可讀的參數與時間|需安裝|TikTok|可連線
+6|ref6_48|yt-dlp|github.com/yt-dlp/yt-dlp|保存已獲授權影片的標題和上架時間|需安裝|TikTok|可連線
+6|ref6_51|Threads Dashboard|www.threadsdashboard.com/|核對本人 Threads 貼文的瀏覽和互動數|部分付費|Threads|可連線
+6|ref6_56|Myspace|myspace.com/|找早期音樂作品的公開藝人頁和曲名|網頁|Other Social Networks|可連線
+6|ref6_62|Odnoklassniki|ok.ru/|核對俄語社群公開活動及發文時間|網頁|Other Social Networks|可連線
+6|ref6_63|VK|vk.com/|比對俄語公開社群的公告與原文|網頁|Other Social Networks|可連線
+6|ref6_70|PinGroupie|pingroupie.com/|找出 Pinterest 公開主題看板及其收錄範圍|網頁|Search|可連線
+7|ref7_0|Comms Analyzer Toolbox|github.com/bitsofinfo/comms-analyzer-toolbox|整理本人匯出的通訊紀錄並檢視時間分布|需安裝|Chat Archive Analysis|可連線
+7|ref7_16|WeChat Text Backup|github.com/zhaofeng-shu33/wechat-text-backup|整理自有微信文字備份的日期與內容|需安裝|WeChat / LINE|可連線
+7|ref7_17|linelog2py|github.com/jyu0414/linelog2py|將本人匯出的 LINE 文字紀錄轉成結構資料|需安裝|WeChat / LINE|可連線
+7|ref7_18|LINE Message Analyzer|github.com/chonyy/line-message-analyzer|比較本人 LINE 備份中各時段的訊息數量|需安裝|WeChat / LINE|可連線
+8|ref8_8|Findmypast|www.findmypast.com/discover|利用舊報紙與人口普查資料考證家族史|付費|General People Search|存取受限
+8|ref8_10|FamilySearch|familysearch.org/search/|從歷史登記簿比對舊地名和歷史人物|網頁|General People Search|可連線
+8|ref8_11|Ancestry|www.ancestry.com/search/|用歷次人口普查和移民檔案交叉核對年代|部分付費|General People Search|存取受限
+9|ref9_1|Plenty of Fish|www.pof.com/|核對官方交友品牌網址及詐騙通報入口|部分需登入|Dating|可連線
+9|ref9_2|eHarmony|www.eharmony.com/|核對交友網站訂閱條款及官方服務範圍|部分需登入|Dating|可連線
+9|ref9_3|FarmersOnly|www.farmersonly.com/|對照官方服務說明辨別仿冒交友頁|部分需登入|Dating|可連線
+9|ref9_4|Tinder|tinder.com/|查官方交友安全中心與冒名檢舉方式|部分需登入|Dating|可連線
+9|ref9_5|Bumble|bumble.com/|核對官方照片驗證功能與使用限制|部分需登入|Dating|可連線
+9|ref9_6|探探 Tantan|int.tantanapp.com|查交友 App 的官方下載及客服入口|部分需登入|Dating|可連線
+9|ref9_9|Badoo|badoo.com|核對交友平台安全指引和帳號檢舉管道|部分需登入|Dating|可連線
+9|ref9_12|Hinge|hinge.co/en-gb|核對交友服務的官方社群規範和安全公告|部分需登入|Dating|可連線
+10|ref10_4|Twilio Lookup|www.twilio.com/lookup|驗證本人提供的電話號碼格式和國碼|付費|Telephone Numbers|可連線
+10|ref10_6|Truecaller|www.truecaller.com/|查來電是否曾被社群標記為垃圾電話|部分付費|Telephone Numbers|可連線
+11|ref11_14|judyrecords|www.judyrecords.com/|查美國公開法院案號並回到法院核對|網頁|Court / Criminal Records|可連線
+11|ref11_24|North Carolina OSC|www.ncosc.gov/public-information/state-employee-salary-database|核對北卡州政府公布的職位薪資資料|網頁|Government Records|可連線
+11|ref11_26|Transparent California|transparentcalifornia.com/|比較加州各機關薪酬與福利統計|網頁|Government Records|可連線
+11|ref11_45|BRB Publications|www.brbpublications.com/|找美國各州公共檔案的主管機關|部分付費|Public Records|可連線
+12|ref12_12|BRB Public Records|www.brbpub.com/|依司法轄區查找政府公共紀錄窗口|網頁|Compliance & Risk Intelligence|可連線
+12|ref12_14|慕尼黑開放資料平台|www.opengov-muenchen.de/|核對慕尼黑市政統計與交通資料的更新日|網頁|Compliance & Risk Intelligence|可連線
+13|ref13_22|UK Data|ukdata.com/|按英國地方議會比較行政區資料|部分付費|Company Profiles|可連線
+14|ref14_7|CarNet.AI|carnet.ai/|從車輛外觀辨識可能廠牌與車型|部分付費|Vehicle Records|可連線
+14|ref14_8|Finnik|finnik.nl/en|核對荷蘭車輛公開登錄的規格|部分付費|Vehicle Records|需驗證
+14|ref14_16|ShipAIS|shipais.uk/|查英國商港航運概況與船舶識別資訊|網頁|Marine Records|可連線
+15|ref15_8|Hyperlapse.js|github.com/TeehanLax/Hyperlapse.js|查看歷史街景路線視覺化的實作範例|需安裝|Map Reporting Tools|可連線
+15|ref15_37|Travel by Drone|travelbydrone.com/|找空拍旅行地點的地貌和景觀參考|網頁|Geolocation Tools / Maps|可連線
+16|ref16_10|Instya|www.instya.com/|找相似商店並比對商品頁的描述|網頁|General Search|可連線
+16|ref16_19|Searchcode|searchcode.com/|閱讀公開專案的函式定義和使用範例|部分付費|Code Search|可連線
+16|ref16_40|佛羅里達大學圖書館資料庫|guides.uflib.ufl.edu/az.php|依學科查找學術資料庫與校外使用限制|網頁|Academic / Publication Search|可連線
+16|ref16_75|Google Guide 搜尋語法|www.googleguide.com/advanced_operators_reference.html|查精確片語、限定網站和檔案格式的搜尋寫法|網頁|Search Engine Guides|可連線
+16|ref16_76|Google Guide 計算速查|www.googleguide.com/help/calculator.html|查單位換算與數值複核的搜尋範例|網頁|Search Engine Guides|可連線
+17|ref17_14|Arctic Shift|arctic-shift.photon-reddit.com/|核對公開 Reddit 討論資料集的時間覆蓋|部分付費|Reddit Communities|可連線
+19|ref19_3|ImTranslator|translation2.paralink.com/|交叉比較多種機器翻譯提供的句意|網頁|Text|可連線
+19|ref19_6|NoSlang|www.noslang.com/|解讀英文網路用語、縮寫及簡訊俚語|網頁|Text|可連線
+20|ref20_2|NoxPlayer|www.bignox.com/|用 Android 模擬環境核對 App 公開介面|需安裝|Android / Emulation Tools|可連線
+20|ref20_9|Element|riot.im/|核對 Riot 更名後的通訊軟體與發行資訊|需安裝|Android / Apps / Instant Messaging|可連線
+20|ref20_11|Snapchat|www.snapchat.com/|核對平台公開內容說明及官方下載入口|需安裝|Android / Apps / Instant Messaging|可連線
+20|ref20_13|Kik|www.kik.com/|核對通訊服務的官方支援和安全資訊|需安裝|Android / Apps / Instant Messaging|可連線
+22|ref22_2|DeepSafe|github.com/siddharthksah/DeepSafe|比較合成影音偵測工具的輸出和侷限|需安裝|Deepfake Detection|可連線
+23|ref23_0|BitcoinWhosWho|www.bitcoinwhoswho.com/|核對比特幣付款地址的公開詐騙回報|網頁|Bitcoin|可連線
+23|ref23_1|BitRef|bitref.com/|對照公開比特幣交易的時間與確認數|部分付費|Bitcoin|可連線
+23|ref23_7|Bitcoin Abuse Database|bitcoinabuse.com/|查比特幣勒索或詐騙的歷史通報|網頁|Chain Analysis Platforms|可連線
+23|ref23_13|Iris|iriscan.app/|整理受騙款項的公開交易收據和跨鏈紀錄|部分付費|Chain Analysis Platforms|可連線
+23|ref23_19|Arkham|intel.arkm.com/|核對區塊鏈公開交易與機構的標籤來源|部分付費|Mixer Tracking|已核對來源
+23|ref23_20|Breadcrumbs|www.breadcrumbs.app/|將公開交易依時間和金額製成關係圖|部分付費|Mixer Tracking|存取受限
+23|ref23_21|MetaSleuth|metasleuth.io/|比對不同公鏈上的公開交易流向|部分付費|Mixer Tracking|可連線
+23|ref23_22|MistTrack|misttrack.io/|查數位資產公開風險標記及詐騙通報|部分付費|Mixer Tracking|可連線
+23|ref23_24|Monero Blocks|localmonero.co/blocks/|核對公開區塊高度、時間和手續費|網頁|Monero|可連線
+23|ref23_25|XMRChain|xmrchain.net/|對照 Monero 區塊大小與交易數|網頁|Monero|可連線
+23|ref23_31|Blockchair Zcash|blockchair.com/zcash|核對 Zcash 區塊高度和公開交易資訊|部分付費|Privacy Coin Analysis|需驗證
+25|ref25_17|Functions Online|www.functions-online.com/|用非敏感範例比較 PHP 日期與字串格式|網頁|Encoding / Decoding|可連線
+26|ref26_17|Analyst Research Tools|analystresearchtools.com|按研究主題尋找公開檔案和參考書目|網頁|OSINT Automation|可連線
+26|ref26_20|VMware Workstation 與 Fusion|www.vmware.com/products/desktop-hypervisor/workstation-and-fusion|比較桌面虛擬機系統需求與版本資訊|需安裝|Virtual Machines|可連線
+26|ref26_26|Tails|tails.net/|查隱私作業系統的官方安全公告|需安裝|Virtual Machines|可連線
+26|ref26_27|Whonix|www.whonix.org/wiki/Main_Page|閱讀瀏覽隱私和資料隔離的限制|需安裝|Virtual Machines|可連線
+26|ref26_33|Overview Local|www.overviewdocs.com/|在本機整理大量公開文件並依主題分群|需安裝|Tools|可連線
+27|ref27_15|DocMind AI|github.com/BjornMelin/docmind-ai-llm|從已授權文件找出能核對摘要的原文|需安裝|LLM Enabled Tools|可連線
+28|ref28_4|ID Ransomware|id-ransomware.malwarehunterteam.com/|查受害裝置的勒索訊息可能對應哪類事件|網頁|Search|可連線
+28|ref28_11|VirusTotal|www.virustotal.com/gui/|透過既有檔案雜湊查多家防護引擎的判定|部分付費|Hosted Automated Analysis|可連線
+29|ref29_0|Vulert|vulert.com/vuln-db|查自用開源套件的安全公告和修補版本|網頁|Advisories|可連線
+29|ref29_4|CVE Details|www.cvedetails.com/|依識別碼核對自用軟體安全公告時間|網頁|Advisories|存取受限
+29|ref29_6|OWASP Foundation|www.owasp.org/index.php/Main_Page|找網站開發的安全設計和防護檢查表|網頁|Advisories|可連線
+29|ref29_8|澳洲網路安全中心|www.cyber.gov.au/|核對澳洲官方資安警示和事件通報流程|網頁|Advisories|已核對來源
+29|ref29_9|加拿大網路安全中心|www.cyber.gc.ca/|查加拿大官方資安建議與防護公告|網頁|Advisories|可連線
+29|ref29_30|PhishStats|phishstats.info/|檢視釣魚網站通報的統計趨勢|網頁|Phishing|可連線
+29|ref29_31|Global Terrorism Database|www.start.umd.edu/research-projects/global-terrorism-database-gtd|查公開事件統計的定義與涵蓋年份|網頁|Terrorism & Extremism / Academic Research|可連線
+29|ref29_32|START Consortium|www.start.umd.edu/|核對暴力事件研究的資料來源及方法|網頁|Terrorism & Extremism / Academic Research|可連線
+29|ref29_33|CSIS Warfare & Irregular Threats|www.csis.org/programs/warfare-irregular-threats-and-terrorism-program|找衝突事件研究報告和地區分析|網頁|Terrorism & Extremism / Research Centers|已核對來源
+29|ref29_34|Institute for Strategic Dialogue|www.isdglobal.org/|閱讀假訊息與網路極化現象的研究|網頁|Terrorism & Extremism / Research Centers|可連線
+29|ref29_35|RAND Terrorism Research|www.rand.org/topics/terrorism.html|比較恐怖主義研究的政策分析與年代|網頁|Terrorism & Extremism / Research Centers|可連線
+29|ref29_39|美國財政部 TFTP|home.treasury.gov/policy-issues/terrorism-and-illicit-finance/terrorist-finance-tracking-program-tftp|查打擊恐怖融資計畫的法源和監督報告|網頁|Terrorism & Extremism / Terrorist Financing|可連線
+29|ref29_40|IBM X-Force Exchange|exchange.xforce.ibmcloud.com/|核對公開資安事件報告和風險分類|部分付費|Threat Feeds & Platforms|可連線
+29|ref29_41|MISP Project|www.misp-project.org/|查防禦團隊交換威脅情資的格式說明|需安裝|Threat Feeds & Platforms|可連線
+29|ref29_42|Malware Patrol|www.malwarepatrol.net/|查網站安全過濾服務的分類和更新方式|部分付費|Threat Feeds & Platforms|可連線
+29|ref29_43|LevelBlue OTX|otx.alienvault.com/|核對社群通報的事件日期與參考資料|需登入|Threat Feeds & Platforms|可連線
+29|ref29_44|FireHOL IP Lists|iplists.firehol.org/|比較防護封鎖清單的資料來源與時效|網頁|Threat Feeds & Platforms|可連線
+29|ref29_45|Maltiverse|maltiverse.com/|複核自家安全告警中的信譽標記|部分付費|Threat Feeds & Platforms|可連線
+29|ref29_46|Malpedia|malpedia.caad.fkie.fraunhofer.de/|查惡意軟體家族名稱、別名與研究文獻|部分付費|Threat Feeds & Platforms|可連線
+29|ref29_54|APTnotes|github.com/aptnotes/data|按年份找公開資安事件的調查報告|網頁|Threat Feeds & Platforms|可連線
+29|ref29_56|Pulsedive|pulsedive.com/|交叉比對防禦告警的來源及最後更新日|部分付費|Threat Feeds & Platforms|可連線
+29|ref29_60|MITRE ATT&CK|attack.mitre.org/|用共同分類核對事件報告的防禦建議|網頁|TTPs|可連線
+30|ref30_5|Tor Browser|www.torproject.org/download/|核對隱私瀏覽器官方下載來源與版本|需安裝|Anonymous Browsing / TOR|可連線
+30|ref30_9|UserAgentString|www.useragentstring.com/pages/useragentstring.php|解讀自己瀏覽器提交的版本識別字串|網頁|Anonymous Browsing / Spoof User-Agent|可連線
+30|ref30_12|IPLeak|ipleak.net/|檢視自己連線對外顯示的 IP 與 DNS 資訊|網頁|Anonymous Browsing / VPN Tests|可連線
+30|ref30_14|DNS Leak Test|www.dnsleaktest.com/|檢查自己的 DNS 解析服務是否符合預期|網頁|Anonymous Browsing / VPN Tests|可連線
+30|ref30_15|DNSLeak|dnsleak.com/|用第二個來源複核自己的 DNS 隱私設定|網頁|Anonymous Browsing / VPN Tests|可連線
+30|ref30_16|IPv6 Leak Test|ipv6leak.com/|確認個人網路的 IPv6 公開可見狀態|網頁|Anonymous Browsing / VPN Tests|可連線
+30|ref30_23|What's My Browser|www.whatsmybrowser.org/|整理自己的瀏覽器版本供問題回報|網頁|Anonymous Browsing / Browser Tests|可連線
+30|ref30_28|Firefox Debloat|github.com/amq/firefox-debloat|檢視 Firefox 隱私偏好的設定說明|需安裝|Anonymous Browsing|可連線
+30|ref30_29|BrowserLeaks|browserleaks.com/|查自己的瀏覽器會公開哪些裝置資訊|網頁|Anonymous Browsing|可連線
+31|ref31_8|EZR OSINT Sidebar|chromewebstore.google.com/detail/ezr-osint-sidebar/joagbbgciboooipadijeaoidjjigdmof|整理公開網頁的引用與查證筆記|需安裝|Web Browsing|可連線
+32|ref32_3|IntelTechniques|inteltechniques.com/|查公開來源研究與個人隱私保護教材|付費|Training|可連線

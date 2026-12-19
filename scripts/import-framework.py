@@ -34,7 +34,12 @@ def visit(item, path):
         for child in item["children"]:
             visit(child, path + [item["name"]])
         return
-    uid = catalog.get(key(item["url"]))
+    # Official redirects reviewed against the live destination; keep canonical URLs only.
+    aliases = {
+        "https://beta.companieshouse.gov.uk/": "companies",
+        "https://news.google.com/news/advanced_news_search?": "news",
+    }
+    uid = aliases.get(item["url"]) or catalog.get(key(item["url"]))
     if not uid:
         return
     entry = matches.setdefault(uid, {"paths": []})
@@ -43,7 +48,7 @@ def visit(item, path):
         entry["paths"].append(branch)
     fields = ("name", "pricing", "registration", "localInstall", "api")
     # Keep the local, narrower usage descriptions for these messaging and privacy tools.
-    if uid not in {"ref1_25", "ref20_10"}:
+    if uid not in {"ref1_25", "ref20_10", "ref15_37", "ref30_28", "ref30_29", "ref6_27", "ref26_27", "ref0_16", "ref2_52", "ref2_126"}:
         fields += ("bestFor", "input", "output")
     for field in fields:
         if item.get(field) and field not in entry:

@@ -77,15 +77,14 @@ const related = (r) => {
         choices.set(id, { r: byId.get(id), why });
     };
     for (const path of r.fw?.paths || []) {
-      for (const id of routes.get(pathKey(path)).ids) {
-        if (choices.size >= 3) break;
-        add(id, "同一原站分支");
-      }
+      const ids = [...routes.get(pathKey(path)).ids];
+      const start = ids.indexOf(r.id);
+      for (let j = 1; j < ids.length && choices.size < 3; j++)
+        add(ids[(start + j) % ids.length], "同一原站分支");
     }
-    for (const id of c.ids) {
-      if (choices.size >= 3) break;
-      add(id, "同類工具");
-    }
+    const offset = c.ids.indexOf(r.id);
+    for (let j = 1; j < c.ids.length && choices.size < 3; j++)
+      add(c.ids[(offset + j) % c.ids.length], "同類工具");
     for (const id of c.anchors.slice(0, 2)) add(id, "延伸查詢");
     return [...choices.values()];
   }
@@ -129,7 +128,6 @@ let graphPage = 0,
   cat = null,
   selected = null,
   results = [],
-  trail = [],
   zoom = 1,
   dx = 0,
   dy = 0;
@@ -332,7 +330,17 @@ function sync() {
   if (topic) params.set("topic", topic);
   if (routeKey) params.set("branch", routeKey);
   if (graphPage) params.set("page", graphPage + 1);
-  if (selected) params.set("tool", selected.id);
+  if (selected) {
+    params.set("tool", selected.id);
+    if (visits.length > 1) {
+      params.set("walk", visits.map((v) => v.r.id + ":" + v.parent).join(","));
+      params.set("at", cursor);
+      const snapshot = new URLSearchParams();
+      for (const key of ["walk", "at", "tool"])
+        snapshot.set(key, params.get(key));
+      lastWalk = "#" + snapshot;
+    }
+  }
   history.replaceState(
     null,
     "",
@@ -342,7 +350,8 @@ function sync() {
 function browse(page = 0) {
   graphPage = page;
   selected = null;
-  trail = [];
+  visits = [];
+  cursor = -1;
   detail.hidden = true;
   $("#shelf").hidden = false;
   filter();
@@ -387,20 +396,195 @@ function provenance(r) {
   ].filter(([, value]) => value);
   return `<details class="provenance"><summary>OSINT Framework</summary>${meta.paths.map(([i, ...path]) => `<a href="topics/${chapters[i].slug}.html#${r.id}">${escapeText([chapters[i].topic, ...path].join(" › "))}</a>`).join("")}<dl>${rows.map(([label, value]) => `<dt>${label}</dt><dd lang="en">${escapeText(value)}</dd>`).join("")}</dl>${flags.join(" · ")} </details>`;
 }
+// A visit stores its parent, so going back never discards a sibling branch.
+let visits = [],
+  cursor = -1,
+  lastWalk = "";
+const ancestry = () => {
+  const path = [];
+  for (let i = cursor; i >= 0; i = visits[i].parent) path.push(i);
+  return path.reverse();
+};
+function navigateVisit(index) {
+  cursor = index;
+  show(visits[index].r, false);
+}
+function recordVisit(r) {
+  if (!selected) {
+    visits = [];
+    cursor = -1;
+  }
+  const ancestor = ancestry().find((i) => visits[i].r === r);
+  if (ancestor !== undefined) {
+    cursor = ancestor;
+    return;
+  }
+  const existing = visits.findIndex((v) => v.parent === cursor && v.r === r);
+  if (existing >= 0) {
+    cursor = existing;
+    return;
+  }
+  const why = selected ? related(selected).find((x) => x.r === r)?.why : "起點";
+  visits.push({ r, parent: cursor, why: why || "延伸查詢" });
+  cursor = visits.length - 1;
+}
+function loadWalk(params, tool) {
+  const records = [];
+  for (const item of (params.get("walk") || "").split(",")) {
+    const [id, p] = item.split(":");
+    const r = byId.get(id),
+      parent = Number(p);
+    if (
+      !r ||
+      !Number.isInteger(parent) ||
+      parent >= records.length ||
+      parent < (records.length ? 0 : -1)
+    )
+      return false;
+    const why =
+      parent < 0
+        ? "起點"
+        : related(records[parent].r).find((v) => v.r === r)?.why;
+    if (!why) return false;
+    records.push({ r, parent, why });
+  }
+  const index = Number(params.get("at"));
+  if (!Number.isInteger(index) || records[index]?.r !== tool) return false;
+  visits = records;
+  navigateVisit(index);
+  return true;
+}
+function renderWalk() {
+  const path = new Set(ancestry());
+  const nodes = visits.map((visit, i) => ({ ...visit, i, children: [] }));
+  const children = new Set(
+    visits.filter((v, i) => v.parent === cursor || path.has(i)).map((v) => v.r),
+  );
+  for (const { r, why } of related(selected)) {
+    if (!children.has(r)) nodes.push({ r, parent: cursor, why, children: [] });
+  }
+  let depth = 0,
+    row = 0;
+  for (const n of nodes) {
+    n.level = 0;
+    if (n.parent >= 0) {
+      const parent = nodes[n.parent];
+      n.level = parent.level + 1;
+      parent.children.push(n);
+    }
+    depth = Math.max(depth, n.level);
+  }
+  // Lay out leaves in branch order, then center each parent above its own descendants.
+  const stack = [nodes[0]];
+  while (stack.length) {
+    const n = stack.pop();
+    if (n.children.length) stack.push(...[...n.children].reverse());
+    else n.row = row++;
+  }
+  for (let i = nodes.length - 1; i >= 0; i--) {
+    const n = nodes[i];
+    if (n.children.length)
+      n.row = (n.children[0].row + n.children.at(-1).row) / 2;
+  }
+  const step = compact.matches ? 154 : 206,
+    pitch = compact.matches ? 61 : 67;
+  const w = (depth + 1) * step,
+    h = row * pitch + 20;
+  world.style.width = w + "px";
+  world.style.height = h + "px";
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.setAttribute("aria-hidden", "true");
+  world.append(svg);
+  for (const n of nodes) {
+    const { r, i, why, parent } = n;
+    const next = i === undefined,
+      active = i === cursor;
+    n.x = (n.level + 0.5) * step;
+    n.y = (n.row + 0.5) * pitch + 10;
+    if (parent >= 0) {
+      const prev = nodes[parent],
+        mid = (prev.x + n.x) / 2;
+      const edge = document.createElementNS(svg.namespaceURI, "path");
+      edge.setAttribute(
+        "class",
+        groups[r.group][2] +
+          (next ? " suggested" : path.has(i) ? " walked" : ""),
+      );
+      edge.setAttribute(
+        "d",
+        `M ${prev.x} ${prev.y} C ${mid} ${prev.y} ${mid} ${n.y} ${n.x} ${n.y}`,
+      );
+      svg.append(edge);
+    }
+    const b = document.createElement("button");
+    b.className =
+      "visit " +
+      groups[r.group][2] +
+      (active
+        ? " current"
+        : next
+          ? " peer proposed"
+          : path.has(i)
+            ? " visited"
+            : "");
+    b.style.left = n.x + "px";
+    b.style.top = n.y + "px";
+    b.title = r.name + " · " + r.task;
+    b.setAttribute(
+      "aria-label",
+      (next ? "延伸到" : active ? "查看說明" : "回到") + r.name + "，" + why,
+    );
+    b.innerHTML = `<b>${next ? "+" : i + 1}　${escapeText(label(r))}</b><small>${escapeText(why)}</small>`;
+    if (active) b.setAttribute("aria-current", "step");
+    b.onclick = () =>
+      active
+        ? detail.scrollIntoView({ block: "nearest" })
+        : next
+          ? show(r)
+          : navigateVisit(i);
+    world.append(b);
+  }
+  const hint = $("#mapHint");
+  hint.innerHTML = `<span>實線是走過的路徑，虛線可延伸</span> <button id="walkFit">看全圖</button> <button id="recenter">定位目前</button> <button id="restartWalk">從此重開</button>`;
+  $("#walkFit").onclick = fit;
+  $("#recenter").onclick = () => {
+    zoom = 1;
+    position();
+  };
+  $("#restartWalk").onclick = () => {
+    const r = selected;
+    selected = null;
+    show(r);
+  };
+  zoom = Math.min(1, Math.max(0.76, view.clientHeight / h));
+  position();
+}
+function positionWalk() {
+  world.style.zoom = zoom;
+  view.style.touchAction = "auto";
+  const current = world.querySelector(".current");
+  view.scrollLeft =
+    parseFloat(current.style.left) * zoom - view.clientWidth * 0.5;
+  view.scrollTop = parseFloat(current.style.top) * zoom - view.clientHeight / 2;
+  $("#minus").disabled = zoom <= 0.12;
+  $("#plus").disabled = zoom >= 2.4;
+}
+
 function show(r, push = true) {
-  if (push && selected) trail.push(selected);
+  if (push) recordVisit(r);
   selected = r;
   sync();
   $("#shelf").hidden = true;
   detail.hidden = false;
   detail.scrollTop = 0;
   const [category, , tone] = groups[r.group];
-  detail.innerHTML = `<button class="goBack">${icon("back")}返回${trail.length ? "上一筆" : mode === "guide" ? "查證路線" : mode === "framework" ? "Framework" : mode === "tree" ? "分類樹" : "目錄"}</button>
+  detail.innerHTML = `<button class="goBack">${icon("back")}返回${cursor > 0 ? "上一筆" : mode === "guide" ? "查證路線" : mode === "framework" ? "Framework" : mode === "tree" ? "分類樹" : "目錄"}</button>
  <div class="itemHead ${tone}"><span class="tile">${icon(r.icon)}</span><span>${category} · ${r.topic}</span>
  <button class="star" aria-label="收藏這筆資源" aria-pressed="${liked(r)}">${icon("bookmark")}</button></div>
- <h2>${r.name}</h2><strong>${r.task}</strong><div class="accessTag">${r.access} · ${new URL(r.url).hostname}</div><p>${r.tip || chapters[r.chapter].answer}</p>${r.check === "待複核" ? "<small>自動連線未能確認，可能需要在瀏覽器完成驗證。</small>" : ""}
+ <h2>${r.name}</h2><strong>${r.task}</strong><div class="accessTag">${r.access} · ${new URL(r.url).hostname}</div><p>${r.tip || chapters[r.chapter].answer}</p>${r.fallback ? `<div class="restriction">${r.check} · ${r.fallback.note} <a href="tools/${r.fallback.alternate}.html">${escapeText(byId.get(r.fallback.alternate).name)}</a></div>` : ""}
  <a class="primary" href="${r.url}" target="_blank" rel="noopener noreferrer">前往網站</a>
- ${provenance(r)}<h3>${r.chapter === undefined ? "可交叉查證的來源" : "同類工具與延伸查詢"}</h3>
+ <a class="more" href="tools/${r.id}.html">工具說明與查證方法</a>${provenance(r)}<h3>${r.chapter === undefined ? "可交叉查證的來源" : "同類工具與延伸查詢"}</h3>
  ${related(r)
    .map(
      ({ r: x, why }) =>
@@ -433,10 +617,13 @@ function show(r, push = true) {
     (btn) => (btn.onclick = () => show(byId.get(btn.dataset.id))),
   );
   draw();
-  if (stacked.matches) detail.scrollIntoView({ block: "start" });
+  if (stacked.matches) {
+    if (visits.length > 1) $("#map").scrollIntoView({ block: "nearest" });
+    else detail.scrollIntoView({ block: "start" });
+  }
 }
 function back() {
-  if (trail.length) show(trail.pop(), false);
+  if (cursor > 0) navigateVisit(visits[cursor].parent);
   else if (selected) {
     selected = null;
     detail.hidden = true;
@@ -616,12 +803,25 @@ function spokes(n) {
   });
 }
 function position() {
+  if (view.classList.contains("growing")) {
+    positionWalk();
+    return;
+  }
   view.style.touchAction = zoom <= 1 && stacked.matches ? "pan-y" : "none";
   world.style.transform = `translate(${dx}px,${dy}px) scale(${zoom})`;
   $("#minus").disabled = zoom <= 0.65;
   $("#plus").disabled = zoom >= 2.4;
 }
 function fit() {
+  if (view.classList.contains("growing")) {
+    zoom = Math.min(
+      1,
+      view.clientWidth / parseFloat(world.style.width),
+      view.clientHeight / parseFloat(world.style.height),
+    );
+    position();
+    return;
+  }
   dx = dy = 0;
   zoom = 1;
   position();
@@ -676,7 +876,7 @@ function renderOutline() {
     outline.innerHTML = ordered
       .map(
         ([title, lead, steps, end], i) =>
-          `<details class="route"><summary><span>0${i + 1}</span>${title}</summary><p>${lead}</p>${steps.map(([id, note]) => toolButton(byId.get(id), note)).join("")}<p class="caution">${end}</p></details>`,
+          `<details class="route"><summary><span>0${i + 1}</span>${title}</summary><p>${lead}</p>${steps.map(([id, note]) => toolButton(byId.get(id), note)).join("")}<p class="caution">${end}</p><a class="more" href="guides/${guides.indexOf(ordered[i]) + 1}.html">閱讀完整查證路線</a></details>`,
       )
       .join("");
   } else {
@@ -719,7 +919,8 @@ for (const btn of modes)
     }
     if (selected) {
       selected = null;
-      trail = [];
+      visits = [];
+      cursor = -1;
       detail.hidden = true;
       $("#shelf").hidden = false;
     }
@@ -771,11 +972,20 @@ function renderTrail(graph) {
     reset();
     revealMap();
   });
+  if (selected && visits.length > 1) {
+    bar.classList.add("steps");
+    for (const i of ancestry())
+      add(visits[i].r.short, i === cursor ? null : () => navigateVisit(i));
+    bar.scrollLeft = bar.scrollWidth;
+    return;
+  }
+  bar.classList.remove("steps");
   if (routeKey) {
     const route = routes.get(routeKey);
     add(route.title, () => {
       selected = null;
-      trail = [];
+      visits = [];
+      cursor = -1;
       detail.hidden = true;
       $("#shelf").hidden = false;
       back();
@@ -807,6 +1017,10 @@ function draw() {
     btn.setAttribute("aria-pressed", current === btn.dataset.mode);
   });
   const graph = active === "graph";
+  const growing = !!selected && visits.length > 1;
+  view.classList.toggle("growing", growing);
+  world.style.cssText = "";
+  view.scrollLeft = view.scrollTop = 0;
   renderTrail(graph);
   view.hidden = $("#mapHint").hidden = $(".controls").hidden = !graph;
   outline.hidden = graph;
@@ -819,6 +1033,12 @@ function draw() {
     !access.value;
   if (!graph) {
     renderOutline();
+    return;
+  }
+  if (growing) {
+    world.replaceChildren();
+    world.classList.remove("dense");
+    renderWalk();
     return;
   }
   const searching = fav || !!search.value.trim() || !!access.value;
@@ -957,7 +1177,7 @@ function draw() {
     const root = searching ? (fav ? "收藏" : "搜尋") : tw ? "台灣" : "OSINT";
     node(
       center,
-      '<img alt="" src="mark.svg?v=8"><b>' + root + "</b>",
+      '<img alt="" src="mark.svg?v=9"><b>' + root + "</b>",
       "core origin",
       reset,
       "回到全部資源",
@@ -1005,11 +1225,20 @@ function draw() {
       });
     });
     hint.innerHTML = `點分類展開全部子題　<a href="framework.html">OSINT Framework 33 類</a>`;
+    if (lastWalk) {
+      const resume = document.createElement("a");
+      resume.href = lastWalk;
+      resume.textContent = "繼續上次圖譜";
+      hint.append("　", resume);
+    }
   }
 }
 $("#fit").onclick = fit;
 function scaleBy(amount) {
-  zoom = Math.min(2.4, Math.max(0.65, zoom + amount));
+  zoom = Math.min(
+    2.4,
+    Math.max(view.classList.contains("growing") ? 0.12 : 0.65, zoom + amount),
+  );
   position();
 }
 $("#plus").onclick = () => scaleBy(0.2);
@@ -1022,11 +1251,23 @@ view.onpointerdown = (e) => {
     (stacked.matches && zoom <= 1 && e.pointerType === "touch")
   )
     return;
-  drag = { x: e.clientX - dx, y: e.clientY - dy };
+  if (view.classList.contains("growing")) {
+    if (e.pointerType === "touch") return;
+    drag = {
+      scroll: true,
+      x: e.clientX + view.scrollLeft,
+      y: e.clientY + view.scrollTop,
+    };
+  } else drag = { x: e.clientX - dx, y: e.clientY - dy };
   view.setPointerCapture(e.pointerId);
 };
 view.onpointermove = (e) => {
   if (!drag) return;
+  if (drag.scroll) {
+    view.scrollLeft = drag.x - e.clientX;
+    view.scrollTop = drag.y - e.clientY;
+    return;
+  }
   const clamp = (v, n) => Math.max(-n, Math.min(n, v));
   dx = clamp(e.clientX - drag.x, view.clientWidth * zoom * 0.5);
   dy = clamp(e.clientY - drag.y, view.clientHeight * zoom * 0.5);
@@ -1072,7 +1313,7 @@ function restore() {
       ? page - 1
       : 0,
   );
-  if (tool) show(tool);
+  if (tool && !loadWalk(params, tool)) show(tool);
 }
 restore();
 window.addEventListener("hashchange", restore);

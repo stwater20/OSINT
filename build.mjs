@@ -77,7 +77,33 @@ function page(id, title, desc, inner = "", question = null) {
         item,
       })),
     };
-  if (directory || question)
+  if (question?.resource) {
+    const r = question.resource;
+    json.mainEntity = {
+      "@type": "WebSite",
+      name: r.name,
+      url: r.url,
+      description: r.task,
+    };
+    json.breadcrumb.itemListElement.splice(2, 0, {
+      "@type": "ListItem",
+      position: 3,
+      name: r.topic,
+      item: base + "topics/" + question.slug + ".html",
+    });
+    json.breadcrumb.itemListElement[3].position = 4;
+  } else if (question?.steps) {
+    json.mainEntity = {
+      "@type": "ItemList",
+      itemListElement: question.steps.map(([id, note], index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: sourceById.get(id).name,
+        description: note,
+        url: base + toolHref(sourceById.get(id)),
+      })),
+    };
+  } else if (directory || question)
     json.mainEntity = {
       "@type": "ItemList",
       itemListElement: (question?.original
@@ -89,7 +115,7 @@ function page(id, title, desc, inner = "", question = null) {
         "@type": "ListItem",
         position: i + 1,
         name: r.name,
-        url: r.url,
+        url: base + toolHref(r),
       })),
     };
   write(
@@ -97,12 +123,12 @@ function page(id, title, desc, inner = "", question = null) {
     `<!doctype html>
 <html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${full}</title><meta name="description" content="${desc}"><link rel="canonical" href="${url}">
-<meta property="og:type" content="website"><meta property="og:title" content="${full}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png?v=8"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${root}mark.svg?v=8"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=8">
-<script type="application/ld+json">${JSON.stringify(json)}</script><script defer src="${root}icons.js?v=8"></script><script defer src="${root}app.js?v=8"></script>${directory ? '<script defer src="explore.js?v=8"></script>' : ""}</head>
+<title>${esc(full)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png?v=9"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${root}mark.svg?v=9"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=9">
+<script type="application/ld+json">${JSON.stringify(json).replaceAll("<", "\\u003c")}</script><script defer src="${root}icons.js?v=9"></script><script defer src="${root}app.js?v=9"></script>${directory ? '<script defer src="explore.js?v=9"></script>' : ""}</head>
 <body class="${question ? "question" : id} ${directory ? "directory" : "inside"}">
-<header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=8" width="35" alt="">OSINT Lab</a>
+<header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=9" width="35" alt="">OSINT Lab</a>
 <nav id="nav">${Object.entries(nav)
       .map(
         ([k, n]) =>
@@ -146,7 +172,7 @@ ${ordered
       r,
     ) => `<article data-id="${r.id}" class="${groups[r.group][2]}" ${r.group >= 6 !== tw ? "hidden" : ""}>
 <span class="tile">${icon(r.icon)}</span>
-<div><a href="${esc(r.url)}" title="開啟 ${esc(r.name)}" class="direct" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a><button class="info" aria-label="查看 ${esc(r.name)} 的使用說明和關聯" title="查看使用說明與相關資源">${esc(r.task)}</button><small class="meta">${r.topic} · ${r.access}</small></div>
+<div><a href="${esc(r.url)}" title="開啟 ${esc(r.name)}" class="direct" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a><button class="info" aria-label="查看 ${esc(r.name)} 的使用說明和關聯" title="查看使用說明與相關資源">${esc(r.task)}</button><small class="meta"><a href="${toolHref(r)}" aria-label="${esc(r.name)} 的工具說明">${r.topic} · ${r.access}${r.fallback ? " · " + r.check : ""}</a></small></div>
 <button class="star" aria-label="收藏${esc(r.name)}" aria-pressed="false">${icon("bookmark")}</button></article>`,
   )
   .join("\n")}
@@ -164,7 +190,7 @@ ${ordered
 }
 function questionList(tw) {
   const items = questions.filter((q) => q.group >= 6 === tw);
-  return `<section class="wrap qa" id="topics"><div class="qaHeading"><h2>你想查什麼？</h2><a href="framework.html">OSINT Framework 全 33 類 ${icon("next")}</a></div><div class="questionLinks">${items.map((q) => `<a href="topics/${q.slug}.html" class="${groups[q.group][2]}"><span>${q.topic}</span>${q.title}${icon("next")}</a>`).join("")}</div></section>`;
+  return `<section class="wrap qa" id="topics"><div class="qaHeading"><h2>你想查什麼？</h2><a href="framework.html">OSINT Framework 全 33 類 ${icon("next")}</a></div><div class="questionLinks">${items.map((q) => `<a href="topics/${q.slug}.html" class="${groups[q.group][2]}"><span>${q.topic}</span>${q.title}${icon("next")}</a>`).join("")}</div><h2>查證路線</h2><div class="questionLinks">${guides.map(([title], i) => `<a href="guides/${i + 1}.html">${title}${icon("next")}</a>`).join("")}</div></section>`;
 }
 function topicPage(q) {
   const { group, topic, answer, example, title, slug, ids } = q,
@@ -179,12 +205,13 @@ function topicPage(q) {
   const list = tools
     .map(
       (r) =>
-        `<section class="sourceNote ${groups[group][2]}"><h3><span class="tile">${icon(r.icon)}</span>${esc(r.name)}<small>${r.access}</small></h3><strong>${r.task}</strong><p>${r.tip}</p><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">前往${esc(r.short)}</a><a href="${home}#tool=${r.id}">在知識圖譜查看關聯</a></section>`,
+        `<section class="sourceNote ${groups[group][2]}"><h3><span class="tile">${icon(r.icon)}</span>${esc(r.name)}<small>${r.access}</small></h3><strong>${r.task}</strong><p>${r.tip}</p><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">前往${esc(r.short)}</a><a href="../${toolHref(r)}">工具說明</a><a href="${home}#tool=${r.id}">在知識圖譜查看關聯</a></section>`,
     )
     .join("");
   const body = `${trail}<h1>${title}</h1><p>${answer}</p><div class="example"><b>實際查一次</b><p>${example}</p></div><h2>可以用哪些工具？</h2>${list}<h2>接著查</h2>${others.map((x) => `<a class="more" href="${x.slug}.html">${x.title}</a>`).join("")}<a class="more" href="${home}">搜尋其他工具</a>`;
   page("topics/" + slug, title, answer, body, q);
 }
+const toolHref = (r) => "tools/" + r.id + ".html";
 const sourceById = new Map(sources.map((r) => [r.id, r]));
 function categoryTree(nodes, tools, path = []) {
   if (!nodes.length) return "";
@@ -248,22 +275,135 @@ function chapterPage(c) {
     .filter(([, rows]) => rows.length)
     .map(
       ([label, rows]) =>
-        `<h2>${label} <small>${rows.length}</small></h2>${rows.map((r) => `<div class="reference" id="${r.id}"><div><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a><p>${esc(r.task)}</p><small>${esc(r.branches?.join(" · ") || new URL(r.url).hostname)} · ${r.access}${r.check === "待複核" ? " · 連線待確認" : ""}</small></div><a href="../#tool=${r.id}" aria-label="查看 ${esc(r.name)} 的關聯">${icon("network")} 關聯</a></div>`).join("")}`,
+        `<h2>${label} <small>${rows.length}</small></h2>${rows.map((r) => `<div class="reference" id="${r.id}"><div><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a><p>${esc(r.task)}</p><small>${esc(r.branches?.join(" · ") || new URL(r.url).hostname)} · ${r.access}${r.fallback ? " · " + r.check : ""}</small> <a class="toolInfo" href="../${toolHref(r)}">工具說明</a></div><a href="../#tool=${r.id}" aria-label="查看 ${esc(r.name)} 的關聯">${icon("network")} 關聯</a></div>`).join("")}`,
     )
     .join("");
   const other = chapters.filter((x) => x.group === group && x !== c);
   const body = `<div class="crumb"><a href="../">OSINT Lab</a>${icon("next")}<a href="../framework.html">分類總覽</a>${icon("next")}${topic}</div>
 <h1>${title}</h1><p>${answer}</p><a class="browseTopic" href="../#topic=${encodeURIComponent(topic)}">在圖譜探索${topic} ${icon("next")}</a>
 <details class="referenceTree"><summary>對照原站分類 · ${original.count} 筆連結紀錄</summary>
-<p>下方數字是原站分支的條目數，點工具名稱可跳到本站說明。本站選錄 ${selected.length} 筆，另補充 ${extra.length} 筆來源。「連線待確認」表示自動檢查受到限制或未取得一般頁面。</p>${categoryTree(original.children, selected) || esc(original.name)}</details>
+<p>下方數字是原站分支的條目數，點工具名稱可跳到本站說明。本站選錄 ${selected.length} 筆，另補充 ${extra.length} 筆來源。若有存取限制，可在工具說明查看替代來源。</p>${categoryTree(original.children, selected) || esc(original.name)}</details>
 ${listing}<h2>接著查</h2>${other.map((x) => `<a class="more" href="${x.slug}.html">${x.title}</a>`).join("")}<a class="more" href="../framework.html">返回所有 33 類</a>${credits.replace("FRAMEWORK-LICENSE.txt", "../FRAMEWORK-LICENSE.txt")}`;
   page("topics/" + slug, title, answer, body, c);
 }
+const topicsByName = new Map(
+  [...questions, ...chapters].map((q) => [q.topic, q]),
+);
+
+function relatedNotes(r) {
+  const peers = new Map();
+  function add(id, reason) {
+    if (id !== r.id && !peers.has(id)) peers.set(id, reason);
+  }
+  if (r.fallback) add(r.fallback.alternate, "受限時可參考");
+  for (const [a, b, why] of links) {
+    if (a === r.id || b === r.id) add(a === r.id ? b : a, why);
+  }
+  const c = chapters[r.chapter];
+  if (c) {
+    for (const p of r.fw?.paths || []) {
+      const other = originals.filter((x) =>
+        x.fw.paths.some((q) => JSON.stringify(q) === JSON.stringify(p)),
+      );
+      const start = other.indexOf(r);
+      for (let j = 1; j <= Math.min(2, other.length - 1); j++)
+        add(other[(start + j) % other.length].id, "同一原站分支");
+    }
+    for (const id of c.anchors) add(id, "延伸查詢");
+    const pos = c.ids.indexOf(r.id);
+    add(c.ids[(pos + 1) % c.ids.length], "同類工具");
+  }
+  return [...peers]
+    .slice(0, 5)
+    .map(([id, why]) => {
+      const other = sourceById.get(id);
+      return `<a class="toolLink" href="${id}.html"><span>${esc(why)}</span><b>${esc(other.name)}</b>${esc(other.task)}</a>`;
+    })
+    .join("");
+}
+function toolPage(r) {
+  const q = topicsByName.get(r.topic),
+    meta = r.fw;
+  const origin = r.group >= 6 ? "../taiwan.html" : "../";
+  const home = "../topics/" + q.slug + ".html",
+    host = new URL(r.url).hostname;
+  const head = `<div class="crumb"><a href="../">OSINT Lab</a>${icon("next")}<a href="${home}">${r.topic}</a>${icon("next")}工具說明</div>
+ <h1>${esc(r.name)}</h1><p class="toolGoal">${esc(r.task)}</p>
+ <div class="toolActions"><a class="primary" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">前往 ${esc(host)}</a><a href="${origin}#tool=${r.id}">${icon("network")} 開啟關聯圖譜</a></div>`;
+  const caution = r.fallback
+    ? `<div class="restriction">本站檢查結果為「${r.check}」。${r.fallback.note} <a href="${r.fallback.alternate}.html">查看 ${esc(sourceById.get(r.fallback.alternate).name)}</a></div>`
+    : "";
+  const attributes = [
+    ["使用方式", r.access],
+    [
+      "原站標示",
+      [
+        meta?.api && "提供 API",
+        meta?.localInstall && "需安裝",
+        meta?.registration && "需註冊",
+        { free: "免費", freemium: "部分付費", paid: "付費" }[meta?.pricing],
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    ],
+    ["原站用途", meta?.bestFor],
+    ["輸入", meta?.input],
+    ["輸出", meta?.output],
+  ];
+  const info = `<dl class="toolFields">${attributes
+    .filter(([, v]) => v)
+    .map(([name, v]) => `<dt>${name}</dt><dd>${esc(v)}</dd>`)
+    .join("")}</dl>`;
+  const branches = meta
+    ? `<h2>OSINT Framework 收錄路徑</h2>${meta.paths.map(([i, ...parts]) => `<a class="more" href="../topics/${chapters[i].slug}.html#${r.id}">${esc([chapters[i].topic, ...parts].join(" › "))}</a>`).join("")} <a href="../license.html">原始資料與 MIT 授權</a>`
+    : '<a href="../license.html">本站補充來源</a>';
+  const examples = guides
+    .flatMap(([title, , steps], i) =>
+      steps
+        .filter(([id]) => id === r.id)
+        .map(
+          ([, text]) =>
+            `<aside class="example"><a href="../guides/${i + 1}.html">${title}</a><p>${text}</p></aside>`,
+        ),
+    )
+    .join("");
+  const content = `<div class="toolContent">${head}${caution}${info}
+ <h2>怎麼查${r.topic}？</h2><p>${esc(r.tip || q.answer)}</p>${examples}
+ <a href="${home}">${q.title}</a>
+ <h2>接著可以查什麼？</h2>${relatedNotes(r)}${branches}</div>`;
+  page(
+    "tools/" + r.id,
+    r.name + "｜" + r.task,
+    r.name + " 可用來" + r.task + "。" + (r.tip || q.answer),
+    content,
+    { ...q, resource: r },
+  );
+}
+function guidePage([title, intro, steps, warning], i) {
+  const body = `<div class="crumb"><a href="../">OSINT Lab</a>${icon("next")}<a href="../#view=guide">查證路線</a></div><h1>${title}</h1><p>${intro}</p>
+ ${steps
+   .map(([id, note], step) => {
+     const r = sourceById.get(id);
+     return `<section class="sourceNote"><h2>${step + 1}　${esc(r.name)}</h2><p>${note}</p><a href="../${toolHref(r)}">工具說明</a><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">前往網站</a></section>`;
+   })
+   .join("")}
+ <div class="example"><b>判讀限制</b><p>${warning}</p></div><a class="more" href="../#view=guide">回到互動路線</a>`;
+  page("guides/" + (i + 1), title, intro + " " + warning, body, {
+    topic: "查證路線",
+    group: sourceById.get(steps[0][0]).group,
+    steps,
+  });
+}
+mkdirSync("tools", { recursive: true });
+mkdirSync("guides", { recursive: true });
+sources.forEach(toolPage);
+guides.forEach(guidePage);
+
 page(
   "license",
   "資料來源與授權",
   "OSINT Lab 的資料整理方式、OSINT Framework 原始版本與 MIT 授權。",
-  `<section class="box"><h2>OSINT Framework</h2><p>分類與部分工具資料取自 Justin Nordine 的 <a href="https://osintframework.com/">OSINT Framework</a>。<a href="https://github.com/lockfale/OSINT-Framework/blob/08720d5b594cb7513d7ec81f8e70c400375a85fc/public/arf.json">此版本</a>含 ${framework.children.length} 個主分類、${framework.count.toLocaleString("en-US")} 筆連結紀錄。同一網址可能出現在多條路徑。</p><p>本站整理繁體中文用途與查詢範例，對應原站 ${originals.length} 個不同網址，另有 ${sources.length - originals.length} 個補充來源。<a href="./#view=framework">瀏覽原站分類</a>時可查看選錄分支、英文用途和使用條件。部分主題僅提供防護或通報資源。</p><p>授權適用於原專案。外部服務、資料與商標仍依各提供者的條款使用。收費和註冊要求可能變動。</p><h2><a href="FRAMEWORK-LICENSE.txt">MIT License</a></h2><pre lang="en">${esc(readFileSync("FRAMEWORK-LICENSE.txt", "utf8"))}</pre></section>`,
+  `<section class="box"><h2>OSINT Framework</h2><p>分類與部分工具資料取自 Justin Nordine 的 <a href="https://osintframework.com/">OSINT Framework</a>。<a href="https://github.com/lockfale/OSINT-Framework/blob/08720d5b594cb7513d7ec81f8e70c400375a85fc/public/arf.json">此版本</a>含 ${framework.children.length} 個主分類、${framework.count.toLocaleString("en-US")} 筆連結紀錄。同一網址可能出現在多條路徑。</p><p>本站整理繁體中文用途與查詢範例，對應原站 ${originals.length} 個不同網址，另有 ${sources.length - originals.length} 個補充來源。<a href="./#view=framework">瀏覽原站分類</a>時可查看選錄分支、英文用途和使用條件。部分主題僅提供防護或通報資源。</p><p>「存取受限」表示本站檢查遭拒，未能驗證內容。需驗證、地區和流量限制另行標示。部分頁面透過公開索引核對，非即時可用性保證。</p><p>授權適用於原專案。外部服務、資料與商標仍依各提供者的條款使用。收費和註冊要求可能變動。</p><h2><a href="FRAMEWORK-LICENSE.txt">MIT License</a></h2><pre lang="en">${esc(readFileSync("FRAMEWORK-LICENSE.txt", "utf8"))}</pre></section>`,
 );
 page(
   "framework",
@@ -291,5 +431,5 @@ write(
 );
 write(
   "sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => "<url><loc>" + u + "</loc></url>").join("")}</urlset>`,
+  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => "<url><loc>" + u + "</loc></url>").join("\n")}</urlset>`,
 );
