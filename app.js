@@ -363,3 +363,28 @@ if ($("#recommend")) {
     $("#proposal").scrollIntoView({ block: "nearest" });
   };
 }
+
+const checks = all("[data-progress]");
+if (checks.length) {
+  const key = "guide:" + location.pathname.split("/").pop();
+  const done = new Set(load(key, []));
+  function showProgress() {
+    $("#stepCount").textContent =
+      "已核對 " +
+      checks.filter((el) => el.checked).length +
+      " / " +
+      checks.length +
+      " 步";
+  }
+  for (const el of checks) {
+    el.checked = done.has(el.dataset.progress);
+    el.onchange = () => {
+      showProgress();
+      save(
+        key,
+        checks.filter((el) => el.checked).map((el) => el.dataset.progress),
+      );
+    };
+  }
+  showProgress();
+}

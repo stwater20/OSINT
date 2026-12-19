@@ -92,7 +92,7 @@ for (const topic of topics) {
 for (let g = 0; g < groups.length; g++) {
   const n = new Set(sources.filter((r) => r.group === g).map((r) => r.topic))
     .size;
-  if (!n || n > 5) throw Error("Check branch count for " + g);
+  if (!n || (g < 6 && n > 5)) throw Error("Check branch count for " + g);
 }
 // The imported taxonomy contains names and counts only. Destinations are individually curated.
 export const framework = JSON.parse(

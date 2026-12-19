@@ -3877,3 +3877,115 @@ body:has(dialog[open]) {
   margin-top: 10px;
   line-height: 1.55;
 }
+
+#searchHelp a {
+  display: inline-block;
+  padding: 7px 10px;
+  margin: 2px;
+  border-radius: 10px;
+  background: var(--ocean);
+  color: white;
+  font-weight: 600;
+}
+#tutorials,
+#topics {
+  scroll-margin-top: 80px;
+}
+.lessonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 12px;
+}
+.lesson {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(120deg, #fff, #ffffffb8);
+  padding: 18px;
+  border: 1px solid white;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px #25628309;
+}
+.lesson small {
+  display: block;
+  font-size: 13px;
+  color: var(--tone);
+  margin-bottom: 5px;
+}
+.lesson strong {
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.lesson > .icon {
+  margin-left: auto;
+  color: #60849b;
+  flex: none;
+  width: 16px;
+}
+.lesson:hover,
+.lesson:focus-visible {
+  border-color: var(--tone);
+  background: white;
+}
+.twQA summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--ocean);
+  padding: 18px 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.twQA h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  margin: 24px 0 12px;
+  color: var(--tone);
+}
+.twQA #topics {
+  margin-top: 30px;
+}
+.lessonBar,
+.stepCheck {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lessonBar {
+  justify-content: space-between;
+  color: #426780;
+  font-size: 14px;
+  margin: 20px 0;
+}
+.stepCheck {
+  width: fit-content;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 550;
+  color: #355f78;
+  cursor: pointer;
+}
+.stepCheck input {
+  height: 18px;
+  width: 18px;
+  margin: 0;
+  accent-color: var(--ocean);
+}
+.stepCheck:has(:checked) {
+  color: #07684c;
+}
+@media (max-width: 480px) {
+  .lesson {
+    gap: 10px;
+    padding: 14px;
+  }
+  .lesson strong {
+    font-size: 15px;
+  }
+  .lessonGrid {
+    gap: 8px;
+  }
+}

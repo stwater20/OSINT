@@ -24,9 +24,27 @@ const stars =
 for (const [, , steps] of guides)
   for (const [id] of steps)
     if (!sources.some((r) => r.id === id)) throw Error("Guide source " + id);
+// Guide numbers are permanent URLs. Both views use the same display order.
+const taiwanGuides = guides
+  .map(([, , steps], i) =>
+    sources.find((r) => r.id === steps[0][0]).group >= 6 ? i + 1 : null,
+  )
+  .filter(Boolean);
+const guideOrder = {
+  global: guides
+    .map((_, i) => i + 1)
+    .filter((n) => !taiwanGuides.includes(n) || [7, 8].includes(n)),
+  taiwan: [
+    ...taiwanGuides.filter((n) => n > 8),
+    ...taiwanGuides.filter((n) => n <= 8),
+  ],
+};
+for (const intent of everyday)
+  if (intent.guide && !guides[intent.guide - 1])
+    throw Error("Unknown guide " + intent.guide);
 const hints = [
   ["以圖搜圖", "衛星", "公司登記", "網頁時光機"],
-  ["房價", "勞基法", "雨量", "標案"],
+  ["立委投票", "質詢影片", "預算凍結", "房價"],
 ];
 function page(id, title, desc, inner = "", question = null) {
   const root = question ? "../" : "",
@@ -124,11 +142,11 @@ function page(id, title, desc, inner = "", question = null) {
 <html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
-<meta property="og:type" content="website"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png?v=11"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${root}mark.svg?v=11"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=13">
-<script type="application/ld+json">${JSON.stringify(json).replaceAll("<", "\\u003c")}</script><script defer src="${root}icons.js?v=11"></script><script defer src="${root}app.js?v=11"></script>${directory || id === "desk" ? '<script defer src="projects.js?v=11"></script>' : ""}${directory ? '<script defer src="explore.js?v=12"></script>' : ""}</head>
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png?v=14"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${root}mark.svg?v=14"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=14">
+<script type="application/ld+json">${JSON.stringify(json).replaceAll("<", "\\u003c")}</script><script defer src="${root}icons.js?v=14"></script><script defer src="${root}app.js?v=14"></script>${directory || id === "desk" ? '<script defer src="projects.js?v=14"></script>' : ""}${directory ? '<script defer src="explore.js?v=14"></script>' : ""}</head>
 <body class="${question ? "question" : id} ${directory ? "directory" : "inside"}">
-<header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=11" width="35" alt="">OSINT Lab</a>
+<header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=14" width="35" alt="">OSINT Lab</a>
 <nav id="nav">${Object.entries(nav)
       .map(
         ([k, n]) =>
@@ -197,11 +215,31 @@ ${ordered
 <dialog id="graphDialog" aria-labelledby="panelTitle"><div class="dialogHead"><h2 id="panelTitle"></h2>${button("closeDialog", "close", "關閉")}</div><div id="panelContent"></div></dialog>
 
 <section class="panel" id="detail" aria-label="資源說明" hidden></section>
-</div><script type="application/json" id="records">${JSON.stringify({ sources, groups, links, guides, intents, directIntents, everyday, chapters: chapters.map(({ original, ...c }) => ({ ...c, english: original.name })) }).replaceAll("<", "\\u003c")}</script>`;
+</div><script type="application/json" id="records">${JSON.stringify({ sources, groups, links, guides, guideOrder, intents, directIntents, everyday, chapters: chapters.map(({ original, ...c }) => ({ ...c, english: original.name })) }).replaceAll("<", "\\u003c")}</script>`;
 }
 function questionList(tw) {
   const items = questions.filter((q) => q.group >= 6 === tw);
-  return `<section class="wrap qa" id="topics"><div class="qaHeading"><h2>你想查什麼？</h2><a href="framework.html">OSINT Framework 全 33 類 ${icon("next")}</a></div><div class="questionLinks">${items.map((q) => `<a href="topics/${q.slug}.html" class="${groups[q.group][2]}"><span>${q.topic}</span>${q.title}${icon("next")}</a>`).join("")}</div><h2>查證路線</h2><div class="questionLinks">${guides.map(([title], i) => `<a href="guides/${i + 1}.html">${title}${icon("next")}</a>`).join("")}</div></section>`;
+  const topicLinks = (list) =>
+    `<div class="questionLinks">${list.map((q) => `<a href="topics/${q.slug}.html" class="${groups[q.group][2]}"><span>${q.topic}</span>${q.title}${icon("next")}</a>`).join("")}</div>`;
+  if (tw) {
+    const lessons = guideOrder.taiwan.map((n) => {
+      const [title, , steps] = guides[n - 1];
+      const r = sourceById.get(steps[0][0]);
+      return `<a class="lesson ${groups[r.group][2]}" href="guides/${n}.html"><span class="tile">${icon(r.icon)}</span><div><small>${r.topic} · ${steps.length} 步</small><strong>${title}</strong></div>${icon("next")}</a>`;
+    });
+    return `<section class="wrap qa twQA" id="tutorials"><div class="qaHeading"><h2>台灣查詢教學</h2><a href="#topics">${items.length} 個主題 · ${sources.filter((r) => r.group >= 6).length} 個來源 ${icon("next")}</a></div>
+    <div class="lessonGrid">${lessons.slice(0, 6).join("")}</div>
+    <details><summary>更多查詢教學（${lessons.length - 6}）</summary><div class="lessonGrid">${lessons.slice(6).join("")}</div></details>
+    <h2 id="topics">你想查什麼？</h2>${[10, 11, 6, 7, 8, 9].map((g) => `<h3 class="${groups[g][2]}">${icon(groups[g][1])}${groups[g][0]}</h3>${topicLinks(items.filter((q) => q.group === g))}`).join("")}</section>`;
+  }
+  return `<section class="wrap qa" id="topics"><div class="qaHeading"><h2>你想查什麼？</h2><a href="framework.html">OSINT Framework 全 33 類 ${icon("next")}</a></div>${topicLinks(items)}<h2>查證路線</h2><div class="questionLinks">${guideOrder.global
+    .map(
+      (n) =>
+        `<a href="guides/${n}.html">${guides[n - 1][0]}${icon("next")}</a>`,
+    )
+    .join(
+      "",
+    )}<a href="taiwan.html#tutorials">台灣公開資料查詢教學${icon("next")}</a></div></section>`;
 }
 function topicPage(q) {
   const { group, topic, answer, example, title, slug, ids } = q,
@@ -219,7 +257,18 @@ function topicPage(q) {
         `<section class="sourceNote ${groups[group][2]}"><h3><span class="tile">${icon(r.icon)}</span>${esc(r.name)}<small>${r.access}</small></h3><strong>${r.task}</strong><p>${r.tip}</p><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">前往${esc(r.short)}</a><a href="../${toolHref(r)}">工具說明</a><a href="${home}#tool=${r.id}">在知識圖譜查看關聯</a></section>`,
     )
     .join("");
-  const body = `${trail}<h1>${title}</h1><p>${answer}</p><div class="example"><b>實際查一次</b><p>${example}</p></div><h2>可以用哪些工具？</h2>${list}<h2>接著查</h2>${others.map((x) => `<a class="more" href="${x.slug}.html">${x.title}</a>`).join("")}<a class="more" href="${home}">搜尋其他工具</a>`;
+  const lessons = tw
+    ? guides
+        .map(([label, , steps], i) =>
+          steps.some(([id]) => tools.some((r) => r.id === id))
+            ? `<a class="more" href="../guides/${i + 1}.html">逐步教學 · ${label}</a>`
+            : "",
+        )
+        .filter(Boolean)
+        .slice(0, 2)
+        .join("")
+    : "";
+  const body = `${trail}<h1>${title}</h1><p>${answer}</p><div class="example"><b>實際查一次</b><p>${example}</p></div>${lessons}<h2>可以用哪些工具？</h2>${list}<h2>接著查</h2>${others.map((x) => `<a class="more" href="${x.slug}.html">${x.title}</a>`).join("")}<a class="more" href="${home}">搜尋其他工具</a>`;
   page("topics/" + slug, title, answer, body, q);
 }
 const toolHref = (r) => "tools/" + r.id + ".html";
@@ -308,7 +357,14 @@ function relatedNotes(r) {
   }
   if (r.fallback) add(r.fallback.alternate, "受限時可參考");
   for (const [a, b, why] of links) {
-    if (a === r.id || b === r.id) add(a === r.id ? b : a, why);
+    if (a === r.id) add(b, why);
+    else if (b === r.id)
+      add(
+        a,
+        r.group >= 6 || sourceById.get(a).group >= 6
+          ? sourceById.get(a).task
+          : why,
+      );
   }
   const c = chapters[r.chapter];
   if (c) {
@@ -396,14 +452,23 @@ function toolPage(r) {
   );
 }
 function guidePage([title, intro, steps, warning], i) {
-  const body = `<div class="crumb"><a href="../">OSINT Lab</a>${icon("next")}<a href="../#view=guide">查證路線</a></div><h1>${title}</h1><p>${intro}</p>
+  const tw = sourceById.get(steps[0][0]).group >= 6,
+    home = tw ? "../taiwan.html" : "../";
+  const back = home + (tw ? "#tutorials" : "#view=guide");
+  const path = new URLSearchParams({
+    tool: steps.at(-1)[0],
+    walk: steps.map(([id], j) => id + ":" + (j - 1)).join(","),
+    at: String(steps.length - 1),
+  });
+  const body = `<div class="crumb"><a href="../">OSINT Lab</a>${icon("next")}<a href="${back}">${tw ? "台灣查詢教學" : "查證路線"}</a></div><h1>${title}</h1><p>${intro}</p>
+ <div class="lessonBar"><a class="browseTopic" href="${home}#${esc(path.toString())}">在知識圖譜展開這條路線 ${icon("next")}</a><span id="stepCount" role="status"></span></div>
  ${steps
    .map(([id, note], step) => {
      const r = sourceById.get(id);
-     return `<section class="sourceNote"><h2>${step + 1}　${esc(r.name)}</h2><p>${note}</p><a href="../${toolHref(r)}">工具說明</a><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">前往網站</a></section>`;
+     return `<section class="sourceNote"><h2>${step + 1}　${esc(r.name)}</h2><p>${note}</p><a href="../${toolHref(r)}">工具說明</a><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">前往網站</a><label class="stepCheck"><input type="checkbox" data-progress="${id}">已核對這一步</label></section>`;
    })
    .join("")}
- <div class="example"><b>判讀限制</b><p>${warning}</p></div><a class="more" href="../#view=guide">回到互動路線</a>`;
+ <div class="example"><b>判讀限制</b><p>${warning}</p></div><a class="more" href="${back}">${tw ? "更多台灣查詢教學" : "回到互動路線"}</a>`;
   page("guides/" + (i + 1), title, intro + " " + warning, body, {
     topic: "查證路線",
     group: sourceById.get(steps[0][0]).group,
@@ -459,8 +524,8 @@ page(
 );
 page(
   "taiwan",
-  "台灣公開資料查詢，查公司登記、勞動裁罰、房價與歷史天氣",
-  "從公司登記、勞動裁罰到房價與氣象，搜尋台灣政府的公開資料。",
+  "台灣公開資料查詢｜立委表決、質詢影片、政府預算與生活查詢",
+  "從立法院公報、質詢原片、政府預決算到公司登記、勞動裁罰與房價，依問題找到公開資料，跟著查詢教學核對原始紀錄。",
 );
 for (const [id, desc, html] of sections) page(id, nav[id], desc, html);
 mkdirSync("topics", { recursive: true });

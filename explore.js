@@ -3,6 +3,7 @@ const {
   sources,
   links,
   guides,
+  guideOrder,
   intents,
   directIntents,
   chapters,
@@ -103,7 +104,9 @@ const related = (r) => {
       choices.set(id, { r: byId.get(id), why });
   };
   for (const [a, b, why] of links) {
-    if (a === r.id || b === r.id) add(a === r.id ? b : a, why);
+    if (a === r.id) add(b, why);
+    else if (b === r.id)
+      add(a, r.group >= 6 || byId.get(a).group >= 6 ? byId.get(a).task : why);
   }
   for (const [a, b, why] of pairings) {
     if (a === r.id) add(b, why);
@@ -250,6 +253,9 @@ function suggestQuestions(q, intent) {
     const ids = intent.ids
       .map((id) => byId.get(id))
       .filter((x) => results.includes(x));
+    if (intent.guide)
+      projects.put(el, "a", "逐步教學").href =
+        "guides/" + intent.guide + ".html";
     for (const r of ids.slice(0, 3))
       projects.put(el, "button", r.short, () => show(r));
   } else if (!results.length && !fav && !access.value) {
@@ -1558,11 +1564,12 @@ function renderOutline() {
       (entries.join("") ||
         "<p>此範圍沒有對應分支。<a href='./#view=framework'>瀏覽全球分類</a></p>");
   } else if (mode === "guide") {
-    const ordered = tw ? [...guides.slice(-2), ...guides.slice(0, -2)] : guides;
+    const ordered = tw ? guideOrder.taiwan : guideOrder.global;
     outline.innerHTML = ordered
+      .map((n) => guides[n - 1])
       .map(
         ([title, lead, steps, end], i) =>
-          `<details class="route"><summary><span>0${i + 1}</span>${title}</summary><p>${lead}</p>${steps.map(([id, note]) => toolButton(byId.get(id), note)).join("")}<p class="caution">${end}</p><a class="more" href="guides/${guides.indexOf(ordered[i]) + 1}.html">閱讀完整查證路線</a></details>`,
+          `<details class="route"><summary><span>${String(i + 1).padStart(2, "0")}</span>${title}</summary><p>${lead}</p>${steps.map(([id, note]) => toolButton(byId.get(id), note)).join("")}<p class="caution">${end}</p><a class="more" href="guides/${ordered[i]}.html">閱讀完整查證路線</a></details>`,
       )
       .join("");
   } else {
@@ -1848,7 +1855,7 @@ function draw() {
     const root = searching ? (fav ? "收藏" : "搜尋") : tw ? "台灣" : "OSINT";
     node(
       center,
-      '<img alt="" src="mark.svg?v=11"><b>' + root + "</b>",
+      '<img alt="" src="mark.svg?v=14"><b>' + root + "</b>",
       "core origin",
       reset,
       "回到全部資源",
@@ -1891,7 +1898,11 @@ function draw() {
         );
       });
     });
-    hint.innerHTML = `<a href="framework.html">OSINT Framework 33 類</a>　<button id="openLibrary">${icon("folder")} 我的圖譜</button>`;
+    hint.innerHTML = `${tw ? '<a href="#tutorials">台灣查詢教學</a>' : '<a href="framework.html">OSINT Framework 33 類</a>'}　<button id="openLibrary">${icon("folder")} 我的圖譜</button>`;
+    if (tw)
+      hint.querySelector("a").onclick = () => {
+        if (canvas.open) canvas.close();
+      };
     $("#openLibrary").onclick = library;
     if (lastWalk) {
       const resume = document.createElement("a");
@@ -1951,6 +1962,17 @@ view.onlostpointercapture =
 compact.addEventListener("change", draw);
 stacked.addEventListener("change", fit);
 function restore() {
+  const anchor =
+    ["#topics", "#tutorials"].includes(location.hash) && $(location.hash);
+  if (anchor) {
+    if (!$("#world .node") && !selected) {
+      const hash = location.hash;
+      browse();
+      history.replaceState(null, "", hash);
+    }
+    requestAnimationFrame(() => anchor.scrollIntoView());
+    return;
+  }
   const params = new URLSearchParams(location.hash.slice(1));
   if (tw && params.has("saved")) {
     location.reload();

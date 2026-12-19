@@ -110,7 +110,11 @@ const shortcuts = [
   ["ai生成 ai照片 ai圖片 ai合成", "credentials c2pa exif"],
   ["老照片在哪裡拍 照片在哪裡拍 哪裡拍的", "lens streetview osm"],
   ["衛星雲圖 雲量 看雲層", "nasa copernicus"],
-  ["公報 政府公告", "gazette bill"],
+  ["公報", "gazette bill manifesto historicalgaz"],
+  ["政府公告 行政院公報", "gazette historicalgaz"],
+  ["政府公報 歷史公報 舊公報", "historicalgaz gazette"],
+  ["立法院公報 國會公報", "bill lyprint lymeet"],
+  ["總統府公報", "proclamation historicalgaz"],
 ];
 export const directIntents = shortcuts.map(([terms, order]) => {
   const ids = order.split(" ");
@@ -120,6 +124,98 @@ export const directIntents = shortcuts.map(([terms, order]) => {
 });
 // Match a subject and a question even when conversational words separate them.
 export const everyday = [
+  [
+    "立委|立法院|院會|法案|國會|記名|議案|表決",
+    "投了|怎麼投|投票|投什麼|贊成|反對|表決|棄權|投給",
+    "lyvote bill lymeet ivod",
+    "先找表決的時間和動議，再核對記名名單",
+    9,
+  ],
+  [
+    "立委|立法院|質詢|國會|委員會|院會|斷章取義|完整發言|ivod",
+    "質詢|原文|原話|逐字|說了|影片|完整|片段|發言|直播|斷章取義|前後文|原始|ivod",
+    "ivod speech lyclip lyprint",
+    "從完整問答確認原句、條件與回應",
+    10,
+  ],
+  [
+    "預算|經費|解凍案",
+    "凍結|解凍|被砍|被刪|減列|刪減|動支|刪除|立法院|誰刪|砍了|預算案",
+    "lybudget budgetguide budgetquery bill",
+    "區分提案、通過的決議與後續動支條件",
+    11,
+  ],
+  [
+    "法律|修法|法案|條文|三讀|草案",
+    "通過|修正|版本|提案|誰提|改了|差在|生效|三讀|施行|對照",
+    "lyproposal bill lylaw proclamation laws",
+    "先比對草案與議決文字，再確認施行日",
+    12,
+  ],
+  [
+    "政府|預算|公帑|納稅|稅金|決算|部會",
+    "花多少|花了|花在|去哪|支出|審計|執行|花去哪|決算|使用情形",
+    "finaltw audit budgetquery budgetview",
+    "把實際支出和預算分開記",
+    13,
+  ],
+  [
+    "政治獻金|選舉經費|競選經費|選舉收支",
+    "獻金|捐|收支|經費|金額",
+    "donations election manifesto",
+    "核對申報對象、年度與收支範圍",
+    20,
+  ],
+  [
+    "政見|選舉|候選人|競選|選前",
+    "承諾|說過|政見|跳票|兌現|公報|做到|實現",
+    "manifesto track audit",
+    "先找原文，再查同一項計畫的執行資料",
+    14,
+  ],
+  [
+    "新聞|新聞稿|官網|政府網站|聲明|公告",
+    "偷偷改|修改|改過|改了|改稿|下架|刪掉|舊版",
+    "wa wayback clarify historicalgaz",
+    "先找前後兩份快照，再核對正式公告",
+    15,
+  ],
+  [
+    "統計|百分比|數字|圖表|數據",
+    "原表|誤導|打臉|原始|來源|分母|真假|怎麼看|查證",
+    "statportal calendar economy",
+    "核對統計對象、期間和分母",
+    16,
+  ],
+  [
+    "募款|團體|捐錢|勸募|捐款|補助",
+    "合法|政府|流向|錢|去哪|勸募|團體|協會",
+    "grant charity tender",
+    "分辨補助、委託及勸募",
+    17,
+  ],
+  [
+    "環評|附近|住家|工地|開發案",
+    "開發|環評|要蓋|汙染|污染",
+    "eia planning land waterquality",
+    "先確認基地和案名，再找最新審查文件",
+    18,
+  ],
+  [
+    "薪水|薪資|年薪|工資",
+    "平均|中位|行情|同業|職業|多少|排名",
+    "occupation earnings jobs",
+    "區分經常性薪資與含獎金的總薪資",
+    19,
+  ],
+  [
+    "公共工程|標案|政府採購|得標|決標",
+    "得標|誰標|標案|承包|廠商|決標",
+    "tender business mops",
+    "先記下案號與標別，再查得標法人",
+    7,
+  ],
+
   [
     "照片|圖片|相片|這張圖|圖像|梗圖",
     "拍的地方|拍攝地點|在哪|哪裡|哪邊|哪拍|什麼地方|地點|哪個城市",
@@ -222,7 +318,7 @@ export const everyday = [
     "nasa copernicus",
     "比對不同日期的衛星影像",
   ],
-].map(([subject, question, order, reason]) => {
+].map(([subject, question, order, reason, guide]) => {
   const ids = order.split(" ");
   if (ids.some((id) => !sources.some((r) => r.id === id))) throw Error(order);
   return {
@@ -230,6 +326,7 @@ export const everyday = [
     question,
     ids,
     reason,
+    guide,
     topic: sources.find((r) => r.id === ids[0]).topic,
   };
 });

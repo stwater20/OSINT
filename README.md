@@ -44,7 +44,7 @@ AI 查證頁提供 8 種情境、5 個模型的提問範例和官方指南。內
 
 [分類總覽](https://osint.sectools.tw/framework.html) 依照 [OSINT Framework](https://osintframework.com/) 的 33 個主類別建立中英文索引。2026-12-19 整理時，原站共有 1,171 筆連結紀錄及 1,111 個不重複網址。本站保留原站的分類分支與數量供比較，另行挑選適合公開查證的網址。包含帳密攻擊、入侵偵察與惡意程式規避等用途的工具不提供操作入口，相關分類以安全檢查、事件通報和公開研究為主。
 
-本站收錄 775 個網址，其中全球 745 個、台灣 30 個。按網址對照原站後，有 423 個工具出現在原站 147 條分類路徑，其餘 352 個為本站補充。相同網址在不同分支會分別呈現，搜尋清單只列一次。來源可能需要帳號、付費或受地區限制。連線結果代表檢查當下的情況。「已核對來源」表示自動請求可能受阻，但可從原站頁面或搜尋結果核對用途。受限項目另見 access-notes.txt 的替代查證方式。原 96 筆複核紀錄列在 link-review.csv。
+本站收錄 870 個網址，其中全球 745 個、台灣 125 個。按網址對照原站後，有 423 個工具出現在原站 147 條分類路徑，其餘 447 個為本站補充。相同網址在不同分支會分別呈現，搜尋清單只列一次。來源可能需要帳號、付費或受地區限制。連線結果代表檢查當下的情況。「已核對來源」表示自動請求可能受阻，但可從原站頁面或搜尋結果核對用途。受限項目另見 access-notes.txt 的替代查證方式。原 96 筆複核紀錄列在 link-review.csv。
 
 - framework-tree.json 保存原站分類名稱和各分支條目數。上游為 [lockfale/OSINT-Framework](https://github.com/lockfale/OSINT-Framework)，授權見 [FRAMEWORK-LICENSE.txt](FRAMEWORK-LICENSE.txt)。
 - framework.txt 每列依原站順序填入網址短名、繁中主題、主圖分類編號、問句、查核提醒、搜尋用語、延伸查詢 ID。
@@ -62,7 +62,7 @@ AI 查證頁提供 8 種情境、5 個模型的提問範例和官方指南。內
 
 tools/ 依穩定 ID 產生工具頁，guides/ 依查證路線產生步驟頁。以 `node build.mjs` 建置，接著執行 `python3 scripts/check-site.py` 檢查 sitemap、canonical、內部連結和結構化資料。網址片段只保存互動狀態，不加入 sitemap。
 
-已安裝 Playwright 與 Chromium 的環境可執行 `node scripts/check-graph.cjs`，檢查圖譜在不同寬度的排列、儲存、匯出與移除分支。
+已安裝 Playwright 與 Chromium 的環境可執行 `node scripts/check-graph.cjs`，檢查圖譜在不同寬度的排列、儲存、匯出與移除分支。執行 `node scripts/check-taiwan.cjs` 檢查台灣搜尋、教學、圖示與外部搜尋。
 
 ## 專案與線索
 
@@ -70,7 +70,8 @@ tools/ 依穩定 ID 產生工具頁，guides/ 依查證路線產生步驟頁。�
 
 ## 搜尋與教學
 
-- 搜尋在瀏覽器內比對問題與用途，questions.mjs 中的 everyday 配對主題和意圖。沒找到結果時提供接近的子題。沒有將輸入送往 AI 服務。
+- 搜尋在瀏覽器內比對問題與用途，questions.mjs 中的 everyday 配對主題和意圖。沒找到結果時提供接近的子題。只有使用者主動點選外部搜尋才會將關鍵字帶到 Google，台灣資料另提供限 gov.tw 查詢。
+- 台灣資料提供 32 個查詢主題與 14 條查證路線，可勾選已核對的步驟，或把整條路線展開到知識圖譜。進度只存於本機。
 - 各工具頁可比較同類來源。費用和帳號依本站目錄及 Framework 資訊彙整，無標記代表未確認。難度為操作門檻估計，考量安裝、登入、資料處理與技術需求。比較對象優先採用已知替代入口，再依主題、原始分支與查證用途推薦。提供相近用途的工具範圍未必相同。
 - [模擬調查室](https://osint.sectools.tw/cases.html#practice) 包含四個三步驟案例，題目及解釋在 practice.mjs。使用者可重做各案。執行 `node scripts/check-workspace.cjs` 驗證問句、比較、證據、專案、案例和提案預覽，需要 Playwright 和 Chromium。
 
