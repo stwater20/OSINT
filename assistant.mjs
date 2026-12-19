@@ -1,3 +1,4 @@
+import {scenarios as enscenarios, modelCopy as enmodelCopy} from "./i18n/course.mjs";
 // First-party guidance is linked from each choice. No SDK or external requests.
 const models = [
   [
@@ -110,6 +111,10 @@ const scenarios = [
     "公司登記",
   ],
 ];
+if (process.argv.includes("--english")) {
+scenarios.splice(0,scenarios.length,...enscenarios);
+models.forEach((m,i)=>m.splice(2,2,...enmodelCopy[i]));
+}
 export function reviewForm(icon) {
   return `<div id="review" class="reviewLayout">
  <section><h2>1　你手上有什麼？</h2><div class="scenarioGrid">${scenarios.map(([name, img], i) => `<button type="button" data-case="${i}" aria-pressed="${!i}">${icon(img)}${name}</button>`).join("")}</div>

@@ -4477,4 +4477,224 @@ footer {
 .inside .intro p {
   text-wrap: pretty;
 }
-#trend svg {display:block;max-width:100%}
+#trend svg {
+  display: block;
+  max-width: 100%;
+}
+
+#language {
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  line-height: 1;
+  min-height: 34px;
+  min-width: 34px;
+  color: var(--ocean);
+  font-weight: 650;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+#language:hover {
+  background: var(--foam);
+}
+:lang(en) .intro h1,
+:lang(en) .topicLabel {
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+html[lang="en"] .intro p {
+  line-height: 1.48;
+}
+html[lang="en"] .quick {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+html[lang="en"] .quick button {
+  font-size: 13px;
+  padding-inline: 9px;
+}
+html[lang="en"] .coffee {
+  font-size: 13px;
+}
+html[lang="en"] .rail + span {
+  font-size: 13px;
+}
+html[lang="en"] #ranks button {
+  grid-template-columns: 22px 110px 1fr 110px;
+}
+html[lang="en"] .chartFilters select {
+  max-width: 147px;
+}
+html[lang="en"] .hub,
+html[lang="en"] .peer,
+html[lang="en"] .leaf {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+html[lang="en"] .leaf {
+  padding-inline: 4px;
+  gap: 4px;
+}
+html[lang="en"] .leaf i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+}
+html[lang="en"] .questionLinks a,
+html[lang="en"] .sourceNote h3 {
+  overflow-wrap: anywhere;
+}
+html[lang="en"] .questionLinks span {
+  max-width: 34%;
+}
+html[lang="en"] .sourceNote h3 small {
+  max-width: 25%;
+}
+html[lang="en"] .tabs > * {
+  white-space: nowrap;
+}
+html[lang="en"] .crumb {
+  flex-wrap: wrap;
+}
+html[lang="en"] .inside .intro {
+  overflow-wrap: anywhere;
+}
+html[lang="en"] .inside .content {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 851px) and (max-width: 1180px) {
+  header .wrap {
+    gap: 10px;
+  }
+  nav {
+    gap: clamp(10px, 1.5vw, 19px);
+  }
+  .end {
+    gap: 3px;
+  }
+  .coffee {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 1024px) {
+  .end {
+    gap: 2px;
+  }
+  html[lang="en"] .coffee {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  html[lang="en"] .chartFilters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html[lang="en"] .chartFilters label {
+    flex-wrap: nowrap;
+  }
+  html[lang="en"] .chartFilters select {
+    min-width: 0;
+  }
+}
+@media (max-width: 760px) {
+  #language {
+    min-width: 26px;
+    font-size: 12px;
+  }
+  html[lang="en"] .quick button {
+    font-size: 11px;
+    padding-inline: 7px;
+  }
+  html[lang="en"] .quick {
+    font-size: 0;
+  }
+  html[lang="en"] .intro h1,
+  html[lang="en"] .topicLabel {
+    width: auto;
+    max-width: 8.8em;
+  }
+  html[lang="en"] .inside .intro p {
+    max-width: min(50vw, 24em);
+    font-size: 14px;
+  }
+  html[lang="en"] .hub,
+  html[lang="en"] .peer {
+    font-size: 12px;
+  }
+  html[lang="en"] #ranks button {
+    grid-template-columns: 18px 76px 1fr 80px;
+    gap: 5px;
+  }
+  html[lang="en"] .chartFilters label {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px;
+  }
+  html[lang="en"] .chartFilters select {
+    grid-column: 1/-1;
+    width: 100%;
+    max-width: none;
+  }
+  html[lang="en"] #access {
+    max-width: 82px;
+  }
+  html[lang="en"] .searchTip {
+    max-width: 17em;
+  }
+}
+@media (max-width: 480px) {
+  html[lang="en"] .coffee,
+  html[lang="en"] .coffee .icon {
+    font-size: 0;
+  }
+  html[lang="en"] .coffee .icon {
+    display: block;
+    width: 18px;
+  }
+  html[lang="en"] .coffee {
+    padding: 7px;
+    gap: 0;
+  }
+  html[lang="en"] #search input {
+    font-size: 14px;
+  }
+  html[lang="en"] .quick button:nth-of-type(3) {
+    display: none;
+  }
+  html[lang="en"] .modes button {
+    font-size: 11px;
+  }
+  html[lang="en"] #readout {
+    gap: 4px 10px;
+  }
+  html[lang="en"] .quick {
+    gap: 4px;
+  }
+  html[lang="en"] #ranks button span:last-child {
+    font-size: 11px;
+  }
+  html[lang="en"] .chartFilters label {
+    min-width: 0;
+  }
+  html[lang="en"] .chartFilters select {
+    font-size: 13px;
+  }
+}
+@media (max-width: 355px) {
+  .brand img {
+    width: 22px;
+  }
+  .brand {
+    font-size: 15px;
+    gap: 3px;
+  }
+  #language {
+    min-width: 24px;
+  }
+  .end {
+    gap: 0;
+  }
+  .coffee {
+    padding: 5px;
+  }
+}

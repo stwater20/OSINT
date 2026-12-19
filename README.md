@@ -1,10 +1,14 @@
 # OSINT Lab 開源情報實驗室
 
-[全球情報](https://osint.sectools.tw/) · [台灣公開資料](https://osint.sectools.tw/taiwan.html) · [數據圖表](https://osint.sectools.tw/charts.html) · [查詢教學](https://osint.sectools.tw/learn.html) · [每日挑戰](https://osint.sectools.tw/cases.html) · [查證筆記](https://osint.sectools.tw/desk.html) · [問 AI](https://osint.sectools.tw/ai.html) · [請我喝咖啡](https://buymeacoffee.com/stwater20)
+[English](https://osint.sectools.tw/en/) · [全球情報](https://osint.sectools.tw/) · [台灣公開資料](https://osint.sectools.tw/taiwan.html) · [數據圖表](https://osint.sectools.tw/charts.html) · [查詢教學](https://osint.sectools.tw/learn.html) · [每日挑戰](https://osint.sectools.tw/cases.html) · [查證筆記](https://osint.sectools.tw/desk.html) · [問 AI](https://osint.sectools.tw/ai.html) · [請我喝咖啡](https://buymeacoffee.com/stwater20)
 
-繁體中文的公開來源調查練習站。全球情報與台灣公開資料共用一套資源索引。按 / 聚焦搜尋框，輸入關鍵字可跨區搜尋。點名稱或「怎麼查」看步驟，「開網站」會在新分頁打開原始來源。不同來源之間的連線表示可一起查證的問題，仍需使用者逐項核對。每日挑戰依裝置日期從七題中輪替。收藏、答題進度、專案和筆記由瀏覽器 localStorage 保存，清除網站資料後無法復原。工作臺可匯出 Markdown。
+繁體中文與英文的公開來源調查練習站。同一瀏覽器的兩種語言共用筆記和收藏。全球情報與台灣公開資料共用一套資源索引。按 / 聚焦搜尋框，輸入關鍵字可跨區搜尋。點名稱或「怎麼查」看步驟，「開網站」會在新分頁打開原始來源。不同來源之間的連線表示可一起查證的問題，仍需使用者逐項核對。每日挑戰依裝置日期從七題中輪替。收藏、答題進度、專案和筆記由瀏覽器 localStorage 保存，清除網站資料後無法復原。工作臺可匯出 Markdown。
 
 AI 查證頁提供 8 種情境、5 個模型的提問範例和官方指南。內容只在頁內組合，按下複製後自行貼到所選服務。請勿輸入敏感資料，輸出應回到原始來源複核。
+
+## 英文版
+
+英文素材在 `i18n/`。工具、主題和搜尋詞依 ID 或 slug 對應，教學步驟依 guides.mjs 的順序排列。台灣資料的英文說明保留原網站欄位名稱。修改來源後請重新建置，避免直接修改 `en/` 的輸出檔。安裝 Playwright 與 Chromium 後用 `node scripts/check-english.cjs` 檢查雙語切換、搜尋和互動功能。
 
 ## 授權範圍
 
@@ -34,7 +38,7 @@ AI 查證頁提供 8 種情境、5 個模型的提問範例和官方指南。內
 - resources.txt（全球）和 taiwan.txt（台灣）每個子題以 # 開頭，依序為分類編號、子題名稱、搜尋別名，以 | 分隔。接著每行一筆資源，依序為唯一 ID、名稱、網址（省略 https://）、用途、操作與限制、關鍵字、使用方式、圖譜短名和圖示。
 - links.txt 每行填兩個 ID 和交叉查核理由，用空白分隔。每筆至少配對兩個不同來源。guides.mjs 以 ID 引用各路線中的步驟。建置時檢查重複來源、配對與路線引用，並檢查圖譜節點數量。
 - sections.mjs 包含手冊、題庫及互動頁面，app.js 負責互動。
-- 使用 `node build.mjs` 重新產生靜態 HTML、robots.txt 和 sitemap.xml。以 `python3 -m http.server 8080 --bind 127.0.0.1` 預覽。原始碼及輸出一併提交，GitHub Pages 從 main 根目錄部署。
+- 使用 `node build.mjs` 重新產生中英文靜態 HTML、robots.txt 和 sitemap.xml。以 `python3 -m http.server 8080 --bind 127.0.0.1` 預覽。原始碼及輸出一併提交，GitHub Pages 從 main 根目錄部署。
 
 - catalog.mjs 定義分類與輸入驗證。explore.js 管理搜尋、書籤和互動圖譜，icons.js 提供圖示。
 - assets/tide.webp 是為本站生成的原創情境插畫。導覽列的暫停按鈕可以切換動效，初次造訪會採用裝置的減少動態偏好。

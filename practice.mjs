@@ -1,3 +1,4 @@
+import {labs as enlabs} from "./i18n/course.mjs";
 // Each step pairs a new simulated source with a decision and a specific explanation.
 import { sources } from "./catalog.mjs";
 const labs = [
@@ -138,6 +139,9 @@ const labs = [
     ],
   ],
 ];
+if (process.argv.includes("--english")) {
+labs.splice(0,labs.length,...enlabs);
+}
 export function practice() {
   return (
     `<section class="practice" id="practice"><div class="top"><h2>情境練習</h2><span id="practiceScore"></span></div><p>每個故事有三條線索。一次看一條，再選出目前能確定的答案。</p><div id="labTabs">` +

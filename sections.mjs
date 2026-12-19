@@ -1,3 +1,4 @@
+import {lessons as enlessons, puzzles as enpuzzles} from "./i18n/course.mjs";
 import { practice } from "./practice.mjs";
 import { reviewForm } from "./assistant.mjs";
 import icon from "./icons.js";
@@ -136,6 +137,10 @@ const puzzles = [
     "舊照片可以推翻首拍說法，昨晚是否舉辦活動還要另查。",
   ],
 ];
+if (process.argv.includes("--english")) {
+lessons.splice(0,lessons.length,...enlessons);
+puzzles.splice(0,puzzles.length,...enpuzzles);
+}
 export const sections = [
   [
     "learn",

@@ -18,6 +18,7 @@ class Audit(HTMLParser):
         self.url = url
         self.headings = 0
         self.canonical = []
+        self.languages = {}
         self.description = []
         self.title = ""
         self.part = None
@@ -28,6 +29,8 @@ class Audit(HTMLParser):
         attrs = dict(attributes)
         if tag == "h1":
             self.headings += 1
+        if attrs.get("rel") == "alternate":
+            self.languages[attrs["hreflang"]] = attrs["href"]
         if attrs.get("rel") == "canonical":
             self.canonical.append(attrs["href"])
         if attrs.get("name") == "description":
@@ -41,9 +44,11 @@ class Audit(HTMLParser):
                 query="", fragment=""
             ).geturl()
             if loc.startswith(base):
-                path = loc[len(base):] or "index.html"
+                path = loc[len(base):]
+                if path.endswith("/") or not path:
+                    path += "index.html"
                 assert Path(path).is_file(), (self.url, path)
-                if tag == "a" and (loc == base or path.endswith(".html")):
+                if tag == "a" and path.endswith(".html"):
                     self.links.add(loc)
 
     def handle_data(self, text):
@@ -61,8 +66,11 @@ titles, descriptions, pages = set(), set(), {}
 for url in urls:
     assert url.startswith(base) and "#" not in url and "?" not in url, url
     page = Audit(url)
-    page.feed(Path(url[len(base):] or "index.html").read_text())
+    page.feed(Path(url[len(base):] + ("index.html" if url.endswith("/") else "")).read_text())
     page.close()
+    route = url[len(base):].removeprefix("en/")
+    assert page.languages == {"en": base+"en/"+route, "zh-Hant": base+route}, url
+    assert set(page.languages.values()) <= urls, url
     assert page.canonical == [url] and page.headings == 1, url
     assert len(page.schemas) == 1 and page.schemas[0]["url"] == url, url
     assert page.title and page.title not in titles, url

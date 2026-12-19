@@ -1,12 +1,42 @@
-import { mkdirSync, readFileSync, writeFileSync as write } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync as writeFile } from "node:fs";
 import { sections } from "./sections.mjs";
 import { groups, sources, links, chapters, framework } from "./catalog.mjs";
 import { guides } from "./guides.mjs";
-import { questions, intents, directIntents, everyday } from "./questions.mjs";
+import {
+  questions,
+  intents,
+  directIntents,
+  everyday,
+  queryLanguage,
+} from "./questions.mjs";
 import { charts, chartTitle, chartIntro } from "./charts.mjs";
 import howTo from "./reading.js";
 import icon from "./icons.js";
-const base = "https://" + readFileSync("CNAME", "utf8").trim() + "/";
+import { execFileSync } from "node:child_process";
+import { prepare, translate, scripts } from "./i18n/english.mjs";
+const en = process.argv.includes("--english");
+if (en) prepare();
+const output = en ? "en/" : "";
+const site = "https://" + readFileSync("CNAME", "utf8").trim() + "/";
+const base = site + output;
+function write(file, html) {
+  if (en) {
+    html = translate(html)
+      .replaceAll("｜", " · ")
+      .replaceAll("。", ". ")
+      .replaceAll("？", "?")
+      .replaceAll("「", "“")
+      .replaceAll("」", "”")
+      .replaceAll("（", " (")
+      .replaceAll("）", ")")
+      .replaceAll("，", ", ");
+    html = html.replace(
+      /(src|href|xlink:href)="((?:\.\.\/)?)(assets\/tide.webp|mark.svg|FRAMEWORK-LICENSE.txt|icons.js|reading.js|style.css)/g,
+      '$1="../$2$3',
+    );
+  }
+  writeFile(output + file, html.replace(/[ \t]+$/gm, ""));
+}
 const nav = {
   index: "找工具",
   framework: "分類總覽",
@@ -67,6 +97,8 @@ function page(id, title, desc, inner = "", question = null) {
         : id;
   const url = base + (id === "index" ? "" : id + ".html");
   urls.push(url);
+  const route = id === "index" ? "" : id + ".html";
+  const other = root + (en ? "../" : "en/") + route;
   const full = (question ? question.topic + "｜" : "") + title + "｜OSINT Lab";
   const json = {
     "@context": "https://schema.org",
@@ -74,7 +106,7 @@ function page(id, title, desc, inner = "", question = null) {
     name: full,
     url,
     description: desc,
-    inLanguage: "zh-Hant",
+    inLanguage: en ? "en" : "zh-Hant",
   };
   if (question)
     json.breadcrumb = {
@@ -142,21 +174,21 @@ function page(id, title, desc, inner = "", question = null) {
   write(
     id + ".html",
     `<!doctype html>
-<html lang="zh-Hant"><head>
+<html lang="${en ? "en" : "zh-Hant"}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(full)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
-<meta property="og:type" content="website"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png?v=15"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${root}mark.svg?v=15"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=15">
-<script type="application/ld+json">${JSON.stringify(json).replaceAll("<", "\\u003c")}</script><script defer src="${root}icons.js?v=15"></script><script defer src="${root}app.js?v=15"></script>${directory || id === "desk" ? '<script defer src="projects.js?v=15"></script>' : ""}${directory ? '<script defer src="reading.js?v=15"></script><script defer src="explore.js?v=15"></script>' : ""}</head>
+<title>${esc(full)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${site}en/${route}"><link rel="alternate" hreflang="zh-Hant" href="${site}${route}">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png?v=16"><meta property="og:locale" content="${en ? "en_US" : "zh_TW"}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${root}mark.svg?v=16"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=16">
+<script type="application/ld+json">${JSON.stringify(json).replaceAll("<", "\\u003c")}</script><script defer src="${root}icons.js?v=16"></script><script defer src="${root}app.js?v=16"></script>${directory || id === "desk" ? '<script defer src="projects.js?v=16"></script>' : ""}${directory ? '<script defer src="reading.js?v=16"></script><script defer src="explore.js?v=16"></script>' : ""}</head>
 <body class="${question ? "question" : id} ${directory ? "directory" : "inside"}">
-<header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=15" width="35" alt="">OSINT Lab</a>
+<header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=16" width="35" alt="">OSINT Lab</a>
 <nav id="nav">${Object.entries(nav)
       .map(
         ([k, n]) =>
           `<a href="${root}${k === "index" ? "./" : k + ".html"}" ${k === current ? 'aria-current="page"' : ""}>${n}</a>`,
       )
       .join("")}</nav>
-<div class="end">${button("motion", "pause", "暫停動態")}<a class="coffee" title="透過 Buy Me a Coffee 支持網站維護與資料整理" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener sponsored">${icon("coffee")}請我喝咖啡</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單">${icon("menu")}</button></div></div></header>
+<div class="end"><a id="language" href="${other}" hreflang="${en ? "zh-Hant" : "en"}" lang="${en ? "zh-Hant" : "en"}" aria-label="${en ? "Traditional Chinese" : "English"}">${en ? "&#32321;&#20013;" : "EN"}</a>${button("motion", "pause", "暫停動態")}<a class="coffee" title="透過 Buy Me a Coffee 支持網站維護與資料整理" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener sponsored">${icon("coffee")}請我喝咖啡</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單">${icon("menu")}</button></div></div></header>
 <main><section class="sky"><div class="art" aria-hidden="true">${art.replace("assets/tide.webp", root + "assets/tide.webp")}</div>${stars}<div class="light"></div><div class="wrap"><div class="intro">
 ${question ? `<div class="topicLabel">${question.topic}</div>` : `<h1>${directory ? (tw ? "台灣公開資料" : "開源情報探索") : id === "contribute" ? "推薦工具與回報問題" : nav[id] || "資料來源與授權"}</h1>`}
 ${
@@ -219,7 +251,7 @@ ${ordered
 <dialog id="graphDialog" aria-labelledby="panelTitle"><div class="dialogHead"><h2 id="panelTitle"></h2>${button("closeDialog", "close", "關閉")}</div><div id="panelContent"></div></dialog>
 
 <section class="panel" id="detail" aria-label="資源說明" hidden></section>
-</div><script type="application/json" id="records">${JSON.stringify({ sources, groups, links, guides, guideOrder, intents, directIntents, everyday, chapters: chapters.map(({ original, ...c }) => ({ ...c, english: original.name })) }).replaceAll("<", "\\u003c")}</script>`;
+</div><script type="application/json" id="records">${JSON.stringify({ sources, groups, links, guides, guideOrder, intents, directIntents, everyday, ...queryLanguage[en ? "en" : "zh"], chapters: chapters.map(({ original, ...c }) => ({ ...c, english: original.name })) }).replaceAll("<", "\\u003c")}</script>`;
 }
 function questionList(tw) {
   const items = questions.filter((q) => q.group >= 6 === tw);
@@ -258,7 +290,7 @@ function topicPage(q) {
   const list = tools
     .map(
       (r) =>
-        `<section class="sourceNote ${groups[group][2]}"><h3><span class="tile">${icon(r.icon)}</span>${esc(r.name)}<small>${r.access}</small></h3><strong>${esc(r.task)}</strong>${howTo(r.tip)}<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">前往${esc(r.short)}</a><a href="../${toolHref(r)}">怎麼用</a><a href="${home}#tool=${r.id}">在圖上接著查</a></section>`,
+        `<section class="sourceNote ${groups[group][2]}"><h3><span class="tile">${icon(r.icon)}</span>${esc(r.name)}<small>${r.access}</small></h3><strong>${esc(r.task)}</strong>${howTo(r.tip)}<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${en ? "Open " : "前往"}${esc(r.short)}</a><a href="../${toolHref(r)}">怎麼用</a><a href="${home}#tool=${r.id}">在圖上接著查</a></section>`,
     )
     .join("");
   const lessons = tw
@@ -272,7 +304,7 @@ function topicPage(q) {
         .slice(0, 2)
         .join("")
     : "";
-  const body = `${trail}<h1>${title}</h1><p>${answer}</p><div class="example"><b>試試這個例子</b><p>${example}</p></div>${topic === "人口經濟" ? '<a class="more" href="../charts.html">看各縣市人口變化圖</a>' : ""}${lessons}<h2>去哪裡查？</h2>${list}<h2>接著查</h2>${others.map((x) => `<a class="more" href="${x.slug}.html">${x.title}</a>`).join("")}<a class="more" href="${home}">搜尋其他工具</a>`;
+  const body = `${trail}<h1>${title}</h1><p>${answer}</p><div class="example"><b>試試這個例子</b><p>${example}</p></div>${topic === (en ? "Economy" : "人口經濟") ? '<a class="more" href="../charts.html">看各縣市人口變化圖</a>' : ""}${lessons}<h2>去哪裡查？</h2>${list}<h2>接著查</h2>${others.map((x) => `<a class="more" href="${x.slug}.html">${x.title}</a>`).join("")}<a class="more" href="${home}">搜尋其他工具</a>`;
   page("topics/" + slug, title, answer, body, q);
 }
 const toolHref = (r) => "tools/" + r.id + ".html";
@@ -365,7 +397,7 @@ function relatedNotes(r) {
     else if (b === r.id)
       add(
         a,
-        r.group >= 6 || sourceById.get(a).group >= 6
+        en || r.group >= 6 || sourceById.get(a).group >= 6
           ? sourceById.get(a).task
           : why,
       );
@@ -388,7 +420,7 @@ function relatedNotes(r) {
     .slice(0, 5)
     .map(([id, why]) => {
       const other = sourceById.get(id);
-      return `<a class="toolLink" href="${id}.html"><span>${esc(why)}</span><b>${esc(other.name)}</b>${esc(other.task)}</a>`;
+      return `<a class="toolLink" href="${id}.html"><span>${esc(why)}</span><b>${esc(other.name)}</b>${why === other.task ? "" : esc(other.task)}</a>`;
     })
     .join("");
 }
@@ -456,7 +488,7 @@ ${examples}<a class="more" href="${home}">${q.title}</a>
     r.name +
       "｜" +
       r.task +
-      (r.task.endsWith("？") ? " " : "。") +
+      (/[？?!.]$/.test(r.task) ? " " : "。") +
       (r.tip || q.answer),
     content,
     { ...q, resource: r },
@@ -486,8 +518,8 @@ function guidePage([title, intro, steps, warning], i) {
     steps,
   });
 }
-mkdirSync("tools", { recursive: true });
-mkdirSync("guides", { recursive: true });
+mkdirSync(output + "tools", { recursive: true });
+mkdirSync(output + "guides", { recursive: true });
 sources.forEach(toolPage);
 guides.forEach(guidePage);
 
@@ -540,14 +572,21 @@ page(
 );
 page("charts", chartTitle, chartIntro, charts);
 for (const [id, desc, html] of sections) page(id, nav[id], desc, html);
-mkdirSync("topics", { recursive: true });
+mkdirSync(output + "topics", { recursive: true });
 questions.forEach(topicPage);
 chapters.forEach(chapterPage);
-write(
-  "robots.txt",
-  "User-agent: *\nAllow: /\nSitemap: " + base + "sitemap.xml\n",
-);
-write(
-  "sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => "<url><loc>" + u + "</loc></url>").join("\n")}</urlset>`,
-);
+if (en) scripts();
+else {
+  execFileSync(process.execPath, ["build.mjs", "--english"], {
+    stdio: "inherit",
+  });
+  write(
+    "robots.txt",
+    "User-agent: *\nAllow: /\nSitemap: " + base + "sitemap.xml\n",
+  );
+  const allUrls = urls.flatMap((u) => [u, site + "en/" + u.slice(site.length)]);
+  write(
+    "sitemap.xml",
+    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${allUrls.map((u) => "<url><loc>" + u + "</loc></url>").join("\n")}</urlset>`,
+  );
+}

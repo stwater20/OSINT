@@ -1,7 +1,11 @@
 const $ = (s) => document.querySelector(s),
   all = (s) => Array.from(document.querySelectorAll(s));
 const prefix =
-  location.hostname + ":" + location.pathname.replace(/[^/]*$/, "");
+  location.hostname +
+  ":" +
+  location.pathname
+    .replace(/[^/]*$/, "")
+    .replace(/\/en\/(guides\/|tools\/|topics\/)?$/, "/$1");
 function load(key, def) {
   try {
     return JSON.parse(localStorage.getItem(prefix + key)) ?? def;
@@ -384,4 +388,17 @@ if (checks.length) {
     };
   }
   showProgress();
+}
+
+// Keep the current guide, search, or tool when switching languages.
+const languageLink = $("#language");
+let languageTarget = languageLink.getAttribute("href");
+if (location.protocol === "file:" && languageTarget.endsWith("/"))
+  languageTarget += "index.html";
+function setLanguageLink(fragment) {
+  languageLink.setAttribute("href", languageTarget + fragment);
+}
+if (!$("#records")) {
+  setLanguageLink(location.hash);
+  window.addEventListener("hashchange", () => setLanguageLink(location.hash));
 }

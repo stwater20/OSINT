@@ -23,4 +23,4 @@ export const charts = `<div id="population">
 <p>取自<a href="https://statis.moi.gov.tw/micst/webMain.aspx?k=menum" target="_blank" rel="noopener noreferrer">內政統計月報</a>表 1.9「縣市各月現住人口」。打開<a href="https://statis.moi.gov.tw/micst/report/321090.xlsx">原始試算表</a>，選各年度分頁，看 12 月底那一欄。本站收錄 ${years[0]} 至 ${years.at(-1)} 年。</p>
 <p>這裡算的是戶籍登記在當地的人。有人在外地工作，戶籍仍留在家鄉。光看這張圖，無法知道實際住在當地的人有多少，也無法判斷人口變化的原因。</p>
 <a href="taiwan.html#tool=population">自己查鄉鎮人口</a>　<a href="guides/16.html">練習看懂百分比</a></section></div>
-<script id="series" type="application/json">${JSON.stringify(population)}</script><script src="charts.js?v=1" defer></script>`;
+<script id="series" type="application/json">${JSON.stringify(population)}</script><script src="charts.js?v=16" defer></script>`;

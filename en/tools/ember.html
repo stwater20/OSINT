@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Energy · Ember Data Explorer · Compare electricity sources · OSINT Lab</title><meta name="description" content="Ember Data Explorer · Compare electricity sources. Compare two countries for the same year. Switch between electricity generated and share of generation to see how the ranking changes."><link rel="canonical" href="https://osint.sectools.tw/en/tools/ember.html"><link rel="alternate" hreflang="en" href="https://osint.sectools.tw/en/tools/ember.html"><link rel="alternate" hreflang="zh-Hant" href="https://osint.sectools.tw/tools/ember.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Energy · Ember Data Explorer · Compare electricity sources · OSINT Lab"><meta property="og:description" content="Ember Data Explorer · Compare electricity sources. Compare two countries for the same year. Switch between electricity generated and share of generation to see how the ranking changes."><meta property="og:url" content="https://osint.sectools.tw/en/tools/ember.html"><meta property="og:image" content="https://osint.sectools.tw/en/share.png?v=16"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../mark.svg?v=16"><link rel="preload" href="../../assets/tide.webp" as="image"><link rel="stylesheet" href="../../style.css?v=16">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Energy · Ember Data Explorer · Compare electricity sources · OSINT Lab","url":"https://osint.sectools.tw/en/tools/ember.html","description":"Ember Data Explorer · Compare electricity sources. Compare two countries for the same year. Switch between electricity generated and share of generation to see how the ranking changes.","inLanguage":"en","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OSINT Lab","item":"https://osint.sectools.tw/en/"},{"@type":"ListItem","position":2,"name":"Global","item":"https://osint.sectools.tw/en/#topics"},{"@type":"ListItem","position":3,"name":"Energy","item":"https://osint.sectools.tw/en/topics/energy-emissions.html"},{"@type":"ListItem","position":4,"name":"Ember Data Explorer · Compare electricity sources","item":"https://osint.sectools.tw/en/tools/ember.html"}]},"mainEntity":{"@type":"WebSite","name":"Ember Data Explorer","url":"https://ember-energy.org/data/electricity-data-explorer/","description":"Compare electricity sources"}}</script><script defer src="../../icons.js?v=16"></script><script defer src="../app.js?v=16"></script></head>
+<body class="question inside">
+<header><div class="wrap"><a class="brand" href="../"><img src="../../mark.svg?v=16" width="35" alt="">OSINT Lab</a>
+<nav id="nav"><a href=".././" aria-current="page">Find tools</a><a href="../framework.html" >Topics</a><a href="../charts.html" >Charts</a><a href="../learn.html" >Learn</a><a href="../cases.html" >Daily quiz</a><a href="../desk.html" >Notes</a><a href="../ai.html" >Ask AI</a></nav>
+<div class="end"><a id="language" href="../../tools/ember.html" hreflang="zh-Hant" lang="zh-Hant" aria-label="Traditional Chinese">&#32321;&#20013;</a><button type="button" id="motion" aria-label="Pause motion" title="Pause motion"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 5v14m8-14v14"/></svg></button><a class="coffee" title="Use Buy Me a Coffee to support website maintenance and research" href="https://buymeacoffee.com/stwater20" target="_blank" rel="noopener sponsored"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 8h14v6a6 6 0 01-6 6H9a6 6 0 01-6-6ZM17 9h2a3 3 0 010 6h-2M6 2v2m4-2v2m4-2v2"/></svg>Buy me a coffee</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6H21M3 12H21M3 18H21"/></svg></button></div></div></header>
+<main><section class="sky"><div class="art" aria-hidden="true"><svg viewBox="0 0 2172 724" xmlns="http://www.w3.org/2000/svg">
+<image href="../../assets/tide.webp" width="2172" height="724"/>
+<defs>
+  <linearGradient id="fins" x1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#8ff4ff"/><stop offset="1" stop-color="#219cc5"/></linearGradient>
+  <radialGradient id="pearl"><stop stop-color="#fff"/><stop offset=".23" stop-color="#fffccd" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <g id="minnow" stroke="white" stroke-width="1">
+    <path d="M-18 0Q-34-13-42-9Q-33-2-33 0Q-36 8-43 12Q-27 9-18 0Z" fill="url(#fins)"/>
+    <path d="M-21 0Q-3-14 16-3L20 0Q7 11-21 0Z" fill="url(#fins)"/>
+    <path d="M-3-5L-12-11L7-6M-4 1L-13 9L3 3" fill="#fff8dd"/>
+    <circle cx="10" cy="-1" r="1.5" fill="#2689ae" stroke="none"/>
+  </g>
+  <g id="bubble" stroke="#fff" fill="#b9fdff" fill-opacity=".35"><circle r="7"/><path d="M-4 0Q-4-4 0-4" stroke-width="2" fill="none"/></g>
+  <g id="glint">
+    <circle r="40" fill="url(#pearl)" opacity=".76"/>
+    <path d="M0 -29 Q2 -2 21 0 Q2 2 0 29 Q-2 2 -21 0 Q-2 -2 0 -29" fill="currentColor"/>
+  </g>
+  <linearGradient id="tideLight"><stop stop-color="white" stop-opacity="0"/><stop offset=".4" stop-color="#f7ffff"/><stop offset=".7" stop-color="#9fffff"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+</defs>
+<g fill="none" stroke="url(#tideLight)" stroke-linecap="round" class="tideLight">
+  <path d="M560 372Q734 197 940 276T1232 128"/>
+  <path d="M732 236C820 483 1205 341 1265 36"/>
+  <path d="M1635 213C1806 395 1960 18 2210 86"/>
+  <path d="M1641 375C1820 544 1997 373 2200 187"/>
+</g>
+<g class="stardust">
+  <g transform="translate(701 242) scale(0.65)"><use href="#glint" style="animation-delay:-0.00s"/></g>
+  <g transform="translate(775 355) scale(0.5)"><use href="#glint" style="animation-delay:-1.37s"/></g>
+  <g transform="translate(873 194) scale(0.84)"><use href="#glint" style="animation-delay:-2.74s"/></g>
+  <g transform="translate(1024 116) scale(0.42)"><use href="#glint" style="animation-delay:-4.11s"/></g>
+  <g transform="translate(1118 337) scale(0.66)"><use href="#glint" style="animation-delay:-5.48s"/></g>
+  <g transform="translate(1185 181) scale(0.38)"><use href="#glint" style="animation-delay:-6.85s"/></g>
+  <g transform="translate(1206 74) scale(0.9)"><use href="#glint" style="animation-delay:-8.22s"/></g>
+  <g transform="translate(1180 397) scale(0.52)"><use href="#glint" style="animation-delay:-9.59s"/></g>
+  <g transform="translate(1696 151) scale(0.72)"><use href="#glint" style="animation-delay:-10.96s"/></g>
+  <g transform="translate(1780 240) scale(0.61)"><use href="#glint" style="animation-delay:-12.33s"/></g>
+  <g transform="translate(1889 146) scale(0.42)"><use href="#glint" style="animation-delay:-13.70s"/></g>
+  <g transform="translate(2014 283) scale(1)"><use href="#glint" style="animation-delay:-15.07s"/></g>
+  <g transform="translate(2076 74) scale(0.46)"><use href="#glint" style="animation-delay:-16.44s"/></g>
+  <g transform="translate(1950 381) scale(0.57)"><use href="#glint" style="animation-delay:-17.81s"/></g>
+  <g transform="translate(1742 424) scale(0.82)"><use href="#glint" style="animation-delay:-19.18s"/></g>
+  <g transform="translate(801 131) scale(0.51)"><use href="#glint" style="animation-delay:-20.55s"/></g>
+  <g transform="translate(1539 104) scale(0.8)"><use href="#glint" style="animation-delay:-21.92s"/></g>
+</g>
+<g class="strands" fill="none" stroke-linecap="round">
+  <path d="M1648 370C1811 444 1993 97 2141 145" stroke="#f8fdff" stroke-width="3"/>
+  <path d="M1653 373C1835 424 1994 170 2177 130" stroke="#c4efff" stroke-width="2"/>
+  <path d="M1627 336C1832 319 1925 28 2114 41" stroke="#fff" stroke-width="1.8"/>
+</g>
+<g class="strand2" fill="none" stroke="#fff" stroke-width="2">
+  <path d="M1245 264C1182 334 1264 365 1196 435"/>
+  <path d="M1646 383C1787 515 2041 328 2176 300"/>
+</g>
+<circle class="jewel" cx="1545" cy="108" r="47" fill="url(#pearl)"/>
+<circle class="jewel drop" cx="1588" cy="310" r="17" fill="url(#pearl)"/>
+<path class="wake" d="M885 293C779 196 1169 131 1184 266S905 432 930 314" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 15 1 9 1 14 18 240"/>
+<g class="school">
+  <g class="swimmer"><use href="#minnow"/></g>
+  <g transform="translate(-55 19) scale(.67)"><g class="swimmer"><use href="#minnow"/></g></g>
+  <g transform="translate(-39 -18) scale(.5)"><g class="swimmer"><use href="#minnow"/></g></g>
+</g>
+<g class="bubbles">
+  <use href="#bubble" x="930" y="335"/><use href="#bubble" x="944" y="295"/>
+  <use href="#bubble" x="1157" y="359"/><use href="#bubble" x="1195" y="278"/>
+  <use href="#bubble" x="1004" y="350"/><use href="#bubble" x="904" y="310"/>
+</g>
+<g class="bubbles oceanSpray">
+  <use href="#bubble" x="753" y="326"/><use href="#bubble" x="789" y="373"/>
+  <use href="#bubble" x="1713" y="292"/><use href="#bubble" x="1896" y="354"/>
+  <use href="#bubble" x="2014" y="309"/><use href="#bubble" x="2051" y="422"/>
+</g>
+</svg>
+</div><div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="light"></div><div class="wrap"><div class="intro">
+<div class="topicLabel">Energy</div>
+<p>Data · Guide</p>
+</div></div></section>
+<section class="wrap content"><div class="toolContent"><div class="crumb"><a href="../">OSINT Lab</a><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 5l7 7-7 7"/></svg><a href="../topics/energy-emissions.html">Energy</a><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 5l7 7-7 7"/></svg>Tool guide</div>
+ <h1>Ember Data Explorer</h1><p class="toolGoal">Compare electricity sources</p>
+ <div class="toolActions"><a class="primary" href="https://ember-energy.org/data/electricity-data-explorer/" target="_blank" rel="noopener noreferrer">Open site · ember-energy.org</a><a href="../#tool=ember"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10.5 8L6 15M13.5 8L18 15M8 18h8"/></svg> Explore connections</a></div>
+<h2>How to use it</h2><ol class="directions"><li>Compare two countries for the same year.</li><li>Switch between electricity generated and share of generation to see how the ranking changes.</li></ol>
+
+<a class="more" href="../topics/energy-emissions.html">How much power comes from renewables?</a>
+<details class="box"><summary>Cost and access</summary><dl class="toolFields"><dt>Difficulty</dt><dd>Beginner · Read online</dd><dt>Cost</dt><dd>Unknown</dd><dt>Account</dt><dd>Unknown</dd><dt>Access</dt><dd>Web</dd></dl>
+ <p class="deskHint">“Unknown” means the listing has no confirmed details. Check current terms on the website.</p></details>
+ <div class="toolActions"><a href="../#tool=ember&compare=1">Compare tools</a><a href="fao.html">Also try FAOSTAT</a></div>
+
+ <h2>Where can I look next?</h2><a class="toolLink" href="owid.html"><span>Read the sources behind a chart</span><b>Our World in Data</b></a><a class="toolLink" href="bank.html"><span>Compare indicators across countries</span><b>World Bank Open Data</b></a><a class="toolLink" href="climate.html"><span>Check emissions and climate data</span><b>Climate Watch</b></a><a href="../license.html">Added by OSINT Lab</a><a class="more" href="../contribute.html#tool=ember">Suggest a correction</a></div></section>
+</main>
+<footer class="wrap"><a href="https://sectools.tw/">© SecTools.tw</a><span>Use public sources and remove personal details before sharing.</span><a href="../license.html">Sources and licensing</a><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="../contribute.html">Suggest a tool</a></footer></body></html>

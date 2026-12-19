@@ -37,10 +37,11 @@ if (
 )
   throw Error("Missing or duplicate topic page");
 export const intents = questions.map(
-  ({ topic, slug, title, keywords, ids }) => ({
+  ({ topic, slug, title, answer, keywords, ids }) => ({
     topic,
     slug,
     title,
+    answer,
     keywords,
     ids,
   }),
@@ -339,3 +340,38 @@ export const everyday = [
     topic: sources.find((r) => r.id === ids[0]).topic,
   };
 });
+
+export const queryLanguage = {
+  en: {
+    aliases: {
+      photo: "image",
+      photos: "image",
+      company: "business",
+      satellites: "satellite",
+      court: "judgment",
+    },
+    filler: "^(howcani|wherecani|howdoi|howto)",
+  },
+  zh: {
+    aliases: {
+      公司登記: "商工登記",
+      地理: "地圖",
+      衛星照片: "衛星",
+      反搜: "以圖搜圖",
+      搜圖: "以圖搜圖",
+      圖片搜尋: "以圖搜圖",
+      企業登記: "公司登記",
+      人工智慧: "AI 生成",
+      衛星地圖: "衛星",
+      衛星圖: "衛星",
+      地理位置: "地理定位",
+      地圖定位: "地理定位",
+
+      照片: "圖片",
+      房屋價格: "房價",
+      圖片: "影像",
+    },
+    filler:
+      "有沒有|到底|請問|怎麼|如何|幫我|想知道|查詢|這一?[張間家]|能不能|我想|看一下|有沒|能查|可以|的|過|嗎|呢|了",
+  },
+};

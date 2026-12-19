@@ -1,0 +1,28 @@
+lens|reverse image search|reverse image|image search|where was this photo taken|find photo|photo source|image source|where did this photo come from
+nasa|satellite|satellite images
+wayback|old website|deleted page|web archive|wayback|website history
+exif|photo date|when was this photo taken|exif
+ref13|suspicious link|phishing|is this website safe|is this link safe
+ref10|whois|domain registration
+ref1_25|data breach|email breach
+ref79|phone number|unknown caller
+companies|company registration|company lookup
+business|taiwan company|business registration taiwan
+judgment|court decision|taiwan court|court judgment|court ruling
+tabula|pdf to excel|pdf table|pdf to spreadsheet
+price|home prices|house prices|real estate
+ivod|hearing video|parliament video
+lyvote|legislator vote|roll call|how did they vote|legislative votes
+lybudget|budget freeze|budget cuts
+population|taiwan population|population change
+labor|labor fines|labor violations
+flood|flood risk
+statportal|verify statistics
+manifesto|election promises
+donations|campaign donations
+tender|public tender|government contract taiwan
+lyproposal|bill sponsor
+audit|audit reports
+earnings|salary
+eia|environmental review
+grant|government grants

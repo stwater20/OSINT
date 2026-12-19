@@ -1,0 +1,870 @@
+wayback|Wayback Machine|Read older versions of a web page|Paste the original page address. Choose a year, a highlighted day and a capture time. Compare the sentence before and after the date in question.
+arquivo|Arquivo.pt|Search for a phrase in archived pages|Search for a distinctive sentence if you do not know the old address. Open a result and check its capture date before quoting it.
+ukarchive|UK Government Web Archive|Find an earlier UK policy page|Start with the department name or the original URL. Compare the archived text with today's policy and note when each version applied.
+perma|Perma.cc|Save a citation link to a public page|Sign in and save the public page URL. Open the archived version to check that the text or table you need was captured.
+google|Google Advanced Search|Find exact phrases and filter by site or PDF|Enter a distinctive phrase in the exact phrase field. Narrow the results to the publisher's domain and choose PDF if you need a report.
+ddg|DuckDuckGo|Check another search index|Put a short quotation in double quotes. Try the search again without the publisher's name to find independent coverage.
+datasets|Google Dataset Search|Search for datasets by subject|Search for a measure and a place, such as rainfall in Japan. Open the provider's page and check units, dates and reuse terms.
+trends|Google Trends|Compare search interest over time|Compare terms in the same chart with one region and date range. A score of 100 marks peak relative interest, not the number of searches.
+news|Google News|Compare news coverage by date|Search for a quote and a location. Compare the dates and bylines on several results. Check whether they all repeat one wire story.
+gdelt|GDELT Project|Explore news mentions across countries|Search for the same event in two languages. Check which outlets supplied the stories before comparing mention counts.
+unnews|UN News|Find United Nations news releases|Find the event by topic and date. Follow the link to the original UN statement and read the paragraphs around the quote.
+trove|Trove|Read digitized Australian newspapers|Search a name in Newspapers and Gazettes. Compare the scanned page with the automatically transcribed text.
+scholar|Google Scholar|Search for an academic paper|Search the paper title in quotes. Check All versions for an accessible copy. Compare its title, authors and publication date with the publisher's record.
+crossref|Crossref Search|Match a paper to its DOI|Enter the title and first author. Check the journal and year before copying the DOI, the paper's permanent identifier.
+openalex|OpenAlex|Find related authors and works|Find the paper by title or DOI. Open its author record and match the institution and publication history before attributing a work.
+arxiv|arXiv|Check early versions of research|Look for the submission history under the abstract. Cite the version you read and check whether a journal version is linked.
+zenodo|Zenodo|Download research records and datasets|Open the record and check the version and publication date. Cite the DOI for the version you actually downloaded.
+archive|Internet Archive|Borrow or browse digitized books|Search by title and creator. Read the title page to verify the edition before citing a page number.
+loc|Library of Congress|Explore US library collections|Search a place and date. Open the full record to check the creator, date range and rights statement.
+europeana|Europeana|Search European cultural collections|Filter by media type, country and date. Open the contributing institution's record to check the original caption.
+worldcat|WorldCat|Find a book in a nearby library|Search the ISBN printed in the book. Confirm the format and edition, then look for a library that holds it.
+books|Google Books|Look inside a particular edition|Search for a distinctive passage in quotes. Check the edition and page number in the preview if available.
+nasa|NASA Worldview|Compare daily cloud and satellite images|Zoom in on the lake or coastline. Choose a clear day on the timeline, then the same month in another year. Keep the layer and scale unchanged.
+copernicus|Copernicus Browser|Explore European satellite scenes|Draw an area around a landmark and choose a date range. Select two low-cloud scenes from the same sensor. Compare the same layer in each scene.
+earthx|USGS EarthExplorer|Find historical satellite scenes|Select a location, date range and dataset. Preview matching scenes and check for clouds before downloading.
+landsat|LandsatLook|Locate Landsat imagery|Select a location and date. Compare two clear scenes using the same band combination so the colors mean the same thing.
+esri|Esri World Imagery Wayback|Compare aerial imagery with basemaps|Choose two map releases and zoom to the same block. Look up the capture date because the release date can be much later.
+osm|OpenStreetMap|Match streets, rivers and landmarks|Search for a town and a nearby landmark. Compare the bends in roads and rivers with your photo. Treat missing labels as inconclusive.
+earth|Google Earth|Inspect terrain and historical imagery|Find a fixed landmark and switch to historical imagery. Compare buildings and roads using dates shown for the same location.
+mapillary|Mapillary|Compare street-level photographs|Select a street with coverage. Open adjacent frames and match their capture dates and direction of travel.
+streetview|Google Maps|Look at older street views|Find the intersection and open Street View. Look for See more dates. Match the same corner and note the capture month on each view.
+geonames|GeoNames|Find alternate names for places|Search the place name and country. Compare the administrative area and alternate spellings before choosing a result.
+terrain|OpenTopoMap|Read elevation and terrain|Find a mountain or valley. Follow the contour labels and compare the slope with the skyline in the picture.
+oldmaps|OldMapsOnline|Compare historic map editions|Locate the town on the map and narrow the date range. Check the map legend and publication year on the original scan.
+whc|UNESCO World Heritage List|Identify World Heritage landmarks|Search the property name. Check its official boundaries and inscription date in the record and attached maps.
+firms|NASA FIRMS|Check for satellite heat detections|Choose the date and region. Check when the satellite passed overhead. A heat detection alone cannot establish the cause of a fire.
+ems|Copernicus Rapid Mapping|Read emergency mapping products|Find the event by location and date. Compare the map creation time with the imagery date and check the legend for the damage classes.
+noaa|NOAA Climate Data Online|Find historical weather observations|Choose the station and date range. Check how far the station is from the site and whether the values use metric units.
+meteo|Open-Meteo Historical Weather|Compare weather at a location|Choose a location, date and local time zone. Check the model and distinguish the estimates from measurements at a station.
+usgs|USGS Earthquake Catalog|Check earthquake timing and location|Choose a time range and region. Convert the event time to local time and check the magnitude type and depth.
+ports|UN/LOCODE|Look up a port name|Choose the country and search the place name. Check the location code and function column to confirm that the entry is a port.
+portwatch|IMF PortWatch|Compare port activity over time|Open a port and compare nearby weeks. Read the estimation method before interpreting a drop as a disruption.
+airports|OurAirports|Locate airports by code|Look up the airport by city and country. Compare the three-letter and four-letter codes and confirm the location with an official source.
+iata|IATA Code Search|Check airport and airline codes|Select airline or airport before entering a code. Check whether a city code covers more than one airport.
+lens|Google Lens|Find pages using a picture|Choose the camera icon and upload a public image or paste its link. Search the full image, then crop to a sign or building. Open a matching page and check its date.
+tineye|TinEye|Find older copies of a photograph|Upload a public picture or paste its URL. Sort by oldest and open a matching page. The first date in this index may be later than the original publication.
+bingimg|Bing Visual Search|Try a second visual search|Search a public picture, then select just the landmark. Open the matching pages and compare their dates and captions.
+invid|InVID-WeVerify|Check video frames against older images|Use the keyframe tool to select a clear video frame. Search for an earlier copy of that frame and compare the surrounding footage.
+exif|ExifTool|Read camera dates from a local file|Open a copy of the original file locally. Look for DateTimeOriginal and a time zone. Compare them with another record because camera clocks can be wrong.
+media|MediaInfo|Inspect audio and video file details|Open the local video and switch to a detailed view. Record the duration, frame rate and format. An encoding date may be later than filming.
+credentials|Content Credentials Verify|Check a file for content credentials|Use a file you can share. Check the signer and recorded edits. Missing credentials alone do not establish that a picture is fake.
+c2pa|C2PA Specifications|Learn what content credentials can verify|Choose the specification version cited by the viewer. Look up the exact validation message to see which part of the record it concerns.
+vlc|VLC Media Player|Pause a video on a specific frame|Pause before the scene and step forward frame by frame. Record the playback time and save a clear frame for comparison.
+audacity|Audacity|Annotate events in an audio recording|Open a copy and select the passage in the waveform. Listen before and after the quote and record both timestamps.
+suncalc|SunCalc|Check sun position at a given time|Set the location, date and local time. Compare the predicted sun direction with several visible shadows on flat ground.
+sun|Timeanddate Sun|Compare sunrise and sunset times|Enter the city and date. Check the local time zone and compare sunrise and sunset with the claimed time.
+commons|Wikimedia Commons|Check the attribution for an image|Open the file page and check the source, author and license. Look at the file history to see whether the current upload has been edited.
+openverse|Openverse|Search openly licensed media|Filter by license, then follow the result to the original. Confirm the creator and terms before reuse.
+cc|Creative Commons Licenses|Read reuse and credit requirements|Match the license abbreviation and version on the source page. Check the attribution, editing and commercial use conditions.
+nasaimg|NASA Images|Find original NASA media|Search the mission name and date. Compare the NASA ID, caption and credit with the image being shared.
+factcheck|Fact Check Explorer|Find fact-checks about a claim|Search a short claim in the original language. Compare the exact wording and follow the fact-checker's links to the evidence.
+afp|AFP Fact Check|Read international fact-checks|Search by keyword and country. Check whether the fact-check shows the same photograph and caption.
+snopes|Snopes|Look up a recurring rumor|Look up the central claim. Read the dated explanation and sources below the rating to see what was verified.
+fullfact|Full Fact|Check claims about the UK|Search the quoted figure. Check the period, population and original dataset in the explanation.
+bank|World Bank Open Data|Compare indicators across countries|Select an indicator and two countries. Read the definition and unit below the chart. Compare the same year and leave missing values blank.
+un|UN Data|Find official UN statistics|Select the series, countries and years. Check the unit and footnotes for each country before downloading.
+owid|Our World in Data|Read the sources behind a chart|Open the chart's sources and processing notes. Compare countries in the same year and check whether values are per person.
+oecd|OECD Data Explorer|Compare economic indicators|Select a dataset and filter the measure, unit and time period. Open the definitions before exporting the table.
+eurostat|Eurostat Data Browser|Download European statistics|Select a dataset code and set the geography, unit and year. Check flags beside provisional or estimated values.
+eu|data.europa.eu|Browse EU public datasets|Search a topic and filter by publisher and country. Open a distribution file and check when its contents were last updated.
+usdata|Data.gov|Find US public datasets|Search by topic and agency. Read the coverage dates on the publisher's page before using the latest file.
+ukdata|data.gov.uk|Search UK public data|Filter the search by publisher. Compare the period covered by the download with the date on the catalog entry.
+japan|e-Stat Japan|Find Japanese government statistics|Choose a survey and table. Check whether the selected period is a calendar year or a fiscal year before downloading.
+wpp|UN World Population Prospects|Compare population estimates|Select a location and population measure. Check the boundary between estimates and projections and record the projection variant.
+relief|ReliefWeb|Read humanitarian situation reports|Search by country and emergency. Open a situation report and check the reporting period alongside the publication date.
+hdx|Humanitarian Data Exchange|Find humanitarian datasets|Pick the country and dataset. Download the data dictionary and check the date and geographic coverage of each file.
+unhcr|UNHCR Refugee Data Finder|Compare displacement statistics|Select the population category and year. Check which column is country of origin and which is country of asylum.
+comtrade|UN Comtrade|Look up exports by product|Select a reporting country, partner, trade direction and product code. Compare years using the same classification.
+wto|WTO Stats|Compare trade indicators|Choose a measure and reporting economy. Check whether the series covers goods, services or both.
+unctad|UNCTAD Data Hub|Find trade and development data|Choose a table and economy. Read the definitions to distinguish current prices from inflation-adjusted figures.
+ilostat|ILOSTAT|Compare labor statistics|Choose an employment measure and filter the age group, year and sex. Check whether the series uses modeled estimates.
+fao|FAOSTAT|Look up food and farming data|Choose a product, country and year. Check whether the value measures output, area or yield.
+gfw|Global Nature Watch|Explore fishing activity estimates|Choose a region and time period. Check the definition of tree cover loss before describing a change as permanent deforestation.
+ember|Ember Data Explorer|Compare electricity sources|Compare two countries for the same year. Switch between electricity generated and share of generation to see how the ranking changes.
+climate|Climate Watch|Check emissions and climate data|Select an emissions dataset and sector. Check the gases included and treatment of land use before comparing countries.
+companies|Companies House|Search UK company filings|Search for the company name or number. Match the registered number before opening Filing history. Check the dates covered by the document.
+gleif|GLEIF|Identify a legal entity|Search the legal name and jurisdiction. Match the LEI code and verify the record's status and last update.
+abr|ABN Lookup|Check an Australian business number|Search for an Australian Business Number or name. Compare the entity name, status and effective dates with the document.
+gbiz|gBizINFO|Look up a Japanese business|Search the Japanese legal name or corporate number. Match the number before reading grants and procurement records.
+opencorp|OpenCorporates|Find company records across registries|Search the legal name and select the jurisdiction. Verify the company number against the local registry before quoting the record.
+sec|SEC EDGAR|Read US public company filings|Find the company by name or ticker. Open a 10-K for annual results and check the fiscal year and any amendments.
+jpfiling|EDINET|Find Japanese financial disclosures|Find the issuer and filing period. Check the reporting dates and whether a corrected filing supersedes the first document.
+hkex|HKEXnews|Read Hong Kong market announcements|Search the stock code and date range. Check for later clarifications or revised announcements on the same subject.
+asx|ASX Announcements|Find Australian securities announcements|Search the company code. Compare the release timestamp with the period covered by the announcement.
+ted|TED|Check EU award notices|Find an award by buyer or notice number. Compare the contract lot, winning supplier and final amount with the original notice.
+usspend|USAspending|Review US public spending|Filter by award type, recipient and fiscal year. Check obligations and outlays separately before describing money as spent.
+sam|SAM.gov|Find US federal contract notices|Search for an opportunity by notice ID. Check amendments and the response deadline before looking for an award.
+contracts|Contracts Finder|Search UK contracts and awards|Search a buyer or project title. Open the awarded notice and compare the supplier, dates and value with the original listing.
+findtender|Find a Tender|Find UK procurement notices|Find the notice by reference. Follow linked notices to see corrections and whether an award was announced.
+gpatent|Google Patents|Find related patents by keyword|Search by publication number. Check the priority date and patent family to avoid counting the same invention twice.
+epo|Espacenet|Compare patent families|Enter a publication number. Open the patent family and compare the application, publication and grant dates.
+wipo|PATENTSCOPE|Check international patent filings|Search by international publication number. Read the national phase information and verify status with each national office.
+brands|WIPO Global Brand Database|Search for trademarks by name|Search the mark and filter by territory and class. Confirm current registration status with the responsible trademark office.
+legislation|UK Legislation|Look up an earlier UK law|Open the relevant section and choose the version for the event date. Check the commencement and outstanding changes notes.
+eurlex|EUR-Lex|Read official EU legal documents|Search the act number or title. Check the original publication, consolidation date and date of application.
+undocs|UN Digital Library|Find a United Nations document|Enter the document symbol. Check the meeting date, language and whether the record is a draft or an adopted text.
+federal|Federal Register|Check US Federal Register notices|Search the agency and rule title. Check the document type and compare publication and effective dates.
+govinfo|GovInfo|Find official US publications|Select a collection and search the document number. Open the official PDF to verify the page and edition.
+cisa|CISA Advisories|Read official cybersecurity alerts|Search the vendor or product. Read the advisory date and follow the vendor link to verify recommended updates.
+cve|CVE Program|Check a published security notice ID|Look up the identifier from a vendor notice. Read its publication status and follow the official references for fixes.
+apple|Apple Security Releases|Find Apple security updates|Find the release for your device. Compare the listed version with the version shown in Settings.
+android|Android Security Bulletins|Read Android security bulletins|Select the bulletin month and compare the patch level with your device. Check the manufacturer's update notice too.
+mozilla|Mozilla Security Advisories|Check Mozilla security fixes|Select the product and release. Check the fixed version and confirm that your browser has updated.
+enisa|ENISA Publications|Compare European threat reports|Filter by year and topic. Check the reporting period and data sources before comparing figures across reports.
+cert|CERT-EU|Read published incident guidance|Find the product in an advisory. Compare its latest revision with the vendor's update instructions.
+csf|NIST Cybersecurity Framework|Review a cybersecurity framework|Open the framework version used by the organization. Match a stated outcome to its category and supporting evidence.
+ncsc|NCSC Annual Review 2025|Read UK cybersecurity reports|Open the review and note its reporting dates. Read the definition attached to an incident count before comparing years.
+refine|OpenRefine|Clean duplicate rows in a copy|Import a copy of the table. Use a text facet to spot spelling variants and inspect each proposed merge before accepting.
+tabula|Tabula|Turn a text PDF into a spreadsheet|Check that you can select the text in the PDF. Open it in Tabula, draw a box around the table and preview the columns. Export a CSV and compare the totals with the PDF.
+ocr|OCRmyPDF|Make scanned text searchable|Work on a copy of the scan. Choose the document language and compare recognized names and numbers with the original image.
+qgis|QGIS|Explore geographic data layers|Load the boundaries and your table. Join them on a stable area code and check the unmatched rows before mapping.
+gephi|Gephi|Draw connections between records|Import a node table and a list of connections. Check the direction of each link and label what it represents.
+timeline|TimelineJS|Make a timeline of events|Use a copy of the template. Add a date and source for each event and keep private notes out of published sheets.
+datawrapper|Datawrapper|Publish a chart with its sources|Paste a table with one header row. Check number formats, label the units and add the source before publishing.
+raw|RAWGraphs|Compare chart designs|Paste the table and assign columns to visual variables. Verify a few plotted values against the original rows.
+zotero|Zotero|Save citations and page numbers|Save the source to a collection. Check the author and date, then add a note with the page number and the passage you plan to cite.
+ror|Research Organization Registry|Identify research organizations|Enter an institution's name. Compare aliases, location and related organizations before copying its identifier.
+hypothesis|Hypothes.is|Annotate a published passage|Select a passage and check the annotation's visibility before saving. Record the source date in your note.
+webrec|ArchiveWeb.page|Save an interactive public page|Start a recording and visit the public pages you need. Stop the recording and replay the archive to check what was saved.
+replay|ReplayWeb.page|Replay a saved web archive|Open the archive file and choose the original URL. Check the capture time and note any missing media.
+ivod|Legislative video (IVOD)|Find an entire hearing|Search a legislator and date. Note the meeting name and open the full session around the clip.
+speech|Legislative transcripts|Find the exact wording of a speech|Enter a name and an issue such as 學費 (tuition). Read the question before the quote.
+lyclip|Speech index|Find when someone spoke|Match the meeting name, date and start time. Speakers can appear more than once.
+lyreply|Written replies|Read the cabinet’s written response|Use a subject or letter number. Check the reply date against the spoken answer.
+lyprint|Gazette scans|Read the original printed page|Select a volume and issue. Older scans may require paging through the meeting record.
+lyvote|Roll-call data|Find a vote by time and motion|Download the CSV. Match voteTime and voteIssue, then look for 表決結果名單 in the gazette for names.
+lymeet|Meeting records|Find attendance and decisions|Choose the session and check 出席 for attendance and 決議 for decisions. Attendance does not establish a vote.
+lyopen|Parliamentary open data|Find official legislative datasets|Choose meetings for votes or proceedings for bills. Check coverage and field descriptions.
+hear|Public hearings|Read testimony at a public hearing|Find the committee and date. A witness statement is separate from a legislative decision.
+debatetw|Committee records|Follow a bill through committee|Search the bill name and committee. Separate adopted wording from proposals left for debate.
+lylaw|Law history|Compare old and new provisions|Select a law, amendment date and article. Read the reasons for each edit.
+lyproposal|Bill sponsors|Who proposed the bill?|Find the bill number. Read 提案人 for sponsors and 連署人 for co-signers.
+proclamation|Presidential orders|Check the publication date of a law|Search by law and date. Record the order number and check when the text takes effect.
+draft|Public consultations|Find a policy draft and comments|Use the agency or draft title. Check the consultation period and replies.
+gazette|Executive Gazette|Read proposed regulatory changes|Search by agency or subject. Open the attachment and check the comment deadline.
+bill|Legislative Gazette|Did the bill pass?|Find the meeting by bill title. Look under 決議 for the decision or 表決結果名單 for a roll call.
+gov|Taiwan government services|Find an online application|Search the service name, such as 戶籍謄本 for a household transcript. Check eligibility and documents.
+cabinet|Cabinet meetings|What did the cabinet decide?|Search a phrase and date. Read the decision and attached draft separately.
+clarify|Official clarifications|Read an agency’s own explanation|Search the issue and date. Compare the agency’s statement with the records it cites.
+track|Government projects|Track project progress|Search the project and agency, including completed projects. Check the last update.
+manifesto|Election bulletins|Read original campaign pledges|Select an election or referendum, year and district. Keep the page number and exact wording.
+election|Election results|Compare votes and turnout|Select the year, race and district. Check whether a percentage uses valid votes or all eligible voters.
+donations|Political donations|Read campaign finance reports|Choose a filer and reporting period. Keep income separate from expenses and avoid counting totals twice.
+lybudget|Budget library|Was the funding frozen or cut?|Choose the year and program. Search 減列 for cuts, 凍結 for freezes and 解凍 for later releases.
+budgetguide|Budget search guide|Find proposals and final resolutions|Follow the examples for committee review and the final floor decision. Compare the document titles.
+budgetquery|Agency budgets|How much funding was approved?|Open 單位預算書瀏覽 and choose the agency and year. 千元 means thousands of dollars.
+budgetbook|Budget books|Compare proposed and final amounts|Choose 預算案 for the proposal or 法定預算 for approved totals. Check funds separately.
+specialtw|Special budgets|Check multi-year funding|Search the plan name. Separate the total across all phases from a single year.
+budgetstudy|Budget research|Read legislative budget analysis|Filter reports by agency and year. Compare recommendations with the final vote.
+finaltw|Final accounts|How much was spent?|Use the same year and agency. 院編 is the cabinet version and 審定 is the audited version.
+audit|Audit reports|Read audit findings|Choose a year and central or local government. Find the program and follow up in the next report.
+budgetview|Budget explorer|Compare budget shares|Use one year and one grouping. Do not add agency totals to spending categories.
+localout|Local spending|Compare county spending|Download the table and filter by year and county. Check the units before calculating per capita figures.
+localin|Local revenue|How much did local governments receive?|Compare counties in the same year. Check final accounts for tax and grant details.
+debt|National debt|Look up outstanding debt|Check the date and debt maturity. The balance differs from borrowing during the year.
+wa|Taiwan Web Archive|Find an old government page|Browse agency collections and capture dates. Some interactive content may be missing.
+nationalarc|National Archives|Find historic government documents|Try former agency names and the year. Check the file number and image access terms.
+neararc|Government records index|Find which agency holds a record|Search the agency, subject and dates. Keep the file number for any access request.
+historicalgaz|Gazette archive|Find old official notices|Search older agency names and a title phrase. Note the issue, page and notice number.
+business|Business registry|Is the company registered?|Use the full invoice name or eight-digit business number. Check the address and 公司狀況 for status.
+labor|Labor violations|Has an employer been fined?|Search the legal employer on a payslip. Check decision dates and the rule cited.
+mops|MOPS disclosures|Read a listed company’s announcements|Enter the stock code. Compare the event date with the publication date and later corrections.
+taxreg|Tax registration|Find the seller’s registered name|Search the invoice name and compare the business number and address.
+parks|Industrial parks|Which firms are in this park?|Search by park or business. Confirm the full registered company name.
+price|Property sales|What did nearby homes sell for?|Choose a district and period. Compare similar floors and ages and check whether parking is included.
+land|Cadastral map|Find a parcel on a map|Locate a street, turn on parcel boundaries and zoom in. Treat map lines as approximate.
+post|Postal codes|Find a six-digit postal code|Enter the city, street and number. Check odd and even ranges and alleys.
+renttw|Rents|Compare median rent by district|Select housing type and period. Check which leases were included before estimating market rent.
+housing|Housing statistics|How affordable is housing?|Choose a county and quarter. Compare price-to-income and mortgage burden separately.
+air|Air quality|Check a nearby monitoring station|Select a station and read the time, air quality index and pollutant levels.
+pollution|Environmental penalties|Has this plant been fined?|Search the company, then verify the plant address, date and pollution category.
+radmon|Radiation monitors|Check station readings|Use the same station and units over time. A single reading cannot establish personal exposure.
+uvindex|UV observations|Check a recorded UV index|Choose a station and time. Distinguish measurements from forecasts and daily peaks.
+tender|Public procurement|Who won the contract?|Select 決標查詢 and enter an agency or project. Find 得標廠商 and use the case ID to check the tender.
+mark|Trademark search|Has this name been registered?|Try the full name and shorter terms. Check goods or services and the current status.
+patent|Patent guide|Check a patent number|Follow the official search link and compare the certificate number, title and publication.
+patsearch|Patent database|Find a patent application|Search the applicant or a technical term. Verify the publication number, territory and date.
+adspend|Public advertising|What did an agency spend on publicity?|Choose the agency, year and month. Look for 實支金額 for actual spending.
+soil|Soil liquefaction|Explore regional soil conditions|Locate the neighborhood and read the legend. A regional map cannot assess one building.
+flood|Flood scenarios|How deep could flooding be?|Locate an intersection, choose a rainfall scenario and check the depth colors. This is a simulation.
+fault|Active faults|Where are mapped faults?|Find the region and fault. Check map scale and date. This cannot rate a specific property.
+debris|Debris flows|Find monitored streams|Choose county and township. Keep the stream number and check the map date.
+slopemap|Slope hazards|Check slope and landslide maps|Locate the settlement and select a hazard layer. Check live warnings separately.
+weather|Weather history|How much did it rain that day?|Choose a nearby station and month. Check daily precipitation and missing observations.
+water|Reservoirs|How full is the reservoir?|Choose a reservoir and read available volume, percentage and time together.
+quake|Earthquakes|Where was the epicenter?|Open a report by event time. Compare magnitude with intensity at each location.
+recall|Product recalls|Is my appliance recalled?|Find the brand and model, then match the batch printed on the appliance.
+nhi|Health insurance|Which clinics accept national insurance?|Filter by area and clinic type. Confirm opening hours with the clinic.
+stay|Tourism registry|Is this guesthouse registered?|Choose the county and search the property. Compare its permit and address with the listing.
+foodcheck|Food inspections|Which imports failed border checks?|Match the product, origin, lot and date. Check the action taken before assuming distribution.
+heritage|Cultural heritage|Is this building protected?|Search its name or district. Read the classification and designation date.
+road|Road conditions|Why is traffic delayed?|Check the direction, kilometer marker and incident time for the route.
+hotspot|Crash hotspots|Compare crash locations|Pick a road or school zone. Match date ranges and account for different traffic volumes.
+trafficraw|Crash records|Find historical road incidents|Filter by road and year. Check whether each row counts a person or a crash.
+ttsb|Transport investigations|Read an accident report|Select transport type and date. Look for the final report and subsequent recommendations.
+judgment|Court judgments|How did the court rule?|Try 押金 (deposit) in 簡易查詢 or use the case number. Read 主文 for the outcome and 理由 for the reasons. Check for later decisions.
+laws|Laws and regulations|Which wording applied at the time?|Find the law and open 沿革 for revisions. Use 歷史法規 to check older versions and effective dates.
+constcourt|Constitutional Court|Read a constitutional ruling|Search by year or case ID. Separate the main ruling from individual opinions.
+juddata|Judicial statistics|Download court data|Search a subject and check the agency, years and update cycle. Totals cannot explain an individual case.
+population|Household statistics|Which areas lost residents?|Compare the same month across years. Registration and actual residence can differ.
+economy|Economic indicators|How have prices or wages changed?|Search 消費者物價指數 for consumer prices. Use the same period and index base.
+tradetw|Taiwan trade|Compare imports and exports|Select a trade direction, product code, country and period. Match currency and quantity units.
+agprice|Produce prices|Compare wholesale food prices|Choose a market, crop and grade. Check volumes and market closures before comparing days.
+opendata|Open data portal|Download public datasets|Search a subject and check column descriptions, dates and reuse terms.
+grb|Research grants|Find publicly funded research|Search a topic and year. Check the sponsor, institution and results summary.
+reporttw|Official travel reports|Read a government study trip report|Search an agency or destination. Compare the trip dates with the report and later actions.
+datafund|Budget datasets|Download agency budget tables|Check the year and follow the publishing agency’s link. Verify the version and fund.
+statportal|Official statistics|Trace a number back to its source|Search the indicator name. Check units and notes. 年增率 compares with a year earlier.
+calendar|Release calendar|Was the figure published at the time?|Find the planned date and confirm the actual release. Distinguish the reference month.
+statsmo|Interior statistics|Compare local government figures|Choose a subject, region and period. Check whether the table counts people or households.
+statmap|Statistical areas|Check geographic boundaries|Compare the boundary codes and years. Areas with the same name can change.
+occupation|Pay by occupation|How much do similar jobs pay?|Choose year, industry and role. Check whether pay includes bonuses or overtime.
+earnings|Wage distribution|What does a typical worker earn?|Select a sector and month. Look for 中位數 for the median and check what is included.
+jobs|Taiwan jobs|Compare job listings|Search a role and region. Check salary, hours, employer and listing date.
+safety|Workplace safety|Read published workplace incidents|Search a year and incident type. Identify the employer, contractor and location separately.
+agenttw|Recruitment agencies|Check an agency’s credentials|Search by full name or license. Match the branch and review year.
+fairtrade|Fair Trade Commission|Find false advertising decisions|Search the company or product. Read the decision and any later appeals.
+financial|Financial penalties|Check regulatory decisions|Use the full name of the bank or insurer. Check the entity and dates named in the notice.
+grant|Public grants|Which groups received grants?|Search annual or quarterly reports for the organization. 核定 means approved and 撥付 means disbursed.
+charity|Fundraising permits|Check a fundraising campaign|Search a group or event. Compare the permit, collection dates, target and amount raised.
+planning|Urban plans|What is planned for this lot?|Choose the city and planning area. Compare map legends and latest amendments.
+landdept|Land administration|Find assessed land values|Search 公告土地現值 and choose the year and parcel. Assessed value can differ from sale price.
+oldmap|Historic maps|Compare past roads and coastlines|Search a place and switch map years. Check alignment against two fixed landmarks.
+aerialtw|Aerial archive|Find older aerial photographs|Check the capture date and coverage. Some images require payment or an application.
+fhy|Water conditions|Check live gauges and alerts|Choose a station. Look for units and timestamps. Use historical records for older events.
+hydro|Hydrology|Find historic gauge readings|Choose a river or station. Verify the available years and height reference level.
+waterquality|Water quality|Compare sampling results|Pick the water body, station and measure. Use the sample date rather than the publication date.
+eia|Environmental reviews|Find development assessments|Search the project name or developer. Compare original plans, revisions and the final review.
+soilpoll|Soil remediation|Is a site still under review?|Match the parcel number and check for later changes or removal from the list.
+envdata|Environment data|Download monitoring history|Search the measure plus 歷史 (history). Retain station IDs and missing data codes.
+typhoontw|Typhoon archive|Compare storm tracks and strength|Find the name and year. Check the time zone on the track map.
+climatedata|Climate projections|Compare future climate scenarios|Select the area and measure. Note the baseline and projection period. These are not daily observations.
+clinic|Clinic registry|Check a clinic’s registration|Open 醫事機構查詢. Search the city and name, then confirm the address and status.
+druglic|Medicine permits|Verify a medicine license|Use the permit number on the box. Match the drug name, form and license date.
+outbreak|Disease statistics|Compare reported case counts|Choose disease, location and week. Separate notifications from confirmed cases.
+cram|Tutoring registry|Is a tutoring center registered?|Search part of the name. Compare the official branch and classroom address.
+kindergarten|Kindergartens|Find published preschool penalties|Check the school’s official name and local notices. Verify dates and previous names.
+schoolmap|School map|Find nearby schools|Choose a district or address and school type. Check enrollment zones separately.
+university|Higher education|Compare university data|Choose institution and academic year. Verify which students or faculty are counted.
+memorytw|Taiwan Memory|Find local photographs and stories|Search an old place or event name. Check credits, dates and reuse terms.
+artifacts|Collections|Read a museum record|Find the institution and object. Save its accession number, date and rights notice.
+historytw|History collections|Find records across museums|Search an event or old place name. Compare source collections to identify duplicates.
+performance|Performance reports|Did the ministry meet its goals?|Search a plan in the annual report. Compare targets, results and reasons for delays.
+cyreport|Control Yuan reports|Read an investigation|Search a public agency or event. Separate the original allegation from findings. Browser verification may be required.
+cycorrect|Corrective actions|Read a corrective decision|Search the case or agency. Check the findings and follow-up. Browser verification may be required.
+ref0|GitHub accounts|Account and organization names|
+ref1|Bluesky handles|Domain-based handles|
+ref2|Google Brand Accounts|Manage brand accounts|
+ref3|Mastodon verification|Verified profile links|
+ref0_4|Namechk|Quick username availability check across social media and domains|
+ref0_6|NameCheckup|Username and domain availability checking with WHOIS info|
+ref0_15|Keybase|Looking up verified social accounts|
+ref4|Gmail headers|Read email headers|
+ref5|Gmail phishing help|Report phishing|
+ref6|Outlook protection|Block fake senders|
+ref7|DMARC.org|Sender authentication policy|
+ref8|Google mail authentication|Check incoming mail authentication|
+ref9|FTC phishing guidance|Recognize scam messages|
+ref1_22|Disposable Email Domains|Detecting disposable and temporary email addresses during verification|
+ref1_25|Have I been pwned?|Check your own email for reported breaches|Enter your own email address. Read the incident dates and affected data types. Do not type a password into the email field.
+ref10|ICANN Lookup|Check a domain registration date|Enter a domain name without the page path. Compare the registration date with the site's claims. A domain can change hands, so its age alone cannot establish trust.
+ref11|IANA Root Zone Database|Find the official domain registry|
+ref12|TWNIC Whois|Check Taiwanese domain registration|
+ref13|Google Safe Browsing|Check website safety warnings|Check the public website address without personal tokens. Read any warning. A clean result cannot guarantee that a site is safe.
+ref14|Google phishing reports|Report a phishing site|
+ref15|ICANN complaints|File a registration complaint|
+ref16|Cloudflare Radar|View internet trends by country|
+ref17|W3C Link Checker|Check links on your own site|
+ref18|Mozilla certificates|Read certificate information|
+ref2_65|Trend Micro Site Safety Center|Website safety verification|
+ref2_144|Windows Defender Security Intelligence (WDSI)|Reporting malicious sites to Microsoft and checking URL threat status|
+ref19|AWS Health|Check AWS service incidents|
+ref20|Azure Status|Check Azure service status|
+ref21|Google Cloud Service Health|Review Google Cloud outages|
+ref22|Cloudflare Status|Check CDN disruptions|
+ref23|Google Workspace Status|Check mail and document services|
+ref24|AWS Open Data|Find open datasets on AWS|
+ref25|Google Cloud Public Datasets|Find public analytics datasets|
+ref26|Azure Open Datasets|Find Microsoft research datasets|
+ref27|Cloud Security Alliance|Read cloud governance guidance|
+ref28|AWS shared responsibility|Understand shared responsibilities|
+ref29|IANA number resources|Understand IP address allocation|
+ref30|IEEE Registration Authority|Understand network vendor codes|
+ref31|IEEE OUI|Check your own hardware vendor|
+ref32|APNIC statistics|Compare IPv6 adoption|
+ref33|RIPE Labs|Explore European connectivity statistics|
+ref34|Google IPv6 adoption|Compare IPv6 usage over time|
+ref35|Internet Society Pulse|Read national connectivity trends|
+ref36|IODA|Check regional outages|
+ref4_24|IPv4 CIDR Report|Explore global IPv4 routing trends|
+ref4_29|IPv6 CIDR Report|Explore global IPv6 routing trends|
+ref37|Flickr|Find public photos by subject|
+ref38|YouTube|Check the original channel and upload date|
+ref39|Vimeo|Find a creator’s video|
+ref40|Google Fonts|Identify a typeface|
+ref41|Library of Congress Prints|Check a historical photo’s catalog ID|
+ref5_1|Bing Images|Cropped reverse-image matching and visual component analysis|
+ref5_5|Yandex Images|Finding non-Western image sources and modified variants|
+ref5_6|Baidu Images|China-specific image source discovery|
+ref5_15|RevEye Reverse Image Search|Multi-engine reverse image pivoting from a single browser action|
+ref5_20|SauceNAO|Tracing image origins and duplicate postings|
+ref5_37|GeoSetter|Bulk geolocation metadata review and correction|
+ref5_43|Exiv2|Programmatic metadata parsing and editing pipelines|
+ref5_45|Apache Tika|Scalable metadata extraction across heterogeneous document sets|
+ref5_47|Hachoir|Read media file structure|
+ref5_49|Metadata2Go|Inspect public file properties|
+ref5_51|Forensically|Compare repeated image areas|
+ref5_52|i2OCR|Multilingual OCR extraction without account creation|
+ref5_53|New OCR|General-purpose OCR from scanned pages and images|
+ref5_54|Online OCR|Quick OCR to Word|
+ref5_56|Google Videos|Find videos of an event|
+ref5_57|Bing Videos|Compare video thumbnails|
+ref5_58|Internet Archive Movies|Find historical films|
+ref5_68|Print YouTube StoryBoard Instructions|Create a video contact sheet|
+ref5_72|YouTube Data Tools|Review public video information|
+ref5_84|Scribd|Check a document version|
+ref5_90|WhatTheFont|Identifying unknown fonts from screenshots or photos|
+ref5_91|Font Squirrel|Compare typeface features|
+ref42|Meta Ad Library|Compare ads across Meta platforms|
+ref43|Google Ads Transparency|Check advertiser disclosures|
+ref44|TikTok Commercial Content Library|Find public ad records|
+ref45|Bluesky search|Find the original post|
+ref46|X advanced search|Search public posts by date|
+ref47|Reddit Search|Check when a discussion started|
+ref48|LinkedIn|Check a public company profile|
+ref49|Threads|Find public discussions|
+ref50|Instagram|Compare a brand’s photo captions|
+ref51|Meta Transparency|Read content moderation policies|
+ref52|Mastodon|Understand server names|
+ref6_21|RiteTag|Hashtag trend analysis and campaign tag selection|
+ref6_32|Fedica|Cross-platform social analytics and tracking|
+ref6_57|Tumblr|Finding content and user profiles by tag or keyword across Tumblr|
+ref6_67|Social Searcher|Cross-platform social media content search|
+ref53|Discord Discover|Find public communities|
+ref54|Signal Support|Read official messaging guidance|
+ref55|LINE Fact Checker|Check a forwarded message|
+ref56|WhatsApp Help Center|Understand forwarding labels|
+ref57|Telegram FAQ|Identify public channel posts|
+ref58|Slack Help|Search your own workspace|
+ref59|Discord Safety|Report impersonation|
+ref7_1|Disboard|Discovering public Discord communities and server metadata|
+ref7_11|TGStat|Telegram channel trend analysis and engagement benchmarking|
+ref7_13|Sogou WeChat|Discovering public WeChat posts and organization presence|
+ref60|ORCID|Check author affiliations|
+ref61|VIAF|Compare author name variants|
+ref62|ISNI|Find a creator identifier|
+ref63|Library of Congress Authorities|Check library name records|
+ref64|Wikidata|Read cited biographical sources|
+ref65|DBLP|Identify computing publications|
+ref66|Semantic Scholar|Compare research authors|
+ref67|Open Library Authors|Look up pen names and books|
+ref68|Europe PMC|Verify a paper by institution and date|
+ref69|FTC romance scams|Recognize romance fraud|
+ref70|Tinder Safety|Review dating safety tips|
+ref71|Bumble Safety|Find safety support|
+ref72|Hinge Help|Report impersonation|
+ref73|Scamwatch Romance Scams|Spot investment scams|
+ref74|Taiwan 165|Find Taiwan fraud alerts|
+ref76|NANPA|Check North American area codes|
+ref77|Ofcom Numbering|Look up UK numbering ranges|
+ref78|FCC Consumer Center|Understand caller ID spoofing|
+ref79|Whoscall|Recognize suspected spam calls|Treat a caller label as a clue. If a caller claims to be your bank, hang up and call the number printed on your card.
+ref80|libphonenumber|Check number formatting|
+ref81|FTC Do Not Call|Review telemarketing protections|
+ref10_1|Numbering Plans|Telephony standards and numbering-plan validation|
+ref10_20|Hiya|Spam classification and caller-ID enrichment on mobile workflows|
+ref82|UK Find Case Law|Read UK court decisions|
+ref83|Australian law|Find Australian statutes and cases|
+ref84|CanLII Canada|Search Canadian case law|
+ref85|US Congress|Check US bills and votes|
+ref86|Japan e-Gov Laws|Find Japanese laws|
+ref11_1|Regrid (US Only)|Parcel mapping and property boundaries|
+ref11_4|Redfin|Property history and market data|
+ref11_6|World Legal Information Institute|International legal research|
+ref11_15|Caselaw Access Project|Historical legal opinion research|
+ref11_16|CourtListener|Federal court opinion and docket search|
+ref11_17|Docket Alarm|Litigation docket tracking|
+ref11_19|PACER|Official federal court documents|
+ref11_20|Free Law RECAP Archive|Free federal court documents|
+ref11_21|UniCourt|Multi-state litigation search|
+ref11_25|Gov Data Canada|Canadian federal public data|
+ref11_34|NACo County Explorer|County-level demographic analysis|
+ref11_36|US Patent Office Search|US patent search|
+ref11_41|FEC|Federal campaign finance records|
+ref11_46|GOVDATA - Das Datenportal für Deutschland (German)|German administrative data|
+ref11_47|Open-Data-Portal München (German)|Munich municipal administrative data|
+ref11_48|Searchable FCC ID Database|Electronics device certification lookup|
+ref87|FATF|Read country evaluations|
+ref88|UK Sanctions List|Review UK sanctions|
+ref89|EU Sanctions Map|Compare EU restrictions by country|
+ref90|World Bank Debarments|Review debarred companies|
+ref12_0|OpenSanctions|Bulk sanctions and PEP screening across consolidated global watchlists|
+ref12_1|OFAC Sanctions List Search|Checking individuals or entities against U.S. sanctions programs|
+ref12_3|dilisense|Commercial AML/KYC sanctions screening and PEP checks|
+ref12_4|NameScan|Quick free sanctions and PEP screening with adverse media checks|
+ref12_7|OpenOwnership|Investigating beneficial ownership of corporate entities across jurisdictions|
+ref12_8|ICIJ Offshore Leaks Database|Tracing offshore company structures and hidden ownership from leaked documents|
+ref12_9|OCCRP Aleph|Cross-referencing persons and companies across public records|
+ref91|France Business Directory|Find a French company by SIREN|
+ref92|Singapore Bizfile|Search Singapore business records|
+ref93|Hong Kong Companies Registry|Check Hong Kong company filings|
+ref94|German Company Register|Read German business notices|
+ref13_0|AnnualReports.com|Locating and downloading public company annual reports|
+ref13_4|Commercial Register - Worldwide|Searching Swiss corporate registry for businesses registered in St. Gallen|
+ref13_8|Global EDGE Resource Directory|Finding international business intelligence resources and databases by topic|
+ref13_9|Google Finance|Quick financial overview|
+ref13_18|Europages|Finding European suppliers|
+ref13_24|Crunchbase|Startup funding research|
+ref13_28|XING|Professional background research for German and European contacts|
+ref13_31|VAT Number Validation|Validating EU VAT registration numbers and identifying registered businesses|
+ref95|NTSB CAROL|Read transport investigation records|
+ref96|US Aviation Statistics|Check flight punctuality|
+ref97|NHTSA Recalls|Find vehicle recalls|
+ref98|IMO|Read maritime conventions|
+ref99|Equasis|Review vessel inspections|
+ref100|Mobility Database|Find transit datasets|
+ref14_1|NHTSA Vehicle API|VIN decoding and US vehicle specification checks|
+ref14_3|carVertical VIN Decoder|Cross-border vehicle history and ownership verification|
+ref14_4|autoDNA VIN Lookup|VIN-based damage|
+ref14_13|OpenAIP World Aeronautical Database|Airspace and airfield intelligence with reusable open data|
+ref14_17|OpenSeaMap|Nautical geolocation and maritime infrastructure mapping|
+ref14_19|Global Fishing Watch|Illegal fishing detection and fisheries activity intelligence|
+ref14_22|OpenRailwayMap|Rail infrastructure mapping and line characteristic analysis|
+ref14_23|Treinposities (Dutch trains)|Real-time and historical Dutch train tracking|
+ref14_25|Track-Trace|Package tracking and supply-chain movement checks|
+ref101|GPS Visualizer|Plot your own GPS route|
+ref102|GSI Maps Japan|Compare historical aerial photos|
+ref103|USGS National Map|Find US topographic maps|
+ref104|MapCarta|Compare landmarks and place names|
+ref105|OpenAerialMap|Find open aerial images|
+ref15_0|Astrometry|Geolocating night sky photos by star patterns|
+ref15_13|OpenSignal|Comparing cellular signal quality by carrier and location|
+ref15_18|Bing Maps|General geolocation and route context with Microsoft map data|
+ref15_19|HERE Maps|Commercial-grade map and route analysis|
+ref15_25|Historic Aerials|Comparing land and infrastructure changes over decades|
+ref15_28|Yandex.Maps|Geolocation research in Russia/CIS where western maps are weaker|
+ref15_30|Baidu Maps|Geolocation and POI discovery in mainland China|
+ref15_32|Naver (Korean)|Geolocation and POI analysis in South Korea|
+ref15_38|Hivemapper|Street-level imagery in areas with limited mainstream coverage|
+ref15_40|NEXRAD Data Inventory Search|Locating radar archives for weather-event correlation|
+ref15_41|MapQuest|Route analysis and multi-stop planning|
+ref15_44|Hiking & Biking Map|Compare walking and cycling trails|
+ref15_47|SkyFi|Finding open and commercial satellite scenes from one interface|
+ref106|OpenAIRE Explore|Search European research|
+ref107|DOAJ|Find open access journals|
+ref108|CORE|Locate open papers|
+ref109|PubMed Central|Search biomedical literature|
+ref110|ERIC|Find education research|
+ref111|GitHub open source|Find an open project|
+ref112|DataCite Commons|Resolve a research DOI|
+ref113|Google Search Help|Learn search filters|
+ref16_0|Google|General web OSINT|
+ref16_1|Bing|Alternative to Google|
+ref16_4|StartPage|Privacy-preserving Google searches|
+ref16_5|Yandex|Russian/post-Soviet OSINT|
+ref16_6|Baidu|Chinese language OSINT|
+ref16_12|Mojeek|Privacy-preserving searches|
+ref16_13|Swisscows|Privacy-conscious searches|
+ref16_14|Brave|Privacy-preserving searches|
+ref16_17|eTools.ch|Privacy-preserving meta searches|
+ref16_27|PubPeer|Browse Academic / Publication Search|
+ref16_28|BASE|Broad academic literature search across open-access and institutional repositories|
+ref16_30|PubMed|Biomedical|
+ref16_31|Open Library|Finding and borrowing digitized books|
+ref16_33|UK National Archives|UK historical records|
+ref16_38|Science Direct|Browse Academic / Publication Search|
+ref16_41|Copyscape Plagiarism Checker|Browse Academic / Publication Search|
+ref16_44|The Open Syllabus Project|Find course reading lists|
+ref16_48|Flipboard|Find curated news|
+ref16_50|NewspaperARCHIVE.com|Search newspaper scans|
+ref16_51|PressReader.com|Compare front pages|
+ref16_52|Newspaper Map|Find local news by location|
+ref16_53|NewsBrief|Compare multilingual coverage|
+ref16_54|AllYouCanRead.com|Find regional magazines|
+ref16_55|World News|Find international coverage|
+ref16_56|NewsNow.co.uk|Compare topic coverage|
+ref16_58|Inshorts|Read Indian news summaries|
+ref16_67|Google Alerts|Set topic alerts|
+ref16_68|Google Custom Search Engine|Configure a site-limited search|
+ref114|Hacker News Search|Find earlier tech discussions|
+ref115|Stack Exchange|Search specialized questions|
+ref116|Discourse Meta|Understand public forums|
+ref117|Medium|Find public essays|
+ref118|WordPress Reader|Search public blogs|
+ref119|PTT Web|Find a public forum thread|
+ref120|Dcard|Check post dates and corrections|
+ref121|Lemmy|Explore federated forums|
+ref122|GitHub Discussions|Separate community discussion from announcements|
+ref17_2|Discord Bot List|Discord bot discovery and ecosystem mapping|
+ref17_5|BoardReader|Finding forum threads and topic-centric discussion history|
+ref17_7|Craigslist Forums|Reviewing Craigslist community discussions and regional forum activity|
+ref17_8|Delphi Forum Search|Niche forum discovery and historical community thread review|
+ref17_9|Google Groups Search|Researching archived mailing-list and discussion-group content|
+ref17_13|netsplit.de|Passive IRC channel discovery and network trend checks|
+ref123|Australian Web Archive|Browse Australian web archives|
+ref124|Canada Government Web Archive|Read older Canadian government pages|
+ref125|Japan WARP|Find archived Japanese agency pages|
+ref126|Arquivo.pt|Learn about web preservation|
+ref127|DigitalNZ|Explore New Zealand collections|
+ref128|DPLA|Find US digital collections|
+ref129|Hong Kong library collections|Read historic newspapers|
+ref130|Taiwan Memory|Explore Taiwanese local history|
+ref18_1|Archive.is|Capturing and retrieving snapshots of volatile web pages|
+ref18_5|Common Crawl|Large-scale historical web content mining and corpus analysis|
+ref18_7|PDF My URL|Generating quick PDF evidence captures of web pages|
+ref18_9|Wayback Machine Chrome Extension|Fast archive lookups while browsing dead or changed pages|
+ref18_11|UK Web Archive|Accessing preserved UK web content and historical domain captures|
+ref18_19|Stanford SNAP|Network analysis modeling and graph-based OSINT experimentation|
+ref18_20|UCI Spambase|Email spam model benchmarking and feature-engineering practice|
+ref18_22|TV Closed Caption Search|Finding broadcast mentions by keyword and time period|
+ref131|IATE|Compare official EU terminology|
+ref132|MOE Mandarin Dictionary|Read Chinese definitions|
+ref133|Chinese Character Variants|Identify uncommon Chinese characters|
+ref134|Jisho|Find Japanese readings|
+ref135|Forvo|Hear name pronunciations|
+ref19_0|Bing Translate|Quick translation of text and webpages|
+ref19_1|Cambridge Dictionary|Word-level translation and bilingual dictionary lookups|
+ref19_2|DeepL Translator|High-accuracy translation of documents and technical text|
+ref19_4|Google Input Tools|Typing non-Latin scripts and transliterated input|
+ref19_5|Google Translate|Quick translation across broad language coverage|
+ref19_7|Slangit - The Slang Dictionary|Understanding current online slang and acronym usage|
+ref19_8|Urban Dictionary|Interpreting emerging slang and culture-driven terms|
+ref19_9|Wiktionary|Word definitions|
+ref19_10|Word Reference|Word-level translation with conjugation and usage context|
+ref136|Google Play|Verify the Android publisher|
+ref137|App Store|Check iOS versions and privacy labels|
+ref138|F-Droid|Compare open Android releases|
+ref139|Apple App Privacy Report|Review your app privacy report|
+ref140|Android Privacy Dashboard|Check phone app permissions|
+ref141|Android Studio|Preview your own app|
+ref142|Apple Platform Security|Understand device protections|
+ref20_0|Genymotion|Testing mobile apps|
+ref20_1|BlueStacks|Quick Android testing|
+ref20_8|Signal Private Messenger|Identity verification|
+ref20_10|Telegram|Check official Telegram apps|
+ref20_12|WhatsApp Messenger|User verification|
+ref20_15|LINE|Asian market user discovery|
+ref143|Tor Metrics|Read aggregate network statistics|
+ref144|Tor Research|Find research publications|
+ref145|Europol Cybercrime|Read public criminal case updates|
+ref146|US Justice Department News|Search official case releases|
+ref147|National Crime Agency UK|Review UK agency announcements|
+ref148|FBI IC3 Reports|Read cybercrime reports|
+ref149|Taiwan FactCheck Center|Find Taiwan fact checks|
+ref150|MyGoPen|Check messaging rumors|
+ref151|Cofacts|Check a forwarded claim|
+ref152|IFCN|Read fact-checking standards|
+ref153|BBC Verify|See how video reports were verified|
+ref154|Bellingcat Resources|Read open source case studies|
+ref155|EDMO|Find European fact checks|
+ref156|C2PA|Understand content credentials|
+ref22_0|DeepFake-Detect|Research-grade deepfake detection model experimentation|
+ref22_3|DeepfakeBench|Comparing deepfake detector performance across common benchmarks|
+ref22_7|TruthScan Deepfake Detector|Operational deepfake triage with enterprise-grade reporting|
+ref22_8|Duke Reporters' Lab|Finding and benchmarking fact-checking organizations worldwide|
+ref22_10|PolitiFact|Verifying political statements and tracing source-backed ratings|
+ref22_11|SciCheck|Validating scientific and medical claims in public discourse|
+ref22_17|Verification Handbook|Learning repeatable verification workflows for UGC and breaking news|
+ref157|Bitcoin Explorer|Check Bitcoin confirmations|
+ref158|Blockstream Explorer|Compare Bitcoin blocks|
+ref159|Solana Explorer|Check Solana confirmations|
+ref160|Solscan|Read public Solana transactions|
+ref161|PolygonScan|Check Polygon transaction status|
+ref162|Arbiscan|Verify an Arbitrum block time|
+ref163|BaseScan|Check a Base transaction|
+ref164|BscScan|Read BNB Chain transactions|
+ref165|Ethereum.org|Understand Ethereum receipts|
+ref166|Chainabuse|Review community scam reports|
+ref23_10|Blockchair|Cross-chain address and transaction search with privacy-friendly interface|
+ref23_12|Etherscan|Ethereum and EVM transaction analysis|
+ref23_16|DefiLlama|DeFi protocol TVL comparison and yield aggregation across chains|
+ref23_17|Dune Analytics|Custom blockchain data analysis and dashboard creation via SQL queries|
+ref23_28|Etherscan NFT Tracker|Ethereum NFT transaction tracking and collection analysis|
+ref23_29|OpenSea|Multi-chain NFT trading history and collection-level analysis|
+ref167|Ruten|Compare product listings|
+ref168|Yahoo Auctions|Check secondhand model numbers|
+ref169|Carousell Taiwan|Compare secondhand prices|
+ref170|Mercari Japan|Compare Japanese resale listings|
+ref24_1|Kijiji - Canada Classifieds|Canadian classified investigations|
+ref24_2|Quikr - India Classifieds|Indian classifieds investigations|
+ref24_3|eBay|Seller profile research|
+ref24_4|OfferUp|Local US marketplace investigations|
+ref24_8|Search Tempest|Multi-city Craigslist investigations|
+ref24_10|Kleinanzeigen.de|German classifieds investigations|
+ref171|GS1 Verified|Check product barcodes|
+ref172|ZXing Decoder|Preview a public QR code|
+ref173|Unicode Code Charts|Compare look-alike characters|
+ref174|Unicode character search|Find a character by name|
+ref175|MDN URL encoding|Understand percent-encoded URLs|
+ref176|JSON Formatter|Check public JSON formatting|
+ref177|RFC 4648|Read text encoding standards|
+ref25_0|ClearImage Barcode Reader|Barcode and QR code decoding from uploaded files|
+ref25_1|JS Beautifier|Fast readability improvements for packed JavaScript|
+ref25_16|CyberChef|Building and replaying multi-step decode and transform recipes|
+ref178|KNIME|Clean data visually|
+ref179|Orange Data Mining|Explore public tables|
+ref180|Jupyter|Document analysis steps|
+ref181|yEd|Draw an organization graph|
+ref182|diagrams.net|Map an event sequence|
+ref183|Observable|Build an interactive chart|
+ref184|UTM|Create a separate test environment|
+ref185|LibreOffice|Edit spreadsheets offline|
+ref186|ZoteroBib|Format references|
+ref26_5|IFTTT|Automation and notification workflows for social media monitoring|
+ref26_13|Microsoft Flow|Orchestrating OSINT workflows across multiple platforms/APIs|
+ref26_21|VirtualBox|Desktop and server virtualization|
+ref187|NotebookLM|Review supplied sources|
+ref188|Google Pinpoint|Organize public documents|
+ref189|Hugging Face Model Cards|Check model limitations|
+ref190|OpenAI Whisper|Transcribe your own recording|
+ref191|Google Fact Check Tools API|Find published fact-check statements|
+ref27_0|AI or Not|Browse AI Detectors|
+ref27_1|Copyleaks|Detecting AI-written reports|
+ref27_2|Decopy AI Image Detector|Detecting AI-generated profile photos|
+ref27_3|DeepAI AI Image Detector|AI-generated image detection|
+ref27_4|GPTZero|Detecting AI-written intelligence reports|
+ref27_5|Grammarly AI Detector|Detecting AI-written content in social media profiles|
+ref27_6|Hive AI Generated Content Detection|High-volume AI content detection|
+ref27_8|Illuminarty|AI image detection with model attribution|
+ref27_10|WasItAI|Quick AI content checks for text and images during media verification|
+ref27_11|DeepSeek|Document summarization|
+ref27_12|DuckDuckGo AI Chat|Privacy-preserving AI assistance for OSINT tasks|
+ref27_13|Microsoft Copilot|OSINT data summarization|
+ref27_14|Ollama|Private AI analysis of sensitive OSINT data|
+ref27_18|You.com|AI-assisted web research|
+ref192|Microsoft Defender|Read Windows protection guidance|
+ref193|ClamAV|Learn about local file scanning|
+ref194|EICAR|Read antivirus test standards|
+ref195|Google Play Protect|Check Android app protection|
+ref196|Apple Malware Protection|Review macOS protections|
+ref197|Adobe Security Bulletins|Read software update notices|
+ref198|CISA StopRansomware|Find ransomware recovery guidance|
+ref199|Microsoft file submissions|Report an incorrectly flagged file|
+ref200|TWCERT/CC|Read Taiwan security notices|
+ref201|JPCERT/CC|Read Japanese incident notices|
+ref203|Canadian Centre for Cyber Security|Read Canadian defensive guidance|
+ref204|FIRST|Understand incident response teams|
+ref205|APWG|Read phishing trend reports|
+ref29_2|NVD - NIST|Check published fixes|
+ref29_3|OSV Vulnerability Library|Find updates for open source packages|
+ref29_38|UN Consolidated List|UN sanctions verification|
+ref206|EFF Surveillance Self-Defense|Plan research privacy|
+ref207|Mozilla Monitor|Check your own breach alerts|
+ref208|Google Privacy Checkup|Review your account privacy|
+ref209|Apple Safety Guide|Check device sharing settings|
+ref210|Google personal data removal|Request personal information removal|
+ref30_10|WhatIsMyBrowser.com|Verifying browser fingerprint and user-agent visibility during OSINT sessions|
+ref30_22|Browser Statistics|Selecting realistic browser user agents|
+ref30_27|NoScript|Browser hardening|
+ref30_33|Privacy Guides|Selecting privacy tools|
+ref30_34|Just Delete Me|Removing digital footprint|
+ref30_39|Privacy Tools|Privacy tool discovery|
+ref30_40|EFF Cover Your Tracks|Measuring browser fingerprint uniqueness|
+ref211|OBS Studio|Record a public page|
+ref212|WITNESS|Preserve video evidence|
+ref213|Berkeley Protocol|Read investigation standards|
+ref214|Webrecorder|Learn about web archiving|
+ref215|Obsidian|Link local research notes|
+ref31_7|Full Page Screen Capture|Full-page documentation|
+ref31_10|ShareX|Screenshot documentation|
+ref31_11|Greenshot|Screenshot capture|
+ref31_13|ZeeMaps|Location mapping|
+ref216|Google News Initiative|Practice news verification|
+ref217|GIJN|Read investigative journalism examples|
+ref218|DataJournalism.com|Learn data journalism|
+ref219|First Draft|Read media literacy lessons|
+ref220|Poynter News University|Find journalism training|
+ref221|Learn to Verify|Practice checking digital content|
+ref32_0|GeoGuessr|Geolocation skills|
+ref32_2|Forensic OSINT KB Guides|Digital evidence preservation|
+ref5_8|Imgur Search|Locating reposted images and public gallery content on Imgur|
+ref5_9|Photobucket|Finding legacy hosted images and user gallery artifacts|
+ref5_16|SmugMug|Finding public photographer portfolios and gallery artifacts|
+ref5_33|ExifEditor|Fast EXIF inspection and metadata cleanup in-browser|
+ref5_39|JPEGsnoop|JPEG forensic analysis and tamper signal detection|
+ref5_48|C2PA Viewer|Read media provenance claims|
+ref5_60|Dogpile|Compare video search engines|
+ref5_70|Frame by Frame|Compare individual frames|
+ref5_77|EarthCam|Check public landmark views|
+ref6_38|Subreddits|Topic-based subreddit discovery|
+ref6_49|Treeverse|Conversation structure mapping|
+ref6_50|Bellingcat Meta Content Library|Meta platform archive research for eligible organizations|
+ref6_69|Talkwalker|Enterprise-grade social media monitoring and trend analysis|
+ref9_11|Meetup|Interest-based in-person social discovery through events and groups|
+ref11_28|Netherlands Tax Administration|Dutch VAT number verification|
+ref11_32|Find a Grave|Cemetery and burial record search|
+ref11_33|BillionGraves|GPS cemetery mapping|
+ref11_38|OpenSecrets|Campaign finance and lobbying tracking|
+ref11_42|EveryPolitician|Global politician data and positions|
+ref11_44|World Bank Data Catalog|Development data and statistics|
+ref12_15|FCC ID Search|Find device certification records|
+ref13_7|GOV.UK Company Information|Looking up UK-registered company details|
+ref13_13|Buzzfile|US business lookup by name|
+ref13_14|LittleSis|Mapping power relationships between corporations|
+ref13_15|Rusprofile|Researching Russian companies|
+ref13_20|Vault|Company culture research|
+ref13_21|Companies in the UK|Quick UK company lookup with simplified Companies House data|
+ref14_6|AutoRef|EU vehicle specification lookup and plate-to-VIN workflows|
+ref14_9|Flightradar24|Aircraft movement monitoring and flight status intelligence|
+ref14_15|VesselTracker|Maritime routing|
+ref14_18|VesselFinder|Worldwide ship tracking and port-call timeline analysis|
+ref14_21|Deutsche Bahn Open Data|German rail infrastructure and schedule intelligence|
+ref14_24|N2YO|Space object and satellite movement monitoring|
+ref15_6|Batch Geocoding|Converting large address datasets to coordinates|
+ref15_7|Batch Reverse Geocoding|Converting large coordinate sets into addresses|
+ref15_24|Zoom Earth|Fast satellite and weather imagery review|
+ref15_31|CORONA Atlas|Cold War-era historical imagery analysis|
+ref15_36|KartaView|Street-level image review outside mainstream Street View coverage|
+ref16_32|JURN|Open-access academic article discovery in arts|
+ref16_42|Lazy Scholar|Browse Academic / Publication Search|
+ref16_43|PAGEPress|Accessing open-access peer-reviewed research in biomedical and natural sciences|
+ref16_45|Science Publications|Verify publication records|
+ref16_60|Search Engine Colossus|Find local search engines|
+ref17_4|Top.gg|Discord bot ranking analysis and app discovery|
+ref18_12|Waybackpack|Batch export of historical snapshots for offline analysis|
+ref19_13|Soda PDF OCR|OCR conversion of scanned PDFs for editing|
+ref20_26|Autopsy|Mobile forensic artifact extraction|
+ref22_13|StopFake|Investigating Ukraine-focused propaganda and disinformation narratives|
+ref23_2|Blockonomics|Bitcoin payment integration and address monitoring for developers|
+ref23_11|Blockscan|EVM-chain portfolio aggregation and cross-chain transaction tracking|
+ref23_26|Bitquery Explorer|Advanced cross-chain data querying and real-time blockchain event tracking|
+ref27_17|World Monitor|Geopolitical OSINT|
+ref30_44|Opt-Out Manual|Data broker removal|
+ref30_46|MAT2|Removing EXIF/metadata from files before publication|
+ref31_0|Forensic OSINT|Evidence capture|
+ref31_5|Magnet Web Page Saver|Document preservation|
+ref32_1|Quiztime|Community OSINT challenges|
+ref0_16|MIT PGP Key Server|Compare published signing fingerprints|
+ref1_23|Disposable Email Domains List|Bulk blocking and threat intelligence integration for disposable email detection|
+ref1_24|Burner Email Providers|Identifying burner email providers for integration into custom investigation tools|
+ref2_3|SWITCH Internet Domains|.ch and .li domain ownership research|
+ref2_52|Google Certificate Transparency|Review historic certificate log names|
+ref2_63|URLVoid|Website reputation checking|
+ref2_74|OpenText URL Reputation|URL/IP reputation lookup|
+ref2_79|Google Safe Browsing|Malware and phishing URL detection|
+ref2_80|Cisco Talos|IP/domain reputation intelligence|
+ref2_92|The Shadowserver Foundation|IP/domain reputation and abuse intelligence|
+ref2_101|Semrush|Traffic and backlink competitive analysis|
+ref2_104|StatsCrop|Quick website popularity snapshots|
+ref2_109|Cisco Umbrella Popularity List|Top-domain popularity and DNS trend context|
+ref2_115|Similarweb|Competitor traffic and referral analysis|
+ref2_119|CheckShortURL|Safe short-link destination checks|
+ref2_121|WhereGoes|Tracing redirect chains for suspicious links|
+ref2_126|Follow That Page|Track public notice revisions|
+ref4_32|PeeringDB|Internet peering and AS relationship mapping|
+ref4_35|Tor Project ExoneraTor|Verify Tor relay membership by date|
+ref5_13|Creative Commons Search|Finding license-safe imagery and attribution-ready sources|
+ref5_14|CamFind|On-device object identification and quick visual lookups|
+ref5_19|Wolfram Image Identification|Quick machine-labeling of unknown image content|
+ref5_21|Picarta|Estimating geographic origin of photos without metadata|
+ref5_46|oletools|Office document security triage and embedded code inspection|
+ref5_61|YouTube Geo Search Tool|Find public event videos|
+ref5_65|MetaTube|Catalog authorized recordings|
+ref5_66|Yahoo Video Search|Compare clips across platforms|
+ref5_71|TubeChop|Mark an authorized video excerpt|
+ref6_18|Twitonomy|Profile-level Twitter analytics and behavior baselining|
+ref6_22|TAGSExplorer|Conversation network mapping from archived Twitter data|
+ref6_27|DMI-TCAT|Study authorized social datasets|
+ref6_47|Unfurl|URL parameter and metadata forensics|
+ref6_48|yt-dlp|Video evidence preservation and metadata export|
+ref6_51|Threads Dashboard|Threads account analytics and engagement investigation|
+ref6_56|Myspace|Searching for archived Myspace profiles and historical social media data|
+ref6_62|Odnoklassniki|Finding Russian-speaking users and investigating Odnoklassniki profiles|
+ref6_63|VK|Finding Russian and Eastern European users and profile investigation|
+ref6_70|PinGroupie|Pinterest user and board analysis|
+ref7_0|Comms Analyzer Toolbox|Email/SMS chat archive forensics and timeline analysis|
+ref7_16|WeChat Text Backup|Decrypting and backing up local WeChat message archives|
+ref7_17|linelog2py|Converting LINE chat exports for downstream analysis workflows|
+ref7_18|LINE Message Analyzer|LINE conversation frequency and behavior analysis|
+ref8_8|Findmypast|UK and Irish genealogy and historical records research|
+ref8_10|FamilySearch|Free genealogy research and historical record access|
+ref8_11|Ancestry|Comprehensive genealogy and family history research|
+ref9_1|Plenty of Fish|Casual dating and broad free profile discovery|
+ref9_2|eHarmony|Compatibility-matched dating for long-term relationships|
+ref9_3|FarmersOnly|Rural lifestyle dating and niche community matching|
+ref9_4|Tinder|High-volume casual matching and rapid local discovery|
+ref9_5|Bumble|Women-initiated conversations and location-based dating|
+ref9_6|Tantan|Asia-focused dating and geolocation-based matching|
+ref9_9|Badoo|Global-scale casual dating and people-nearby discovery|
+ref9_12|Hinge|Intentional relationship-focused matching with richer profile context|
+ref10_4|Twilio Lookup|Programmatic carrier/type validation and fraud controls|
+ref10_6|Truecaller|Caller-ID enrichment and spam reputation checks|
+ref11_14|judyrecords|Nationwide court case search|
+ref11_24|North Carolina OSC|NC public employee salary lookup|
+ref11_26|Transparent California|California public employee salary lookup|
+ref11_45|BRB Publications|Unclear - requires VP clarification|
+ref12_12|BRB Public Records|Locate public records offices|
+ref12_14|Munich Open Data|Check municipal data updates|
+ref13_22|UK Data|UK company credit checks and financial health assessment|
+ref14_7|CarNet.AI|Vehicle identification from images in visual OSINT cases|
+ref14_8|Finnik|Netherlands plate investigations and inspection history checks|
+ref14_16|ShipAIS|UK maritime activity monitoring and vessel identification|
+ref15_8|Hyperlapse.js|Generating time-lapse style Street View sequences|
+ref15_37|Travel by Drone|Compare aerial scenery|
+ref16_10|Instya|Product research|
+ref16_19|Searchcode|Source code snippet and function discovery across public repositories|
+ref16_40|University of Florida Libraries|Identifying specialized academic databases by subject for deep literature research|
+ref16_75|Google Guide|Reference for Google search operator syntax and capabilities|
+ref16_76|Google Guide Calculator|Quick lookup of Google search operator syntax|
+ref17_14|Arctic Shift|Historical Reddit dataset analysis and subreddit research|
+ref19_3|ImTranslator|Fast multi-language text translation in a browser|
+ref19_6|NoSlang|Decoding internet slang and text abbreviations|
+ref20_2|NoxPlayer|Android version testing|
+ref20_9|Element|Open community monitoring|
+ref20_11|Snapchat|User verification|
+ref20_13|Kik|User discovery|
+ref22_2|DeepSafe|Ensemble deepfake detection for image and video investigations|
+ref23_0|BitcoinWhosWho|Bitcoin address scam reports and community tagging|
+ref23_1|BitRef|Bitcoin address balance lookup and transaction analysis|
+ref23_7|Bitcoin Abuse Database|Identifying Bitcoin addresses linked to scams and ransomware|
+ref23_13|Iris|Identifying who is behind a wallet and following funds across mixers and bridges|
+ref23_19|Arkham|Institutional-grade cryptocurrency entity mapping and fund-flow analysis|
+ref23_20|Breadcrumbs|Crypto fund-flow visualization and transaction relationship mapping|
+ref23_21|MetaSleuth|Cross-chain fund tracking and mixer analysis for compliance investigations|
+ref23_22|MistTrack|Institutional AML compliance and suspicious transaction flagging|
+ref23_24|Monero Blocks|Monero block and transaction lookup with basic privacy-coin exploration|
+ref23_25|XMRChain|Monero transaction lookup with privacy-first design (Tor-accessible)|
+ref23_31|Blockchair Zcash|Zcash transparent transaction tracking (limited privacy-coin OSINT)|
+ref25_17|Functions Online|Quick PHP-specific encoding and decoding checks in browser|
+ref26_17|Analyst Research Tools|Multi-category OSINT: people search|
+ref26_20|VMware Workstation|Desktop virtualization for personal/educational use|
+ref26_26|Tails|High-anonymity OSINT|
+ref26_27|Whonix|Read about browsing privacy|
+ref26_33|Overview Local|Large-scale document analysis|
+ref27_15|DocMind AI|Private document analysis|
+ref28_4|ID Ransomware|Ransomware identification and victim support|
+ref28_11|VirusTotal|Malware analysis|
+ref29_0|Vulert|Check updates for your own dependencies|
+ref29_4|CVE Details|Verify advisory dates|
+ref29_6|OWASP Foundation|Review software safety checklists|
+ref29_8|Australian Cyber Security Centre|Find Australian security notices|
+ref29_9|Canadian Cyber Centre|Read Canadian defensive guidance|
+ref29_30|PhishStats|Phishing campaign analysis|
+ref29_31|Global Terrorism Database|Terrorism research and analysis|
+ref29_32|START Consortium|Terrorism research and education|
+ref29_33|CSIS Warfare & Irregular Threats|Terrorism and threat analysis research|
+ref29_34|Institute for Strategic Dialogue|Extremism and conflict research|
+ref29_35|RAND Terrorism Research|Terrorism research and policy analysis|
+ref29_39|US Treasury TFTP|Terrorist financing intelligence|
+ref29_40|IBM X-Force Exchange|Malware and threat intelligence|
+ref29_41|MISP Project|Threat intelligence sharing|
+ref29_42|Malware Patrol|Malware IOC and feed intelligence|
+ref29_43|LevelBlue OTX|Community threat intelligence|
+ref29_44|FireHOL IP Lists|Block malicious/spam IP sources|
+ref29_45|Maltiverse|IOC aggregation and scoring|
+ref29_46|Malpedia|Malware family identification|
+ref29_54|APTnotes|APT research and threat analysis|
+ref29_56|Pulsedive|IOC enrichment and risk scoring|
+ref29_60|MITRE ATT&CK|Threat modeling and TTP analysis|
+ref30_5|Tor Browser|Obtaining trusted Tor Browser binaries|
+ref30_9|UserAgentString|Identifying user agent strings|
+ref30_12|IPLeak|Verifying VPN effectiveness|
+ref30_14|DNS Leak Test|Verifying DNS query routing through VPN|
+ref30_15|DNSLeak|Secondary DNS leak verification|
+ref30_16|IPv6 Leak Test|Detecting IPv6 leaks through IPv4-only VPNs|
+ref30_23|What's My Browser|Verifying browser fingerprint|
+ref30_28|Firefox Debloat|Review Firefox privacy options|
+ref30_29|BrowserLeaks|Inspect your own browser privacy|
+ref31_8|EZR OSINT Sidebar|OSINT data extraction|
+ref32_3|IntelTechniques|Professional OSINT certification|
