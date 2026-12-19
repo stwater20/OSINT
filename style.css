@@ -154,15 +154,15 @@ nav a[aria-current]:after {
 .coffee {
   gap: 7px;
   padding: 7px 15px;
-  background: #fff1d7;
-  border: 1px solid #f3d8ad;
-  color: #754a28;
+  background: linear-gradient(130deg, #f5fcffcc, #d8f2ffbf);
+  border: 1px solid #b9e2f4;
+  color: #155d80;
   border-radius: 25px;
   font-size: 14px;
   font-weight: 550;
 }
 .coffee:hover {
-  background: #ffe0a9;
+  background: #cdeeff;
 }
 #motion,
 #menu,
@@ -1992,11 +1992,38 @@ summary {
   background: #d7eaf3;
 }
 .more {
-  display: block;
-  background: none;
-  padding-left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: linear-gradient(110deg, #eff7fe, #f2fbfa);
+  border: 1px solid #e1eff6;
+  border-radius: 14px;
+  margin: 8px 0;
+  padding: 12px 16px;
+  line-height: 1.55;
   font-size: 16px;
+  overflow-wrap: anywhere;
 }
+.more::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  flex: none;
+  margin-right: 2px;
+}
+.more:is(:hover, :focus-visible) {
+  background: var(--foam);
+  border-color: #b7dced;
+}
+#detail .more {
+  font-size: 14px;
+  padding: 10px 12px;
+}
+
 @media (max-width: 960px) {
   .questionLinks {
     grid-template-columns: 1fr;
@@ -3989,3 +4016,465 @@ body:has(dialog[open]) {
     gap: 8px;
   }
 }
+/* Population comparisons */
+#population {
+  scroll-margin-top: 30px;
+  font-variant-numeric: tabular-nums;
+}
+.chartHead,
+.chartFilters,
+.metric,
+#readout,
+#readout span,
+.chartFilters label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chartHead,
+.chartFilters {
+  justify-content: space-between;
+  gap: 16px;
+}
+.chartHead small,
+.chartNote,
+#ranks small {
+  color: #52697c;
+  font-size: 14px;
+}
+#population .chartHead h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.chartFilters {
+  margin: 20px 0;
+  font-size: 14px;
+}
+.chartFilters select,
+.metric button,
+#saveStats,
+#moreRanks {
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid #cde2ef;
+  background: white;
+  color: #12577e;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.metric {
+  padding: 4px;
+  background: #e7f1f7;
+  border-radius: 15px;
+  gap: 0;
+}
+.metric button {
+  border-color: transparent;
+  background: none;
+}
+.metric [aria-pressed="true"] {
+  background: #fff;
+  box-shadow: 0 2px 7px #19547118;
+}
+.chartFilters i,
+#readout i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0079ad;
+}
+.chartFilters label:nth-child(2) i,
+#readout span:nth-of-type(2) i {
+  background: #c56226;
+}
+#population #takeaway {
+  font-size: 17px;
+  line-height: 1.6;
+  background: #edf8fc;
+  color: #134868;
+  padding: 13px 17px;
+  border-radius: 16px;
+  font-weight: 600;
+}
+#trend {
+  height: clamp(225px, 26vw, 310px);
+  cursor: crosshair;
+  margin: 15px 0;
+  touch-action: pan-y;
+}
+#trend text {
+  fill: #536a7a;
+  font-size: 12px;
+}
+#readout {
+  justify-content: center;
+  gap: 12px 22px;
+  font-size: 15px;
+}
+#population .chartNote {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 12px 0 22px;
+}
+#population .chartNote + .chartHead {
+  padding-top: 24px;
+  border-top: 1px solid #dfecf4;
+}
+#ranks button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 24px 56px 1fr 112px;
+  align-items: center;
+  padding: 9px 5px;
+  gap: 8px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+#ranks button:hover,
+#moreRanks:hover,
+#saveStats:hover {
+  background: #edf7fd;
+}
+#ranks button span:first-child {
+  color: #6b7f8c;
+}
+#ranks button span:last-child {
+  text-align: right;
+}
+#ranks small {
+  display: block;
+  margin: 8px auto;
+  text-align: center;
+  font-size: 12px;
+}
+.rail {
+  height: 13px;
+  position: relative;
+  background: #f2f7fb;
+  border-radius: 5px;
+}
+.rail i,
+.rail b {
+  height: 100%;
+  position: absolute;
+  top: 0;
+  border-radius: 4px;
+}
+.rail i {
+  border-left: 1px solid #677b88;
+  height: 21px;
+  top: -4px;
+}
+#moreRanks {
+  display: block;
+  margin: 16px auto;
+}
+#chartTable div {
+  overflow-x: auto;
+  max-height: 375px;
+}
+#chartTable th,
+#chartTable td {
+  white-space: nowrap;
+  text-align: right;
+  padding: 8px;
+  font-size: 14px;
+}
+#chartTable th {
+  position: sticky;
+  left: 0;
+  background: #eaf6fb;
+}
+#chartTable thead th {
+  top: 0;
+  z-index: 1;
+}
+#chartTable th:first-child {
+  text-align: left;
+}
+#chartTable caption {
+  padding: 12px;
+}
+.chartSource {
+  margin-top: 22px;
+}
+#population .chartSource p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+@media (max-width: 720px) {
+  .chartFilters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .chartFilters select {
+    flex: 1;
+    min-width: 0;
+    padding: 8px;
+  }
+  .chartFilters label {
+    gap: 4px;
+  }
+  #readout {
+    gap: 6px 15px;
+    font-size: 13px;
+  }
+  #readout b {
+    width: 100%;
+    text-align: center;
+  }
+  #ranks button {
+    grid-template-columns: 18px 42px 1fr 92px;
+    gap: 5px;
+    padding-inline: 0;
+    font-size: 13px;
+  }
+  #population .chartHead h2 {
+    font-size: 19px;
+  }
+  .metric button {
+    font-size: 13px;
+    padding: 9px;
+  }
+}
+.searchTip {
+  margin-top: 10px;
+  color: #204660;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 3px white;
+}
+.directory #search {
+  margin-top: 15px;
+}
+#list .info {
+  width: 100%;
+  white-space: normal;
+  margin: 0;
+  line-height: 1.5;
+}
+.info b,
+.info span {
+  display: block;
+}
+.info b {
+  font-size: 15px;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.info span {
+  color: #435e73;
+  text-wrap: pretty;
+}
+article .meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.5;
+  margin-top: 3px;
+}
+article .meta .direct,
+.howLink {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ocean);
+  padding: 3px 0;
+  flex: none;
+}
+article .meta .direct {
+  color: #425d70;
+}
+.howLink:hover,
+.info:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sourceType {
+  margin-left: auto;
+}
+article div {
+  overflow: hidden;
+}
+#list article {
+  padding-block: 10px;
+  gap: 9px;
+}
+.directions {
+  list-style: none;
+  margin: 14px 0 20px;
+  padding: 0;
+  counter-reset: steps;
+  display: grid;
+  gap: 10px;
+  font-size: 16px;
+  color: #304d62;
+  line-height: 1.75;
+}
+.directions li {
+  display: flex;
+  gap: 10px;
+  text-wrap: pretty;
+}
+.directions li:before {
+  counter-increment: steps;
+  content: counter(steps);
+  flex: none;
+  font-size: 13px;
+  color: #126685;
+  font-weight: 650;
+  border-radius: 50%;
+  background: #e6f4fc;
+  width: 23px;
+  height: 23px;
+  text-align: center;
+  line-height: 23px;
+  margin-top: 2px;
+}
+#detail .directions {
+  font-size: 15px;
+}
+#detail .primary {
+  margin-block: 8px;
+}
+#detail .compareTool {
+  display: block;
+  max-width: 100%;
+  margin: 12px 0;
+}
+#detail .more {
+  white-space: normal;
+  line-height: 1.55;
+  height: auto;
+}
+#detail h2 {
+  overflow-wrap: anywhere;
+}
+.toolContent details {
+  margin: 10px 0;
+}
+.toolContent summary {
+  font-size: 16px;
+  color: #305a75;
+}
+.toolContent .toolFields {
+  margin-top: 12px;
+}
+#nav a,
+.coffee {
+  white-space: nowrap;
+}
+@media (min-width: 851px) and (max-width: 1160px) {
+  header .wrap {
+    gap: 8px;
+  }
+  nav {
+    gap: clamp(10px, 1.44vw, 17px);
+    font-size: 14px;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 4px;
+  }
+  .coffee {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+  .end {
+    gap: 5px;
+  }
+}
+@media (max-width: 760px) {
+  .searchTip {
+    font-size: 13px;
+    margin-top: 5px;
+  }
+  .directory #search {
+    margin-top: 10px;
+  }
+  #list .info span {
+    font-size: 14px;
+  }
+  article .meta .direct,
+  .howLink {
+    padding: 6px 0;
+  }
+  .directions {
+    font-size: 15px;
+  }
+}
+@media (max-width: 375px) {
+  .coffee .icon {
+    width: 14px;
+  }
+  .coffee {
+    font-size: 11px;
+  }
+  header .wrap {
+    width: 95%;
+  }
+}
+
+/* Keep text and chart surfaces neutral over the sky and sea colors. */
+:root {
+  --tide: linear-gradient(115deg, #075aa1 0%, #086fa3 50%, #057876 100%);
+  --foam: linear-gradient(115deg, #e0f2ff 0%, #e9faf7 100%);
+}
+body {
+  background:
+    radial-gradient(ellipse 80% 600px at 93% 490px, #ccf7ef99, transparent),
+    linear-gradient(155deg, #daeeff 0%, #edf7ff 38%, #ecfaf8 78%, #f8fdfc 100%);
+  min-height: 100vh;
+}
+header {
+  background: linear-gradient(110deg, #f3faff, #fff 52%, #ecfcfa);
+}
+nav a[aria-current]:after {
+  background: linear-gradient(90deg, #0998d7, #18c5b3);
+}
+#search button,
+.primary,
+#labTabs button[aria-pressed="true"],
+#searchHelp a {
+  background: var(--tide);
+  box-shadow:
+    inset 0 1px 1px #fff4,
+    0 3px 9px #056b941c;
+}
+#search button:hover,
+.primary:hover,
+#searchHelp a:hover {
+  background: linear-gradient(115deg, #054a89, #086965);
+}
+.tabs:not(.filtering) [aria-current],
+#favs[aria-pressed="true"],
+.metric [aria-pressed="true"] {
+  background: linear-gradient(120deg, #fff 25%, #effffc);
+}
+.modes [aria-pressed="true"],
+#taxonomy [aria-pressed="true"],
+.reviewLayout [aria-pressed="true"],
+#graphActions #suggest[aria-pressed="true"],
+#population #takeaway,
+.directions li:before {
+  background: var(--foam);
+}
+.panel,
+.content {
+  background: linear-gradient(145deg, #fffffffa, #ffffffde 68%, #f7fffeec);
+}
+.lesson,
+.questionLinks a {
+  background: linear-gradient(115deg, #fff, #f8fdffed 75%, #f0fcf9df);
+}
+footer {
+  border-top: 1px solid #bfdee055;
+}
+.inside .intro p {
+  text-wrap: pretty;
+}
+#trend svg {display:block;max-width:100%}

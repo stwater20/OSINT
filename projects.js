@@ -45,14 +45,14 @@ const projects = (() => {
   }
   const graphURL = (p, m) =>
     m.page + m.hash + "&project=" + encodeURIComponent(p.id);
-  const fields = `<div class="duo"><label>事件或查閱日期<input name="date" type="date" required></label><label>紀錄類型<select name="kind"><option>證據</option><option>註解</option><option>待查問題</option></select></label></div>
+  const fields = `<div class="duo"><label>哪一天？<input name="date" type="date" required></label><label>要記什麼？<select name="kind"><option>證據</option><option>註解</option><option>待查問題</option></select></label></div>
  <label>標題<input name="title" maxlength="100" required pattern=".*\\S.*" placeholder="這筆資料能確認什麼？"></label>
  <label>來源網址<input type="url" pattern="https?://.+" name="url" placeholder="https://"></label>
- <label>觀察與限制<textarea rows="3" name="body" maxlength="6000" required placeholder="原文寫了什麼？哪些部分仍無法確認？"></textarea></label>
- <div class="duo"><label>對主張的影響<select name="rating"><option>待查證</option><option>可佐證</option><option>有矛盾</option></select></label>
- <label>信心程度<select name="confidence"><option>未評估</option><option>低</option><option>中</option><option>高</option></select></label></div>
- <label>引用既有紀錄<select name="parent"></select></label>
- <label>關聯理由<input name="reason" maxlength="300" placeholder="例如，兩篇報導引用了同一份公告"></label>`;
+ <label>你查到了什麼？<textarea rows="3" name="body" maxlength="6000" required placeholder="原文寫了什麼？哪些部分仍無法確認？"></textarea></label>
+ <div class="duo"><label>跟原來的說法一致嗎？<select name="rating"><option>待查證</option><option>可佐證</option><option>有矛盾</option></select></label>
+ <label>你有多確定？<select name="confidence"><option>未評估</option><option>低</option><option>中</option><option>高</option></select></label></div>
+ <label>跟哪一筆有關？<select name="parent"></select></label>
+ <label>兩筆資料有什麼關係？<input name="reason" maxlength="300" placeholder="例如，兩篇報導引用了同一份公告"></label>`;
   function prepare(form, p, n = {}) {
     form.reset();
     const f = form.elements;
@@ -62,7 +62,7 @@ const projects = (() => {
       for (const item of p.notes)
         if (excluded.has(item.parent)) excluded.add(item.id);
     }
-    f.parent.replaceChildren(new Option("無引用", ""));
+    f.parent.replaceChildren(new Option("暫時不連到其他筆記", ""));
     for (const item of p.notes)
       if (!excluded.has(item.id)) f.parent.add(new Option(item.title, item.id));
     const d = new Date();
@@ -111,7 +111,7 @@ const projects = (() => {
       $("#cancelEdit").hidden = !n.id;
       $("#submitNote").textContent = n.id ? "儲存修改" : "加入時間線";
       $("#linkedTool").textContent = n.toolName
-        ? "圖譜節點 · " + n.toolName
+        ? "查詢工具 · " + n.toolName
         : "";
     }
     $("#cancelEdit").onclick = () => edit();
@@ -122,7 +122,7 @@ const projects = (() => {
       history.replaceState(null, "", "#project=" + encodeURIComponent(pid));
       options(select, pid);
       $("#projectQuestion").textContent =
-        p.question || "從圖譜加入線索，或直接在下方記錄來源。";
+        p.question || "先貼一個公開網址，再寫下你從中查到什麼。";
       $("#editProject").hidden = $("#removeProject").hidden = pid === "inbox";
       $("#graphStart").href = "index.html#project=" + encodeURIComponent(pid);
       const maps = $("#projectMaps");
@@ -146,7 +146,7 @@ const projects = (() => {
       const graph = $("#graph");
       graph.textContent = notes.length
         ? ""
-        : "引用其他紀錄時，這裡會顯示來源關係。";
+        : "在「跟哪一筆有關？」選另一篇筆記，這裡就會把兩篇連起來。";
       const seen = new Set();
       function branch(parent, container) {
         for (const n of notes.filter((n) => n.parent === parent)) {
@@ -180,7 +180,7 @@ const projects = (() => {
           const tool = put(
             el,
             "a",
-            "節點 · " + (n.from ? n.from + " → " : "") + n.toolName,
+            "工具 · " + (n.from ? n.from + " → " : "") + n.toolName,
           );
           tool.className = "toolReturn";
           tool.href = m
@@ -197,7 +197,7 @@ const projects = (() => {
           a.rel = "noopener noreferrer";
         }
         put(el, "p", n.body);
-        if (n.reason) put(el, "p", "關聯理由 · " + n.reason);
+        if (n.reason) put(el, "p", "兩筆資料有什麼關係？ · " + n.reason);
         const ref = notes.find((x) => x.id === n.parent);
         if (ref)
           put(el, "button", "引用 " + ref.title, () =>

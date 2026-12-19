@@ -3,14 +3,14 @@ import { reviewForm } from "./assistant.mjs";
 import icon from "./icons.js";
 const lessons = [
   [
-    "把傳言變成問題",
+    "先弄清楚你要查哪一句話",
     "有人說「這座橋昨天才通車」。先把「昨天」換成貼文當地日期，把「通車」拆成行人開放和汽車開放。這兩件事可能相隔數月。",
-    "各寫一項能支持和推翻主張的證據，例如交通局的啟用公告與更早的公車時刻表。",
+    "找一份交通局的公告，再找一份舊公車時刻表。哪一份能告訴你公車何時開始過橋？",
   ],
   [
-    "設定蒐集界線",
+    "先想好哪些資料不用收",
     "調查公共工程時，工程編號和施工日期就能辨識標案。照片裡路人的姓名、車牌和住址與問題無關，應在分享前遮蔽。",
-    "替每個欄位寫下保留理由。移除無關個資，遵守網站條款與授權，遇到存取限制就停止。",
+    "試著把不相關的人臉和車牌遮起來。公開分享前，確認你有權使用照片。",
   ],
   [
     "從原句找回原文",
@@ -18,9 +18,9 @@ const lessons = [
     "對照兩篇新聞，分別標出記者的觀察與引用的新聞稿。相同引文只算一條來源。",
   ],
   [
-    "重建網頁歷史",
-    "在 Wayback Machine 對照相鄰快照。如果六月還寫「規劃中」，九月已改為「完工」，只能把網頁更動範圍縮到兩次快照之間。",
-    "保存兩個快照網址，檢查圖片是否也來自同一時間。缺少快照的日期請留白。",
+    "找回改版前的網頁",
+    "在 Wayback Machine 打開同一頁的兩份存檔。如果六月還寫「規劃中」，九月已改為「完工」，只能把網頁更動範圍縮到兩次存檔之間。",
+    "保存兩個存檔網址，檢查圖片是否也來自同一時間。缺少存檔的日期請留白。",
   ],
   [
     "檢查舊照新用",
@@ -28,63 +28,63 @@ const lessons = [
     "寫下最早能證明影像已經存在的時間，另外標記拍攝日期是否仍未知。",
   ],
   [
-    "用地圖排除候選點",
-    "先找河道轉折和橋梁走向，再以岸邊固定建物交叉比對。季節植被和施工圍籬容易改變，辨識力較低。",
+    "用地圖看看照片在哪裡拍的",
+    "先找河道轉折和橋梁走向，再以岸邊固定建物交叉比對。樹葉和施工圍籬容易改變，用橋墩或車站比較容易認出來。",
     "列出兩個候選公共景點，為每個地點找一個可能推翻它的地形特徵。",
   ],
   [
-    "把時區放上時間線",
+    "兩個不同日期，可能是同一刻嗎？",
     "原始紀錄 03 月 02 日 00:30 UTC+8 換算為 03 月 01 日 16:30 UTC。日期不同的兩筆紀錄可能描述同一刻。",
     "保留原始時間、時區與換算值。沒有時區的截圖單獨列出，避免猜測。",
   ],
   [
-    "核對公司與標案",
-    "公司簡稱可能重複。先用同一司法管轄區的登記編號確認法人，再用公告案號連回得標文件。",
+    "得標的是哪家公司？",
+    "公司簡稱可能重複。先用公司登記編號確認是哪家公司，再用案號找出得標公告。",
     "把預算、決標金額和後續變更分欄。先確認幣別與含稅方式再做比較。",
   ],
   [
-    "從數字回推分母",
+    "件數翻倍，比例也翻倍嗎？",
     "事件從 2 件增加到 4 件，件數翻倍。同期樣本若從 100 增加到 400，比例反而從 2% 降到 1%。",
     "在筆記同時寫下原始數量、分母與期間，檢查分類標準是否有變。",
   ],
   [
-    "追查社群轉載鏈",
-    "遇到多篇同樣的說法，逐篇記下引用連結、發文時間與引用句。若都回到同一則聲明，來源彼此相依。",
-    "在工作臺加入三筆證據，將兩篇轉載都連到原始聲明。找出尚缺的獨立證據。",
+    "三篇文章會不會都在引同一段話？",
+    "遇到多篇同樣的說法，逐篇記下引用連結、發文時間與引用句。如果三篇都引用同一份聲明，就只有一個消息來源。",
+    "在「查證筆記」加入三筆證據，將兩篇轉載都連到原始聲明。找出尚缺的獨立證據。",
   ],
   [
-    "辨別合成內容",
+    "嘴型和聲音對不上，就是假影片嗎？",
     "嘴型偏移也可能來自壓縮與配音。先查發布機構是否有完整影片，逐段核對剪接點與前後問答。",
     "比對兩份逐字稿，圈出被省略的否定詞。若找不到原片，把真實性列為待查。",
   ],
   [
-    "認識情資可信度",
+    "這份資料能證明什麼？",
     "公告能證明機關說了什麼。要確認實際執行，還需要驗收紀錄或其他獨立觀察。不同主張需要不同證據。",
-    "為同一來源寫出一項可支持與一項無法支持的說法，並列出可能的反證。",
+    "一份寫著「即將通車」的公告，能證明今天已經可以過橋嗎？還缺哪一份資料？",
   ],
   [
-    "用 AI 協助複核",
+    "怎麼檢查 AI 給的答案？",
     "先為資料編號，再要求模型逐句引用。模型可能編造看似合理的引文，即使列出編號也要回到原文核對。",
-    "用 AI 查證頁比較一份公告和轉載。移除公告後再試一次，檢查它是否仍把轉載當成已確認事實。",
+    "到「問 AI」比較一份公告和轉載。移除公告後再試一次，檢查它是否仍把轉載當成已確認事實。",
   ],
   [
-    "寫一份可複查的報告",
+    "讓別人也能找到你用過的資料",
     "先列結論及信心程度，再給出時間範圍、來源與反例。明確交代何種新增證據會讓你改變結論。",
-    "在分析工作臺依日期整理證據，匯出 Markdown，請另一人只靠報告重走一次。",
+    "在「查證筆記」存下來源和日期。下載筆記，請朋友試著從頭查一次。",
   ],
   [
-    "從 OSINT 到 CTI",
-    "將公開資安通報的發布者、來源網址、版本和觀察時間保留在報告。轉入 MISP 或 OpenCTI 前，確認分享範圍與再利用權限。",
-    "同一段通報若由兩家媒體引用，保留引用關係。檢查匯入後是否錯把它們算作兩起事件。",
+    "同一篇資安公告，怎麼會變兩起事件？",
+    "一個軟體出了問題，兩家媒體各寫了一篇。先記下原公告的網址、日期和軟體版本，看看兩篇是不是都在講同一件事。",
+    "把兩篇報導都連回同一份公告，再數一次有幾起事件。",
   ],
 ];
 const puzzles = [
   [
     "消失的開幕日",
-    "舊展館網頁在 4 月 8 日快照仍顯示籌備中，4 月 15 日快照已顯示開放。能確定什麼？",
+    "舊展館網頁在 4 月 8 日存檔仍顯示籌備中，4 月 15 日存檔已顯示開放。能確定什麼？",
     "4 月 15 日正式開幕|4 月 15 日網頁已寫開放|4 月 8 日尚未完工",
     1,
-    "想想快照保存的是什麼。",
+    "想想存檔保存的是什麼。",
     "網頁狀態有紀錄，實際開幕日仍須查館方紀錄。",
   ],
   [
@@ -139,22 +139,22 @@ const puzzles = [
 export const sections = [
   [
     "learn",
-    "用 15 個短練習走過一次調查，從拆解主張到撰寫可複核的報告。",
+    "跟著 15 個小練習，學會找原文、查照片、看懂數字。",
     lessons
       .map(
         ([n, p, t], i) =>
           `<details class="box" ${i === 0 ? "open" : ""}><summary>${String(i + 1).padStart(2, "0")}　${n}</summary><p>${p}</p><small>動手練習</small>${t}</details>`,
       )
       .join("") +
-      '<p><a href="cases.html">進入解謎挑戰 →</a></p><h2 class="tools">時間換算實驗</h2><form class="box" id="zone"><label>事件當地日期與時間<input type="datetime-local" name="stamp" value="2026-03-02T00:30" required></label><label>當時與 UTC 的時差（小時，可填 5.5）<input type="number" name="offset" required min="-12" max="14" step="0.25" value="8"></label><button class="primary">換算 UTC</button><p role="status"></p></form><h2 class="tools">案例與名詞</h2><details class="box"><summary>虛構案例 · 展館真的提前開幕嗎？</summary><p>報紙甲與乙都寫「五月開放」，內文卻連到同一篇新聞稿。館方六月的票務頁寫著「七月一日正式營運」。若把兩家報紙視為兩票，很容易誤判為五月。</p><p>檢查原新聞稿標題可見「五月開放團體預約」。兩組資料描述的是預約和營運，並不矛盾。現階段能確認的是館方公布的營運日。若要證明實際開門，仍需當天的現場紀錄。</p></details><details class="box"><summary>常見名詞 · OSINT、GEOINT、CTI、來源溯源</summary><p>OSINT（開源情報）指針對明確問題，從公開來源蒐集、分析並驗證後得到的情報。GEOINT（地理空間情報）結合位置、地形和影像來判讀事件。CTI（網路威脅情資）將威脅證據轉為防禦決策所需資訊。</p><p>來源溯源（provenance）追查資料最初由誰、在何時、以何種方法產生，以及它經歷過哪些變更與轉載。</p></details>',
+      '<p><a href="cases.html">進入解謎挑戰 →</a></p><h2 class="tools">把當地時間換成世界標準時間（UTC）</h2><form class="box" id="zone"><label>事件當地日期與時間<input type="datetime-local" name="stamp" value="2026-03-02T00:30" required></label><label>當地比 UTC 快幾小時？台灣填 8，慢 5 小時填 -5<input type="number" name="offset" required min="-12" max="14" step="0.25" value="8"></label><button class="primary">換算 UTC</button><p role="status"></p></form><h2 class="tools">案例與名詞</h2><details class="box"><summary>虛構案例 · 展館真的提前開幕嗎？</summary><p>報紙甲與乙都寫「五月開放」，內文卻連到同一篇新聞稿。館方六月的票務頁寫著「七月一日正式營運」。若把兩家報紙視為兩票，很容易誤判為五月。</p><p>檢查原新聞稿標題可見「五月開放團體預約」。兩組資料描述的是預約和營運，並不矛盾。現階段能確認的是館方公布的營運日。若要證明實際開門，仍需當天的現場紀錄。</p></details><details class="box"><summary>常見名詞 · OSINT、GEOINT、CTI、追查出處</summary><p>OSINT（開源情報）是用公開資料回答問題，例如用舊新聞找照片出處。GEOINT（地理空間情報）會用地圖和地形找線索。CTI（網路威脅情資）則用資安通報等線索判斷要保護哪些設備。</p><p>「追查出處」就是往回找，看看第一份資料是誰做的、何時發布、轉貼時改了什麼。</p></details>',
   ],
   [
     "cases",
-    "每天依本機日期輪替一題，也可以自由選案。以下情境均為虛構。",
-    `<a class="labJump" href="#practice">進入模擬調查室 · 4 個多步驟案例</a><div class="top"><h2 id="score"></h2><button id="today">回到今日題</button></div><div id="cases">${puzzles
+    "每天一題。先讀線索、選答案，再看看為什麼。題目都是虛構的。",
+    `<a class="labJump" href="#practice">試試連續三題的情境練習</a><div class="top"><h2 id="score"></h2><button id="today">回到今日題</button></div><div id="cases">${puzzles
       .map(
         ([t, q, a, key, h, why], i) =>
-          `<section class="box puzzle" data-answer="${key}"><small>CASE 0${i + 1}</small><h2>${t}</h2><p>${q}</p>${a
+          `<section class="box puzzle" data-answer="${key}"><small>第 0${i + 1} 題</small><h2>${t}</h2><p>${q}</p>${a
             .split("|")
             .map((v) => `<button>${v}</button>`)
             .join(
@@ -165,17 +165,17 @@ export const sections = [
   ],
   [
     "desk",
-    "將查證問題、圖譜和證據整理成專案。資料只存在這個瀏覽器，請勿輸入敏感資訊。",
+    "把查到的網址、日期和原話記在一起。只存在這個瀏覽器，請勿填入個資。",
     `<div class="projectHeader">
-    <div class="rowActions"><h2>調查專案</h2><select aria-label="切換專案" id="projectPick"></select><button id="addProject" class="primary">＋ 建立專案</button><button id="editProject">編輯</button><button id="removeProject">刪除</button></div>
-    <p id="projectQuestion"></p><div id="projectMaps"></div><a id="graphStart">${icon("network")} 從知識圖譜探索</a></div>
-    <dialog id="projectDialog"><form id="projectForm" class="box"><h2 id="manageTitle"></h2><label>專案名稱<input name="name" maxlength="70" required></label><label>想查證的問題<textarea rows="3" name="question" maxlength="500"></textarea></label><div class="rowActions"><button class="primary">儲存</button><button type="button" id="cancelProject">取消</button></div></form></dialog>
+    <div class="rowActions"><h2>我的專案</h2><select aria-label="切換專案" id="projectPick"></select><button id="addProject" class="primary">＋ 建立專案</button><button id="editProject">編輯</button><button id="removeProject">刪除</button></div>
+    <p id="projectQuestion"></p><div id="projectMaps"></div><a id="graphStart">${icon("network")} 去找工具</a></div>
+    <dialog id="projectDialog"><form id="projectForm" class="box"><h2 id="manageTitle"></h2><label>專案名稱<input name="name" maxlength="70" required></label><label>想確認哪件事？<textarea placeholder="例如，圖書館從哪天開始休館？" rows="3" name="question" maxlength="500"></textarea></label><div class="rowActions"><button class="primary">儲存</button><button type="button" id="cancelProject">取消</button></div></form></dialog>
     <div class="grid"><form class="box" id="note"><h2 id="noteTitle">新增紀錄</h2><p id="linkedTool"></p><div class="noteFields"></div><div class="rowActions"><button id="submitNote" class="primary">加入時間線</button><button id="cancelEdit" type="button">取消編輯</button></div></form>
-    <section><div class="top"><h2>時間線</h2><button id="export">匯出 Markdown</button></div><p class="deskHint">匯出包含此專案的私人紀錄，分享前請先檢查。</p><details class="box" open><summary>來源關聯圖</summary><div id="graph"></div></details><div id="timeline"></div></section></div>`,
+    <section><div class="top"><h2>時間線</h2><button id="export">下載筆記 (.md)</button></div><p class="deskHint">下載的檔案會包含私人筆記，分享前先檢查一次。</p><details class="box" open><summary>哪些筆記有關聯？</summary><div id="graph"></div></details><div id="timeline"></div></section></div>`,
   ],
   [
     "ai",
-    "挑選新聞、照片、影音或文件等素材，產生適合 ChatGPT、Claude、Gemini 等工具的查證提問。無須安裝。",
+    "寫下問題，複製整理好的文字，再貼到你常用的 AI 對話框。",
     reviewForm(icon),
   ],
 ];

@@ -96,10 +96,10 @@ if ($("#review")) {
       .map((s, i) => "[" + (i + 1) + "] " + s)
       .join("\n");
     const input = [
-      "待核對的問題",
-      question.value.trim() || "請先整理可查證的主張",
+      "我想確認的問題",
+      question.value.trim() || "請先幫我整理出有哪些說法可以查",
       "",
-      "提供的素材",
+      "我手上的資料",
       sources || "目前沒有文字摘錄，請確認是否有附檔。",
     ].join("\n");
     const material =
@@ -161,7 +161,7 @@ if ($("#review")) {
     };
   $("#copyPrompt").onclick = async () => {
     if (!question.value.trim() && !evidence.value.trim()) {
-      status.textContent = "請先填寫問題或帶入練習範例。";
+      status.textContent = "先寫下問題，或點「先看範例」。";
       question.focus();
       return;
     }
@@ -267,10 +267,7 @@ if ($("#practice")) {
           b.setAttribute("aria-pressed", "true");
           b.classList.toggle("correct", correct);
           feedback.hidden = false;
-          feedback.setAttribute(
-            "data-feedback",
-            correct ? "判讀正確" : "再想想",
-          );
+          feedback.setAttribute("data-feedback", correct ? "答對了" : "再想想");
           b.disabled = true;
           if (correct) {
             next.hidden = false;
@@ -333,7 +330,7 @@ if ($("#recommend")) {
       url.hash
     ) {
       f.url.setCustomValidity(
-        "請使用公開的 HTTP 或 HTTPS 網址，移除帳密、查詢參數與片段。",
+        "請貼上公開網址，以 https:// 或 http:// 開頭，移除帳密和問號或井字號後的內容。",
       );
       match.textContent = f.url.validationMessage;
       return;
@@ -370,7 +367,7 @@ if (checks.length) {
   const done = new Set(load(key, []));
   function showProgress() {
     $("#stepCount").textContent =
-      "已核對 " +
+      "已完成 " +
       checks.filter((el) => el.checked).length +
       " / " +
       checks.length +

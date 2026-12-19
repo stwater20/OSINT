@@ -208,7 +208,7 @@ function compareTools(r) {
   const choices = r.review.peers.map((id) => byId.get(id));
   openPanel(
     "比較工具",
-    `<label class="comparePick">與 ${escapeText(r.name)} 一起比較<select id="peerPick"></select></label><div id="comparison"></div><p class="deskHint">難度依操作門檻估算。費用與登入標記取自目錄及原站資料，未確認的項目請查看服務條款。同類來源的收錄範圍可能不同。</p>`,
+    `<label class="comparePick">與 ${escapeText(r.name)} 一起比較<select id="peerPick"></select></label><div id="comparison"></div><p class="deskHint">先看哪個工具能回答你的問題。費用或登入要求沒寫清楚時，請到該網站確認。</p>`,
   );
   const picker = $("#peerPick");
   for (const x of choices) picker.add(new Option(x.name, x.id));
@@ -464,8 +464,8 @@ function filter() {
   if (!results.length && q) {
     empty.textContent =
       access.value || fav || cat !== null
-        ? "在目前篩選條件下沒有結果。"
-        : "本站沒有符合的資源。";
+        ? "找不到符合的資料。按「重設」再試一次。"
+        : "沒找到合適的工具。試著只留一兩個關鍵字，或到 Google 繼續找。";
     function searchGoogle(label, terms) {
       const form = document.createElement("form");
       form.method = "get";
@@ -565,8 +565,8 @@ function provenance(r) {
   const rows = [
     ["原站名稱", meta.name !== r.name && meta.name],
     ["用途", meta.bestFor],
-    ["輸入", meta.input],
-    ["輸出", meta.output],
+    ["需要提供", meta.input],
+    ["可以得到", meta.output],
   ].filter(([, value]) => value);
   return `<details class="provenance"><summary>OSINT Framework</summary>${meta.paths.map(([i, ...path]) => `<a href="topics/${chapters[i].slug}.html#${r.id}">${escapeText([chapters[i].topic, ...path].join(" › "))}</a>`).join("")}<dl>${rows.map(([label, value]) => `<dt>${label}</dt><dd lang="en">${escapeText(value)}</dd>`).join("")}</dl>${flags.join(" · ")} </details>`;
 }
@@ -707,7 +707,7 @@ $("#suggest").onclick = () => {
 $("#addTool").onclick = () => {
   openPanel(
     "加入工具",
-    `<p>從「${escapeText(selected.name)}」延伸新分支。自行加入的連線只代表你的查詢順序。</p>
+    `<p>選一個想接著查的工具。連線只記錄你查詢的順序。</p>
  <input id="lookupTool" type="search" placeholder="搜尋名稱、用途或網址" aria-label="搜尋要加入的工具">
  <div id="toolMatches"></div>`,
   );
@@ -761,13 +761,13 @@ function library() {
     const out = $("#savedWalks");
     out.replaceChildren();
     if (!maps.length)
-      out.textContent = "開啟任一工具，沿著分支探索後就能儲存圖譜。";
+      out.textContent = "點開工具，再選一個想接著查的網站，就能把路線存起來。";
     maps.forEach(({ title, hash, count }, i) => {
       if (typeof hash !== "string" || !hash.startsWith("#tool=")) return;
       const row = document.createElement("div"),
         link = document.createElement("a"),
         remove = document.createElement("button");
-      link.textContent = title + " · " + count + " 個節點";
+      link.textContent = title + " · " + count + " 個工具";
       link.href = hash;
       link.onclick = (e) => {
         e.preventDefault();
@@ -816,7 +816,7 @@ $("#shareWalk").onclick = () => {
   );
   openPanel(
     "分享探索路徑",
-    `<p>連結包含 ${visits.length} 個節點、分支和目前位置，不包含搜尋字詞或收藏。</p><input id="shareURL" aria-label="圖譜網址" readonly><div class="shareActions"><button id="copyWalk" class="primary">複製連結</button><button id="reportWalk">下載 Markdown 筆記</button></div><small id="mapStatus" role="status"></small>`,
+    `<p>連結包含 ${visits.length} 個工具、分支和目前位置，不包含搜尋字詞或收藏。</p><input id="shareURL" aria-label="圖譜網址" readonly><div class="shareActions"><button id="copyWalk" class="primary">複製連結</button><button id="reportWalk">下載 Markdown 筆記</button></div><small id="mapStatus" role="status"></small>`,
   );
   const input = $("#shareURL"),
     msg = $("#mapStatus");
@@ -852,13 +852,13 @@ function openEvidence() {
   const r = selected;
   const parent = visits[visits[cursor].parent]?.r;
   openPanel(
-    "記錄到專案",
+    "寫查詢筆記",
     `<div class="box attach">
  <div class="rowActions"><select id="recordProject" aria-label="選擇調查專案"></select><button id="newRecordProject">建立專案</button></div>
  <form id="quickProject" hidden><label>新專案名稱<input name="name" required maxlength="70"></label><button class="primary">建立並選用</button></form>
  <h3 id="recordNodeName"></h3><div id="nodeNotes"></div>
- <div class="rowActions"><button id="saveRoute">只存圖譜</button><a id="openDesk">前往工作臺</a></div>
- <p class="deskHint">每次記錄會一併保存目前圖譜。只存於此瀏覽器，不會加入圖譜分享連結。</p>
+ <div class="rowActions"><button id="saveRoute">只存圖譜</button><a id="openDesk">看查證筆記</a></div>
+ <p class="deskHint">筆記和圖譜只存在這個瀏覽器。分享圖譜時，別人看不到你的筆記。</p>
  <form id="nodeForm">` +
       projects.fields +
       `<button class="primary">儲存紀錄與圖譜</button></form></div>`,
@@ -986,7 +986,7 @@ function inspectCurrent() {
   const r = selected;
   openPanel(
     r.name,
-    `<strong>${escapeText(r.task)}</strong><p>${escapeText(r.tip || chapters[r.chapter].answer)}</p><div class="shareActions"><a class="primary" href="${r.url}" target="_blank" rel="noopener noreferrer">前往網站</a><a href="tools/${r.id}.html">完整說明</a></div>`,
+    `<strong>${escapeText(r.task)}</strong>${howTo(r.tip || chapters[r.chapter].answer)}<div class="shareActions"><a class="primary" href="${r.url}" target="_blank" rel="noopener noreferrer">開啟網站</a><a href="tools/${r.id}.html">完整說明</a></div>`,
   );
 }
 function pruneBranch() {
@@ -1002,7 +1002,7 @@ function pruneBranch() {
   const parent = positions.get(visits[cursor].parent);
   openPanel(
     "移除分支",
-    `<p>將移除「${escapeText(selected.name)}」及其下方的分支，共 ${visits.length - kept.length} 個節點。已儲存的圖譜會保留。</p><div class="shareActions"><button id="cancelPrune">取消</button><button id="applyPrune" class="primary">確認移除</button></div>`,
+    `<p>將移除「${escapeText(selected.name)}」及其下方的分支，共 ${visits.length - kept.length} 個工具。已儲存的圖譜會保留。</p><div class="shareActions"><button id="cancelPrune">取消</button><button id="applyPrune" class="primary">確認移除</button></div>`,
   );
   $("#cancelPrune").onclick = () => panel.close();
   $("#applyPrune").onclick = () => {
@@ -1046,10 +1046,10 @@ function renderWalk() {
   }
   $("#suggest").setAttribute("aria-pressed", revealSuggestions);
   $("#suggest").disabled = !candidates.length;
-  $("#suggest").title = revealSuggestions ? "隱藏延伸建議" : "顯示延伸建議";
-  $("#graphCount").textContent = visits.length + " 個節點";
+  $("#suggest").title = revealSuggestions ? "隱藏下一步" : "顯示下一步";
+  $("#graphCount").textContent = visits.length + " 個工具";
   const hint = $("#mapHint");
-  hint.innerHTML = `<div class="legend"><span>已走路徑</span><span>延伸建議</span></div>
+  hint.innerHTML = `<div class="legend"><span>查過的工具</span><span>下一步</span></div>
  ${pages > 1 && revealSuggestions ? `<button id="moreIdeas">換一組 ${suggestionPage + 1}/${pages}</button>` : ""}
  <button id="inspectTool">工具說明</button>
  ${cursor > 0 ? '<button id="prune">移除分支</button>' : ""}
@@ -1200,7 +1200,7 @@ function renderWalk() {
     b.title = r.name + " · " + r.task + "（" + why + "）";
     b.setAttribute(
       "aria-label",
-      (next ? "延伸到" : active ? "記錄證據" : "回到") +
+      (next ? "接著查" : active ? "記錄證據" : "回到") +
         r.name +
         "，" +
         caption,
@@ -1250,12 +1250,12 @@ function show(r, push = true, manual = false) {
   detail.hidden = false;
   detail.scrollTop = 0;
   const [category, , tone] = groups[r.group];
-  detail.innerHTML = `<button class="goBack">${icon("back")}返回${cursor > 0 ? "上一筆" : mode === "guide" ? "查證路線" : mode === "framework" ? "Framework" : mode === "tree" ? "分類樹" : "目錄"}</button>
+  detail.innerHTML = `<button class="goBack">${icon("back")}返回${cursor > 0 ? "上一筆" : mode === "guide" ? "查證路線" : mode === "framework" ? "Framework" : mode === "tree" ? "分類" : "目錄"}</button>
  <div class="itemHead ${tone}"><span class="tile">${icon(r.icon)}</span><span>${category} · ${r.topic}</span>
  <button class="star" aria-label="收藏這筆資源" aria-pressed="${liked(r)}">${icon("bookmark")}</button></div>
- <h2>${r.name}</h2><strong>${r.task}</strong><div class="accessTag">${r.access} · ${new URL(r.url).hostname}</div><p>${r.tip || chapters[r.chapter].answer}</p>${r.fallback ? `<div class="restriction">${r.check} · ${r.fallback.note} <a href="tools/${r.fallback.alternate}.html">${escapeText(byId.get(r.fallback.alternate).name)}</a></div>` : ""}
- <a class="primary" href="${r.url}" target="_blank" rel="noopener noreferrer">前往網站</a>
- <a class="more" href="tools/${r.id}.html">工具說明與查證方法</a>${provenance(r)}<h3>${r.chapter === undefined ? "可交叉查證的來源" : "同類工具與延伸查詢"}</h3>
+ <h2>${r.name}</h2><strong>${r.task}</strong><div class="accessTag">${r.access} · ${new URL(r.url).hostname}</div>${!r.tip ? "<h3>查這類資料的小提醒</h3>" : ""}${howTo(r.tip || chapters[r.chapter].answer)}${r.fallback ? `<div class="restriction">${r.check} · ${r.fallback.note} <a href="tools/${r.fallback.alternate}.html">${escapeText(byId.get(r.fallback.alternate).name)}</a></div>` : ""}
+ <a class="primary" href="${r.url}" target="_blank" rel="noopener noreferrer">開啟網站</a>
+ <a class="more" href="tools/${r.id}.html">看完整說明</a>${provenance(r)}<h3>${r.chapter === undefined ? "還能去哪裡查？" : "也可以試試這些工具"}</h3>
  ${related(r)
    .map(
      ({ r: x, why }) =>
@@ -1270,7 +1270,9 @@ function show(r, push = true, manual = false) {
       const button = document.createElement("button");
       button.className = "graphJump";
       button.innerHTML = icon("network");
-      button.append("探索分支 · " + route.label + "（" + route.ids.size + "）");
+      button.append(
+        "看同類工具 · " + route.label + "（" + route.ids.size + "）",
+      );
       button.onclick = () => openRoute(key);
       panel.before(button);
     }
@@ -1279,8 +1281,11 @@ function show(r, push = true, manual = false) {
   const help = document.createElement("a");
   help.href = "topics/" + question.slug + ".html";
   help.className = "more";
-  help.textContent =
-    "查看" + r.topic + (r.chapter === undefined ? "查詢範例" : "完整分類");
+  help.textContent = question.title;
+  if (r.id === "population") {
+    help.href = "charts.html";
+    help.textContent = "看各縣市人口變化圖";
+  }
   $("#detail .primary").after(help);
   if (r.backup) {
     const anchor = projects.put(detail, "a", "Oracle 官方下載備用頁");
@@ -1297,10 +1302,10 @@ function show(r, push = true, manual = false) {
     r.review.cost === "未確認" ? "費用未確認" : r.review.cost,
     "比較同類工具",
   ].join(" · ");
-  $("#detail .primary").before(compare);
+  help.after(compare);
   const record = projects.put(detail, "button", "", openEvidence);
   record.className = "recordEntry";
-  record.innerHTML = icon("file") + " 加入專案或記錄證據";
+  record.innerHTML = icon("file") + " 寫一筆查詢筆記";
   $("#detail .primary").after(record);
   $("#detail .star").onclick = () => favorite(r);
   $("#detail .goBack").onclick = back;
@@ -1569,7 +1574,7 @@ function renderOutline() {
       .map((n) => guides[n - 1])
       .map(
         ([title, lead, steps, end], i) =>
-          `<details class="route"><summary><span>${String(i + 1).padStart(2, "0")}</span>${title}</summary><p>${lead}</p>${steps.map(([id, note]) => toolButton(byId.get(id), note)).join("")}<p class="caution">${end}</p><a class="more" href="guides/${ordered[i]}.html">閱讀完整查證路線</a></details>`,
+          `<details class="route"><summary><span>${String(i + 1).padStart(2, "0")}</span>${title}</summary><p>${lead}</p>${steps.map(([id, note]) => toolButton(byId.get(id), note)).join("")}<p class="caution">${end}</p><a class="more" href="guides/${ordered[i]}.html">打開逐步教學</a></details>`,
       )
       .join("");
   } else {
@@ -1822,7 +1827,7 @@ function draw() {
         t,
       );
     });
-    hint.textContent = "點選子題查看資源";
+    hint.textContent = "選一個主題，看可以用哪些網站";
   } else if (topic || directResults) {
     const pageItems = paginate(results),
       coords = spokes(pageItems.length);
@@ -1849,13 +1854,13 @@ function draw() {
         r.task,
       );
     });
-    hint.textContent = "點選資源查看使用方式與相關來源";
+    hint.textContent = "點網站名稱看查詢步驟";
   } else {
     const gs = [...new Set(results.map((r) => r.group))];
     const root = searching ? (fav ? "收藏" : "搜尋") : tw ? "台灣" : "OSINT";
     node(
       center,
-      '<img alt="" src="mark.svg?v=14"><b>' + root + "</b>",
+      '<img alt="" src="mark.svg?v=15"><b>' + root + "</b>",
       "core origin",
       reset,
       "回到全部資源",
@@ -1907,7 +1912,7 @@ function draw() {
     if (lastWalk) {
       const resume = document.createElement("a");
       resume.href = lastWalk;
-      resume.textContent = "繼續上次圖譜";
+      resume.textContent = "接著查";
       hint.append("　", resume);
     }
   }

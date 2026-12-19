@@ -140,7 +140,7 @@ const labs = [
 ];
 export function practice() {
   return (
-    `<section class="practice" id="practice"><div class="top"><h2>模擬調查室</h2><span id="practiceScore"></span></div><p>每案有三份虛構資料。逐步判讀，完成後可用真實工具練習。</p><div id="labTabs">` +
+    `<section class="practice" id="practice"><div class="top"><h2>情境練習</h2><span id="practiceScore"></span></div><p>每個故事有三條線索。一次看一條，再選出目前能確定的答案。</p><div id="labTabs">` +
     labs.map(([title]) => `<button>${title}</button>`).join("") +
     `</div>` +
     labs
@@ -148,7 +148,7 @@ export function practice() {
         const tools = ids
           .split(" ")
           .map((id) => sources.find((r) => r.id === id));
-        return `<section class="lab" hidden><h3>${claim}</h3><div class="labDots"></div>${steps.map(([source, clue, ask, a, b, key, why], j) => `<section class="labStep" data-key="${key}" hidden><aside><b>線索 0${j + 1}　${source}</b><p>${clue}</p></aside><strong>${ask}</strong><div class="answers"><button>${a}</button><button>${b}</button></div><p role="status" hidden>${why}</p><button class="primary advance" hidden>${j === steps.length - 1 ? "完成查證" : "查看下一份線索"}</button></section>`).join("")}<div class="labFinish" hidden><h3>完成本案</h3><p>${steps.at(-1).at(-1)}</p><div class="rowActions">${tools.map((r) => `<a href="./#tool=${r.id}">${r.name} · ${r.task}</a>`).join("")}<a href="desk.html">在工作臺練習寫結論</a></div></div><button class="repeat">重做本案</button></section>`;
+        return `<section class="lab" hidden><h3>${claim}</h3><div class="labDots"></div>${steps.map(([source, clue, ask, a, b, key, why], j) => `<section class="labStep" data-key="${key}" hidden><aside><b>線索 0${j + 1}　${source}</b><p>${clue}</p></aside><strong>${ask}</strong><div class="answers"><button>${a}</button><button>${b}</button></div><p role="status" hidden>${why}</p><button class="primary advance" hidden>${j === steps.length - 1 ? "完成查證" : "查看下一份線索"}</button></section>`).join("")}<div class="labFinish" hidden><h3>完成練習</h3><p>${steps.at(-1).at(-1)}</p><div class="rowActions">${tools.map((r) => `<a href="./#tool=${r.id}">${r.name} · ${r.task}</a>`).join("")}<a href="desk.html">把結論寫進查證筆記</a></div></div><button class="repeat">再做一次</button></section>`;
       })
       .join("") +
     `</section>`

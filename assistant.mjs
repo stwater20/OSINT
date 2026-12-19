@@ -3,7 +3,7 @@ const models = [
   [
     "ChatGPT",
     "https://chatgpt.com/",
-    "如果有搜尋功能，請開啟搜尋。點回回答中的引文，比對原文與日期。",
+    "如果有搜尋功能，請開啟搜尋。點開答案附的連結，比對原文與日期。",
     "先寫出查證範圍與日期，再用表格對應每個主張、依據和限制。分開列出原始來源與轉載。",
     "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
   ],
@@ -58,7 +58,7 @@ const scenarios = [
   [
     "影片與聲音",
     "motion",
-    "附上關鍵影格或逐字稿，保留時間碼。若模型無法讀取影音，就貼出片段前後文。",
+    "附上影片截圖或對話原文，寫下是第幾分幾秒。如果 AI 看不到影片，就貼出前後幾句話。",
     "這段演講是否真的宣布取消活動？",
     "00:14 主持人說『如果持續下雨』。\n00:18 短片只留下『我們將取消活動』。",
     "用時間碼整理畫面、字幕、聲音與剪輯缺口，檢查條件句和省略語境。未取得原始音軌或畫面時請註明，不判定是否合成。",
@@ -67,7 +67,7 @@ const scenarios = [
   [
     "網頁與公告",
     "history",
-    "貼原始網址和存檔日期。私人連結請先刪除權杖和追蹤參數。",
+    "貼原始網址和存檔日期。請勿貼上私人分享連結或登入用網址。",
     "活動報名截止日有改過嗎？",
     "3 月 2 日舊版寫 3 月 10 日截止。\n3 月 8 日新版寫延至 3 月 17 日。",
     "逐版比較日期、發布者、欄位與條款。區分生效日、修訂日和被存檔的時間，標出缺失的版本。",
@@ -85,7 +85,7 @@ const scenarios = [
   [
     "數字與圖表",
     "chart",
-    "附原始表格或貼幾列資料，保留欄名、單位和統計口徑。",
+    "附原始表格或貼幾列資料，保留欄名、單位和計算方法。",
     "失業率從 4% 變成 5%，算是增加 1% 嗎？",
     "去年 4%，今年 5%。兩年都使用同一調查方法。",
     "列出原值、分母、單位、算式和結果，區分百分比與百分點。核對期間與樣本變化，不用無來源的數字填補缺漏。",
@@ -103,7 +103,7 @@ const scenarios = [
   [
     "商家與防詐",
     "shield",
-    "只貼公開網址的網域或去識別的文案，移除帳密、電話、訂單和付款資料。",
+    "只寫網站名稱或廣告原句。刪掉帳密、電話、訂單和付款資料。",
     "店家聲稱是政府合作廠商，這樣就能放心轉帳嗎？",
     "廣告寫『官方指定合作夥伴』，沒有機關名稱或採購案號。",
     "分開核對公司登記、網站歸屬、政府合作與付款要求。提出獨立查詢管道，不點可疑連結。公司存在不能證明聯絡人有權收款。",
@@ -112,20 +112,20 @@ const scenarios = [
 ];
 export function reviewForm(icon) {
   return `<div id="review" class="reviewLayout">
- <section><h2>1　你想查什麼？</h2><div class="scenarioGrid">${scenarios.map(([name, img], i) => `<button type="button" data-case="${i}" aria-pressed="${!i}">${icon(img)}${name}</button>`).join("")}</div>
- <p id="caseHelp"></p><button type="button" id="sample">帶入練習範例</button>
- <label>要確認的問題<textarea id="claim" name="claim" rows="3" maxlength="1800"></textarea></label>
- <label>手上的資料（選填）<textarea id="evidence" name="sources" rows="5" maxlength="12000" placeholder="貼上公開網址或引文，每行一筆。請先移除個資。"></textarea></label>
- <label class="only"><input type="checkbox" id="only"> 只分析我提供的資料，不搜尋網路</label>
+ <section><h2>1　你手上有什麼？</h2><div class="scenarioGrid">${scenarios.map(([name, img], i) => `<button type="button" data-case="${i}" aria-pressed="${!i}">${icon(img)}${name}</button>`).join("")}</div>
+ <p id="caseHelp"></p><button type="button" id="sample">先看範例</button>
+ <label>你想確認什麼？<textarea id="claim" name="claim" rows="3" maxlength="1800"></textarea></label>
+ <label>原文或連結（選填）<textarea id="evidence" name="sources" rows="5" maxlength="12000" placeholder="貼上公開網址或引文，每行一筆。請先移除個資。"></textarea></label>
+ <label class="only"><input type="checkbox" id="only"> 請 AI 只看我提供的資料，不上網搜尋</label>
  <a id="findTools">查詢相關工具</a></section>
- <section><h2>2　選擇 AI 助手</h2><div class="modelTabs">${models.map(([name], i) => `<button data-model="${i}" type="button" aria-pressed="${!i}">${name}</button>`).join("")}</div>
+ <section><h2>2　想問哪個 AI？</h2><div class="modelTabs">${models.map(([name], i) => `<button data-model="${i}" type="button" aria-pressed="${!i}">${name}</button>`).join("")}</div>
  <p id="modelTip"></p><a id="modelGuide" target="_blank" rel="noopener noreferrer">閱讀官方指南</a>
- <h2>3　複製後貼到對話框</h2>
+ <h2>3　複製這段話，貼給 AI</h2>
  <textarea id="promptText" aria-label="查證提問預覽" rows="11" readonly></textarea>
  <div class="reviewActions"><button class="primary" id="copyPrompt">複製提問</button><a id="launch" target="_blank" rel="noopener noreferrer"></a></div><p id="copyStatus" role="status"></p>
- <p>本站只在此分頁整理提問。開啟模型網站後，請自行貼上並視需要附檔。不同帳戶可用的搜尋及上傳功能可能不同。</p></section>
+ <p>這裡只幫你整理文字。按「開啟」後，自己貼上問題和需要的附件。送出前再檢查一次有沒有私人資料。</p></section>
  </div>
- <section class="box reviewNotes"><h2>拿到答案後，先驗證一條引用</h2><p>打開來源，搜尋 AI 引用的原句。核對原文的日期、地區和例外條件。若找不到原句，將該項記為未證實。兩篇報導若都引用同一份新聞稿，只算一個來源。</p>
+ <section class="box reviewNotes"><h2>AI 回答後，點開一個來源看看</h2><p>打開來源，搜尋 AI 引用的原句。核對原文的日期、地區和例外條件。若找不到原句，先把這句話標成「還不能確定」。兩篇報導若都引用同一份新聞稿，只算一個來源。</p>
  <p>可接著問「哪一條結論最缺乏直接證據？請列出原文位置和一個能推翻它的可能情況。」</p>
  <p>延伸閱讀　<a href="https://help.openai.com/en/articles/9237897-chatgpt-search">ChatGPT 搜尋</a> · <a href="https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq">圖片辨識限制</a> · <a href="https://help.openai.com/en/articles/8555545-file-uploads-faq">檔案分析</a> · <a href="https://support.claude.com/en/articles/10684626-enabling-and-using-web-search">Claude 搜尋</a> · <a href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Gemini 提問指南</a></p></section>
  <script type="application/json" id="recipes">${JSON.stringify({ models, scenarios }).replaceAll("<", "\\u003c")}</script>`;

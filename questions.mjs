@@ -48,6 +48,15 @@ export const intents = questions.map(
 // Narrow everyday requests that can be answered more precisely than a whole category.
 const shortcuts = [
   [
+    "法院怎麼判 法院判決書 查判決 判決書怎麼查 案號 查官司 這件官司 怎麼判的",
+    "judgment laws",
+  ],
+  ["人口趨勢 人口變化 縣市人口 人口圖表", "population statsmo"],
+  [
+    "pdf轉excel pdf表格轉成試算表 pdf轉表格 pdf怎麼轉excel",
+    "tabula ocr refine",
+  ],
+  [
     "電話號碼 陌生來電 查電話 詐騙電話 來電辨識 誰打來的 電話查詢 來電顯示",
     "ref79 ref10_1 ref74 ref10_20",
   ],
@@ -128,7 +137,7 @@ export const everyday = [
     "立委|立法院|院會|法案|國會|記名|議案|表決",
     "投了|怎麼投|投票|投什麼|贊成|反對|表決|棄權|投給",
     "lyvote bill lymeet ivod",
-    "先找表決的時間和動議，再核對記名名單",
+    "先看當時在投什麼，再查誰投了哪一票",
     9,
   ],
   [
@@ -142,21 +151,21 @@ export const everyday = [
     "預算|經費|解凍案",
     "凍結|解凍|被砍|被刪|減列|刪減|動支|刪除|立法院|誰刪|砍了|預算案",
     "lybudget budgetguide budgetquery bill",
-    "區分提案、通過的決議與後續動支條件",
+    "先看預算最後刪了多少、哪些錢暫時不能用",
     11,
   ],
   [
     "法律|修法|法案|條文|三讀|草案",
     "通過|修正|版本|提案|誰提|改了|差在|生效|三讀|施行|對照",
     "lyproposal bill lylaw proclamation laws",
-    "先比對草案與議決文字，再確認施行日",
+    "先看最後通過哪一版，再查何時生效",
     12,
   ],
   [
     "政府|預算|公帑|納稅|稅金|決算|部會",
     "花多少|花了|花在|去哪|支出|審計|執行|花去哪|決算|使用情形",
     "finaltw audit budgetquery budgetview",
-    "把實際支出和預算分開記",
+    "分開看打算花多少、最後花多少",
     13,
   ],
   [
@@ -184,7 +193,7 @@ export const everyday = [
     "統計|百分比|數字|圖表|數據",
     "原表|誤導|打臉|原始|來源|分母|真假|怎麼看|查證",
     "statportal calendar economy",
-    "核對統計對象、期間和分母",
+    "先看數字算了誰、算了多久、總共有多少人",
     16,
   ],
   [

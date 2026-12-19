@@ -165,7 +165,8 @@ const topicIcons = {
   "fw-classifieds": "bag",
 };
 for (const row of lines("framework-sources.txt")) {
-  const [number, id, name, address, task, access, path, check] = row.split("|");
+  const [number, id, name, address, task, access, path, check, tip = ""] =
+    row.split("|");
   const chapter = Number(number),
     c = chapters[chapter],
     url = new URL("https://" + address).href;
@@ -204,7 +205,7 @@ for (const row of lines("framework-sources.txt")) {
     path,
     check,
     keywords: path,
-    tip: "",
+    tip,
   });
 }
 if (chapters.some((c) => c.ids.length < 2))
@@ -260,21 +261,21 @@ for (const r of sources) {
       [r.task, r.tip, fw.bestFor].join(" "),
     );
   const reason = complex
-    ? "涉及程式或環境設定"
+    ? "需要設定程式"
     : install
       ? "需安裝工具"
       : login !== "未確認"
-        ? "有帳號門檻"
+        ? "要先登入或註冊"
         : r.fallback
-          ? "有存取限制"
+          ? "可能無法直接開啟"
           : /資料集|下載|匯出|座標|欄位|圖層|中繼資料|metadata|dataset/i.test(
                 r.task + " " + (fw.input || ""),
               )
-            ? "需處理資料或圖層"
-            : "以線上查閱為主";
+            ? "要操作表格或地圖"
+            : "可直接在線上看";
   const level = complex
     ? "進階"
-    : reason === "以線上查閱為主"
+    : reason === "可直接在線上看"
       ? "入門"
       : "一般";
   const candidates = sources.filter((x) => x.topic === r.topic && x !== r);

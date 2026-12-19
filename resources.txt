@@ -1,160 +1,160 @@
 #0|網頁存檔|web archive 網頁快照 網頁時光機
-wayback|Wayback Machine|web.archive.org|追溯網站改版前的內容|輸入原始網址，在日曆選兩個日期比較文字。存檔時間只能證明當時看得到的內容。|網頁時光機 歷史 快照|網頁|Wayback Machine|history
-arquivo|Arquivo.pt|arquivo.pt/|在存檔內找曾出現的片語|輸入公告原句，再限縮年份與網站。先打開快照確認段落，索引摘要可能只抓到導覽文字。|葡萄牙 全文搜尋|網頁|Arquivo.pt|history
-ukarchive|UK Government Web Archive|www.nationalarchives.gov.uk/webarchive/|回查英國政府舊政策頁|從舊部門名稱找網站，選改組前後的頁面各一份。政策移站時也要記錄舊網址。|英國 國家檔案館 政府|網頁|英國網頁典藏|history
+wayback|Wayback Machine|web.archive.org|網頁改版前寫了什麼？|貼上原本的網址，選年份。點日曆上有標記的日期，再選時間，就能看當時存下來的網頁。沒有存檔的日子，無法確定內容有沒有改過。|網頁時光機 歷史 快照|網頁|Wayback Machine|history
+arquivo|Arquivo.pt|arquivo.pt/|在存檔內找曾出現的關鍵字|輸入公告原句，再縮小年份與網站。先打開快照確認段落，索引摘要可能只抓到導覽文字。|葡萄牙 全文搜尋|網頁|Arquivo.pt|history
+ukarchive|UK Government Web Archive|www.nationalarchives.gov.uk/webarchive/|查英國政府舊政策頁|從舊部門名稱找網站，選改組前後的頁面各一份。政策移站時也要記錄舊網址。|英國 國家檔案館 政府|網頁|英國網頁典藏|history
 perma|Perma.cc|perma.cc/|保存可供引用的公開頁面|已有 Perma 代碼可直接查閱。建立永久連結前先看帳戶額度，建立後逐一確認圖表及附檔是否載入。|永久連結 引用 保存|部分付費|Perma.cc|history
 #0|進階搜尋|search engine 關鍵字 搜尋引擎
 google|Google 進階搜尋|www.google.com/advanced_search|用原句與檔案格式找公告原文|在「完全符合」填一段公告文字，限定發布機關網站與 PDF。文件封面的日期可能比搜尋結果早。|google pdf site 關鍵詞|網頁|進階搜尋|search
-ddg|DuckDuckGo|duckduckgo.com/|用第二套搜尋結果補漏|將新聞標題拆成兩個專有名詞，切換結果地區。不同引擎也會收錄同一份轉載，記得核對署名。|鴨鴨 搜尋|網頁|DuckDuckGo|search
+ddg|DuckDuckGo|duckduckgo.com/|用第二套搜尋結果補漏|將新聞標題拆成兩個專有名詞，切換結果地區。不同引擎也會收錄同一份轉載，記得確認署名。|鴨鴨 搜尋|網頁|DuckDuckGo|search
 datasets|Google Dataset Search|datasetsearch.research.google.com/|從研究主題反查資料集|用指標英文名稱搭配地區，例如 Japan rainfall。回到發布機構讀欄位字典，確認時間粒度。|資料集 開放資料|網頁|Dataset Search|search
-trends|Google Trends|trends.google.com/trends/|比對不同地區的搜尋熱度|把兩個同義詞放進同一張圖，再固定地區與期間。100 是區間內的相對高點，無法換算搜尋人數。|關鍵字 趨勢 熱門|網頁|Google Trends|search
+trends|Google Trends|trends.google.com/trends/|對照不同地區的搜尋熱度|把兩個同義詞放進同一張圖，再固定地區與期間。100 是區間內的相對高點，無法換算搜尋人數。|關鍵字 趨勢 熱門|網頁|Google Trends|search
 #0|新聞事件|news 新聞 報導 媒體
-news|Google 新聞|news.google.com/|比對同一事件的各地報導|用發生地的語言查事件，依時間找通訊社原稿。留意地方媒體是否共用同個消息來源。|google news 時事|網頁|Google 新聞|book
+news|Google 新聞|news.google.com/|對照同一事件的各地報導|用發生地的語言查事件，依時間找通訊社原稿。留意地方媒體是否共用同個消息來源。|google news 時事|網頁|Google 新聞|book
 gdelt|GDELT Project|www.gdeltproject.org/|追查跨語言新聞事件|從工具頁找新聞時間線，用地名與事件名查詢。高峰可能來自大量轉載，挑不同語言樣本回讀。|全球 事件資料庫 趨勢|網頁|GDELT Project|book
-unnews|UN News|news.un.org/en/|追溯聯合國發言與消息|以機構名稱及日期找簡報報導，沿文內連結查完整報告。分開摘錄發言者說法和記者摘要。|聯合國 國際|網頁|UN News|book
-trove|Trove|trove.nla.gov.au/|查澳洲歷史報紙原版|用當時拼法查報名與地名，切到報紙掃描頁。辨識文字有誤時，以版面、日期和頁碼定位引文。|歷史報紙 澳洲 OCR|網頁|Trove|book
+unnews|UN News|news.un.org/en/|找出聯合國發言與消息|以機構名稱及日期找簡報報導，沿文內連結查完整報告。分開摘錄發言者說法和記者摘要。|聯合國 國際|網頁|UN News|book
+trove|Trove|trove.nla.gov.au/|查澳洲歷史報紙原版|用舊報紙名稱和舊地名搜尋，切到報紙掃描頁。文字辨識有誤時，以版面、日期和頁碼定位引文。|歷史報紙 澳洲 OCR|網頁|Trove|book
 #0|研究文獻|學術 paper 論文 引用 文獻
 scholar|Google Scholar|scholar.google.com/|由論文標題跟進後續研究|用完整題名找所有版本，再查看引用文章的結論。引用可能是在質疑原文，不能只看次數。|學術搜尋 citation|網頁|Google Scholar|file
-crossref|Crossref Search|search.crossref.org/|找出版品的 DOI|用題名片段與出版年搜尋，核對期刊、卷期及頁碼。預印本和正式刊登版本可能各有識別碼。|DOI 出版社 期刊|網頁|Crossref Search|file
+crossref|Crossref Search|search.crossref.org/|找出版品的 DOI|用題名片段與出版年搜尋，確認期刊、卷期及頁碼。預印本和正式刊登版本可能各有編號。|DOI 出版社 期刊|網頁|Crossref Search|file
 openalex|OpenAlex|openalex.org/|查看研究機構與論文的關係|先選研究主題，再按年份與機構篩選著作。機構合併或改名時，檢查每篇列出的原始隸屬。|開放學術 資助|網頁|OpenAlex|file
-arxiv|arXiv|arxiv.org/|查看預印本的修訂歷程|用 arXiv 編號開啟摘要，按版本逐次比對結論。註明所讀版本，有期刊連結時再核對正式稿。|預印本 版本|網頁|arXiv|file
-zenodo|Zenodo|zenodo.org/|核對研究附件及版本|按資料集 DOI 找下載檔與說明，記下版本和檔案校驗值。引用時區別單一版本與全部版本的 DOI。|研究資料 DOI 檔案|網頁|Zenodo|file
+arxiv|arXiv|arxiv.org/|查看預印本的修訂歷程|用 arXiv 編號開啟摘要，按版本逐次對照結論。註明所讀版本，有期刊連結時再確認正式稿。|預印本 版本|網頁|arXiv|file
+zenodo|Zenodo|zenodo.org/|確認研究附件及版本|按資料集 DOI 找下載檔與說明，記下版本和檔案校驗值。引用時區別單一版本與全部版本的 DOI。|研究資料 DOI 檔案|網頁|Zenodo|file
 #0|館藏書籍|圖書館 歷史 館藏
 archive|Internet Archive|archive.org|查找舊書、報紙與錄音|以完整標題查找掃描本，記下版本、出版年與頁碼，再對照其他館藏。|圖書 音檔 文獻|部分需登入|Internet Archive|law
-loc|Library of Congress|www.loc.gov/collections/|搜尋美國國會圖書館館藏|依年代篩選歷史地圖或報紙，回到單件館藏核對署名與使用限制。|美國 地圖|網頁|美國國會圖書館|book
-europeana|Europeana|www.europeana.eu/en|比對歐洲各館的歷史紀錄|從物件頁追到原收藏機構，區分作品創作年份與數位化年份。|博物館 文化|網頁|Europeana|gallery
+loc|Library of Congress|www.loc.gov/collections/|搜尋美國國會圖書館館藏|依年代篩選歷史地圖或報紙，回到單件館藏確認署名與使用限制。|美國 地圖|網頁|美國國會圖書館|book
+europeana|Europeana|www.europeana.eu/en|對照歐洲各館的歷史紀錄|從物件頁追到原收藏機構，區分作品創作年份與數位化年份。|博物館 文化|網頁|Europeana|gallery
 worldcat|WorldCat|search.worldcat.org/|找出版品在哪些圖書館有館藏|用 ISBN 搜尋，對照語言、譯者及版次。相同書名不同版次的頁碼可能不同。|圖書 ISBN|網頁|WorldCat|book
-books|Google Books|books.google.com/|從引文片段查書名與頁次|用引文中的專有名詞搜尋書內文字，再核對版權頁。只有摘要時，先列為待查線索。|圖書 掃描 引文|網頁|Google Books|book
+books|Google Books|books.google.com/|從引文片段查書名與頁次|用引文中的專有名詞搜尋書內文字，再確認版權頁。只有摘要時，先列為待查線索。|圖書 掃描 引文|網頁|Google Books|book
 #1|衛星影像|satellite 遙測 衛星圖 地球觀測 衛星照片 歷史影像
-nasa|NASA Worldview|worldview.earthdata.nasa.gov|逐日比對衛星影像與雲層|用時間軸選火災前後兩天，固定同一個感測器與真彩色圖層，放大到煙羽附近。先排除雲遮與缺值，再記錄能看清地表的日期。|衛星 火災 空拍 MODIS VIIRS NASA Earthdata|網頁|NASA Worldview|globe
-copernicus|Copernicus Browser|browser.dataspace.copernicus.eu|找低雲量的 Sentinel-2 衛星照片|框選湖泊，選 Sentinel-2 L2A 和日期區間，調低雲量上限後查看真彩色影像。雲量按整景計算，仍要放大確認湖面。部分操作需登入。|衛星 遙測 歐盟 哨兵 歷史|部分需登入|Copernicus|layers
+nasa|NASA Worldview|worldview.earthdata.nasa.gov|從太空看，當天有雲嗎？|在地圖找到想看的地區，移動下方時間軸選日期。切換前後幾天看雲的位置，雲遮住的地方可能看不到地面。|衛星 火災 空拍 MODIS VIIRS NASA Earthdata|網頁|NASA Worldview|globe
+copernicus|Copernicus Browser|browser.dataspace.copernicus.eu|找低雲量的 Sentinel-2 衛星照片|框選湖泊，選 Sentinel-2 L2A 和日期區間，調低雲量上限後查看自然色影像。雲量按整景計算，仍要放大確認湖面。部分操作需登入。|衛星 遙測 歐盟 哨兵 歷史|部分需登入|Copernicus|layers
 earthx|USGS EarthExplorer|earthexplorer.usgs.gov/|尋找數十年前的 Landsat 影像|框選湖岸，指定年份並選 Landsat Collection 2，依雲量與日期挑景。下載需帳號，跨感測器比較先對齊解析度。|歷史 空拍 美國 地質調查所|部分需登入|EarthExplorer|layers
 landsat|LandsatLook|landsatlook.usgs.gov/|比較多年來同一季節的地貌|選定範圍與月份，挑兩年同季的清晰影像。記下每景日期，合成圖內的像素可能來自不同日子。|USGS 歷史 變遷|網頁|LandsatLook|layers
 esri|Esri World Imagery Wayback|livingatlas.arcgis.com/wayback/|找地圖底圖的歷次更新|放大到港口，選當地有變動的兩期底圖，查看圖層中繼資料。版本發布日和拍攝日要分開記。|歷史 航照 變遷 ArcGIS|網頁|Esri Wayback|layers
 #1|街景定位|GEOINT 地理定位 地圖 地標 街景 geolocation
-osm|OpenStreetMap|www.openstreetmap.org|辨識道路與地標|在公共景點比對道路走向、河流與橋梁。地圖可能反映近期變更。|OSM GEOINT 地理定位|網頁|OpenStreetMap|map
-earth|Google Earth|earth.google.com/web/|從立體地形核對拍攝視角|搜尋公共景點，傾斜視角比對山稜線與水岸。模型與底圖可能取自不同年份。|衛星 3D 地球|網頁|Google Earth|map
-mapillary|Mapillary|www.mapillary.com/app/|比對街道不同日期的沿途畫面|在有拍攝軌跡的道路選相片，對照標線及建築輪廓。檢查每張拍攝日期，別把相鄰路段視為同一天。|街景 道路|網頁|Mapillary|map
+osm|OpenStreetMap|www.openstreetmap.org|認出道路與地標|在公共景點對照道路走向、河流與橋梁。地圖可能反映近期變更。|OSM GEOINT 地理定位|網頁|OpenStreetMap|map
+earth|Google Earth|earth.google.com/web/|從立體地形確認拍攝視角|搜尋公共景點，傾斜視角對照山稜線與水岸。模型與底圖可能取自不同年份。|衛星 3D 地球|網頁|Google Earth|map
+mapillary|Mapillary|www.mapillary.com/app/|對照街道不同日期的沿途畫面|在有拍攝軌跡的道路選相片，對照標線及建築輪廓。檢查每張拍攝日期，別把相鄰路段視為同一天。|街景 道路|網頁|Mapillary|map
 streetview|Google Maps|www.google.com/maps/|查路口街景和歷史月份|拖曳街景小人到有覆蓋的公共道路，若提供更多日期就切換比較。以畫面標示月份記錄拍攝區間。|街景 street view 谷歌地圖|網頁|Google Maps|map
 #1|地名地形|地形 地理 地名 座標 地圖
-geonames|GeoNames|www.geonames.org|釐清同名地點與拼寫|以別名查地名，再比對國家、行政區和座標，排除同名地點。|地理 座標|網頁|GeoNames|pin
-terrain|OpenTopoMap|opentopomap.org/|沿等高線比對山谷走向|先找河流與稜線，再沿等高線判讀坡向。不同縮放層級會省略細節，別把圖上空白當平地。|山岳 地勢 海拔|網頁|OpenTopoMap|pin
+geonames|GeoNames|www.geonames.org|釐清同名地點與拼寫|以別名查地名，再對照國家、行政區和座標，排除同名地點。|地理 座標|網頁|GeoNames|pin
+terrain|OpenTopoMap|opentopomap.org/|沿等高線對照山谷走向|先找河流與稜線，再沿等高線判讀坡向。不同縮放層級會省略細節，別把圖上空白當平地。|山岳 地勢 海拔|網頁|OpenTopoMap|pin
 oldmaps|OldMapsOnline|www.oldmapsonline.org/|找同一地點的歷史地圖|移到研究區域後縮小年代區間，回到藏館查看比例尺和測繪年。舊地圖可能有投影偏差。|歷史地圖 古地圖|網頁|OldMapsOnline|pin
-whc|UNESCO World Heritage List|whc.unesco.org/en/list/|核對世界遺產名稱和範圍|用國家與遺產名稱找條目，查看地圖和歷年決議。系列遺產可能有多個獨立區域。|聯合國教科文組織 世界遺產|網頁|UNESCO|pin
+whc|UNESCO World Heritage List|whc.unesco.org/en/list/|確認世界遺產名稱和範圍|用國家與遺產名稱找條目，查看地圖和歷年決議。系列遺產可能有多個獨立區域。|聯合國教科文組織 世界遺產|網頁|UNESCO|pin
 #1|氣象災害|天氣 氣象 災害 災情 weather
-firms|NASA FIRMS|firms.modaps.eosdis.nasa.gov/map/|查歷史火點和熱異常|選火災前後日期與 VIIRS 或 MODIS 圖層，核對 UTC 時間及信心等級。熱源也可能來自工業設施，點位無法表示燃燒面積。|衛星 山火 野火 森林大火|網頁|NASA FIRMS|cloud
+firms|NASA FIRMS|firms.modaps.eosdis.nasa.gov/map/|查歷史火點和熱異常|選火災前後日期與 VIIRS 或 MODIS 圖層，確認 UTC 時間及信心等級。熱源也可能來自工業設施，點位無法表示燃燒面積。|衛星 山火 野火 森林大火|網頁|NASA FIRMS|cloud
 ems|Copernicus Rapid Mapping|mapping.emergency.copernicus.eu/|查已啟動製圖的洪災和火災|依事件類型與國家找啟動編號，讀圖框的觀測時間及圖例。注意實際判釋範圍與未涵蓋區域。|洪水 衛星 災損 歐盟|網頁|Rapid Mapping|cloud
 noaa|NOAA Climate Data Online|www.ncei.noaa.gov/cdo-web/|查歷史測站降雨和溫度|選 Daily Summaries、日期及測站。記錄站號、計量單位與缺測符號，跨站前先比海拔。|歷史天氣 雨量 降雨 溫度|網頁|NOAA|cloud
 meteo|Open-Meteo Historical Weather|open-meteo.com/en/docs/historical-weather-api|重建特定時段的天候|填經緯度、日期與當地時區，選每小時風速或降雨。再分析資料是格點估計，山區尤其要補查實測。|歷史天氣 風向 API 雨量|網頁|Open-Meteo|cloud
-usgs|USGS Earthquake Catalog|earthquake.usgs.gov/earthquakes/search/|比對地震目錄和震央時間|以 UTC 起訖、範圍和規模搜尋，逐筆核對事件代號與深度。不同機構採用的規模類型可能不同。|地震 地質 震央|網頁|USGS 地震|cloud
+usgs|USGS Earthquake Catalog|earthquake.usgs.gov/earthquakes/search/|對照地震目錄和震央時間|以 UTC 起訖、範圍和規模搜尋，逐筆確認事件代號與深度。不同機構採用的規模類型可能不同。|地震 地質 震央|網頁|USGS 地震|cloud
 #1|海空運輸|海事 航空 交通 港口 航運
 ports|UN/LOCODE|unece.org/trade/cefact/unlocode-code-list-country-and-territory|釐清港口與運輸地點代碼|依國家查地點，讀功能欄確認是否含港口。代碼也涵蓋內陸運輸地點，別只靠名稱推定。|聯合國 港口代碼|網頁|UN/LOCODE|globe
 portwatch|IMF PortWatch|portwatch.imf.org/|比較港口貿易與中斷時間|選港口查看每日靠港數和估計貨量，與去年同季比較。估計量可能修訂，應另查正式貿易統計。|航運 貨運 海運|網頁|IMF PortWatch|globe
-airports|OurAirports|ourairports.com/|比較機場名稱及代碼|以機場英文名核對 ICAO 和 IATA 代碼。社群資料可能落後，名稱異動需查營運方公告。|機場 航班 民航|網頁|OurAirports|globe
-iata|IATA Code Search|www.iata.org/en/publications/directories/code-search/|解讀航班上印的機場縮寫|用三字碼查地點，再比對城市。都會區代碼可能涵蓋多座機場，保留原始行程上的機場全名。|機場 航空公司 國際航空|網頁|IATA|globe
+airports|OurAirports|ourairports.com/|比較機場名稱及代碼|以機場英文名確認 ICAO 和 IATA 代碼。社群資料可能落後，名稱異動需查營運方公告。|機場 航班 民航|網頁|OurAirports|globe
+iata|IATA Code Search|www.iata.org/en/publications/directories/code-search/|解讀航班上印的機場縮寫|用三字碼查地點，再對照城市。都會區代碼可能涵蓋多座機場，保留原始行程上的機場全名。|機場 航空公司 國際航空|網頁|IATA|globe
 #2|反向搜圖|以圖搜圖 反向圖片搜尋 reverse image search 圖片 影像 照片
-lens|Google Lens|images.google.com|從圖像找出相似畫面|只上傳可公開的素材，分別搜尋全圖與局部地標，回到原頁核對圖說。|以圖搜圖 反向搜尋|網頁|Google Lens|scan
+lens|Google Lens|images.google.com|這張照片在哪裡出現過？|選一張可以公開的照片，點相機圖示上傳。打開幾篇用過同一張圖的文章，比較日期和圖片說明。找不到時，只留下招牌或建築再搜一次。|以圖搜圖 反向搜尋|網頁|Google Lens|scan
 tineye|TinEye|tineye.com|尋找圖片的不同版本|比較裁切、翻轉與加字前後的畫面。最早收錄的版本仍可能是轉載。|以圖搜圖 反向搜尋|部分付費|TinEye|eye
 bingimg|Bing Visual Search|www.bing.com/visualsearch|用不同引擎找被裁切的原圖|選可公開的圖片，分別框選招牌以外的建築與背景。相似圖片可能只共享外型，回到發布頁查看全圖。|搜圖 微軟|網頁|Bing 圖片|scan
-invid|InVID-WeVerify|www.invid-project.eu/tools-and-services/invid-verification-plugin/|把影片拆成關鍵影格再搜尋|安裝查證外掛後，用可公開影片擷取不同鏡頭。避開片頭和浮水印，逐張反搜並標註片中時間。|影片 影音 關鍵幀 keyframes video|需安裝|InVID|scan
+invid|InVID-WeVerify|www.invid-project.eu/tools-and-services/invid-verification-plugin/|把影片拆成關鍵影格再搜尋|安裝查證外掛後，用可公開影片取出不同鏡頭。避開片頭和浮水印，逐張反搜並標註片中時間。|影片 影音 關鍵幀 keyframes video|需安裝|InVID|scan
 #2|檔案資訊|metadata 中繼資料 EXIF 後設資料
-exif|ExifTool|exiftool.org/|在本機讀取原始照片的時間欄位|用副本讀取 DateTimeOriginal 與 OffsetTimeOriginal，另記檔案修改時間。社群轉檔會移除欄位，時間也可能被改寫。|照片 圖片 相機 GPS|需安裝|ExifTool|camera
-media|MediaInfo|mediaarea.net/en/MediaInfo|辨認影片封裝與轉碼線索|以文字檢視讀取片長、編碼與幀率。平台重新壓縮可能改變這些值，別只靠編碼認定剪輯。|影片 視訊 音訊 格式 video|需安裝|MediaInfo|camera
+exif|ExifTool|exiftool.org/|這張照片是幾點拍的？|用原始照片找「DateTimeOriginal」，也就是相機記下的拍攝時間。通訊軟體可能移除這些資料，相機時間也可能設錯。|照片 圖片 相機 GPS|需安裝|ExifTool|camera
+media|MediaInfo|mediaarea.net/en/MediaInfo|辨認影片封裝與轉碼線索|以文字查看讀取片長、編碼與幀率。平台重新壓縮可能改變這些值，別只靠編碼認定剪輯。|影片 視訊 音訊 格式 video|需安裝|MediaInfo|camera
 credentials|Content Credentials Verify|verify.contentauthenticity.org/|查看影像的簽署來源和編輯紀錄|選可公開樣本，查看簽署者、驗證狀態與編輯步驟。沒有憑證的檔案仍可能真實，有簽章也要查拍攝情境。|內容憑證 C2PA AI 生成 圖片|網頁|Verify|camera
 c2pa|C2PA Specifications|spec.c2pa.org/|查內容憑證欄位的正式定義|選與查驗報告相符的規格版本，找 actions 和 ingredients。只記錄聲明涵蓋的操作，不補猜未記載的編輯。|出處 規格 AI 簽章|網頁|C2PA|camera
 #2|影音比對|video audio 影像 影片 聲音
 vlc|VLC Media Player|www.videolan.org/vlc/|逐格找出片中可以查證的畫面|在本機暫停影片後使用逐格前進，保存兩個不同鏡頭的時間位置。片中經過的秒數與現實時刻要分欄。|影片 截圖 影格|需安裝|VLC|eye
-audacity|Audacity|www.audacityteam.org/|將錄音中的事件放上時間線|匯入錄音副本，替鐘聲、廣播等可辨識事件加標籤。波形突然變化也可能是環境噪音或壓縮。|音檔 音訊 波形|需安裝|Audacity|eye
+audacity|Audacity|www.audacityteam.org/|將錄音中的事件放上時間線|匯入錄音副本，替鐘聲、廣播等容易聽出來的聲音加標籤。波形突然變化也可能是環境噪音或壓縮。|音檔 音訊 波形|需安裝|Audacity|eye
 suncalc|SunCalc|www.suncalc.org/|用日照方向排除拍攝時間|選公共地標、候選日期和時間，將太陽方位與直立物的影子反向比較。先確認畫面朝向與時區。|太陽 影子 陰影 日出 日落 照片|網頁|SunCalc|eye
 sun|Timeanddate Sun|www.timeanddate.com/sun/|查某個城市當天的曙暮光|選城市及年月，記下當地日出、日落和民用曙暮光。山脈和建物會遮蔽實際光線。|日照 太陽 時區|網頁|日照時間|eye
 #2|圖像來源|圖片 素材 授權 照片 版權
-commons|Wikimedia Commons|commons.wikimedia.org|核對影像作者與授權|查看檔案歷史、原始來源和授權條件，分開記錄拍攝與上傳日期。|照片 版權|網頁|Wikimedia|camera
-openverse|Openverse|openverse.org/|找開放授權的圖像和音訊|以作品名稱和授權類別篩選，回到來源站比對作者、網址及條款版本，留下擷取日期。|CC 創用 commons|網頁|Openverse|gallery
-cc|Creative Commons Licenses|creativecommons.org/cc-licenses/|查引用時要標示哪些資訊|依作品標示查 BY、SA、NC 或 ND 的組合。保留完整授權連結，確認它適用於那張圖。|創用CC 授權標章|網頁|CC 授權|gallery
-nasaimg|NASA Images|images.nasa.gov/|核對太空照片的官方圖說|以任務代號、年份和天體名稱篩選，保存 NASA ID 與圖說。分清藝術家示意圖、合成影像和單次拍攝。|太空 衛星 圖庫 航太|網頁|NASA Images|gallery
+commons|Wikimedia Commons|commons.wikimedia.org|確認影像作者與授權|查看檔案歷史、原始來源和授權條件，分開記錄拍攝與上傳日期。|照片 版權|網頁|Wikimedia|camera
+openverse|Openverse|openverse.org/|找開放授權的圖像和音訊|以作品名稱和授權類別篩選，回到來源站對照作者、網址及條款版本，留下查閱日期。|CC 創用 commons|網頁|Openverse|gallery
+cc|Creative Commons Licenses|creativecommons.org/cc-licenses/|查引用時要標示哪些資訊|依作品標示查 BY、SA、NC 或 ND 的組合。保留完整授權連結，確認它適用來那張圖。|創用CC 授權標章|網頁|CC 授權|gallery
+nasaimg|NASA Images|images.nasa.gov/|確認太空照片的官方圖說|以任務代號、年份和天體名稱篩選，保存 NASA ID 與圖說。分清藝術家示意圖、合成影像和單次拍攝。|太空 衛星 圖庫 航太|網頁|NASA Images|gallery
 #2|事實查核|查證 假消息 謠言 假新聞 misinformation fact check
 factcheck|Fact Check Explorer|toolbox.google.com/factcheck/explorer|找出已有的事實查核報告|用主張中的關鍵名詞及不同語言重查，確認報告查核的是同一句話。|新聞 假訊息|網頁|Fact Check|check
 afp|AFP Fact Check|factcheck.afp.com/|查跨國流傳的影像說法|以地點搭配影像描述搜尋，查看查核者找到的較早版本與原始連結，確認兩張圖是否同一場景。|法新社 國際|網頁|AFP Fact Check|check
-snopes|Snopes|www.snopes.com/|辨認反覆流傳的舊傳言|用傳言中特殊的英文短句檢索，對照主張、更新日期與引據。新版本改過數字時需另行驗證。|英文 網路傳言|網頁|Snopes|check
+snopes|Snopes|www.snopes.com/|辨認反覆流傳的舊傳言|用傳言中特殊的英文短句檢索，對照主張、更新日期與引據。新版本改過數字時要另外驗證。|英文 網路傳言|網頁|Snopes|check
 fullfact|Full Fact|fullfact.org/|檢查公共政策中的數字|用政策名和百分比查報告，沿註腳找原始統計表，再自行重算分子、分母與時間範圍。|英國 數字 政策|網頁|Full Fact|check
 #3|跨國指標|統計 statistics 指標 國際比較
-bank|World Bank Open Data|data.worldbank.org|比較跨國統計指標|先讀定義與單位，再選擇國家和年份。留意缺值與推估值。|世界銀行 人口 GDP|網頁|World Bank|globe
+bank|World Bank Open Data|data.worldbank.org|兩個國家的數字差多少？|輸入想查的主題，例如人口可以搜 population。選兩個國家，看同一年的數字和單位。|世界銀行 人口 GDP|網頁|World Bank|globe
 un|UN Data|data.un.org|查看聯合國統計資料|選擇國家與指標，沿來源說明追到原始統計機構。|聯合國 統計|網頁|UN Data|data
-owid|Our World in Data|ourworldindata.org|追溯圖表背後的資料|開啟圖表資料說明，檢查轉換方式、分母和上游資料提供者。|圖表 趨勢|網頁|Our World in Data|chart
+owid|Our World in Data|ourworldindata.org|找出圖表背後的資料|開啟圖表資料說明，檢查轉換方式、分母和上游資料提供者。|圖表 趨勢|網頁|Our World in Data|chart
 oecd|OECD Data Explorer|data-explorer.oecd.org/|比較會員國的經濟與社會指標|挑選同一定義、頻率與計價基準再匯出。遇到序列斷點符號，先讀該國的方法附註。|經濟 薪資 GDP|網頁|OECD|chart
-eurostat|Eurostat Data Browser|ec.europa.eu/eurostat/databrowser/|按歐洲地區層級下載統計|記下資料表代碼與 NUTS 區域層級，核對邊界版本。區域調整會影響跨年比較。|歐盟 人口 歐洲|網頁|Eurostat|chart
+eurostat|Eurostat Data Browser|ec.europa.eu/eurostat/databrowser/|按歐洲地區層級下載統計|記下資料表代碼與 NUTS 區域層級，確認邊界版本。區域調整會影響跨年比較。|歐盟 人口 歐洲|網頁|Eurostat|chart
 #3|政府資料|open data 政府 開放資料 資料集
-eu|data.europa.eu|data.europa.eu/en|找歐洲各地的開放資料|以主題和國家篩選資料集，核對最後更新日期與授權。|歐盟 政府|網頁|data.europa.eu|layers
+eu|data.europa.eu|data.europa.eu/en|找歐洲各地的開放資料|以主題和國家篩選資料集，確認最後更新日期與授權。|歐盟 政府|網頁|data.europa.eu|layers
 usdata|Data.gov|data.gov/|找美國各級政府發布的資料|從目錄選定發布機關，逐項查看資源檔與更新頻率。目錄修改時間可能只是說明文字更新。|美國 CSV API|網頁|Data.gov|data
 ukdata|data.gov.uk|www.data.gov.uk/|找英國政府資料和歷史版本|用部門名和資料主題篩選，打開發布頁查發行期間。資料停更時，另查接手機關是否更名。|英國 政府|網頁|data.gov.uk|data
-japan|e-Stat 日本政府統計|www.e-stat.go.jp/en|下載日本都道府縣統計|用調查名稱和區域找表，核對調查年、發布年與行政區代碼。合併前後的市町村需重新對應。|日本 人口 普查|網頁|e-Stat|data
+japan|e-Stat 日本政府統計|www.e-stat.go.jp/en|下載日本都道府縣統計|用調查名稱和區域找表，確認調查年、發布年與行政區代碼。合併前後的市町村需重新對應。|日本 人口 普查|網頁|e-Stat|data
 #3|人口人道|人道 災難 人口 遷移
-wpp|UN World Population Prospects|population.un.org/wpp/|比較人口歷史估計與未來推計|先選同一修訂版，再分開下載估計和推計。記下情境名稱，核對表格是否以千人為單位。|聯合國 人口推估 少子化|網頁|UN WPP|network
+wpp|UN World Population Prospects|population.un.org/wpp/|比較人口歷史估計與未來推計|先選同一修訂版，再分開下載估計和推計。記下情境名稱，確認表格是否以千人為單位。|聯合國 人口推估 少子化|網頁|UN WPP|network
 relief|ReliefWeb|reliefweb.int/|找災害發生後的第一手情況報告|按災害和發布機構篩選 Situation Report。區分報告發布日和統計截止日，追蹤有沒有後續修正。|聯合國 災害 人道救援|網頁|ReliefWeb|network
-hdx|Humanitarian Data Exchange|data.humdata.org/|查人道救援資料涵蓋哪些地區|按國家與組織篩選，讀資料字典與空間涵蓋層級。部分資料限制存取，公開引用以彙總表為主。|OCHA 聯合國 CSV|部分需登入|HDX|network
+hdx|Humanitarian Data Exchange|data.humdata.org/|查人道救援資料包含哪些地區|按國家與組織篩選，讀資料字典與空間涵蓋層級。部分資料限制存取，公開引用以加總表為主。|OCHA 聯合國 CSV|部分需登入|HDX|network
 unhcr|UNHCR Refugee Data Finder|www.unhcr.org/refugee-statistics/|區分難民來源國和收容國|指定年份及人口類型，分別查原籍國與收容國。年末人數和全年新抵達人次不能直接相加。|難民 移民 聯合國|網頁|UNHCR|network
 #3|經貿產業|經濟 貿易 跨國 產業
-comtrade|UN Comtrade|comtradeplus.un.org/|核對商品進出口的金額和數量|指定報告國、夥伴、流向與 HS 版本。再反查對方申報值，記錄運費口徑和時間差。|海關 進出口 HS 聯合國|部分需登入|UN Comtrade|building
-wto|WTO Stats|stats.wto.org/|比較各國商品與服務貿易|按報告經濟體、年度和指標匯出。商品及商業服務的統計方式不同，先核對分類再做排行。|世貿 關稅 進出口|網頁|WTO|building
+comtrade|UN Comtrade|comtradeplus.un.org/|確認商品進出口的金額和數量|指定報告國、夥伴、流向與 HS 版本。再反查對方申報值，記錄運費口徑和時間差。|海關 進出口 HS 聯合國|部分需登入|UN Comtrade|building
+wto|WTO Stats|stats.wto.org/|比較各國商品與服務貿易|按報告經濟體、年度和指標匯出。商品及商業服務的統計方式不同，先確認分類再做排行。|世貿 關稅 進出口|網頁|WTO|building
 unctad|UNCTAD Data Hub|unctadstat.unctad.org/|追查貿易和海運長期趨勢|從資料中心找航運連通性或商品貿易表，查指數基期及修訂註記。指數高低無法直接換算貨量。|聯合國 航運 投資|網頁|UNCTAD|building
 ilostat|ILOSTAT|ilostat.ilo.org/data/|對照失業率、工時與勞動參與|選相同年齡層、性別及資料來源類別，分開觀察調查值和模型估計。勞動參與率的分母要另查。|ILO 就業 薪資 勞工|網頁|ILOSTAT|building
 #3|環境資源|環境 氣候 能源 資源
 fao|FAOSTAT|www.fao.org/faostat/en/|比較農作物產量和收穫面積|選作物、國家與年份，分開下載產量、面積、單位產量，查看數值旁的估算標記。|農業 食物 糧食 聯合國|網頁|FAOSTAT|cloud
-gfw|Global Nature Watch|globalnaturewatch.org/map/|比對林木覆蓋流失的區域|定義區域、年份及樹冠覆蓋門檻，再查看變動。林木損失可能包括火災或輪伐，單一圖層無法判定原因。|森林 衛星 砍伐 Global Forest Watch GFW|網頁|GNW|cloud
-ember|Ember Data Explorer|ember-energy.org/data/electricity-data-explorer/|按發電來源比對電力結構|同時查看發電量和發電占比，核對是否涵蓋進口電力。月份尚未完整時別與全年總量比較。|能源 發電 再生能源|網頁|Ember|cloud
+gfw|Global Nature Watch|globalnaturewatch.org/map/|對照林木覆蓋流失的區域|定義區域、年份及樹冠覆蓋門檻，再查看變動。林木損失可能包括火災或輪伐，單一圖層無法判定原因。|森林 衛星 砍伐 Global Forest Watch GFW|網頁|GNW|cloud
+ember|Ember Data Explorer|ember-energy.org/data/electricity-data-explorer/|按發電來源對照電力結構|同時查看發電量和發電占比，確認是否涵蓋進口電力。月份尚未完整時別與全年總量比較。|能源 發電 再生能源|網頁|Ember|cloud
 climate|Climate Watch|www.climatewatchdata.org/|查各國溫室氣體排放資料|固定資料來源、年份、氣體和部門，再切換是否計入土地利用。比較人均值前確認人口基準。|碳排 CO2 溫室效應|網頁|Climate Watch|cloud
 #4|公司登記|企業 登記 公司登記 法人 公司行號 company registry
 companies|Companies House|find-and-update.company-information.service.gov.uk|查詢英國公司登記|以公司編號確認主體，再沿申報歷史查看名稱變更。|英國 商業|網頁|Companies House|building
-gleif|GLEIF|www.gleif.org/en|辨別跨國法人身分|從 LEI 搜尋入口查登記名稱及司法管轄區，注意識別碼更新狀態。|公司 法人識別碼|網頁|GLEIF|network
+gleif|GLEIF|www.gleif.org/en|辨別跨國法人身分|從 LEI 搜尋入口查登記名稱及司法管轄區，注意編號更新狀態。|公司 法人識別碼|網頁|GLEIF|network
 abr|ABN Lookup|abr.business.gov.au/|確認澳洲企業編號與登記狀態|用 ABN 或名稱查詢，分開記錄法人名稱與營業名稱，再看狀態生效日。相同品牌可能由不同法人經營。|澳洲 Australia|網頁|ABN Lookup|building
 gbiz|gBizINFO|info.gbiz.go.jp/|查日本法人編號與政府往來|用日文法人名取得法人番号，再看補助及調達紀錄。分清總公司與營業據點，另查資料更新日。|日本 補助 標案 法人番号|網頁|gBizINFO|building
 opencorp|OpenCorporates|opencorporates.com/|用不同拼寫尋找跨國公司|從國別和公司編號分辨同名結果，沿來源連結回官方登記機關確認。批次與進階資料可能需付費。|商工登記 公司查詢|部分付費|OpenCorporates|building
 #4|財報公告|公司 財報 企業 上市 年報 filings
-sec|SEC EDGAR|www.sec.gov/edgar/search/|查閱美國企業申報文件|用公司全名搜尋年報，核對會計年度、提交日期和是否為修訂版。|財報 美國 10-K|網頁|SEC EDGAR|file
+sec|SEC EDGAR|www.sec.gov/edgar/search/|查閱美國企業申報文件|用公司全名搜尋年報，確認會計年度、提交日期和是否為修訂版。|財報 美國 10-K|網頁|SEC EDGAR|file
 jpfiling|EDINET|disclosure2.edinet-fsa.go.jp/|查日本上市公司的有價證券報告|用提交者名稱與決算期間查有価証券報告書。檢查後續訂正報告，並確認數值單位是圓或百萬圓。|日本 金融廳 財務報表|網頁|EDINET|file
-hkex|HKEXnews 披露易|www.hkexnews.hk/|查香港上市公司公告|以股份代號和日期範圍找年度業績，打開完整年報比對附註。中英文版要確認公告編號一致。|香港 港交所 港股|網頁|HKEXnews 披露易|file
-asx|ASX Announcements|www.asx.com.au/markets/trade-our-cash-market/announcements|回查澳洲上市公司公告時間|輸入交易代號找年報或更正公告，分列交易所發布時間與文件簽署日。改名時也要查舊代號。|澳洲 股票|網頁|ASX|file
+hkex|HKEXnews 披露易|www.hkexnews.hk/|查香港上市公司公告|以股份代號和日期範圍找年度業績，打開完整年報對照附註。中英文版要確認公告編號一致。|香港 港交所 港股|網頁|HKEXnews 披露易|file
+asx|ASX Announcements|www.asx.com.au/markets/trade-our-cash-market/announcements|查澳洲上市公司公告時間|輸入交易代號找年報或更正公告，分列交易所發布時間與文件簽署日。改名時也要查舊代號。|澳洲 股票|網頁|ASX|file
 #4|公共採購|標案 採購 得標 政府支出 合約 procurement
 ted|TED|ted.europa.eu/en/|查閱歐洲公共採購公告|用公告編號追蹤更正與決標，區分預算上限和實際合約金額。|標案 歐盟|網頁|TED|bag
 usspend|USAspending|www.usaspending.gov/|查美國聯邦合約與補助|以機關和會計年度篩選，再開啟單筆獎助或合約的交易明細。分清承諾金額和實際支出。|美國 預算 補助|網頁|USAspending|bag
 sam|SAM.gov|sam.gov/|找美國聯邦採購機會公告|在 Contract Opportunities 以案號找原公告和更正，記下截止時間與時區。公開搜尋和追蹤訂閱的權限不同。|美國 招標|部分需登入|SAM.gov|bag
-contracts|Contracts Finder|www.contractsfinder.service.gov.uk/Search|回查英國政府採購紀錄|用關鍵字和採購機關搜尋已決標案件，核對公告與履約期間。查較新的案件時也要看 Find a Tender。|英國 決標|網頁|Contracts|bag
-findtender|Find a Tender|www.find-tender.service.gov.uk/Search|追蹤英國標案的各階段通知|用採購識別碼查詢同一案的通知，依序查看招標、更正和合約通知。預估價可能涵蓋延長選項。|英國 工程|網頁|Find a Tender|bag
+contracts|Contracts Finder|www.contractsfinder.service.gov.uk/Search|查英國政府採購紀錄|用關鍵字和採購機關搜尋已決標案件，確認公告與履約期間。查較新的案件時也要看 Find a Tender。|英國 決標|網頁|Contracts|bag
+findtender|Find a Tender|www.find-tender.service.gov.uk/Search|追蹤英國標案的各階段通知|用採購編號查詢同一案的通知，依序查看招標、更正和合約通知。預估價可能涵蓋延長選項。|英國 工程|網頁|Find a Tender|bag
 #4|專利商標|智慧財產 商標 品牌 專利 patent trademark
 gpatent|Google Patents|patents.google.com/|沿專利家族找各國公開文本|以公開號查同族文件，記錄最早優先權日與公開日。自動翻譯只供定位，引用前對照原件。|發明 技術|網頁|Google Patents|scan
-epo|Espacenet|worldwide.espacenet.com/|查歐洲專利與引用文件|先找公開號，再讀書目與引用列表。比對權利項時，分清公開申請與後續核准文本。|EPO 歐洲|網頁|Espacenet|scan
-wipo|PATENTSCOPE|patentscope.wipo.int/|查 PCT 國際專利申請|用 WO 公開號找申請書目和文件，核對優先權與指定國。國際公開無法證明個別國家已核准。|WIPO 智財|網頁|PATENTSCOPE|scan
+epo|Espacenet|worldwide.espacenet.com/|查歐洲專利與引用文件|先找公開號，再讀書目與引用列表。對照權利項時，分清公開申請與後續核准文本。|EPO 歐洲|網頁|Espacenet|scan
+wipo|PATENTSCOPE|patentscope.wipo.int/|查 PCT 國際專利申請|用 WO 公開號找申請書目和文件，確認優先權與指定國。國際公開無法證明個別國家已核准。|WIPO 智財|網頁|PATENTSCOPE|scan
 brands|WIPO Global Brand Database|branddb.wipo.int/|按圖樣或文字查跨國商標|先選國家和商品服務類別，再看案件狀態與日期。確認資料庫涵蓋範圍，缺漏時回本國商標局。|品牌 圖形 商標權|網頁|WIPO 商標|scan
 #4|法規公報|官方文件 法律 法規 政府 公報 政策
-legislation|UK Legislation|www.legislation.gov.uk/|比對英國法規原文與修訂|用年份和法規編號定位特定條文，選原始或修訂文本。另讀適用地域和未整併的修正說明。|英國 國會 法案|網頁|UK Laws|law
-eurlex|EUR-Lex|eur-lex.europa.eu/|比對歐盟法規語言版本|用 CELEX 編號找官方公報，切換語言核對同一條文。整合文本的日期可能晚於原始公布日。|歐盟 歐洲|網頁|EUR-Lex|law
+legislation|UK Legislation|www.legislation.gov.uk/|對照英國法規原文與修訂|用年份和法規編號定位特定條文，選原始或修訂文本。另讀適用地域和未整併的修正說明。|英國 國會 法案|網頁|UK Laws|law
+eurlex|EUR-Lex|eur-lex.europa.eu/|對照歐盟法規語言版本|用 CELEX 編號找官方公報，切換語言確認同一條文。整合文本的日期可能晚於原始公布日。|歐盟 歐洲|網頁|EUR-Lex|law
 undocs|UN Digital Library|digitallibrary.un.org/|找聯合國決議和表決紀錄|輸入文件代號，例如 A/RES/70/1，選語言下載原文。查看會議紀錄，區分草案和通過版本。|聯合國 表決 決議|網頁|UN Library|law
 federal|Federal Register|www.federalregister.gov/|查美國主管機關的規則公告|依機關與文件編號找公告，區分 Proposed Rule 和 Final Rule。標記刊登日期、徵詢截止日和生效日。|美國 聯邦 公告|網頁|聯邦公報|law
-govinfo|GovInfo|www.govinfo.gov/|下載美國政府正式出版文件|按出版品系列、卷號和日期查原版 PDF，記錄頁碼及文件識別碼，避免引用搜尋摘要中的截斷文字。|美國 國會 公報|網頁|GovInfo|law
+govinfo|GovInfo|www.govinfo.gov/|下載美國政府正式出版文件|按出版品系列、卷號和日期查原版 PDF，記錄頁碼及文件編號，避免引用搜尋摘要中的截斷文字。|美國 國會 公報|網頁|GovInfo|law
 #5|資安公告|漏洞 資安通報 弱點 CTI 威脅情資 security
 cisa|CISA Advisories|www.cisa.gov/news-events/cybersecurity-advisories|追蹤資安公告修訂|比較首發與修訂日期，再回到供應商的公告確認受影響範圍。|CTI 資安|網頁|CISA|shield
-cve|CVE Program|www.cve.org|核對漏洞識別碼及引用|按公開編號查看紀錄狀態與參考連結。單一編號不代表已發生攻擊。|CTI 資安|網頁|CVE Program|scan
-apple|Apple 安全性發布|support.apple.com/zh-tw/100100|核對裝置系統的更新公告|先比對系統版本和發布日期，選相符產品開啟公告。記下支援機型，舊分支的更新編號可能不同。|macOS iPhone iOS 修補|網頁|Apple|shield
-android|Android Security Bulletins|source.android.com/docs/security/bulletin|比對每月 Android 修補等級|先查年月與安全性修補等級，再確認裝置廠商發布說明。上游公告日和手機收到更新的日期可能不同。|安卓 手機 安全更新|網頁|Android|shield
-mozilla|Mozilla Security Advisories|www.mozilla.org/en-US/security/advisories/|查 Firefox 更新說明|選產品和版本，比對一般版與 ESR 維護版的公告。確認修正版號後再查看個別裝置的更新狀態。|瀏覽器 火狐|網頁|Mozilla|shield
+cve|CVE Program|www.cve.org|確認漏洞編號及引用|按公開編號查看紀錄狀態與參考連結。單一編號不代表已發生攻擊。|CTI 資安|網頁|CVE Program|scan
+apple|Apple 安全性發布|support.apple.com/zh-tw/100100|確認裝置系統的更新公告|先對照系統版本和發布日期，選相符產品開啟公告。記下支援機型，舊分支的更新編號可能不同。|macOS iPhone iOS 修補|網頁|Apple|shield
+android|Android Security Bulletins|source.android.com/docs/security/bulletin|對照每月 Android 修補等級|先查年月與安全性修補等級，再確認裝置廠商發布說明。上游公告日和手機收到更新的日期可能不同。|安卓 手機 安全更新|網頁|Android|shield
+mozilla|Mozilla Security Advisories|www.mozilla.org/en-US/security/advisories/|查 Firefox 更新說明|選產品和版本，對照一般版與 ESR 維護版的公告。確認修正版號後再查看個別裝置的更新狀態。|瀏覽器 火狐|網頁|Mozilla|shield
 #5|風險報告|資安 威脅情資 CTI 趨勢 網路安全
-enisa|ENISA Publications|www.enisa.europa.eu/publications|閱讀歐洲威脅趨勢報告|核對報告涵蓋期間和樣本來源，再比較不同年度的事件類別。|CTI 趨勢|網頁|ENISA|book
+enisa|ENISA Publications|www.enisa.europa.eu/publications|閱讀歐洲威脅趨勢報告|確認報告涵蓋期間和樣本來源，再比較不同年度的事件類別。|CTI 趨勢|網頁|ENISA|book
 cert|CERT-EU|www.cert.europa.eu/publications/|整理歐盟公開資安通報|依日期比較公開報告，追蹤引用來源，將已確認事件與分析推測分開。|CTI 公告|網頁|CERT-EU|check
 csf|NIST Cybersecurity Framework|www.nist.gov/cyberframework|對照報告中使用的風險分類|記錄引用的 CSF 版本，按功能與類別查原文。跨版本比較時，先檢查新增功能和代碼異動。|風險 框架 安全治理|網頁|NIST CSF|book
 ncsc|NCSC Annual Review 2025|www.ncsc.gov.uk/collection/ncsc-annual-review-2025|查英國公開資安報告|從 2025 年度回顧查事件管理章節，摘錄涵蓋期間、通報定義和案件範圍。受理案件數不等於全國事件總數。|英國 年報|網頁|NCSC 2025|book
 #5|資料清理|數據 整理 資料分析 表格 CSV
-refine|OpenRefine|openrefine.org/|合併表格中拼法不同的機構名稱|用副本匯入 CSV，按名稱分面後檢查相似拼法。保留原值與轉換歷程，合併前以登記編號確認。|清理 去重 聚類|需安裝|OpenRefine|data
-tabula|Tabula|tabula.technology/|從文字型 PDF 抽出資料表|在本機匯入 PDF，框選表格後預覽 CSV。逐頁對總計、負號與跨欄表頭，純掃描檔要先辨識文字。|PDF 轉檔 表格|需安裝|Tabula|data
-ocr|OCRmyPDF|ocrmypdf.readthedocs.io/|讓掃描公報可以搜尋文字|在本機副本選對辨識語言，產生可搜尋的文字層。日期、小數點及相近字形應逐項對照掃描圖。|OCR 文字辨識 PDF|需安裝|OCRmyPDF|data
+refine|OpenRefine|openrefine.org/|怎麼找出表格裡重複的名稱？|用副本開啟表格，找出拼法相近的公司名稱。確認公司編號相同後再合併，留下原來的名稱方便回查。|清理 去重 聚類|需安裝|OpenRefine|data
+tabula|Tabula|tabula.technology/|怎麼把 PDF 表格放進 Excel？|先試著選取 PDF 裡的一個數字。如果選得到，把檔案放進 Tabula，框住表格並預覽。存成 CSV 後用 Excel 打開，對照原本的合計金額。|PDF 轉檔 表格|需安裝|Tabula|data
+ocr|OCRmyPDF|ocrmypdf.readthedocs.io/|掃描檔裡的字能搜尋嗎？|先複製檔案，選好文件使用的語言，再用 OCRmyPDF 辨識圖片裡的文字。打開新檔試著搜尋一個詞，數字還要對照原圖。|OCR 文字辨識 PDF|需安裝|OCRmyPDF|data
 qgis|QGIS|qgis.org/|把統計表與區域邊界疊在一起|以行政區代碼連接統計表與地圖圖層，檢查未配對列、前導零及座標系統。保留邊界年份。|GIS 地理資訊 地圖 空間分析|需安裝|QGIS|data
 #5|視覺分析|關聯 知識圖譜 視覺化 network analysis
 gephi|Gephi|gephi.org/|將文件引用關係畫成網路圖|匯入節點表與有方向的引用表，確認節點 ID 唯一。排列距離由演算法決定，無法用來證明關係強弱。|關係圖 網絡分析 節點|需安裝|Gephi|network
 timeline|TimelineJS|timeline.knightlab.com/|整理可公開的事件時間線|參照試算表範本填入事件日期、說明及來源。公開發布前移除個資，未知的日或月保持留白。|時間軸 timeline 事件|部分需登入|TimelineJS|network
-datawrapper|Datawrapper|www.datawrapper.de/|重畫新聞中的數據圖表|匯入公開表格，核對數字格式與縱軸起點，附上資料來源和基準年。留意免費方案的發布條件。|圖表 地圖|部分付費|Datawrapper|network
-raw|RAWGraphs|www.rawgraphs.io/|用流向圖檢查類別間的數量|匯入彙總表，將來源、去向和權重分別映射，對照輸入總量。重複列會使線條寬度失真。|桑基圖 互動圖表|網頁|RAWGraphs|network
+datawrapper|Datawrapper|www.datawrapper.de/|重畫新聞中的數據圖表|匯入公開表格，確認數字格式與縱軸起點，附上資料來源和基準年。留意免費方案的發布條件。|圖表 地圖|部分付費|Datawrapper|network
+raw|RAWGraphs|www.rawgraphs.io/|用流向圖檢查類別間的數量|匯入加總表，將來源、去向和權重分別映射，對照輸入總量。重複列會使線條寬度失真。|桑基圖 互動圖表|網頁|RAWGraphs|network
 #5|證據管理|研究 筆記 引用 文件 保存
-zotero|Zotero|www.zotero.org/|保存引文、頁碼與來源快照|以文獻或網頁建立條目，補上擷取日期和原文頁碼。同步前確認附件內沒有敏感資訊。|書目 筆記 參考文獻|需安裝|Zotero|archive
+zotero|Zotero|www.zotero.org/|怎麼把文章和出處存一起？|把網頁或文章存進 Zotero，填上作者和日期。把想引用的句子和頁碼寫進筆記。同步前先檢查附件有沒有私人資料。|書目 筆記 參考文獻|需安裝|Zotero|archive
 ror|Research Organization Registry|ror.org/|用 ROR ID 對齊研究機構名稱|搜尋機構的全名或簡稱，查看國家、別名及關聯紀錄。分校、醫院和大學可能各自有不同代碼。|學術 法人 大學|網頁|ROR|archive
 hypothesis|Hypothes.is|web.hypothes.is/|為公開文章逐段標示證據|選取原句並附簡短筆記，發布前檢查群組與可見性。頁面改版可能使註解失去定位，另存引文。|註解 共筆 標註|需登入|Hypothes.is|archive
-webrec|ArchiveWeb.page|archiveweb.page/|在本機保存互動式公開網頁|使用桌面程式或外掛擷取可公開頁面，匯出後離線回放檢查。勿錄入登入狀態、私人頁面或表單資料。|存檔 WACZ WARC|需安裝|ArchiveWeb|archive
-replay|ReplayWeb.page|replayweb.page/|重播既有的網頁封存檔|開啟 WACZ 或 WARC，按網址與時間挑選紀錄，逐一核對內嵌圖片。空白區塊也可能是擷取缺漏。|網頁存檔 回放|網頁|ReplayWeb.page|archive
+webrec|ArchiveWeb.page|archiveweb.page/|怎麼把整個網頁存下來？|用程式或瀏覽器外掛錄下公開頁面，點開想保留的圖表。存好後，離線打開檔案確認圖表還在。別錄到登入畫面或私人表單。|存檔 WACZ WARC|需安裝|ArchiveWeb|archive
+replay|ReplayWeb.page|replayweb.page/|怎麼重看存下來的網頁？|選擇先前存好的網頁檔案，副檔名是 WACZ 或 WARC。用網址和日期找到要看的那一頁。圖片空白可能是當時沒存到。|網頁存檔 回放|網頁|ReplayWeb.page|archive
