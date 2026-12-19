@@ -59,7 +59,7 @@ const base =
       "tools/judgment",
     ]) {
       await p.goto(base + name + ".html");
-      assert.equal(await p.innerText(".coffee"), "贊助一杯咖啡");
+      assert.equal(await p.innerText(".coffee"), "小額贊助");
       for (const w of [320, 390, 768, 851, 960, 1024, 1200]) {
         await p.setViewportSize({ width: w, height: 870 });
         const ok = await p.evaluate(
