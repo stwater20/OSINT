@@ -1,0 +1,27 @@
+NY.GDP.MKTP.CD|gdp|economy|名目 GDP|GDP|USD
+NY.GDP.PCAP.CD|gdp-per-capita|economy|人均 GDP|GDP per capita|USD
+NY.GDP.MKTP.KD.ZG|growth|economy|實質經濟成長率|Real GDP growth|%
+FP.CPI.TOTL.ZG|inflation|economy|消費者物價年增率|Consumer inflation|%
+SL.UEM.TOTL.ZS|unemployment|economy|失業率（ILO 估計）|Unemployment, ILO estimate|%
+NE.TRD.GNFS.ZS|trade|economy|貿易占 GDP 比重|Trade as a share of GDP|%
+SP.POP.TOTL|population|population|人口總數|Population|people
+SP.POP.GROW|population-growth|population|人口年增率|Population growth|%
+SP.POP.65UP.TO.ZS|ageing|population|65 歲以上人口占比|Population aged 65 and over|%
+SP.DYN.TFRT.IN|fertility|population|總生育率|Total fertility rate|births
+SP.DYN.LE00.IN|life|population|出生時平均預期壽命|Life expectancy at birth|years
+SP.URB.TOTL.IN.ZS|urban|population|都市人口占比|Urban population share|%
+MS.MIL.XPND.CD|military|finance|軍事支出|Military expenditure|USD
+MS.MIL.XPND.GD.ZS|military-gdp|finance|軍事支出占 GDP 比重|Military expenditure as a share of GDP|%
+GC.TAX.TOTL.GD.ZS|tax|finance|稅收占 GDP 比重|Tax revenue as a share of GDP|%
+SH.XPD.CHEX.GD.ZS|health|finance|醫療支出占 GDP 比重|Current health expenditure as a share of GDP|%
+SE.XPD.TOTL.GD.ZS|education|education|政府教育支出占 GDP 比重|Education spending as a share of GDP|%
+SE.PRM.ENRR|enrollment|education|小學粗在學率|Gross primary enrollment|%
+EG.ELC.ACCS.ZS|access|energy|用電普及率|Population with access to electricity|%
+EG.FEC.RNEW.ZS|renewables|energy|再生能源占最終消費比重|Renewables in final energy use|%
+EG.USE.ELEC.KH.PC|electricity|energy|人均用電量|Electricity use per person|kWh
+AG.LND.FRST.ZS|forest|environment|森林覆蓋率|Forest area share|%
+EN.ATM.PM25.MC.M3|pm25|environment|細懸浮微粒年均暴露量|Annual PM2.5 exposure|µg/m³
+IT.NET.USER.ZS|internet|economy|網路使用人口占比|Internet users|%
+IS.AIR.PSGR|air-travel|traffic|民航載客人次|Air passengers carried|passengers
+SH.STA.TRAF.P5|road-deaths|traffic|每十萬人道路事故死亡率|Road traffic mortality per 100,000|per100k
+VC.IHR.PSRC.P5|homicide|safety|每十萬人故意殺人死亡率|Intentional homicides per 100,000|per100k

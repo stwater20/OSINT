@@ -1,0 +1,55 @@
+population|population|月底戶籍人口|Registered population|people|last|戶籍所在地與常住地可能不同。|Registered addresses can differ from where people live.
+births|population|出生登記人數|Registered births|people|sum|以登記時間統計，農曆年等假期會影響單月數字。|Registration dates can move across months around holidays.
+deaths|population|死亡登記人數|Registered deaths|people|sum|先比對去年同月，考慮季節和登記日數。|Compare the same month a year earlier to account for seasonality.
+birth-rate|population|粗出生率|Crude birth rate|‰|avg|全年出生登記除以相鄰兩年底平均人口，再乘一千。|Annual births divided by mean population at the two year-ends, per thousand.
+migration|population|戶籍社會增減|Net registration flows|people|sum|遷入減遷出，含初設與廢止戶籍。|Includes first registrations and cancellations as well as moves.
+elderly|population|高齡人口占比|Population aged 65 and over|%|last|用 65 歲以上戶籍人口除以總人口。|Residents aged 65 and over divided by total registered population.
+households|population|戶籍戶數|Registered households|戶/households|last|同住一屋的人可能分屬不同戶籍。|One home can contain several registered households.
+marriages|population|結婚登記對數|Registered marriages|對/couples|sum|登記月份可能與婚禮不同。|Registration and wedding dates may differ.
+divorces|population|離婚登記對數|Registered divorces|對/couples|sum|同月的結婚與離婚對數來自不同群體。|Marriages and divorces in a month represent different cohorts.
+house-price|housing|住宅價格指數|Housing price index|index|avg|2016 年平均為 100，可觀察價格變化，無法直接換算每坪價格。|The 2016 average is 100. This tracks changes rather than price per unit of area.
+affordability|housing|房價所得比|Price-to-income ratio|倍/times|avg|中位數住宅價格除以家戶可支配所得中位數。|Median home price divided by median annual household disposable income.
+mortgage|housing|房貸負擔率|Mortgage payment burden|%|avg|以七成貸款、二十年攤還推算月付金占所得比重。|Estimated payment share with 70% financing and a 20-year loan.
+rent|housing|房租物價指數|Rent price index|index|avg|主計總處房租類指數，基準年平均為 100。實際租金仍受區位和屋況影響。|The rent component of CPI. Local asking rents can move differently.
+permits|housing|住宅建造執照戶數|Homes granted building permits|戶/homes|sum|建照代表獲准興建，未必已開工。|Approval does not establish a construction start.
+completions|housing|住宅使用執照戶數|Homes granted occupancy permits|戶/homes|sum|使用執照比建照更接近完工時間，無法判定入住。|Occupancy permits approximate completion, not actual occupation.
+gdp|economy|名目 GDP|Nominal GDP|million|sum|以當年價格計算，跨年比較成長請另看實質成長率。|Current prices include inflation. See real growth for volume changes.
+growth|economy|實質 GDP 年增率|Real GDP growth|%|avg|各季和去年同一季比較，與季增年率不同。|Change against the same quarter a year ago.
+cpi|economy|消費者物價指數|Consumer price index|index|avg|物價指數反映平均消費組合，個人支出比重可能不同。|The average consumption basket can differ from your own.
+inflation|economy|消費者物價年增率|Consumer inflation|%|avg|漲幅變小時，價格仍可能上升。|Slower inflation can still mean rising prices.
+unemployment|economy|失業率|Unemployment rate|%|avg|分母是勞動力人口，未經季節調整。|Share of the labor force, without seasonal adjustment.
+participation|economy|勞動力參與率|Labor force participation|%|avg|勞動力包含就業者和失業者。|The labor force includes employed and unemployed people.
+wage|economy|每月經常性薪資|Monthly regular pay|NT$|avg|工業及服務業受僱員工平均值，不包含年終獎金。|Mean regular earnings in industry and services exclude annual bonuses.
+real-wage|economy|實質經常性薪資|Inflation-adjusted regular pay|NT$|avg|本站以每月經常性薪資除以同月 CPI 再乘 100，換算為物價基期購買力。|Monthly regular pay divided by CPI and multiplied by 100 gives base-period purchasing power.
+hours|economy|每人每月工時|Hours worked per employee|小時/hours|avg|工業及服務業平均值，工作日數會影響比較。|Industry and services average. Check working days per month.
+central-revenue|finance|中央政府歲入決算|Audited central revenue|億元/NT$ 100m|sum|審計後的中央政府歲入，不含預算案。|Audited central government revenue. Excludes proposed budgets.
+central-spending|finance|中央政府歲出決算|Audited central expenditure|億元/NT$ 100m|sum|中央政府實際支出的審定數，與當初編列的預算可能不同。|Audited central expenditure may differ from the approved budget.
+central-balance|finance|中央政府歲入歲出餘絀|Audited central fiscal balance|億元/NT$ 100m|sum|取審定決算，正數代表賸餘，負數代表短絀。|Audited balance. Positive values indicate a surplus and negative values a deficit.
+budget|finance|中央政府歲出預算|Central government budget|億元/NT$ 100m|sum|依國庫署標示的法定預算年度，數字含追加預算案，不含次年度預算案。|The Treasury figure for the enacted budget year includes supplementary proposals. The next year’s draft is excluded.
+revenue|finance|各級政府歲入淨額|Net government revenue|million|sum|各級政府合計，已扣除重複列計。|Combined across levels of government, net of double counting.
+spending|finance|各級政府歲出淨額|Net government spending|million|sum|各級政府的歲出淨額，口徑不同於中央政府預算。|All levels of government. Coverage differs from the central budget.
+defense|finance|國防支出淨額|Net defense spending|million|sum|以統計年鑑的政事別分類為準。|Uses the yearbook functional classification.
+tax|finance|賦稅收入淨額|Net tax receipts|million|sum|含不同稅目，年度間差異也可能來自稅制改變。|Changes can reflect tax policy as well as the economy.
+debt|finance|各級政府債務餘額|Outstanding public debt|million|last|公共債務法規範的長短期債務合計，不含表外項目。|Covered long and short-term debt under the Public Debt Act.
+electricity-price|energy|台電平均售電單價|Average electricity selling price|元／度/NT$ per kWh|avg|所有用戶的售電均價，不能直接套用家用電費。|Average across customer types. Residential bills use separate tariffs.
+power-sales|energy|台電售電量|Electricity sold by Taipower|TWh|sum|一兆瓦時的百萬倍為一 TWh。售電與發電口徑不同。|Sales exclude energy that never reaches billed customers.
+generation|energy|發電量|Electricity generated|TWh|sum|使用 OWID 能源資料庫的全台年度發電量。|Annual generation from the OWID Energy dataset.
+renewables|energy|再生能源發電占比|Renewable electricity share|%|avg|分母是發電量，並非所有能源使用量。|Denominator is electricity generation, not total energy use.
+coal|energy|澳洲動力煤價格|Australian coal price|USD/t|avg|世界銀行國際參考報價，不代表台電合約成本。|World Bank benchmark, not a Taipower contract price.
+oil|energy|布蘭特原油價格|Brent crude oil price|美元／桶/USD per barrel|avg|以美元報價，台幣成本還會受匯率影響。|Quoted in US dollars. Local costs depend on exchange rates too.
+crime|safety|刑案發生件數|Recorded offenses|cases|sum|包含補報案件，制度調整會影響跨年比較。|Includes late reports. Recording changes can affect comparisons.
+crime-rate|safety|每十萬人刑案發生率|Recorded offenses per 100,000|per100k|sum|單月發生率採警政統計，包含補報。|Monthly police rate includes late reports.
+fraud|safety|詐騙受理件數|Reported fraud cases|cases|sum|受理與判決時間不同，同一案件後續可能更正。|Reporting dates differ from adjudication. Figures can be revised.
+loss|safety|詐騙財損金額|Reported fraud losses|萬元/NT$ 10k|sum|金額以萬元計。少數大額案件可能影響總數。|Units of NT$10,000. A few large cases can drive the total.
+blocked|safety|詐騙攔阻金額|Fraud losses prevented|NT$|sum|攔阻金額和實際財損分開計算。|Amounts prevented are separate from recorded losses.
+fire|safety|火災發生次數|Fire incidents|cases|sum|注意消防通報與統計範圍的變化。|Check for changes in fire reporting coverage.
+crashes|traffic|道路交通事故件數|Road crashes|cases|sum|交通部三十日統計，請搭配死傷人數閱讀。|Transport ministry 30-day series. Read alongside casualties.
+road-deaths|traffic|交通事故三十日死亡人數|Road deaths within 30 days|people|sum|包含事故後三十日內死亡，與二十四小時統計不同。|Includes deaths within 30 days of a crash.
+injuries|traffic|交通事故受傷人數|Road injuries|people|sum|一起事故可能有多名傷者。|One crash can injure multiple people.
+vehicles|traffic|機動車輛登記數|Registered motor vehicles|輛/vehicles|last|年底登記量，未反映行駛里程。|End-of-year registrations do not measure distance traveled.
+temperature|environment|年平均氣溫|Mean annual temperature|°C|avg|逐測站年均值。預設顯示臺北站，非全島平均。|Station averages. Taipei is the default, not a national average.
+air|environment|空氣品質良好站日占比|Share of good air quality station-days|%|avg|每站測一天算一站日。只列採用 AQI 後的年份。|One station observed for one day counts once. Only AQI years are shown.
+schools|education|各級學校校數|Schools at all levels|所/schools|last|學年度以開學的西元年標示，含幼兒園。|Includes preschools. Year denotes the start of the school year.
+students|education|各級學校學生數|Student enrollment|people|last|學年度以開學的西元年標示，含幼兒園。|Includes preschools. Year denotes the start of the school year.
+teachers|education|專任教師人數|Full-time teachers|people|last|學年度全體專任教師，不含兼任教師。|Full-time staff only, by school year.
+education|education|教育經費總額|Total educational expenditure|million|sum|公私部門合計，含自籌經費。|Includes public, private and self-raised funds.

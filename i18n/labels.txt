@@ -690,3 +690,6 @@
 個縣市已收起|places hidden
 只看前四名和後四名|Show first and last four
 台灣年底人口|Taiwan-population
+事件時間軸|Event timeline
+列印或另存|Print or save as
+匯出失敗|Export failed

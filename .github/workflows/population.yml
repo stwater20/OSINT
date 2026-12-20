@@ -1,6 +1,7 @@
-name: Refresh Taiwan charts
+name: Update public data
 on:
   schedule:
+    - cron: '37 0,2-23 * * *' # hourly snapshots outside the full refresh
     - cron: '37 1 * * *' # Taipei 09:37
   workflow_dispatch:
 permissions:
@@ -13,31 +14,43 @@ jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install xlrd==2.0.2
+      - name: Check power and reservoir timestamps
+        run: python3 -B scripts/feeds.py || echo "::warning::Previous snapshot retained for the unavailable source"
       - uses: actions/setup-node@v4
+        if: github.event.schedule != '37 0,2-23 * * *'
         with:
           node-version: 22
-      - name: Validate the four monthly reports and rebuild both languages
+      - name: Refresh indicators and rebuild both languages
+        if: github.event.schedule != '37 0,2-23 * * *'
         run: |
-          python3 scripts/population.py
           python3 -B scripts/test_population.py
+          for source in population regions indicators; do
+            python3 -B "scripts/$source.py" || echo "::warning::$source had incomplete reports. Retaining previous data for affected sources."
+          done
           node build.mjs
-          node --check charts.js
-          node --check en/charts.js
+          for file in charts.js en/charts.js lab.js regional.js utility.js files.js; do node --check "$file"; done
           python3 scripts/check-site.py
+          git add population.json charts.html en/charts.html datasets data en/data compare.html en/compare.html verify.html en/verify.html map.html en/map.html updates.html en/updates.html sitemap.xml
+      - name: Check published numbers and region totals
+        run: python3 scripts/check-data.py
       - name: Publish only a checked data change
         id: publish
         run: |
-          if git diff --quiet -- population.json; then
+          git add datasets/feeds.js
+          if git diff --cached --quiet; then
             echo "Already up to date"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add population.json charts.html en/charts.html
-          git commit -m "Refresh monthly Taiwan registration statistics"
+          git commit -m "Refresh validated public statistics and snapshots"
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
       # GITHUB_TOKEN pushes alone do not trigger the branch-based Pages build.

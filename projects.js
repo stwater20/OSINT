@@ -142,7 +142,23 @@ const projects = (() => {
       $("#timeline").textContent = notes.length
         ? ""
         : "新增第一筆紀錄後，這裡會依日期排列。";
-      $("#export").disabled = !notes.length && !p.maps.length;
+      const events = $("#eventsList");
+      events.replaceChildren();
+      for (const n of notes) {
+        const entry = put(events, "li", "");
+        put(entry, "time", n.date);
+        put(entry, "button", n.title, () =>
+          document.getElementById(n.id).scrollIntoView({ block: "center" }),
+        );
+        put(
+          entry,
+          "small",
+          [n.kind, n.rating, n.toolName].filter(Boolean).join(" · "),
+        );
+      }
+      $("#eventsLab").disabled = !notes.length;
+      $("#printLab").disabled = $("#export").disabled =
+        !notes.length && !p.maps.length;
       const graph = $("#graph");
       graph.textContent = notes.length
         ? ""
@@ -277,6 +293,53 @@ const projects = (() => {
       e.preventDefault();
       if (change(pid, (p) => addNote(p, form, editing))) draw();
     };
+    $("#printLab").onclick = () => {
+      const p = get(pid),
+        notes = [...p.notes].sort((a, b) => a.date.localeCompare(b.date));
+      const report = document.createElement("article");
+      report.id = "printReport";
+      put(report, "small", "OSINT Lab · " + new Date().toLocaleDateString());
+      put(report, "h1", p.name);
+      put(report, "p", p.question);
+      for (const m of p.maps)
+        put(
+          report,
+          "p",
+          m.label + " · " + new URL(graphURL(p, m), location.href).href,
+        );
+      for (const [i, n] of notes.entries()) {
+        const block = put(report, "section", "");
+        put(block, "h2", i + 1 + ". " + n.title);
+        put(
+          block,
+          "small",
+          [n.date, n.kind, n.rating, n.confidence, n.toolName]
+            .filter(Boolean)
+            .join(" · "),
+        );
+        put(block, "p", n.body);
+        if (n.url) put(block, "p", n.url);
+        if (n.parent)
+          put(
+            block,
+            "p",
+            "→ " + (notes.find((x) => x.id === n.parent)?.title || ""),
+          );
+        if (n.reason) put(block, "p", n.reason);
+      }
+      document.body.append(report);
+      try {
+        window.print();
+      } finally {
+        report.remove();
+      }
+    };
+    $("#eventsLab").onclick = () => {
+      const list = $("#eventsList");
+      list.hidden = !list.hidden;
+      $("#eventsLab").setAttribute("aria-expanded", !list.hidden);
+    };
+
     $("#export").onclick = () => {
       const p = get(pid),
         notes = p.notes.sort((a, b) => a.date.localeCompare(b.date));

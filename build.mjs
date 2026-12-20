@@ -9,6 +9,8 @@ import {
   everyday,
   queryLanguage,
 } from "./questions.mjs";
+import { lab } from "./lab.mjs";
+import { extras } from "./extras.mjs";
 import { charts } from "./charts.mjs";
 import howTo from "./reading.js";
 import icon from "./icons.js";
@@ -19,7 +21,9 @@ if (en) prepare();
 const output = en ? "en/" : "";
 const site = "https://" + readFileSync("CNAME", "utf8").trim() + "/";
 const base = site + output;
-function write(file, html) {
+const analytics = lab(en);
+extras(analytics);
+function write(file, html, custom = "") {
   if (en) {
     html = translate(html)
       .replaceAll("｜", " · ")
@@ -31,10 +35,11 @@ function write(file, html) {
       .replaceAll("）", ")")
       .replaceAll("，", ", ");
     html = html.replace(
-      /(src|href|xlink:href)="((?:\.\.\/)?)(assets\/tide.webp|mark.svg|FRAMEWORK-LICENSE.txt|icons.js|reading.js|style.css)/g,
+      /(src|href|xlink:href)="((?:\.\.\/)*)(assets\/tide.webp|mark.svg|FRAMEWORK-LICENSE.txt|icons.js|reading.js|style.css)/g,
       '$1="../$2$3',
     );
   }
+  html = html.replace("<!--LAB-->", () => custom);
   writeFile(output + file, html.replace(/[ \t]+$/gm, ""));
 }
 const nav = {
@@ -79,8 +84,15 @@ const hints = [
   ["以圖搜圖", "衛星", "公司登記", "網頁時光機"],
   ["立委投票", "質詢影片", "預算凍結", "房價"],
 ];
-function page(id, title, desc, inner = "", question = null) {
-  const root = question ? "../" : "",
+function page(id, title, desc, inner = "", question = null, labPage = null) {
+  const root = "../".repeat(id.split("/").length - 1),
+    custom =
+      labPage?.body ||
+      (id === "charts"
+        ? analytics.catalog
+        : id === "desk"
+          ? analytics.nav("none")
+          : ""),
     section = question
       ? question.original
         ? "分類總覽"
@@ -90,11 +102,13 @@ function page(id, title, desc, inner = "", question = null) {
       : "";
   const directory = !inner,
     tw = id === "taiwan" || question?.group >= 6,
-    current = question?.original
-      ? "framework"
-      : directory || question
-        ? "index"
-        : id;
+    current = labPage
+      ? "charts"
+      : question?.original
+        ? "framework"
+        : directory || question
+          ? "index"
+          : id;
   const url = base + (id === "index" ? "" : id + ".html");
   urls.push(url);
   const route = id === "index" ? "" : id + ".html";
@@ -108,6 +122,24 @@ function page(id, title, desc, inner = "", question = null) {
     description: desc,
     inLanguage: en ? "en" : "zh-Hant",
   };
+  if (labPage?.dataset) {
+    const d = labPage.dataset;
+    Object.assign(json, {
+      "@type": "Dataset",
+      dateModified: d.date,
+      creator: { "@type": "Organization", name: d.source, url: d.url },
+      isBasedOn: d.url,
+      variableMeasured: d.title,
+      distribution: {
+        "@type": "DataDownload",
+        contentUrl: site + "datasets/" + d.key + ".json",
+        encodingFormat: "application/json",
+      },
+      measurementTechnique: d.note,
+      temporalCoverage:
+        d.from.replace(/-Q./, "") + "/" + d.to.replace(/-Q./, ""),
+    });
+  }
   if (question)
     json.breadcrumb = {
       "@type": "BreadcrumbList",
@@ -178,9 +210,9 @@ function page(id, title, desc, inner = "", question = null) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${site}en/${route}"><link rel="alternate" hreflang="zh-Hant" href="${site}${route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png?v=16"><meta property="og:locale" content="${en ? "en_US" : "zh_TW"}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${root}mark.svg?v=16"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=${id === "charts" ? 18 : 16}">
-<script type="application/ld+json">${JSON.stringify(json).replaceAll("<", "\\u003c")}</script><script defer src="${root}icons.js?v=16"></script><script defer src="${root}app.js?v=16"></script>${directory || id === "desk" ? '<script defer src="projects.js?v=16"></script>' : ""}${directory ? '<script defer src="reading.js?v=16"></script><script defer src="explore.js?v=16"></script>' : ""}</head>
-<body class="${question ? "question" : id} ${directory ? "directory" : "inside"}">
+<link rel="icon" href="${root}mark.svg?v=16"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=${id === "charts" ? 18 : 16}">${custom || directory ? `<link rel="stylesheet" href="${root}${en ? "../" : ""}lab.css?v=1">` : ""}
+<script type="application/ld+json">${JSON.stringify(json).replaceAll("<", "\\u003c")}</script><script defer src="${root}icons.js?v=16"></script><script defer src="${root}app.js?v=16"></script>${directory || id === "desk" ? '<script defer src="projects.js?v=20"></script>' : ""}${directory ? '<script defer src="reading.js?v=16"></script><script defer src="explore.js?v=20"></script>' : ""}</head>
+<body class="${labPage ? "labPage" : question ? "question" : id} ${directory ? "directory" : "inside"}">
 <header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=16" width="35" alt="">OSINT Lab</a>
 <nav id="nav">${Object.entries(nav)
       .map(
@@ -190,17 +222,18 @@ function page(id, title, desc, inner = "", question = null) {
       .join("")}</nav>
 <div class="end"><a id="language" href="${other}" hreflang="${en ? "zh-Hant" : "en"}" lang="${en ? "zh-Hant" : "en"}" aria-label="${en ? "Traditional Chinese" : "English"}">${en ? "&#32321;&#20013;" : "EN"}</a>${button("motion", "pause", "暫停動態")}<a class="coffee" title="透過 SecTools.tw 支持網站維護與資料整理" href="${en ? "https://sectools.tw/en/support" : "https://sectools.tw/support"}" target="_blank" rel="noopener sponsored">${icon("coffee")}小額贊助</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單">${icon("menu")}</button></div></div></header>
 <main><section class="sky"><div class="art" aria-hidden="true">${art.replace("assets/tide.webp", root + "assets/tide.webp")}</div>${stars}<div class="light"></div><div class="wrap"><div class="intro">
-${question ? `<div class="topicLabel">${question.topic}</div>` : `<h1>${directory ? (tw ? "台灣公開資料" : "開源情報探索") : id === "contribute" ? "推薦工具與回報問題" : nav[id] || "資料來源與授權"}</h1>`}
+${question ? `<div class="topicLabel">${question.topic}</div>` : `<h1>${directory ? (tw ? "台灣公開資料" : "開源情報探索") : id === "contribute" ? "推薦工具與回報問題" : labPage?.heading || (labPage ? title.split(/[｜·]/)[0].trim() : nav[id] || "資料來源與授權")}</h1>`}
 ${
   directory
     ? `<p class="searchTip">${tw ? "查政府紀錄，跟著步驟做。" : "找網站，也教你怎麼查。"}</p><form id="search" role="search">${icon("search")}<input id="query" type="search" autocomplete="off" aria-label="搜尋全部 ${sources.length} 筆資源" placeholder="${tw ? "公司有違反勞基法嗎？" : "這張照片最早在哪裡出現？"}"><button>搜尋</button></form>
 <div class="quick">熱門搜尋${hints[+tw].map((s) => "<button>" + s + "</button>").join("")}</div>`
-    : `<p>${question ? question.original?.name || groups[question.group][0] + " · 查詢指南" : desc}</p>`
+    : `<p>${question ? question.original?.name || groups[question.group][0] + " · 查詢指南" : labPage?.short || desc}</p>`
 }
 </div></div></section>
-${directory ? catalog(tw) + questionList(tw) : '<section class="wrap content">' + inner + "</section>"}
+${directory ? catalog(tw) + questionList(tw) : '<section class="wrap content"><!--LAB-->' + inner + "</section>"}
 </main>
 <footer class="wrap"><a href="https://sectools.tw/">© SecTools.tw</a><span>${tw ? "民間整理，資料以各機關公告為準。" : "僅使用公開來源，分享前請移除個資。"}</span><a href="${root}license.html">資料來源與授權</a><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="${root}contribute.html">推薦工具與回報</a></footer></body></html>`,
+    custom,
   );
 }
 function catalog(tw) {
@@ -251,7 +284,7 @@ ${ordered
 <dialog id="graphDialog" aria-labelledby="panelTitle"><div class="dialogHead"><h2 id="panelTitle"></h2>${button("closeDialog", "close", "關閉")}</div><div id="panelContent"></div></dialog>
 
 <section class="panel" id="detail" aria-label="資源說明" hidden></section>
-</div><script type="application/json" id="records">${JSON.stringify({ sources, groups, links, guides, guideOrder, intents, directIntents, everyday, ...queryLanguage[en ? "en" : "zh"], chapters: chapters.map(({ original, ...c }) => ({ ...c, english: original.name })) }).replaceAll("<", "\\u003c")}</script>`;
+</div><script type="application/json" id="records">${JSON.stringify({ metrics: Object.values(analytics.series).map((r) => [r.area + " · " + r.title, r.href, r.keywords + " " + r.key]), sources, groups, links, guides, guideOrder, intents, directIntents, everyday, ...queryLanguage[en ? "en" : "zh"], chapters: chapters.map(({ original, ...c }) => ({ ...c, english: original.name })) }).replaceAll("<", "\\u003c")}</script>`;
 }
 function questionList(tw) {
   const items = questions.filter((q) => q.group >= 6 === tw);
@@ -264,6 +297,7 @@ function questionList(tw) {
       return `<a class="lesson ${groups[r.group][2]}" href="guides/${n}.html"><span class="tile">${icon(r.icon)}</span><div><small>${r.topic} · ${steps.length} 步</small><strong>${title}</strong></div>${icon("next")}</a>`;
     });
     return `<section class="wrap qa twQA" id="tutorials"><div class="qaHeading"><h2>台灣查詢教學</h2><a href="#topics">${items.length} 個主題 · ${sources.filter((r) => r.group >= 6).length} 個來源 ${icon("next")}</a></div>
+    <div class="choices"><a href="map.html">${en ? "Explore the population map" : "看各縣市人口地圖"}</a><a href="compare.html">${en ? "Compare home prices and pay" : "比較房價與薪資"}</a><a href="monitor.html">${en ? "Power and water levels" : "看發電與水庫水位"}</a></div>
     <div class="lessonGrid">${lessons.slice(0, 6).join("")}</div>
     <details><summary>更多查詢教學（${lessons.length - 6}）</summary><div class="lessonGrid">${lessons.slice(6).join("")}</div></details>
     <h2 id="topics">你想查什麼？</h2>${[10, 11, 6, 7, 8, 9].map((g) => `<h3 class="${groups[g][2]}">${icon(groups[g][1])}${groups[g][0]}</h3>${topicLinks(items.filter((q) => q.group === g))}`).join("")}</section>`;
@@ -475,7 +509,7 @@ function toolPage(r) {
     .join("");
   const content = `<div class="toolContent">${head}${caution}
 <h2>${r.tip ? "怎麼查？" : "查這類資料，先做什麼？"}</h2>${howTo(r.tip || q.answer)}
-${r.id === "population" ? '<a class="more" href="../charts.html">看各縣市人口變化圖</a>' : ""}
+${["wayback", "exif", "tabula"].includes(r.id) ? `<a class="more" href="../workbench.html#${{ wayback: "archives", exif: "exif", tabula: "pdf" }[r.id]}">${en ? "Use the built-in tool" : "直接使用本站工具"}</a>` : ""}${r.id === "population" ? '<a class="more" href="../charts.html">看各縣市人口變化圖</a>' : ""}
 ${examples}<a class="more" href="${home}">${q.title}</a>
 <details class="box"><summary>要付費或註冊嗎？</summary>${info}
  <p class="deskHint">「未確認」代表我們還沒查到相關說明。費用和登入要求可能會變動，請以網站目前的說明為準。</p></details>
@@ -573,13 +607,19 @@ page(
 page(
   "charts",
   en
-    ? "Taiwan population charts · Births, deaths, age groups and regional trends"
-    : "台灣人口圖表｜出生死亡、年齡結構、戶量與縣市人口排名",
+    ? "Taiwan and world data · Housing, income, population and energy charts"
+    : "台灣與全球數據圖表｜房價、薪資、人口、能源與跨國比較",
   en
-    ? "Explore monthly changes and compare Taiwan’s 22 cities and counties."
-    : "看每月出生、死亡與年齡變化，也能比較兩個縣市。",
+    ? "Explore public data, compare indicators and check the original figures."
+    : "從房價、薪資到人口變化，自己查數字、比趨勢。",
   charts(en),
 );
+for (const route of analytics.pages) {
+  mkdirSync(output + route.id.split("/").slice(0, -1).join("/") || ".", {
+    recursive: true,
+  });
+  page(route.id, route.title, route.desc, " ", null, route);
+}
 for (const [id, desc, html] of sections) page(id, nav[id], desc, html);
 mkdirSync(output + "topics", { recursive: true });
 questions.forEach(topicPage);
@@ -593,9 +633,17 @@ else {
     "robots.txt",
     "User-agent: *\nAllow: /\nSitemap: " + base + "sitemap.xml\n",
   );
+  const modified = new Map(
+    Object.values(analytics.series).flatMap((s) =>
+      [
+        ["", s],
+        ["en/", s],
+      ].map(([lang, item]) => [site + lang + item.href, item.date]),
+    ),
+  );
   const allUrls = urls.flatMap((u) => [u, site + "en/" + u.slice(site.length)]);
   write(
     "sitemap.xml",
-    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${allUrls.map((u) => "<url><loc>" + u + "</loc></url>").join("\n")}</urlset>`,
+    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${allUrls.map((u) => "<url><loc>" + u + "</loc>" + (modified.has(u) ? "<lastmod>" + modified.get(u) + "</lastmod>" : "") + "</url>").join("\n")}</urlset>`,
   );
 }

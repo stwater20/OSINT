@@ -1,0 +1,782 @@
+/* Shared data and investigation workspace. */
+.labPage .content {
+  max-width: 1090px;
+}
+.labPage .intro {
+  width: 52%;
+  max-width: 740px;
+  padding: 24px 0;
+}
+.labPage .intro h1 {
+  font-size: clamp(27px, 3vw, 43px);
+  letter-spacing: 0.005em;
+  overflow-wrap: anywhere;
+}
+.labPage .intro p {
+  line-height: 1.6;
+  font-size: 16px;
+}
+.labnav,
+.choices,
+.labhead,
+.chipsLab,
+#legendLab,
+.dates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.labnav {
+  padding: 6px;
+  background: linear-gradient(120deg, #e5f3fd, #eaf8f5);
+  border: 1px solid #e2f0f5;
+  border-radius: 19px;
+  gap: 3px;
+  margin-bottom: 26px;
+  justify-content: space-around;
+  scroll-margin: 90px;
+}
+.labnav a {
+  flex: 1 1 auto;
+  text-align: center;
+  color: #335870;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 11px;
+  border-radius: 14px;
+  white-space: nowrap;
+}
+.labnav a[aria-current],
+.labnav a:hover {
+  color: #075c83;
+  background: white;
+  box-shadow: 0 3px 8px #21587314;
+}
+.lab {
+  color: #24445d;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  scroll-margin: 80px;
+}
+.lab [hidden],
+.seriesGrid [hidden] {
+  display: none !important;
+}
+.lab h2,
+.lab h3 {
+  letter-spacing: 0.005em;
+  line-height: 1.4;
+  color: #153954;
+  margin: 20px 0 14px;
+}
+.lab h2 {
+  font-size: clamp(20px, 2.3vw, 26px);
+}
+.lab h3 {
+  font-size: 18px;
+}
+.lab p {
+  margin: 12px 0 18px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.lab small,
+.lab label,
+#methodsLab,
+#noticeLab,
+#copied {
+  font-size: 14px;
+  color: #49677a;
+}
+.lab label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  min-width: 0;
+}
+.lab label.zero {
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+  font-weight: 500;
+}
+.lab a:hover,
+.labnav a:hover {
+  text-decoration: underline;
+}
+.lab a,
+.labnav a,
+.choices a {
+  text-decoration: none;
+}
+.lab input:not([type="checkbox"]),
+.lab select,
+.lab textarea {
+  border-radius: 13px;
+  border: 1px solid #c9e1ed;
+  color: #163d56;
+  background: #fff;
+  font-size: 15px;
+  min-height: 43px;
+  padding: 10px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font-family: inherit;
+}
+.lab input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #007b9f;
+}
+.lab textarea {
+  resize: vertical;
+}
+.lab input[type="file"] {
+  padding: 8px;
+}
+.lab input::file-selector-button {
+  cursor: pointer;
+  border: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #e2f5fc;
+  color: #096285;
+}
+.lab select {
+  cursor: pointer;
+}
+.lab input:focus,
+.lab select:focus,
+.lab textarea:focus {
+  outline: 2px solid #52b5d6;
+  outline-offset: 1px;
+}
+.choices {
+  margin: 14px 0;
+}
+.choices button,
+.choices a,
+.lab .pill {
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 9px 14px;
+  border-radius: 13px;
+  background: #f3f9fd;
+  border: 1px solid #dbeaf4;
+  color: #165775;
+  font-weight: 600;
+  cursor: pointer;
+}
+.choices [aria-pressed="true"],
+.lab .pill {
+  background: linear-gradient(125deg, #08679f, #068892);
+  color: white;
+  border-color: transparent;
+}
+.choices button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.choices button:hover:not(:disabled),
+.choices a:hover,
+.lab .pill:hover {
+  box-shadow: 0 2px 8px #15577524;
+  border-color: #77b9cc;
+}
+.labhead {
+  justify-content: space-between;
+  margin: 12px 0;
+}
+.labhead h2 {
+  margin: 2px 0;
+}
+.labhead .choices {
+  margin: 0;
+}
+.labhead > small,
+.labhead > a {
+  font-size: 14px;
+  font-weight: 600;
+}
+#indexLab {
+  margin-bottom: 35px;
+  border-bottom: 1px solid #dae8f1;
+  padding-bottom: 26px;
+}
+#indexLab .labhead:first-child small {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: #007a91;
+  font-weight: 750;
+}
+#indexLab input#findSeries {
+  flex: 1;
+  min-width: 150px;
+  padding: 13px 16px;
+  font-size: 16px;
+}
+#indexLab #scope {
+  width: auto;
+  min-height: 46px;
+}
+#topicsLab {
+  gap: 6px;
+}
+#topicsLab button {
+  border-radius: 22px;
+  font-size: 13px;
+  padding: 7px 13px;
+}
+.seriesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.seriesGrid a {
+  --shade: #077b9b;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  border-radius: 18px;
+  padding: 15px;
+  border: 1px solid color-mix(in srgb, var(--shade) 19%, white);
+  background: linear-gradient(
+    118deg,
+    #fff 15%,
+    color-mix(in srgb, var(--shade) 6%, white)
+  );
+  gap: 3px;
+  color: #163a55;
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+.seriesGrid a:hover {
+  border-color: var(--shade);
+  box-shadow: 0 5px 14px #164e7012;
+  text-decoration: none;
+}
+.seriesGrid [data-topic="housing"],
+.seriesGrid [data-topic="environment"] {
+  --shade: #00836b;
+}
+.seriesGrid [data-topic="finance"],
+.seriesGrid [data-topic="energy"] {
+  --shade: #af6324;
+}
+.seriesGrid [data-topic="safety"] {
+  --shade: #bd5360;
+}
+.seriesGrid [data-topic="traffic"] {
+  --shade: #365eb5;
+}
+.seriesGrid a > small {
+  font-size: 12px;
+}
+.seriesGrid a > small:first-child {
+  color: var(--shade);
+  font-weight: 650;
+}
+.seriesGrid span {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 650;
+  max-width: 65%;
+  margin: 4px 0;
+}
+.seriesGrid span small {
+  font-weight: 400;
+  font-size: 12px;
+}
+.seriesGrid svg {
+  position: absolute;
+  width: 26%;
+  right: 6%;
+  bottom: 30%;
+  color: var(--shade);
+  overflow: visible;
+}
+.seriesGrid a > strong {
+  font-size: 17px;
+  line-height: 1.4;
+}
+.seriesGrid a > small:last-child {
+  margin-top: auto;
+}
+#allData {
+  margin: 20px auto 0;
+  display: block;
+}
+.pair,
+.splitLab,
+.mathCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 12px 0;
+}
+#analysis .pair {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+#analysis .pair label:first-child select {
+  border-left: 4px solid #0680ab;
+}
+#analysis .pair + .pair label:first-child select {
+  border-left-color: #bf5722;
+}
+.lab + .lab {
+  margin-top: 18px;
+}
+.dates label {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.dates select {
+  width: auto;
+}
+#legendLab {
+  gap: 8px 22px;
+  font-weight: 650;
+  font-size: 15px;
+}
+#plotLab {
+  height: 320px;
+  touch-action: pan-y;
+  cursor: crosshair;
+  margin: 12px 0;
+}
+#plotLab svg {
+  max-width: 100%;
+  font-size: 12px;
+  overflow: visible;
+}
+#cursorLab {
+  text-align: center;
+  font-weight: 600;
+  min-height: 2em;
+}
+.readingLab,
+.mathCards output {
+  display: block;
+  white-space: pre-line;
+  border-radius: 15px;
+  padding: 14px 16px;
+  background: linear-gradient(120deg, #e6f5fe, #eafbf6);
+  margin: 15px 0;
+  color: #184863;
+  font-size: 15px;
+  font-weight: 580;
+}
+.readingLab:empty {
+  display: none;
+}
+#methodsLab p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+.labscroll {
+  overflow: auto;
+  max-height: 390px;
+  margin: 10px 0 20px;
+}
+.labscroll.history {
+  max-height: 72vh;
+}
+.lab table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  width: 100%;
+  background: white;
+  white-space: nowrap;
+}
+.lab td,
+.lab th {
+  padding: 9px 12px;
+  border-bottom: 1px solid #e2eef2;
+  text-align: right;
+}
+.lab th {
+  background: #e8f4fb;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.lab tr > *:first-child {
+  text-align: left;
+}
+.lab tr.chosen > td {
+  background: #ddf4f1;
+}
+.lab td button {
+  color: #00668c;
+  font-weight: 650;
+}
+.chipsLab span {
+  padding: 13px;
+  background: #f0f8fc;
+  border-radius: 14px;
+  flex: 1;
+  min-width: 115px;
+  font-size: 14px;
+}
+.chipsLab b {
+  display: block;
+  font-size: 16px;
+}
+#island {
+  width: 100%;
+  max-height: 550px;
+  overflow: visible;
+}
+#island path {
+  cursor: pointer;
+  stroke: white;
+  stroke-width: 1.1px;
+  stroke-linejoin: round;
+}
+#island path:hover,
+#island path:focus,
+#island [aria-pressed="true"] {
+  stroke: #c85e21;
+  stroke-width: 2;
+  fill: #ffcb83;
+}
+.splitLab {
+  margin-top: 24px;
+  gap: 25px;
+  align-items: center;
+}
+.splitLab text,
+#rankPath text {
+  font-size: 13px;
+  fill: #22455d;
+}
+#rankPath text {
+  font-size: 12px;
+}
+#rankingLab {
+  margin-bottom: 0;
+}
+#scaleLab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+#scaleLab i {
+  height: 12px;
+  flex: 1;
+  border-radius: 8px;
+  background: linear-gradient(to right, hsl(190 67% 90%), hsl(205 67% 31%));
+}
+#pyramidLab > div {
+  display: grid;
+  grid-template-columns: 1fr 64px 1fr;
+  gap: 6px;
+  text-align: center;
+  align-items: center;
+  font-size: 13px;
+  margin-top: 3px;
+}
+#pyramidLab span {
+  position: relative;
+  isolation: isolate;
+}
+#pyramidLab span:first-child {
+  text-align: right;
+  padding-right: 5px;
+}
+#pyramidLab span:last-child {
+  text-align: left;
+  padding-left: 5px;
+}
+#pyramidLab i {
+  background: #9cd7f0;
+  position: absolute;
+  inset: 0 0 0 auto;
+  border-radius: 4px;
+  z-index: -1;
+}
+#pyramidLab span:last-child i {
+  inset: 0 auto 0 0;
+  background: #9fe6d4;
+}
+#pyramidLab span:hover i {
+  background: #f6cea1;
+}
+.feedRow {
+  display: grid;
+  grid-template-columns: minmax(100px, 16%) 1fr auto;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.feedRow > i {
+  height: 15px;
+  background: #eaf2f8;
+  border-radius: 6px;
+}
+.feedRow > i i {
+  height: 100%;
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #1689b9, #30b4ab);
+}
+#waterLab small {
+  display: block;
+  font-size: 12px;
+  text-align: right;
+}
+.mathCards section,
+.lab section[id] {
+  background: #f8fcff;
+  border: 1px solid #dceaf4;
+  padding: 20px;
+  border-radius: 18px;
+  scroll-margin-top: 90px;
+}
+.lab section[id] {
+  margin: 20px 0;
+}
+.lab section h2 {
+  margin: 0 0 13px;
+}
+.mathCards label {
+  margin: 10px 0;
+}
+#differences {
+  max-height: 440px;
+  overflow: auto;
+}
+#differences ins,
+#differences del {
+  display: block;
+  padding: 5px 9px;
+  background: #dbf7ed;
+  color: #075b42;
+  text-decoration: none;
+}
+#differences del {
+  background: #ffe8e8;
+  color: #983239;
+}
+#archiveResults a {
+  display: block;
+}
+#photoInfo p,
+#differences p {
+  margin: 4px 0;
+}
+#eventsList {
+  list-style: none;
+  padding-left: 0;
+}
+#eventsList li {
+  border-left: 2px solid #8dd6dc;
+  padding: 8px 16px;
+  position: relative;
+}
+#eventsList li:before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: -6px;
+  background: #0586ae;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+#eventsList time,
+#eventsList small {
+  display: block;
+  font-size: 13px;
+  color: #456376;
+}
+#eventsList button {
+  font-weight: bold;
+  text-align: left;
+}
+#printReport {
+  display: none;
+}
+@media print {
+  body:has(#printReport) > :not(#printReport) {
+    display: none !important;
+  }
+  #printReport {
+    display: block;
+    background: white;
+    color: #111;
+    padding: 12mm;
+    overflow-wrap: anywhere;
+  }
+  #printReport p {
+    white-space: pre-wrap;
+  }
+  #printReport h1 {
+    font-size: 23pt;
+  }
+  #printReport section {
+    break-inside: avoid;
+    border-top: 1px solid #aaa;
+    margin-top: 16px;
+  }
+}
+@media (max-width: 950px) {
+  .seriesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .labnav {
+    justify-content: flex-start;
+  }
+  .labnav a {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 720px) {
+  .labPage .intro {
+    width: 57%;
+  }
+  .labPage .intro h1 {
+    font-size: 24px;
+  }
+  .labPage .intro p {
+    font-size: 13px;
+  }
+  .labPage .sky .wrap {
+    min-height: 240px;
+    height: auto;
+  }
+  .labnav {
+    gap: 1px;
+    padding: 5px;
+    margin-bottom: 15px;
+  }
+  .labnav a {
+    font-size: 12px;
+    padding: 8px 7px;
+    border-radius: 10px;
+  }
+  .lab h2 {
+    font-size: 20px;
+  }
+  .labhead {
+    gap: 8px;
+  }
+  .lab label {
+    font-size: 13px;
+  }
+  .lab input:not([type="checkbox"]),
+  .lab select,
+  .lab textarea {
+    font-size: 14px;
+    padding: 7px;
+    min-height: 39px;
+  }
+  #analysis .pair,
+  .splitLab,
+  .mathCards,
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .choices {
+    gap: 6px;
+  }
+  .choices button,
+  .choices a,
+  .lab .pill {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .dates label {
+    display: grid;
+  }
+  .dates select {
+    width: 100%;
+  }
+  .dates {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .feedRow {
+    grid-template-columns: auto 1fr;
+    gap: 4px;
+  }
+  .feedRow strong {
+    text-align: right;
+  }
+  .feedRow > i {
+    grid-row: 2;
+    grid-column: span 2;
+    height: 10px;
+  }
+  #pulse {
+    scroll-margin-top: 80px;
+  }
+  #topicsLab button {
+    padding: 6px 10px;
+  }
+  .lab section[id],
+  .mathCards section {
+    padding: 13px;
+  }
+  #analysis select {
+    font-size: 14px;
+    max-width: 100%;
+  }
+  #plotLab svg {
+    font-size: 10px;
+  }
+}
+@media (max-width: 530px) {
+  .seriesGrid {
+    gap: 8px;
+  }
+  .seriesGrid a {
+    padding: 11px;
+    border-radius: 14px;
+  }
+  .seriesGrid a > strong {
+    font-size: 14px;
+  }
+  .seriesGrid a > small,
+  .seriesGrid span small {
+    font-size: 11px;
+  }
+  .seriesGrid span {
+    max-width: 100%;
+    font-size: 15px;
+  }
+  .seriesGrid svg {
+    position: static;
+    width: 100%;
+    height: 24px;
+    margin: 3px 0;
+  }
+  #indexLab input#findSeries {
+    min-width: 125px;
+    font-size: 14px;
+  }
+  #indexLab #scope {
+    max-width: 38%;
+  }
+  #rankPath svg {
+    height: 180px;
+  }
+  #legendLab {
+    font-size: 13px;
+  }
+  .labPage .intro {
+    width: 62%;
+  }
+}

@@ -16,6 +16,8 @@ AI 查證頁提供 8 種情境、5 個模型的提問範例和官方指南。內
 - **原創內容與視覺素材**保留權利，包括繁中說明、查證案例、題庫、工具目錄的原創選編、插畫、標誌與分享圖。MIT 僅涵蓋程式碼，嵌在程式或產生的 HTML 中的文字內容與素材仍依各自授權。這不限制事實、單一網址或依法允許的使用，也不授予品牌或商標權。
 - **第三方資料**沿用原始條款。OSINT Framework 部分保留 [Justin Nordine 的 MIT 聲明](FRAMEWORK-LICENSE.txt)，外部網站及政府資料依原提供者條款使用。
 
+- PDF.js 5.4.624 與 exifr 7.1.3 以原始套件的瀏覽器版本存放於 `vendor/`，授權見 [Apache 2.0](vendor/pdfjs-LICENSE.txt) 與 [MIT](vendor/exifr-LICENSE.txt)。
+
 ## 探索公開來源
 
 - [分類樹](https://osint.sectools.tw/#view=tree) 可沿著分類、子題和工具逐層展開。瀏覽方式和使用條件標示參考 [OSINT Framework](https://osintframework.com/)，本站獨立編寫繁中用途、操作提示與來源配對。
@@ -89,6 +91,27 @@ tools/ 依穩定 ID 產生工具頁，guides/ 依查證路線產生步驟頁。�
 
 [人口月報與縣市比較](https://osint.sectools.tw/charts.html) 使用[內政統計月報](https://statis.moi.gov.tw/micst/webMain.aspx?k=menum)的表 1.1、1.2、1.5、1.9。全台各月按戶籍登記計算，縣市可看月底或年底。指標卡顯示最新值和去年同月的差，年齡占比的差用百分點。下載的 CSV 對應選取的期間。
 
-[Refresh Taiwan charts](https://github.com/stwater20/OSINT/actions/workflows/population.yml) 每天台北時間 09:37 排程檢查，也可手動執行。表期、人口加總或月增減不符就停止，原網站保留前次資料。只在內容變更時提交資料與兩個圖表頁，並請求 GitHub Pages 重建。保留內政部十年視窗之前的歷史月份。若排程失敗可在 Actions 查看紀錄。
+## 統計資料、自動更新與驗證
 
-本機執行 `python3 scripts/population.py` 下載並更新資料，再執行 `node build.mjs`。離線可用 `--folder` 指定含 321010.xlsx、321020.xlsx、321050.xlsx、321090.xlsx 的目錄。用 `python3 -B scripts/test_population.py` 測試異常資料，`node scripts/check-charts.cjs` 和 `node scripts/check-reading.cjs` 測試互動、下載與手機版面。
+[數據總覽](https://osint.sectools.tw/charts.html) 和 [English overview](https://osint.sectools.tw/en/charts.html) 的各指標有獨立頁面。`scripts/taiwan.txt` 和 `scripts/world.txt` 定義中英文名稱、單位與時間彙整方式。資料只涵蓋來源實際提供的地區和期間。各指標 JSON 保留來源網址、更新日與觀測值，`datasets/changes.json` 記錄新增與修訂筆數。跨國指標取自世界銀行，台灣發電量與再生能源占比取自 [Our World in Data](https://github.com/owid/energy-data)。圖表註明各項統計的原始提供者。
+
+[自動更新](https://github.com/stwater20/OSINT/actions/workflows/population.yml) 每小時排程檢查台電與水利署，台北時間每日 09:37 另檢查人口、縣市及其他指標。實際時間受 GitHub 排程及上游發布影響。過期或異常來源保留舊值並註記警告。通過完整性、人口加總與頁面驗證後才提交變更並請求 GitHub Pages 重建。各站時間和統計期請以畫面為準。
+
+完整更新使用 Python 3.12、curl、Node 22。於獨立 Python 環境安裝 `python3 -m pip install xlrd==2.0.2`，再依序執行以下指令。只改介面可從建置步驟開始。
+
+```sh
+python3 -B scripts/population.py
+python3 -B scripts/regions.py
+python3 -B scripts/indicators.py
+python3 -B scripts/feeds.py
+node build.mjs
+python3 scripts/check-data.py
+python3 scripts/check-site.py
+python3 -B scripts/test_population.py
+```
+
+人口月報支援 `--folder` 指定含 321010.xlsx、321020.xlsx、321050.xlsx、321090.xlsx 的目錄。地圖使用簡化的 g0v 縣市界，離島為示意位置，必要時以 `scripts/boundaries.py` 重建。
+
+安裝 Playwright 與 Chromium 後，以 `python3 -m http.server 8951 --bind 127.0.0.1` 啟動本機網站。另開終端執行 `node scripts/check-lab.cjs`。舊有圖表、閱讀與查證筆記測試為 `scripts/check-charts.cjs`、`scripts/check-reading.cjs` 及 `scripts/check-workspace.cjs`。
+
+[檔案與網頁工具](https://osint.sectools.tw/workbench.html) 在瀏覽器處理檔案。PDF 表格依文字位置推測欄位，匯出前須複核。查詢歷史網頁時才會把輸入的公開網址和日期送到 Internet Archive，版本內文由使用者自行選取。

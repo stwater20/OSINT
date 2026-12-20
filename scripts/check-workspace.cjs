@@ -40,6 +40,15 @@ const base = require("node:url").pathToFileURL(process.cwd() + "/").href;
     await page.click(".current");
     await page.click("#openDesk");
     assert.equal(await page.locator(".entry").count(), 1);
+    await page.click("#eventsLab");
+    assert((await page.innerText("#eventsList")).includes("查核登記時間"));
+    await page.evaluate(
+      () =>
+        (window.print = () =>
+          (window.report = document.getElementById("printReport").textContent)),
+    );
+    await page.click("#printLab");
+    assert((await page.evaluate(() => window.report)).includes("公開登記紀錄"));
     await shot("deskproject");
     await page.click(".entry .rowActions button");
     await page.fill("#note [name=title]", "修改後");

@@ -1,4 +1,5 @@
 const {
+  metrics,
   groups,
   sources,
   links,
@@ -416,6 +417,20 @@ function filter() {
     match.innerHTML = icon("book") + "<span>" + guide.title + "</span>";
   }
   suggestQuestions(q, intent);
+  if (q.length >= 2 && !fav && !access.value) {
+    const metric = metrics.find(([label, href, keywords]) =>
+      words.every((w) => normalize(label + " " + keywords).includes(w)),
+    );
+    if (metric) {
+      const help = $("#searchHelp");
+      help.hidden = false;
+      projects.put(
+        help,
+        "a",
+        (englishUI ? "Charts" : "Charts") + " · " + metric[0],
+      ).href = metric[1];
+    }
+  }
   const matches = new Set(results);
   for (const [id, c] of cards) {
     const r = byId.get(id);
@@ -806,6 +821,62 @@ function library() {
           : "Storage unavailable. Copy the share link instead.";
     };
 }
+// Export all visited branches, excluding suggested nodes and private annotations.
+async function exportDiagram(type) {
+  const nodes = visits.map((v, i) => ({ ...v, i, kids: [] }));
+  for (const node of nodes)
+    if (node.parent >= 0) nodes[node.parent].kids.push(node);
+  let rows = 0,
+    cols = 1;
+  function layout(node, depth) {
+    cols = Math.max(cols, depth + 1);
+    node.x = 22 + depth * 276;
+    for (const child of node.kids) layout(child, depth + 1);
+    node.y = node.kids.length
+      ? (node.kids[0].y + node.kids.at(-1).y) / 2
+      : 58 + rows++ * 98;
+  }
+  for (const n of nodes) if (n.parent < 0) layout(n, 0);
+  const w = cols * 276 + 14,
+    h = rows * 98 + 62;
+  const links = nodes
+    .filter((n) => n.parent >= 0)
+    .map((n) => {
+      const p = nodes[n.parent];
+      return `<path d="M${p.x + 230} ${p.y + 36} C${p.x + 259} ${p.y + 36} ${n.x - 29} ${n.y + 36} ${n.x} ${n.y + 36}" fill="none" stroke="#55a0b3" stroke-width="2"/>`;
+    });
+  const body = nodes.map(
+    ({ r, x, y, i }) =>
+      `<g transform="translate(${x},${y})"><rect width="230" height="72" rx="15" fill="${i === cursor ? "#d6f5fc" : "white"}" stroke="#68b3ca"/><text x="12" y="28" font-size="15" font-weight="bold">${i + 1}. ${escapeText(r.name.length > 21 ? r.short : r.name)}</text><text x="12" y="52" font-size="12" fill="#216683">${escapeText(r.topic)}</text></g>`,
+  );
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="sans-serif" fill="#153b55"><rect width="100%" height="100%" fill="#eff8fb"/><text x="22" y="35" font-size="19" font-weight="bold">OSINT Lab</text>${links.join("")}${body.join("")}</svg>`;
+  let blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+  if (type === "png") {
+    const image = new Image(),
+      url = URL.createObjectURL(blob);
+    try {
+      image.src = url;
+      await image.decode();
+      const canvas = document.createElement("canvas"),
+        scale = Math.min(2, 8192 / w, 8192 / h, Math.sqrt(15000000 / (w * h)));
+      canvas.width = Math.ceil(w * scale);
+      canvas.height = Math.ceil(h * scale);
+      canvas
+        .getContext("2d")
+        .drawImage(image, 0, 0, canvas.width, canvas.height);
+      blob = await new Promise((ok) => canvas.toBlob(ok, "image/png"));
+      if (!blob) throw Error("PNG");
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "OSINT-map." + type;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+
 $("#library").onclick = library;
 $("#shareWalk").onclick = () => {
   const shareURL = new URL(location.href);
@@ -818,7 +889,7 @@ $("#shareWalk").onclick = () => {
   );
   openPanel(
     "Share this graph",
-    `<p>The link includes ${visits.length} tools, connections and your position. It excludes searches and bookmarks.</p><input id="shareURL" aria-label="Graph URL" readonly><div class="shareActions"><button id="copyWalk" class="primary">Copy link</button><button id="reportWalk">Download Markdown notes</button></div><small id="mapStatus" role="status"></small>`,
+    `<p>The link includes ${visits.length} tools, connections and your position. It excludes searches and bookmarks.</p><input id="shareURL" aria-label="Graph URL" readonly><div class="shareActions"><button id="copyWalk" class="primary">Copy link</button><button id="reportWalk">Download Markdown notes</button><button id="svgLab">SVG ↓</button><button id="pngLab">PNG ↓</button></div><small id="mapStatus" role="status"></small>`,
   );
   const input = $("#shareURL"),
     msg = $("#mapStatus");
@@ -832,6 +903,16 @@ $("#shareWalk").onclick = () => {
       msg.textContent = "Copy the selected URL manually";
     }
   };
+  for (const type of ["png", "svg"])
+    $("#" + type + "Lab").onclick = () =>
+      exportDiagram(type).catch(
+        () =>
+          (msg.textContent =
+            "PNG / SVG · " +
+            (document.documentElement.lang === "en"
+              ? "Export failed"
+              : "Export failed")),
+      );
   $("#reportWalk").onclick = () => {
     const blob = new Blob(
       [

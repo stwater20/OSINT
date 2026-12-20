@@ -176,7 +176,7 @@ export const sections = [
     <p id="projectQuestion"></p><div id="projectMaps"></div><a id="graphStart">${icon("network")} 去找工具</a></div>
     <dialog id="projectDialog"><form id="projectForm" class="box"><h2 id="manageTitle"></h2><label>專案名稱<input name="name" maxlength="70" required></label><label>想確認哪件事？<textarea placeholder="例如，圖書館從哪天開始休館？" rows="3" name="question" maxlength="500"></textarea></label><div class="rowActions"><button class="primary">儲存</button><button type="button" id="cancelProject">取消</button></div></form></dialog>
     <div class="grid"><form class="box" id="note"><h2 id="noteTitle">新增紀錄</h2><p id="linkedTool"></p><div class="noteFields"></div><div class="rowActions"><button id="submitNote" class="primary">加入時間線</button><button id="cancelEdit" type="button">取消編輯</button></div></form>
-    <section><div class="top"><h2>時間線</h2><button id="export">下載筆記 (.md)</button></div><p class="deskHint">下載的檔案會包含私人筆記，分享前先檢查一次。</p><details class="box" open><summary>哪些筆記有關聯？</summary><div id="graph"></div></details><div id="timeline"></div></section></div>`,
+    <section><div class="top"><h2>時間線</h2><button id="export">下載筆記 (.md)</button></div><div class="choices"><button id="eventsLab" aria-expanded="false">事件時間軸</button><button id="printLab">列印或另存 PDF</button></div><ol id="eventsList" hidden></ol><p class="deskHint">下載的檔案會包含私人筆記，分享前先檢查一次。</p><details class="box" open><summary>哪些筆記有關聯？</summary><div id="graph"></div></details><div id="timeline"></div></section></div>`,
   ],
   [
     "ai",
