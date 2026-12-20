@@ -104,6 +104,7 @@ python3 -B scripts/population.py
 python3 -B scripts/regions.py
 python3 -B scripts/indicators.py
 python3 -B scripts/feeds.py
+python3 scripts/quality.py
 node build.mjs
 python3 scripts/check-data.py
 python3 scripts/check-site.py
@@ -115,3 +116,12 @@ python3 -B scripts/test_population.py
 安裝 Playwright 與 Chromium 後，以 `python3 -m http.server 8951 --bind 127.0.0.1` 啟動本機網站。另開終端執行 `node scripts/check-lab.cjs`。舊有圖表、閱讀與查證筆記測試為 `scripts/check-charts.cjs`、`scripts/check-reading.cjs` 及 `scripts/check-workspace.cjs`。
 
 [檔案與網頁工具](https://osint.sectools.tw/workbench.html) 在瀏覽器處理檔案。PDF 表格依文字位置推測欄位，匯出前須複核。查詢歷史網頁時才會把輸入的公開網址和日期送到 Internet Archive，版本內文由使用者自行選取。
+
+## 議題與分析工具
+
+從[議題頁](https://osint.sectools.tw/stories.html)選題後，可在[地區概覽](https://osint.sectools.tw/places.html)核對共同統計期、[探索圖表](https://osint.sectools.tw/visuals.html)、[追蹤指標關聯](https://osint.sectools.tw/network.html)，或[更換時間起點](https://osint.sectools.tw/audit.html)。[個人儀表板](https://osint.sectools.tw/dashboard.html)用瀏覽器本機儲存，分享網址含所選指標、地區和時間。資料提醒依上次開啟時的匯入日期比對。開啟外來配置時預設只預覽。
+
+- 台灣彙整資料取自各頁列出的原始發布機關。統計年鑑的表次與欄位定義見 `scripts/yearbook.json`。部分縣市僅提供最近一期。每次匯入保留歷史期別，無法讀取時沿用已驗證的資料。低度用電不等同空屋。
+- 國際指標依[世界銀行 WDI](https://databank.worldbank.org/source/world-development-indicators)原表的經濟體及年度提供，授權依[世界銀行資料條款](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets)及個別來源規定。地圖底圖使用 [Natural Earth 公共領域資料](https://www.naturalearthdata.com/about/terms-of-use/)，可用 `python3 -B scripts/atlas.py` 重建。地圖僅供統計示意，未繪出的地區仍可從選單查看。
+- 每次完整匯入後、建置前執行 `python3 scripts/quality.py`，按來源網域保留最近 90 個檢查日的成功數和檢查數。同日取最後一次結果。變動提示使用前期變化量的中位數和中位絕對偏差，供人工複核。各指標頁有 JSON 和選取期間的 CSV。[更新紀錄](https://osint.sectools.tw/updates.html)附[中文 RSS](https://osint.sectools.tw/feed.xml)、[英文 RSS](https://osint.sectools.tw/en/feed.xml) 及版本紀錄。
+- 網站建置會更新議題、地區頁和多語言資料索引。啟動本機伺服器後執行 `node scripts/check-studio.cjs`，涵蓋兩種語言、四種螢幕寬度、圖表切換、路徑探索、儀表板與 PNG 匯出。

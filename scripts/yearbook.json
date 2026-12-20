@@ -1,0 +1,281 @@
+{
+  "3": [
+    "Table 3. General situation of population",
+    {
+      "children": "5",
+      "workers": "6",
+      "seniors": "7",
+      "dependency": "9",
+      "household-size": "11",
+      "density": "12"
+    }
+  ],
+  "5": [
+    "Table 5. Fertility rates of childbearing age wom",
+    {
+      "fertility-15": "4",
+      "fertility-20": "5",
+      "fertility-25": "6",
+      "fertility-30": "7",
+      "fertility-35": "8"
+    }
+  ],
+  "6": [
+    "Table 6. Life expectancy and death rates by 5-ye",
+    {
+      "life-men": "2",
+      "life-women": "3"
+    }
+  ],
+  "11": [
+    "Table 11. Educational situation",
+    {
+      "pupil-ratio": "9"
+    }
+  ],
+  "13": [
+    "Table 13. Primary and junior high school",
+    {
+      "primary-schools": "2",
+      "primary-teachers": "3",
+      "primary-classes": "6",
+      "primary-students": "7"
+    }
+  ],
+  "15": [
+    "Table 15. Higher Education",
+    {
+      "colleges": "2",
+      "universities": "3"
+    }
+  ],
+  "17": [
+    "Table 17. Summary of R&D personnel",
+    {
+      "rd-people": "2",
+      "researchers": "3"
+    }
+  ],
+  "18": [
+    "Table 18. Summary of R&D expenditure",
+    {
+      "rd-spending": "2",
+      "rd-share": "6"
+    }
+  ],
+  "19": [
+    "Table 19. Number of patent applications and gran",
+    {
+      "patents": "2",
+      "inventions": "3",
+      "utility": "4",
+      "designs": "5"
+    }
+  ],
+  "21": [
+    "Table 21. General situation of medical instituti",
+    {
+      "facilities": "2",
+      "hospitals": "3",
+      "clinics": "7",
+      "clinics-rate": "8"
+    }
+  ],
+  "22": [
+    "Table 22. Number of registered medical personnel",
+    {
+      "medical-staff": "2",
+      "physicians": "3",
+      "tcm": "4",
+      "dentists": "5",
+      "pharmacists": "6",
+      "nurses": "9"
+    }
+  ],
+  "26": [
+    "Table 26. Emissions of greenhouse gases",
+    {
+      "ghg": "2",
+      "carbon": "7",
+      "carbon-person": "12",
+      "methane": "16",
+      "nitrous": "20"
+    }
+  ],
+  "29": [
+    "Table 29. Summary of filings and dispositions of",
+    {
+      "judicial-filed": "2",
+      "judicial-closed": "3",
+      "court-days": "4b"
+    }
+  ],
+  "31": [
+    "Table 31. All kinds of illegal cases and the num",
+    {
+      "annual-crime": "2",
+      "cleared": "3",
+      "annual-rate": "5",
+      "clearance": "6",
+      "violent": "8",
+      "theft": "11"
+    }
+  ],
+  "33": [
+    "Table 33. Low-income families and living assista",
+    {
+      "low-income": "2",
+      "low-people": "3",
+      "low-share": "11"
+    }
+  ],
+  "34": [
+    "Table 34. General situation of national health i",
+    {
+      "insured": "2",
+      "contracted": "3"
+    }
+  ],
+  "35": [
+    "Table 35. General situation of labor insurance",
+    {
+      "insured-units": "2",
+      "insured-labor": "3"
+    }
+  ],
+  "46": [
+    "Table 46. Average disposable income per househol",
+    {
+      "disposable": "2",
+      "quintile-low": "5",
+      "quintile-two": "8",
+      "quintile-mid": "11",
+      "quintile-four": "14",
+      "quintile-high": "17",
+      "income-gap": "20",
+      "gini": "22"
+    }
+  ],
+  "50": [
+    "Table 50. Indices of consumer price",
+    {
+      "food": "3",
+      "apparel": "4",
+      "housing-cpi": "5",
+      "transport-cpi": "6",
+      "fuel-cpi": "8",
+      "care-cpi": "3b",
+      "core-cpi": "8b"
+    }
+  ],
+  "51": [
+    "Table 51. Export orders by products",
+    {
+      "orders": "2",
+      "electronics": "7"
+    }
+  ],
+  "52": [
+    "Table 52. Value of external trade",
+    {
+      "exports": "5",
+      "imports": "6",
+      "balance": "7"
+    }
+  ],
+  "63": [
+    "Table 63. Indices of industrial production",
+    {
+      "industry": "2",
+      "manufacturing": "7"
+    }
+  ],
+  "65": [
+    "Table 65. Saturation of water supply",
+    {
+      "tap": "8",
+      "water-use": "10"
+    }
+  ],
+  "66": [
+    "Table 66. Composition of energy supply",
+    {
+      "supply-coal": "3",
+      "supply-oil": "4",
+      "supply-gas": "5",
+      "supply-nuclear": "8"
+    }
+  ],
+  "67": [
+    "Table 67. Composition of energy consumption",
+    {
+      "industry-use": "4",
+      "traffic-use": "5",
+      "home-use": "8"
+    }
+  ],
+  "69": [
+    "Table 69. Transport on railway and mass rapid tr",
+    {
+      "tra": "3",
+      "hsr": "4",
+      "metro-taipei": "5",
+      "metro-taoyuan": "6",
+      "metro-kaohsiung": "7"
+    }
+  ],
+  "70": [
+    "Table 70. Transport on roads",
+    {
+      "roads": "2",
+      "highways": "4"
+    }
+  ],
+  "74": [
+    "Table 74. Traffic of civil aviation by airports",
+    {
+      "flights": "2",
+      "air-traffic": "5"
+    }
+  ],
+  "79": [
+    "Table 79. Visitor arrivals and visitor expenditu",
+    {
+      "arrivals": "2",
+      "tourists": "5",
+      "business": "7"
+    }
+  ],
+  "81": [
+    "Table 81. Key financial indicators",
+    {
+      "reserves": "2",
+      "m1b": "3",
+      "m2": "5"
+    }
+  ],
+  "90": [
+    "Table 90. Net government expenditures of all lev",
+    {
+      "administration": "3",
+      "science": "5",
+      "development": "6",
+      "welfare": "2b",
+      "community": "3b",
+      "retirement": "4b",
+      "obligations": "5b",
+      "other": "6b"
+    }
+  ],
+  "91": [
+    "Table 91. Total net tax revenues",
+    {
+      "customs": "3",
+      "income-tax": "4",
+      "estate-tax": "5",
+      "commodity-tax": "6",
+      "stock-tax": "7",
+      "business-tax": "10"
+    }
+  ]
+}

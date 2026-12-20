@@ -63,7 +63,7 @@ const base = process.env.SITE || "http://127.0.0.1:8951/";
       };
       await page("charts");
       await p.click("#allData");
-      assert.equal(await $(".seriesGrid a:visible").count(), 82);
+      assert((await $(".seriesGrid a:visible").count()) >= 377);
       await p.fill("#findSeries", lang ? "fraud" : "詐騙");
       assert((await $(".seriesGrid a:visible").count()) >= 2);
       await page("compare");

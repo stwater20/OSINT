@@ -1,4 +1,5 @@
 """Check SEO metadata, the internal link graph and sitemap from the site root."""
+
 import json
 from html.parser import HTMLParser
 from pathlib import Path
@@ -29,7 +30,7 @@ class Audit(HTMLParser):
         attrs = dict(attributes)
         if tag == "h1":
             self.headings += 1
-        if attrs.get("rel") == "alternate":
+        if attrs.get("rel") == "alternate" and "hreflang" in attrs:
             self.languages[attrs["hreflang"]] = attrs["href"]
         if attrs.get("rel") == "canonical":
             self.canonical.append(attrs["href"])
@@ -40,11 +41,13 @@ class Audit(HTMLParser):
         for attribute in ("src", "href"):
             if attribute not in attrs:
                 continue
-            loc = urlsplit(urljoin(self.url, attrs[attribute]))._replace(
-                query="", fragment=""
-            ).geturl()
+            loc = (
+                urlsplit(urljoin(self.url, attrs[attribute]))
+                ._replace(query="", fragment="")
+                .geturl()
+            )
             if loc.startswith(base):
-                path = loc[len(base):]
+                path = loc[len(base) :]
                 if path.endswith("/") or not path:
                     path += "index.html"
                 assert Path(path).is_file(), (self.url, path)
@@ -62,24 +65,37 @@ class Audit(HTMLParser):
             self.part = None
 
 
+for locale in ("", "en/"):
+    rss = ElementTree.parse(locale + "feed.xml").getroot()
+    assert (
+        rss.tag == "rss"
+        and rss.find("./channel/item/link").text == base + locale + "updates.html"
+    )
 titles, descriptions, pages = set(), set(), {}
 for url in urls:
     assert url.startswith(base) and "#" not in url and "?" not in url, url
     page = Audit(url)
-    page.feed(Path(url[len(base):] + ("index.html" if url.endswith("/") else "")).read_text())
+    page.feed(
+        Path(url[len(base) :] + ("index.html" if url.endswith("/") else "")).read_text()
+    )
     page.close()
-    route = url[len(base):].removeprefix("en/")
-    assert page.languages == {"en": base+"en/"+route, "zh-Hant": base+route}, url
+    route = url[len(base) :].removeprefix("en/")
+    assert page.languages == {"en": base + "en/" + route, "zh-Hant": base + route}, url
     assert set(page.languages.values()) <= urls, url
     assert page.canonical == [url] and page.headings == 1, url
     assert len(page.schemas) == 1 and page.schemas[0]["url"] == url, url
     if route.startswith("data/"):
         series = page.schemas[0]
-        assert series["@type"] == "Dataset" and series["isBasedOn"].startswith("https://")
+        assert series["@type"] == "Dataset" and series["isBasedOn"].startswith(
+            "https://"
+        )
         resource = series["distribution"]["contentUrl"]
-        assert resource.startswith(base+"datasets/") and resource.endswith(".json")
-        content = json.loads(Path(resource[len(base):]).read_text())
-        assert content["date"] == series["dateModified"] and content["url"] == series["isBasedOn"]
+        assert resource.startswith(base + "datasets/") and resource.endswith(".json")
+        content = json.loads(Path(resource[len(base) :]).read_text())
+        assert (
+            content["date"] == series["dateModified"]
+            and content["url"] == series["isBasedOn"]
+        )
     assert page.title and page.title not in titles, url
     assert len(page.description) == 1 and page.description[0], url
     assert page.description[0] not in descriptions, url

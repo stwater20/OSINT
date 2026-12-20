@@ -22,7 +22,9 @@ const output = en ? "en/" : "";
 const site = "https://" + readFileSync("CNAME", "utf8").trim() + "/";
 const base = site + output;
 const analytics = lab(en);
+import { studio } from "./studio.mjs";
 extras(analytics);
+studio(analytics, en, site);
 function write(file, html, custom = "") {
   if (en) {
     html = translate(html)
@@ -122,6 +124,7 @@ function page(id, title, desc, inner = "", question = null, labPage = null) {
     description: desc,
     inLanguage: en ? "en" : "zh-Hant",
   };
+  if (labPage?.article) json["@type"] = "CollectionPage";
   if (labPage?.dataset) {
     const d = labPage.dataset;
     Object.assign(json, {
@@ -210,8 +213,8 @@ function page(id, title, desc, inner = "", question = null, labPage = null) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${site}en/${route}"><link rel="alternate" hreflang="zh-Hant" href="${site}${route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png?v=16"><meta property="og:locale" content="${en ? "en_US" : "zh_TW"}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${root}mark.svg?v=16"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=${id === "charts" ? 18 : 16}">${custom || directory ? `<link rel="stylesheet" href="${root}${en ? "../" : ""}lab.css?v=1">` : ""}
-<script type="application/ld+json">${JSON.stringify(json).replaceAll("<", "\\u003c")}</script><script defer src="${root}icons.js?v=16"></script><script defer src="${root}app.js?v=16"></script>${directory || id === "desk" ? '<script defer src="projects.js?v=20"></script>' : ""}${directory ? '<script defer src="reading.js?v=16"></script><script defer src="explore.js?v=20"></script>' : ""}</head>
+<link rel="icon" href="${root}mark.svg?v=16"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=${id === "charts" ? 18 : 16}">${custom || directory ? `<link rel="stylesheet" href="${root}${en ? "../" : ""}lab.css?v=3">` : ""}
+${custom ? `<link rel="stylesheet" href="${root}${en ? "../" : ""}studio.css?v=3"><link rel="alternate" type="application/rss+xml" title="OSINT Lab" href="${root}feed.xml">` : ""}<script type="application/ld+json">${JSON.stringify(json).replaceAll("<", "\\u003c")}</script><script defer src="${root}icons.js?v=16"></script><script defer src="${root}app.js?v=16"></script>${directory || id === "desk" ? '<script defer src="projects.js?v=20"></script>' : ""}${directory ? '<script defer src="reading.js?v=16"></script><script defer src="explore.js?v=20"></script>' : ""}</head>
 <body class="${labPage ? "labPage" : question ? "question" : id} ${directory ? "directory" : "inside"}">
 <header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=16" width="35" alt="">OSINT Lab</a>
 <nav id="nav">${Object.entries(nav)
@@ -297,7 +300,7 @@ function questionList(tw) {
       return `<a class="lesson ${groups[r.group][2]}" href="guides/${n}.html"><span class="tile">${icon(r.icon)}</span><div><small>${r.topic} · ${steps.length} 步</small><strong>${title}</strong></div>${icon("next")}</a>`;
     });
     return `<section class="wrap qa twQA" id="tutorials"><div class="qaHeading"><h2>台灣查詢教學</h2><a href="#topics">${items.length} 個主題 · ${sources.filter((r) => r.group >= 6).length} 個來源 ${icon("next")}</a></div>
-    <div class="choices"><a href="map.html">${en ? "Explore the population map" : "看各縣市人口地圖"}</a><a href="compare.html">${en ? "Compare home prices and pay" : "比較房價與薪資"}</a><a href="monitor.html">${en ? "Power and water levels" : "看發電與水庫水位"}</a></div>
+    <div class="choices"><a href="stories.html">${en ? "Everyday questions" : "查生活議題"}</a><a href="network.html">${en ? "Indicator graph" : "數據知識圖譜"}</a><a href="map.html">${en ? "Explore the population map" : "看各縣市人口地圖"}</a><a href="compare.html">${en ? "Compare home prices and pay" : "比較房價與薪資"}</a><a href="monitor.html">${en ? "Power and water levels" : "看發電與水庫水位"}</a></div>
     <div class="lessonGrid">${lessons.slice(0, 6).join("")}</div>
     <details><summary>更多查詢教學（${lessons.length - 6}）</summary><div class="lessonGrid">${lessons.slice(6).join("")}</div></details>
     <h2 id="topics">你想查什麼？</h2>${[10, 11, 6, 7, 8, 9].map((g) => `<h3 class="${groups[g][2]}">${icon(groups[g][1])}${groups[g][0]}</h3>${topicLinks(items.filter((q) => q.group === g))}`).join("")}</section>`;

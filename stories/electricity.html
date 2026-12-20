@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台灣的電夠用嗎？｜OSINT Lab</title><meta name="description" content="看尖峰用電當天能調度多少備用容量，再看長期發電量。"><link rel="canonical" href="https://osint.sectools.tw/stories/electricity.html"><link rel="alternate" hreflang="en" href="https://osint.sectools.tw/en/stories/electricity.html"><link rel="alternate" hreflang="zh-Hant" href="https://osint.sectools.tw/stories/electricity.html">
+<meta property="og:type" content="website"><meta property="og:title" content="台灣的電夠用嗎？｜OSINT Lab"><meta property="og:description" content="看尖峰用電當天能調度多少備用容量，再看長期發電量。"><meta property="og:url" content="https://osint.sectools.tw/stories/electricity.html"><meta property="og:image" content="https://osint.sectools.tw/share.png?v=16"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg?v=16"><link rel="preload" href="../assets/tide.webp" as="image"><link rel="stylesheet" href="../style.css?v=16"><link rel="stylesheet" href="../lab.css?v=3">
+<link rel="stylesheet" href="../studio.css?v=3"><link rel="alternate" type="application/rss+xml" title="OSINT Lab" href="../feed.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"台灣的電夠用嗎？｜OSINT Lab","url":"https://osint.sectools.tw/stories/electricity.html","description":"看尖峰用電當天能調度多少備用容量，再看長期發電量。","inLanguage":"zh-Hant"}</script><script defer src="../icons.js?v=16"></script><script defer src="../app.js?v=16"></script></head>
+<body class="labPage inside">
+<header><div class="wrap"><a class="brand" href="../"><img src="../mark.svg?v=16" width="35" alt="">OSINT Lab</a>
+<nav id="nav"><a href=".././" >找工具</a><a href="../framework.html" >分類總覽</a><a href="../charts.html" aria-current="page">數據圖表</a><a href="../learn.html" >查詢教學</a><a href="../cases.html" >每日挑戰</a><a href="../desk.html" >查證筆記</a><a href="../ai.html" >問 AI</a></nav>
+<div class="end"><a id="language" href="../en/stories/electricity.html" hreflang="en" lang="en" aria-label="English">EN</a><button type="button" id="motion" aria-label="暫停動態" title="暫停動態"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 5v14m8-14v14"/></svg></button><a class="coffee" title="透過 SecTools.tw 支持網站維護與資料整理" href="https://sectools.tw/support" target="_blank" rel="noopener sponsored"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 8h14v6a6 6 0 01-6 6H9a6 6 0 01-6-6ZM17 9h2a3 3 0 010 6h-2M6 2v2m4-2v2m4-2v2"/></svg>小額贊助</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6H21M3 12H21M3 18H21"/></svg></button></div></div></header>
+<main><section class="sky"><div class="art" aria-hidden="true"><svg viewBox="0 0 2172 724" xmlns="http://www.w3.org/2000/svg">
+<image href="../assets/tide.webp" width="2172" height="724"/>
+<defs>
+  <linearGradient id="fins" x1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#8ff4ff"/><stop offset="1" stop-color="#219cc5"/></linearGradient>
+  <radialGradient id="pearl"><stop stop-color="#fff"/><stop offset=".23" stop-color="#fffccd" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <g id="minnow" stroke="white" stroke-width="1">
+    <path d="M-18 0Q-34-13-42-9Q-33-2-33 0Q-36 8-43 12Q-27 9-18 0Z" fill="url(#fins)"/>
+    <path d="M-21 0Q-3-14 16-3L20 0Q7 11-21 0Z" fill="url(#fins)"/>
+    <path d="M-3-5L-12-11L7-6M-4 1L-13 9L3 3" fill="#fff8dd"/>
+    <circle cx="10" cy="-1" r="1.5" fill="#2689ae" stroke="none"/>
+  </g>
+  <g id="bubble" stroke="#fff" fill="#b9fdff" fill-opacity=".35"><circle r="7"/><path d="M-4 0Q-4-4 0-4" stroke-width="2" fill="none"/></g>
+  <g id="glint">
+    <circle r="40" fill="url(#pearl)" opacity=".76"/>
+    <path d="M0 -29 Q2 -2 21 0 Q2 2 0 29 Q-2 2 -21 0 Q-2 -2 0 -29" fill="currentColor"/>
+  </g>
+  <linearGradient id="tideLight"><stop stop-color="white" stop-opacity="0"/><stop offset=".4" stop-color="#f7ffff"/><stop offset=".7" stop-color="#9fffff"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+</defs>
+<g fill="none" stroke="url(#tideLight)" stroke-linecap="round" class="tideLight">
+  <path d="M560 372Q734 197 940 276T1232 128"/>
+  <path d="M732 236C820 483 1205 341 1265 36"/>
+  <path d="M1635 213C1806 395 1960 18 2210 86"/>
+  <path d="M1641 375C1820 544 1997 373 2200 187"/>
+</g>
+<g class="stardust">
+  <g transform="translate(701 242) scale(0.65)"><use href="#glint" style="animation-delay:-0.00s"/></g>
+  <g transform="translate(775 355) scale(0.5)"><use href="#glint" style="animation-delay:-1.37s"/></g>
+  <g transform="translate(873 194) scale(0.84)"><use href="#glint" style="animation-delay:-2.74s"/></g>
+  <g transform="translate(1024 116) scale(0.42)"><use href="#glint" style="animation-delay:-4.11s"/></g>
+  <g transform="translate(1118 337) scale(0.66)"><use href="#glint" style="animation-delay:-5.48s"/></g>
+  <g transform="translate(1185 181) scale(0.38)"><use href="#glint" style="animation-delay:-6.85s"/></g>
+  <g transform="translate(1206 74) scale(0.9)"><use href="#glint" style="animation-delay:-8.22s"/></g>
+  <g transform="translate(1180 397) scale(0.52)"><use href="#glint" style="animation-delay:-9.59s"/></g>
+  <g transform="translate(1696 151) scale(0.72)"><use href="#glint" style="animation-delay:-10.96s"/></g>
+  <g transform="translate(1780 240) scale(0.61)"><use href="#glint" style="animation-delay:-12.33s"/></g>
+  <g transform="translate(1889 146) scale(0.42)"><use href="#glint" style="animation-delay:-13.70s"/></g>
+  <g transform="translate(2014 283) scale(1)"><use href="#glint" style="animation-delay:-15.07s"/></g>
+  <g transform="translate(2076 74) scale(0.46)"><use href="#glint" style="animation-delay:-16.44s"/></g>
+  <g transform="translate(1950 381) scale(0.57)"><use href="#glint" style="animation-delay:-17.81s"/></g>
+  <g transform="translate(1742 424) scale(0.82)"><use href="#glint" style="animation-delay:-19.18s"/></g>
+  <g transform="translate(801 131) scale(0.51)"><use href="#glint" style="animation-delay:-20.55s"/></g>
+  <g transform="translate(1539 104) scale(0.8)"><use href="#glint" style="animation-delay:-21.92s"/></g>
+</g>
+<g class="strands" fill="none" stroke-linecap="round">
+  <path d="M1648 370C1811 444 1993 97 2141 145" stroke="#f8fdff" stroke-width="3"/>
+  <path d="M1653 373C1835 424 1994 170 2177 130" stroke="#c4efff" stroke-width="2"/>
+  <path d="M1627 336C1832 319 1925 28 2114 41" stroke="#fff" stroke-width="1.8"/>
+</g>
+<g class="strand2" fill="none" stroke="#fff" stroke-width="2">
+  <path d="M1245 264C1182 334 1264 365 1196 435"/>
+  <path d="M1646 383C1787 515 2041 328 2176 300"/>
+</g>
+<circle class="jewel" cx="1545" cy="108" r="47" fill="url(#pearl)"/>
+<circle class="jewel drop" cx="1588" cy="310" r="17" fill="url(#pearl)"/>
+<path class="wake" d="M885 293C779 196 1169 131 1184 266S905 432 930 314" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 15 1 9 1 14 18 240"/>
+<g class="school">
+  <g class="swimmer"><use href="#minnow"/></g>
+  <g transform="translate(-55 19) scale(.67)"><g class="swimmer"><use href="#minnow"/></g></g>
+  <g transform="translate(-39 -18) scale(.5)"><g class="swimmer"><use href="#minnow"/></g></g>
+</g>
+<g class="bubbles">
+  <use href="#bubble" x="930" y="335"/><use href="#bubble" x="944" y="295"/>
+  <use href="#bubble" x="1157" y="359"/><use href="#bubble" x="1195" y="278"/>
+  <use href="#bubble" x="1004" y="350"/><use href="#bubble" x="904" y="310"/>
+</g>
+<g class="bubbles oceanSpray">
+  <use href="#bubble" x="753" y="326"/><use href="#bubble" x="789" y="373"/>
+  <use href="#bubble" x="1713" y="292"/><use href="#bubble" x="1896" y="354"/>
+  <use href="#bubble" x="2014" y="309"/><use href="#bubble" x="2051" y="422"/>
+</g>
+</svg>
+</div><div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="light"></div><div class="wrap"><div class="intro">
+<h1>台灣的電夠用嗎？</h1>
+<p>看尖峰用電當天能調度多少備用容量，再看長期發電量。</p>
+</div></div></section>
+<section class="wrap content"><div role="navigation" class="labnav" aria-label="資料工具"><a  href="../charts.html">數據總覽</a><a aria-current="page" href="../stories.html">生活議題</a><a  href="../visuals.html">圖表探索</a><a  href="../dashboard.html">儀表板</a><a  href="../compare.html">交叉分析</a><a  href="../map.html">縣市地圖</a><a  href="../monitor.html">電力與水庫</a><a  href="../verify.html">數字查證</a><a  href="../workbench.html">檔案與網頁</a><a  href="../updates.html">更新紀錄</a></div><section class="lab"><a href="../stories.html">← 生活議題</a><h2>月內最低尖峰備轉容量率 · 2025-12</h2>
+ <strong class="bigFigure">10.74 <small>%</small></strong><p>2024-12　8.48 → 2025-12　10.74 %　·　差額 2.26 個百分點</p>
+ <p>先核對備轉率的統計月份。再看當天電力資訊，確認尖峰負載、可供電量與設備狀況。</p><div class="readingLab">一整年發電量充足，仍可能有個別尖峰吃緊。月內最低值也無法描述每天的狀況。</div>
+ <div class="choices"><a href="../compare.html#A=tw-reserve&B=tw-generation">一起比較</a><a href="../audit.html#key=tw-reserve">檢查時間範圍</a><a href="../network.html#focus=tw-reserve">開啟知識圖譜</a><a href="../monitor.html">查目前發電結構</a>
+ <a href="../dashboard.html#items=tw-reserve,tw-generation,tw-power-sales,tw-renewables,tw-electricity-price,tw-industry-use,tw-home-use">打開整組圖表</a></div></section>
+ <div class="measureGrid"><a class="measure" href="../data/taiwan/reserve.html#APlace=TWN"><small>能源 · 2025-12</small><strong>月內最低尖峰備轉容量率</strong><b>10.74 <small>%</small></b><svg viewBox="0 0 144 32" aria-hidden="true"><polyline points="0.0,12.2 8.5,25.6 16.9,18.0 25.4,26.0 33.9,16.9 42.4,16.5 50.8,16.1 59.3,3.0 67.8,13.4 76.2,8.4 84.7,25.1 93.2,16.4 101.6,8.0 110.1,18.8 118.6,29.0 127.1,13.8 135.5,11.4 144.0,4.8"/></svg><small>全台 · 政府資料開放平臺</small></a><a class="measure" href="../data/taiwan/generation.html#APlace=TWN"><small>能源 · 2024</small><strong>發電量</strong><b>288.35 <small>TWh</small></b><svg viewBox="0 0 144 32" aria-hidden="true"><polyline points="0.0,23.4 8.5,25.5 16.9,29.0 25.4,21.8 33.9,19.6 42.4,20.3 50.8,19.5 59.3,16.2 67.8,17.0 76.2,14.5 84.7,11.9 93.2,9.6 101.6,10.2 110.1,7.7 118.6,3.0 127.1,4.2 135.5,6.8 144.0,4.1"/></svg><small>全台 · Our World in Data 能源資料庫</small></a><a class="measure" href="../data/taiwan/power-sales.html#APlace=TWN"><small>能源 · 2025</small><strong>台電售電量</strong><b>238.424 <small>TWh</small></b><svg viewBox="0 0 144 32" aria-hidden="true"><polyline points="0.0,25.7 8.5,29.0 16.9,22.9 25.4,20.6 33.9,20.7 42.4,19.1 50.8,17.4 59.3,17.2 67.8,14.5 76.2,12.5 84.7,11.7 93.2,11.8 101.6,9.2 110.1,4.6 118.6,4.0 127.1,5.6 135.5,3.0 144.0,3.3"/></svg><small>全台 · 政府資料開放平臺</small></a><a class="measure" href="../data/taiwan/renewables.html#APlace=TWN"><small>能源 · 2024</small><strong>再生能源發電占比</strong><b>10.869 <small>%</small></b><svg viewBox="0 0 144 32" aria-hidden="true"><polyline points="0.0,28.9 8.5,28.7 16.9,29.0 25.4,28.6 33.9,28.4 42.4,26.2 50.8,26.1 59.3,27.6 67.8,26.9 76.2,24.4 84.7,25.1 93.2,25.2 101.6,22.1 110.1,22.5 118.6,20.5 127.1,13.3 135.5,9.4 144.0,3.0"/></svg><small>全台 · Our World in Data 能源資料庫</small></a><a class="measure" href="../data/taiwan/electricity-price.html#APlace=TWN"><small>能源 · 2025</small><strong>台電平均售電單價</strong><b>3.896 <small>元／度</small></b><svg viewBox="0 0 144 32" aria-hidden="true"><polyline points="0.0,29.0 8.5,24.0 16.9,24.0 25.4,24.1 33.9,22.1 42.4,19.3 50.8,16.5 59.3,18.7 67.8,23.9 76.2,25.0 84.7,24.1 93.2,23.8 101.6,24.1 110.1,24.3 118.6,22.1 127.1,16.4 135.5,9.7 144.0,3.0"/></svg><small>全台 · 政府資料開放平臺</small></a><a class="measure" href="../data/taiwan/industry-use.html#APlace=TWN"><small>能源 · 2025</small><strong>工業部門能源消費占比</strong><b>33.431 <small>%</small></b><svg viewBox="0 0 144 32" aria-hidden="true"><polyline points="0.0,6.0 10.3,10.1 20.6,12.7 30.9,21.2 41.1,29.0 51.4,27.5 61.7,26.1 72.0,23.4 82.3,19.7 92.6,19.3 102.9,13.4 113.1,11.7 123.4,10.0 133.7,3.0 144.0,7.6"/></svg><small>全台 · 中華民國統計年鑑</small></a><a class="measure" href="../data/taiwan/home-use.html#APlace=TWN"><small>能源 · 2025</small><strong>住宅部門能源消費占比</strong><b>8.647 <small>%</small></b><svg viewBox="0 0 144 32" aria-hidden="true"><polyline points="0.0,18.0 10.3,22.2 20.6,27.9 30.9,27.1 41.1,27.8 51.4,22.2 61.7,22.4 72.0,29.0 82.3,23.6 92.6,15.8 102.9,20.0 113.1,16.6 123.4,7.5 133.7,3.0 144.0,4.4"/></svg><small>全台 · 中華民國統計年鑑</small></a></div><section class="lab"><h2>核對原始來源</h2><a class="more" href="https://data.gov.tw/dataset/24945">政府資料開放平臺 · 月內最低尖峰備轉容量率</a><a class="more" href="https://github.com/owid/energy-data">Our World in Data 能源資料庫 · 再生能源發電占比</a><a class="more" href="https://data.gov.tw/dataset/6064">政府資料開放平臺 · 台電平均售電單價</a><a class="more" href="https://eng.stat.gov.tw/News_Content.aspx?n=4302&amp;s=232198">中華民國統計年鑑 · 住宅部門能源消費占比</a></section> </section>
+</main>
+<footer class="wrap"><a href="https://sectools.tw/">© SecTools.tw</a><span>僅使用公開來源，分享前請移除個資。</span><a href="../license.html">資料來源與授權</a><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="../contribute.html">推薦工具與回報</a></footer></body></html>

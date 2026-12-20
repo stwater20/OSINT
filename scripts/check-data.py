@@ -46,7 +46,16 @@ for src, prefix, col in [("taiwan", "tw-", 0), ("world", "global-", 1)]:
 status = read(data / "status.json")
 date.fromisoformat(status["date"])
 assert set(status["failed"]) <= keys
-assert len(keys) >= 82 and total > 180000
+assert len(keys) >= 377 and total > 1000000
+for year, net in read(data / "tw-spending.json")["values"]["TWN"].items():
+    parts = "administration defense science development welfare community retirement obligations other".split()
+    amount = sum(
+        read(data / ("tw-" + key + ".json"))["values"]["TWN"][year] for key in parts
+    )
+    assert abs(net - amount) < 0.02, ("spending components", year)
+for day, entry in read(data / "checks.json").items():
+    date.fromisoformat(day)
+    assert all(0 <= ok <= n and n > 0 for ok, n in entry["sources"].values())
 assert {r[1] for r in read(data / "changes.json")} >= keys
 pop = read(root / "population.json")["months"]
 regions = read(data / "regions.json")

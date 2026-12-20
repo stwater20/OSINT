@@ -25,3 +25,153 @@ IT.NET.USER.ZS|internet|economy|網路使用人口占比|Internet users|%
 IS.AIR.PSGR|air-travel|traffic|民航載客人次|Air passengers carried|passengers
 SH.STA.TRAF.P5|road-deaths|traffic|每十萬人道路事故死亡率|Road traffic mortality per 100,000|per100k
 VC.IHR.PSRC.P5|homicide|safety|每十萬人故意殺人死亡率|Intentional homicides per 100,000|per100k
+NY.GNP.MKTP.CD|ny-gnp-mktp-cd|economy|國民所得毛額|GNI (current US$)|USD
+NY.GNP.PCAP.CD|ny-gnp-pcap-cd|economy|人均國民所得（世界銀行 Atlas 法）|GNI per capita, Atlas method (current US$)|USD
+NY.GDP.MKTP.KD|ny-gdp-mktp-kd|economy|固定價格 GDP|GDP (constant 2015 US$)|2015 年美元/2015 USD
+NY.GDP.PCAP.KD|ny-gdp-pcap-kd|economy|固定價格人均 GDP|GDP per capita (constant 2015 US$)|2015 年美元/2015 USD
+NE.EXP.GNFS.CD|ne-exp-gnfs-cd|economy|商品與服務出口額|Exports of goods and services (current US$)|USD
+NE.IMP.GNFS.CD|ne-imp-gnfs-cd|economy|商品與服務進口額|Imports of goods and services (current US$)|USD
+NE.RSB.GNFS.CD|ne-rsb-gnfs-cd|economy|商品與服務貿易差額|External balance on goods and services (current US$)|USD
+NE.CON.PRVT.CD|ne-con-prvt-cd|economy|家戶及非營利機構最終消費支出|Households and NPISHs Final consumption expenditure (current US$)|USD
+NE.GDI.TOTL.CD|ne-gdi-totl-cd|economy|資本形成毛額|Gross capital formation (current US$)|USD
+NV.AGR.TOTL.CD|nv-agr-totl-cd|economy|農林漁業附加價值|Agriculture, forestry, and fishing, value added (current US$)|USD
+NV.IND.TOTL.CD|nv-ind-totl-cd|economy|工業附加價值|Industry (including construction), value added (current US$)|USD
+NV.IND.MANF.CD|nv-ind-manf-cd|economy|製造業附加價值|Manufacturing, value added (current US$)|USD
+NV.SRV.TOTL.CD|nv-srv-totl-cd|economy|服務業附加價值|Services, value added (current US$)|USD
+BX.KLT.DINV.CD.WD|bx-klt-dinv-cd-wd|economy|外國直接投資淨流入|Foreign direct investment, net inflows (BoP, current US$)|USD
+BX.TRF.PWKR.CD.DT|bx-trf-pwkr-cd-dt|economy|收到的個人匯款|Personal remittances, received (current US$)|USD
+BN.CAB.XOKA.CD|bn-cab-xoka-cd|economy|經常帳餘額|Current account balance (BoP, current US$)|USD
+FI.RES.TOTL.CD|fi-res-totl-cd|economy|國際準備資產（含黃金）|Total reserves (includes gold, current US$)|USD
+TX.VAL.MRCH.CD.WT|tx-val-mrch-cd-wt|economy|商品出口額|Merchandise exports (current US$)|USD
+TM.VAL.MRCH.CD.WT|tm-val-mrch-cd-wt|economy|商品進口額|Merchandise imports (current US$)|USD
+TX.VAL.TECH.CD|tx-val-tech-cd|economy|高科技產品出口額|High-technology exports (current US$)|USD
+NY.GDP.PCAP.KD.ZG|ny-gdp-pcap-kd-zg|economy|實質人均 GDP 成長率|GDP per capita growth (annual %)|%
+NY.GDP.DEFL.KD.ZG|ny-gdp-defl-kd-zg|economy|GDP 平減指數年增率|Inflation, GDP deflator (annual %)|%
+NY.GDS.TOTL.ZS|ny-gds-totl-zs|economy|國內儲蓄毛額占 GDP|Gross domestic savings (% of GDP)|%
+NE.EXP.GNFS.ZS|ne-exp-gnfs-zs|economy|出口占 GDP|Exports of goods and services (% of GDP)|%
+NE.IMP.GNFS.ZS|ne-imp-gnfs-zs|economy|進口占 GDP|Imports of goods and services (% of GDP)|%
+NE.GDI.TOTL.ZS|ne-gdi-totl-zs|economy|資本形成毛額占 GDP|Gross capital formation (% of GDP)|%
+NE.CON.GOVT.ZS|ne-con-govt-zs|economy|政府最終消費占 GDP|General government final consumption expenditure (% of GDP)|%
+NE.CON.PRVT.ZS|ne-con-prvt-zs|economy|家戶及非營利機構最終消費占 GDP|Households and NPISHs final consumption expenditure (% of GDP)|%
+NV.AGR.TOTL.ZS|nv-agr-totl-zs|economy|農林漁業占 GDP|Agriculture, forestry, and fishing, value added (% of GDP)|%
+NV.IND.TOTL.ZS|nv-ind-totl-zs|economy|工業占 GDP|Industry (including construction), value added (% of GDP)|%
+NV.IND.MANF.ZS|nv-ind-manf-zs|economy|製造業占 GDP|Manufacturing, value added (% of GDP)|%
+NV.SRV.TOTL.ZS|nv-srv-totl-zs|economy|服務業占 GDP|Services, value added (% of GDP)|%
+GB.XPD.RSDV.GD.ZS|gb-xpd-rsdv-gd-zs|economy|研發支出占 GDP|Research and development expenditure (% of GDP)|%
+BX.KLT.DINV.WD.GD.ZS|bx-klt-dinv-wd-gd-zs|economy|外國直接投資淨流入占 GDP|Foreign direct investment, net inflows (% of GDP)|%
+TX.VAL.TECH.MF.ZS|tx-val-tech-mf-zs|economy|高科技占製造業出口比重|High-technology exports (% of manufactured exports)|%
+TX.VAL.FUEL.ZS.UN|tx-val-fuel-zs-un|economy|燃料占商品出口比重|Fuel exports (% of merchandise exports)|%
+TM.VAL.FUEL.ZS.UN|tm-val-fuel-zs-un|economy|燃料占商品進口比重|Fuel imports (% of merchandise imports)|%
+BN.CAB.XOKA.GD.ZS|bn-cab-xoka-gd-zs|economy|經常帳餘額占 GDP|Current account balance (% of GDP)|%
+BX.TRF.PWKR.DT.GD.ZS|bx-trf-pwkr-dt-gd-zs|economy|個人匯款收入占 GDP|Personal remittances, received (% of GDP)|%
+SL.TLF.CACT.ZS|sl-tlf-cact-zs|economy|勞動參與率|Labor force participation rate, total (% of total population ages 15+) (modeled ILO estimate)|%
+SL.TLF.CACT.FE.ZS|sl-tlf-cact-fe-zs|economy|女性勞動參與率|Labor force participation rate, female (% of female population ages 15+) (modeled ILO estimate)|%
+SL.TLF.CACT.MA.ZS|sl-tlf-cact-ma-zs|economy|男性勞動參與率|Labor force participation rate, male (% of male population ages 15+) (modeled ILO estimate)|%
+SL.TLF.TOTL.FE.ZS|sl-tlf-totl-fe-zs|economy|女性占勞動人口比例|Labor force, female (% of total labor force)|%
+SL.EMP.TOTL.SP.ZS|sl-emp-totl-sp-zs|economy|就業人口占比|Employment to population ratio, 15+, total (%) (modeled ILO estimate)|%
+SL.EMP.VULN.ZS|sl-emp-vuln-zs|economy|脆弱就業占比|Vulnerable employment, total (% of total employment) (modeled ILO estimate)|%
+SL.AGR.EMPL.ZS|sl-agr-empl-zs|economy|農業就業占比|Employment in agriculture (% of total employment) (modeled ILO estimate)|%
+SL.IND.EMPL.ZS|sl-ind-empl-zs|economy|工業就業占比|Employment in industry (% of total employment) (modeled ILO estimate)|%
+SL.SRV.EMPL.ZS|sl-srv-empl-zs|economy|服務業就業占比|Employment in services (% of total employment) (modeled ILO estimate)|%
+SL.EMP.SELF.ZS|sl-emp-self-zs|economy|自營就業占比|Self-employed, total (% of total employment) (modeled ILO estimate)|%
+SL.UEM.1524.ZS|sl-uem-1524-zs|economy|青年失業率|Unemployment, youth total (% of total labor force ages 15-24) (modeled ILO estimate)|%
+SL.UEM.TOTL.FE.ZS|sl-uem-totl-fe-zs|economy|女性失業率|Unemployment, female (% of female labor force) (modeled ILO estimate)|%
+SL.UEM.TOTL.MA.ZS|sl-uem-totl-ma-zs|economy|男性失業率|Unemployment, male (% of male labor force) (modeled ILO estimate)|%
+SL.UEM.NEET.ZS|sl-uem-neet-zs|economy|未就學未就業未受訓青年占比|Share of youth not in education, employment or training, total (% of youth population)|%
+SL.TLF.TOTL.IN|sl-tlf-totl-in|economy|勞動人口總數|Labor force, total|people
+IT.CEL.SETS.P2|it-cel-sets-p2|economy|每百人行動電話門號|Mobile cellular subscriptions (per 100 people)|每百人/per 100
+IT.NET.BBND.P2|it-net-bbnd-p2|economy|每百人固定寬頻訂閱數|Fixed broadband subscriptions (per 100 people)|每百人/per 100
+IT.MLT.MAIN.P2|it-mlt-main-p2|economy|每百人市內電話線路|Fixed telephone subscriptions (per 100 people)|每百人/per 100
+FR.INR.RINR|fr-inr-rinr|finance|實質利率|Real interest rate (%)|%
+FR.INR.DPST|fr-inr-dpst|finance|存款利率|Deposit interest rate (%)|%
+FR.INR.LEND|fr-inr-lend|finance|放款利率|Lending interest rate (%)|%
+FM.LBL.BMNY.GD.ZS|fm-lbl-bmny-gd-zs|finance|廣義貨幣占 GDP|Broad money (% of GDP)|%
+FM.LBL.BMNY.ZG|fm-lbl-bmny-zg|finance|廣義貨幣成長率|Broad money growth (annual %)|%
+FS.AST.PRVT.GD.ZS|fs-ast-prvt-gd-zs|finance|民間部門國內信貸占 GDP|Domestic credit to private sector (% of GDP)|%
+CM.MKT.LCAP.GD.ZS|cm-mkt-lcap-gd-zs|finance|上市公司總市值占 GDP|Market capitalization of listed domestic companies (% of GDP)|%
+GC.DOD.TOTL.GD.ZS|gc-dod-totl-gd-zs|finance|中央政府負債占 GDP|Central government debt, total (% of GDP)|%
+GC.XPN.TOTL.GD.ZS|gc-xpn-totl-gd-zs|finance|政府費用占 GDP|Expense (% of GDP)|%
+GC.REV.XGRT.GD.ZS|gc-rev-xgrt-gd-zs|finance|不含補助的政府收入占 GDP|Revenue, excluding grants (% of GDP)|%
+GC.XPN.INTP.ZS|gc-xpn-intp-zs|finance|利息支出占政府費用|Interest payments (% of expense)|%
+MS.MIL.XPND.ZS|ms-mil-xpnd-zs|finance|軍事支出占政府支出|Military expenditure (% of general government expenditure)|%
+SI.DST.10TH.10|si-dst-10th-10|finance|最高所得一成的所得占比|Income share held by highest 10%|%
+SI.DST.FRST.10|si-dst-frst-10|finance|最低所得一成的所得占比|Income share held by lowest 10%|%
+SI.POV.NAHC|si-pov-nahc|finance|低於各國貧窮線的人口占比|Poverty headcount ratio at national poverty lines (% of population)|%
+SI.POV.GINI|si-pov-gini|finance|吉尼指數|Gini index|index
+CM.MKT.LCAP.CD|cm-mkt-lcap-cd|finance|上市公司總市值|Market capitalization of listed domestic companies (current US$)|USD
+DT.DOD.DECT.CD|dt-dod-dect-cd|finance|外債餘額|External debt stocks, total (DOD, current US$)|USD
+SP.POP.TOTL.FE.IN|sp-pop-totl-fe-in|population|女性人口|Population, female|people
+SP.POP.TOTL.MA.IN|sp-pop-totl-ma-in|population|男性人口|Population, male|people
+SP.POP.0014.TO|sp-pop-0014-to|population|未滿十五歲人口|Population ages 0-14, total|people
+SP.POP.1564.TO|sp-pop-1564-to|population|工作年齡人口|Population ages 15-64, total|people
+SP.POP.65UP.TO|sp-pop-65up-to|population|高齡人口|Population ages 65 and above, total|people
+SP.URB.TOTL|sp-urb-totl|population|都市人口|Urban population|people
+SP.RUR.TOTL|sp-rur-totl|population|鄉村人口|Rural population|people
+SM.POP.NETM|sm-pop-netm|population|淨遷移人口|Net migration|people
+SM.POP.TOTL|sm-pop-totl|population|國際移民存量|International migrant stock, total|people
+SP.POP.TOTL.FE.ZS|sp-pop-totl-fe-zs|population|女性人口占比|Population, female (% of total population)|%
+SP.POP.0014.TO.ZS|sp-pop-0014-to-zs|population|未滿十五歲人口占比|Population ages 0-14 (% of total population)|%
+SP.POP.1564.TO.ZS|sp-pop-1564-to-zs|population|工作年齡人口占比|Population ages 15-64 (% of total population)|%
+SP.RUR.TOTL.ZS|sp-rur-totl-zs|population|鄉村人口占比|Rural population (% of total population)|%
+SP.URB.GROW|sp-urb-grow|population|都市人口年增率|Urban population growth (annual %)|%
+SP.RUR.TOTL.ZG|sp-rur-totl-zg|population|鄉村人口年增率|Rural population growth (annual %)|%
+SP.POP.DPND|sp-pop-dpnd|population|扶養比|Age dependency ratio (% of working-age population)|%
+SP.POP.DPND.OL|sp-pop-dpnd-ol|population|扶老比|Age dependency ratio, old (% of working-age population)|%
+SP.POP.DPND.YG|sp-pop-dpnd-yg|population|扶幼比|Age dependency ratio, young (% of working-age population)|%
+SP.DYN.LE00.FE.IN|sp-dyn-le00-fe-in|population|女性出生時平均預期壽命|Life expectancy at birth, female (years)|years
+SP.DYN.LE00.MA.IN|sp-dyn-le00-ma-in|population|男性出生時平均預期壽命|Life expectancy at birth, male (years)|years
+SP.DYN.CBRT.IN|sp-dyn-cbrt-in|population|粗出生率|Birth rate, crude (per 1,000 people)|‰
+SP.DYN.CDRT.IN|sp-dyn-cdrt-in|population|粗死亡率|Death rate, crude (per 1,000 people)|‰
+SH.MED.BEDS.ZS|sh-med-beds-zs|health|每千人病床數|Hospital beds (per 1,000 people)|每千人/per 1,000
+SH.MED.PHYS.ZS|sh-med-phys-zs|health|每千人醫師數|Physicians (per 1,000 people)|每千人/per 1,000
+SH.MED.NUMW.P3|sh-med-numw-p3|health|每千人護理及助產人員|Nurses and midwives (per 1,000 people)|每千人/per 1,000
+SP.DYN.IMRT.IN|sp-dyn-imrt-in|health|嬰兒死亡率|Mortality rate, infant (per 1,000 live births)|每千名活產/per 1,000 live births
+SH.DYN.MORT|sh-dyn-mort|health|五歲以下死亡率|Mortality rate, under-5 (per 1,000 live births)|每千名活產/per 1,000 live births
+SH.DYN.NMRT|sh-dyn-nmrt|health|新生兒死亡率|Mortality rate, neonatal (per 1,000 live births)|每千名活產/per 1,000 live births
+SH.XPD.CHEX.PC.CD|sh-xpd-chex-pc-cd|health|人均醫療支出|Current health expenditure per capita (current US$)|USD
+SH.XPD.OOPC.CH.ZS|sh-xpd-oopc-ch-zs|health|自付費用占醫療支出|Out-of-pocket expenditure (% of current health expenditure)|%
+SH.XPD.GHED.CH.ZS|sh-xpd-ghed-ch-zs|health|政府占醫療支出比重|Domestic general government health expenditure (% of current health expenditure)|%
+SH.IMM.MEAS|sh-imm-meas|health|麻疹疫苗接種率|Immunization, measles (% of children ages 12-23 months)|%
+SH.IMM.IDPT|sh-imm-idpt|health|三合一疫苗接種率|Immunization, DPT (% of children ages 12-23 months)|%
+SH.H2O.BASW.ZS|sh-h2o-basw-zs|health|基本飲水服務普及率|People using at least basic drinking water services (% of population)|%
+SH.H2O.SMDW.ZS|sh-h2o-smdw-zs|health|安全管理飲水服務普及率|People using safely managed drinking water services (% of population)|%
+SH.STA.BASS.ZS|sh-sta-bass-zs|health|基本衛生設施普及率|People using at least basic sanitation services (% of population)|%
+SH.STA.SMSS.ZS|sh-sta-smss-zs|health|安全管理衛生設施普及率|People using safely managed sanitation services (% of population)|%
+SH.STA.BRTC.ZS|sh-sta-brtc-zs|health|專業人員接生率|Births attended by skilled health staff (% of total)|%
+SH.STA.DIAB.ZS|sh-sta-diab-zs|health|糖尿病盛行率|Diabetes prevalence (% of population ages 20 to 79)|%
+SN.ITK.DEFC.ZS|sn-itk-defc-zs|health|營養不足人口占比|Prevalence of undernourishment (% of population)|%
+SE.SEC.ENRR|se-sec-enrr|education|中學粗在學率|School enrollment, secondary (% gross)|%
+SE.TER.ENRR|se-ter-enrr|education|高等教育粗在學率|School enrollment, tertiary (% gross)|%
+SE.PRE.ENRR|se-pre-enrr|education|學前教育粗在學率|School enrollment, preprimary (% gross)|%
+SE.PRM.CMPT.ZS|se-prm-cmpt-zs|education|小學完成率|Primary completion rate, total (% of relevant age group)|%
+SE.ADT.LITR.ZS|se-adt-litr-zs|education|成人識字率|Literacy rate, adult total (% of people ages 15 and above)|%
+SE.ADT.1524.LT.ZS|se-adt-1524-lt-zs|education|青年識字率|Literacy rate, youth total (% of people ages 15-24)|%
+SE.XPD.TOTL.GB.ZS|se-xpd-totl-gb-zs|education|教育經費占政府支出|Government expenditure on education, total (% of government expenditure)|%
+SE.PRM.TCHR.FE.ZS|se-prm-tchr-fe-zs|education|小學女性教師占比|Primary education, teachers (% female)|%
+SE.PRM.ENRL.TC.ZS|se-prm-enrl-tc-zs|education|小學師生比|Pupil-teacher ratio, primary|學生／教師/pupils per teacher
+SE.SEC.ENRL.TC.ZS|se-sec-enrl-tc-zs|education|中學師生比|Pupil-teacher ratio, secondary|學生／教師/pupils per teacher
+EG.ELC.RNEW.ZS|eg-elc-rnew-zs|energy|再生能源占發電量|Renewable electricity output (% of total electricity output)|%
+EG.ELC.COAL.ZS|eg-elc-coal-zs|energy|燃煤占發電量|Electricity production from coal sources (% of total)|%
+EG.ELC.NGAS.ZS|eg-elc-ngas-zs|energy|天然氣占發電量|Electricity production from natural gas sources (% of total)|%
+EG.ELC.NUCL.ZS|eg-elc-nucl-zs|energy|核能占發電量|Electricity production from nuclear sources (% of total)|%
+EG.ELC.HYRO.ZS|eg-elc-hyro-zs|energy|水力占發電量|Electricity production from hydroelectric sources (% of total)|%
+EG.ELC.PETR.ZS|eg-elc-petr-zs|energy|石油占發電量|Electricity production from oil sources (% of total)|%
+EG.ELC.LOSS.ZS|eg-elc-loss-zs|energy|電力輸配損失率|Electric power transmission and distribution losses (% of output)|%
+EG.IMP.CONS.ZS|eg-imp-cons-zs|energy|能源淨進口依存度|Energy imports, net (% of energy use)|%
+EG.USE.COMM.FO.ZS|eg-use-comm-fo-zs|energy|化石燃料占能源消費|Fossil fuel energy consumption (% of total)|%
+EG.ELC.ACCS.UR.ZS|eg-elc-accs-ur-zs|energy|都市供電普及率|Access to electricity, urban (% of urban population)|%
+EG.ELC.ACCS.RU.ZS|eg-elc-accs-ru-zs|energy|鄉村供電普及率|Access to electricity, rural (% of rural population)|%
+AG.LND.AGRI.ZS|ag-lnd-agri-zs|environment|農地占土地面積|Agricultural land (% of land area)|%
+AG.LND.ARBL.ZS|ag-lnd-arbl-zs|environment|耕地占土地面積|Arable land (% of land area)|%
+ER.PTD.TOTL.ZS|er-ptd-totl-zs|environment|陸地與海洋保護區占比|Terrestrial and marine protected areas (% of total territorial area)|%
+EN.POP.EL5M.ZS|en-pop-el5m-zs|environment|海拔低於五公尺人口占比|Population living in areas where elevation is below 5 meters (% of total population)|%
+ER.H2O.FWAG.ZS|er-h2o-fwag-zs|environment|農業占淡水取用量|Annual freshwater withdrawals, agriculture (% of total freshwater withdrawal)|%
+ER.H2O.FWIN.ZS|er-h2o-fwin-zs|environment|工業占淡水取用量|Annual freshwater withdrawals, industry (% of total freshwater withdrawal)|%
+AG.LND.AGRI.K2|ag-lnd-agri-k2|environment|農業用地面積|Agricultural land (sq. km)|km²
+AG.LND.FRST.K2|ag-lnd-frst-k2|environment|森林面積|Forest area (sq. km)|km²
+AG.LND.TOTL.K2|ag-lnd-totl-k2|environment|陸地面積|Land area (sq. km)|km²
+AG.YLD.CREL.KG|ag-yld-crel-kg|environment|穀物單位面積產量|Cereal yield (kg per hectare)|公斤／公頃/kg per hectare
+EN.GHG.CO2.MT.CE.AR5|en-ghg-co2-mt-ce-ar5|environment|二氧化碳排放量（不含土地利用）|Carbon dioxide (CO2) emissions (total) excluding LULUCF (Mt CO2e)|百萬噸/Mt
+IS.AIR.GOOD.MT.K1|is-air-good-mt-k1|traffic|航空貨運周轉量|Air transport, freight (million ton-km)|百萬噸公里/million tonne-km
+IS.AIR.DPRT|is-air-dprt|traffic|登記航空公司起飛架次|Air transport, registered carrier departures worldwide|班次/departures
+IS.RRS.TOTL.KM|is-rrs-totl-km|traffic|鐵路路線長度|Rail lines (total route-km)|km

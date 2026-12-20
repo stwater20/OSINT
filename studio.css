@@ -1,0 +1,562 @@
+.studioNav {
+  display: flex;
+  gap: 7px 22px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: -10px 0 21px;
+  font-size: 14px;
+}
+.studioNav a {
+  color: #205570;
+  font-weight: 600;
+  text-decoration: none;
+}
+.studioNav a:hover {
+  text-decoration: underline;
+}
+.labnav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+}
+.labnav a {
+  white-space: normal;
+  padding: 8px 4px;
+  line-height: 1.3;
+}
+.launchGrid,
+.storyGrid,
+.measureGrid,
+#myGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin: 20px 0;
+}
+.storyGrid,
+#myGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.launchGrid a,
+.storyGrid a,
+.measure,
+.widget {
+  --tone: #056d95;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none !important;
+  padding: 19px 20px;
+  border-radius: 20px;
+  box-shadow: 0 6px 24px #18496407;
+  background: linear-gradient(
+    125deg,
+    #fff 5%,
+    color-mix(in srgb, var(--tone) 6%, white)
+  );
+  border: 1px solid color-mix(in srgb, var(--tone) 17%, white);
+  color: #173956;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  line-height: 1.45;
+}
+:is(.launchGrid, .storyGrid, .measureGrid, #myGrid) > :nth-child(3n + 2) {
+  --tone: #057e76;
+}
+:is(.launchGrid, .storyGrid, .measureGrid, #myGrid) > :nth-child(3n) {
+  --tone: #355bab;
+}
+.launchGrid a {
+  align-items: center;
+  flex-direction: row;
+  gap: 13px;
+  padding: 14px;
+}
+.launchGrid i {
+  font:
+    600 14px ui-monospace,
+    monospace;
+  letter-spacing: 0.04em;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 9%, white);
+  padding: 12px;
+  border-radius: 14px;
+}
+.launchGrid small,
+.measure small,
+.storyGrid small,
+.widget small {
+  display: block;
+  color: #486780;
+  font-size: 13px;
+}
+.launchGrid small {
+  margin-top: 3px;
+}
+.launchGrid a:hover,
+.measure:hover,
+.storyGrid a:hover {
+  border-color: var(--tone);
+  box-shadow: 0 5px 14px #19487416;
+}
+.storyGrid a {
+  padding: 23px;
+  position: relative;
+}
+.storyGrid strong,
+.measure b,
+.widget > b {
+  font-size: 21px;
+  color: var(--tone);
+}
+.measure b small,
+.widget b small {
+  display: inline;
+}
+.storyGrid p {
+  margin: 3px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.storyGrid svg,
+.measure svg,
+.widget svg,
+.auditInner svg {
+  width: 100%;
+  max-height: 95px;
+  color: var(--tone, #067e97);
+  margin: 8px 0;
+}
+.storyGrid svg,
+.measure svg {
+  height: 34px;
+  max-width: 165px;
+  margin: auto 0 2px;
+}
+.storyGrid svg polyline,
+.measure svg polyline {
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+.measureGrid .measure {
+  font-size: 16px;
+}
+.bigFigure {
+  font-size: clamp(24px, 3vw, 36px);
+  color: #066884;
+}
+.placesList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(144px, 1fr));
+  gap: 6px;
+  margin-bottom: 24px;
+}
+.placesList a {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #eff8fc;
+  color: #075372;
+  font-size: 14px;
+}
+.placesList a:hover {
+  background: #def4f4;
+}
+.studioPanel .labhead > label {
+  flex: 1 1 320px;
+  max-width: 510px;
+}
+.studioPanel .choices label {
+  max-width: 100%;
+}
+.studioPanel #clock select {
+  width: auto;
+}
+.studioPanel button,
+.topicTabs button {
+  line-height: 1.4;
+}
+.studioPanel .pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 14px 0;
+}
+#canvasLab {
+  border: 1px solid #d6eaf4;
+  background: linear-gradient(135deg, #fbfdff, #f4fdfb);
+  padding: 16px;
+  border-radius: 17px;
+}
+.chartWindow {
+  overflow: auto;
+  max-height: 550px;
+}
+.chartWindow svg {
+  display: block;
+  min-width: 630px;
+  width: 100%;
+}
+[data-geo] {
+  cursor: pointer;
+}
+[data-geo]:hover,
+.selectedPlace {
+  fill: #ffb453;
+  stroke: #984a17;
+  stroke-width: 1.5;
+}
+.ramp {
+  display: inline-block;
+  width: 94px;
+  height: 11px;
+  border-radius: 6px;
+  background: linear-gradient(to right, #dff9f5, #74cdd7, #206799);
+}
+#vizSources {
+  font-size: 13px;
+  line-height: 2;
+  margin: 16px 0;
+}
+#vizSources a {
+  color: #0a6689;
+}
+#readViz a {
+  font-weight: bold;
+}
+.race {
+  position: relative;
+  height: 468px;
+}
+.race a {
+  display: grid;
+  grid-template-columns: minmax(95px, 25%) 1fr minmax(58px, 15%);
+  width: 100%;
+  height: 36px;
+  align-items: center;
+  gap: 9px;
+  position: absolute;
+  transition: transform 0.75s;
+  color: #23465c;
+  font-size: 14px;
+}
+.race i {
+  height: 20px;
+  position: relative;
+}
+.race b {
+  display: block;
+  height: 100%;
+  position: absolute;
+  transition:
+    width 0.8s,
+    left 0.8s;
+  border-radius: 3px 7px 7px 3px;
+}
+.race span {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.heat {
+  display: grid;
+  grid-template-columns: 55px repeat(12, 1fr);
+  gap: 4px;
+  min-width: 500px;
+  padding: 5px;
+  text-align: center;
+  font-size: 13px;
+}
+.heat button {
+  height: 28px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.heat button:focus,
+.heat button:hover {
+  outline: 2px solid #ee8549;
+}
+#myGrid .widget.span2 {
+  grid-column: 1/-1;
+}
+#myGrid .widget {
+  align-self: stretch;
+}
+.widget h3 {
+  font-size: 17px;
+  margin: 0;
+}
+.widgetControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+.widgetControls label {
+  flex: 1 1 95px;
+}
+.widget .choices {
+  margin: 6px 0;
+}
+.widget .choices button {
+  font-size: 13px;
+  padding: 7px 11px;
+}
+.widget select {
+  font-size: 14px;
+}
+#treeWindow {
+  max-height: 445px;
+  overflow: auto;
+  border: 1px solid #dbe9ef;
+  border-radius: 17px;
+  background:
+    radial-gradient(#b4d6e07a 0.9px, transparent 1px) 6px 6px/18px 18px,
+    #f7fcff;
+  overscroll-behavior: contain;
+}
+#treePlot {
+  position: relative;
+}
+#treePlot button {
+  position: absolute;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  border-radius: 16px;
+  width: 178px;
+  height: 52px;
+  padding: 6px 9px;
+  background: white;
+  font-size: 13px;
+  color: #205573;
+  line-height: 1.45;
+  font-weight: 600;
+  border: 1px solid #9acde0;
+  box-shadow: 0 3px 9px #06688d0f;
+}
+#treePlot .path,
+#treePlot button:hover {
+  border-color: #cb762c;
+  background: #fff3e6;
+}
+#treePlot .on {
+  background: linear-gradient(125deg, #066898, #028b93);
+  color: white;
+}
+#nodeDetail {
+  margin: 16px 0;
+}
+#otherNodes {
+  max-height: 170px;
+  overflow: auto;
+}
+#routeHint .choices,
+#pinTray {
+  gap: 6px;
+}
+#routeHint button,
+#pinTray button {
+  padding: 6px 10px;
+}
+#pinTray button:before {
+  content: "★ ";
+  color: #bf6413;
+}
+.auditInner {
+  background: linear-gradient(128deg, #e5f4ff, #e5fbf2);
+  padding: 24px;
+  border-radius: 19px;
+}
+.auditInner h2 {
+  margin: 8px 0;
+}
+.auditInner b {
+  font-size: 22px;
+  color: #0c6076;
+}
+.auditInner svg {
+  max-height: 185px;
+}
+.quality {
+  background: #f4fafd;
+  padding: 14px;
+  border-radius: 14px;
+}
+.lab h2,
+.labPage .intro h1 {
+  text-wrap: balance;
+}
+.labPage .sky .wrap {
+  height: auto;
+  min-height: 260px;
+}
+.labPage .intro {
+  padding-bottom: 42px;
+}
+.labPage .intro h1 {
+  font-size: clamp(25px, 2.65vw, 38px);
+}
+@media (max-width: 860px) {
+  .launchGrid,
+  .measureGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .launchGrid a {
+    padding: 12px;
+  }
+  .launchGrid b {
+    font-size: 15px;
+  }
+  .launchGrid small {
+    font-size: 12px;
+  }
+  .widget,
+  .measure {
+    padding: 14px;
+  }
+}
+@media (max-width: 670px) {
+  .labPage .intro h1 {
+    font-size: 22px;
+  }
+  .labPage .intro p {
+    font-size: 13px;
+  }
+  .labPage .sky .wrap {
+    min-height: 212px;
+  }
+  .labPage .intro {
+    padding: 22px 0 32px;
+  }
+  .labnav {
+    display: flex;
+    gap: 1px;
+  }
+  .labnav a {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .studioNav {
+    font-size: 13px;
+    gap: 7px 14px;
+  }
+  .launchGrid,
+  .measureGrid {
+    gap: 8px;
+  }
+  .launchGrid a {
+    gap: 6px;
+    padding: 12px;
+    border-radius: 15px;
+    align-items: flex-start;
+  }
+  .launchGrid i {
+    display: none;
+  }
+  .launchGrid small {
+    font-size: 11px;
+  }
+  .storyGrid,
+  #myGrid,
+  .studioPanel .pair {
+    grid-template-columns: 1fr;
+  }
+  .storyGrid strong,
+  .measure b,
+  .widget > b {
+    font-size: 17px;
+  }
+  .storyGrid a {
+    padding: 17px;
+  }
+  .measureGrid .measure {
+    font-size: 14px;
+    padding: 11px;
+    border-radius: 13px;
+  }
+  .measureGrid .measure small {
+    font-size: 11px;
+  }
+  #canvasLab,
+  .auditInner {
+    padding: 10px;
+  }
+  .choices {
+    gap: 6px;
+  }
+  .chartWindow svg {
+    min-width: 580px;
+  }
+  .race a {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .quality {
+    padding: 7px;
+  }
+  #routeHint button {
+    font-size: 12px;
+  }
+}
+#treePlot {
+  margin: auto;
+}
+#canvasLab svg[viewBox="0 0 1080 450"] {
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  #treePlot button {
+    font-size: 12px;
+    padding: 5px 3px;
+  }
+  #canvasLab .labhead label {
+    max-width: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .launchGrid b {
+    font-size: 14px;
+  }
+  .measureGrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .race * {
+    transition: none !important;
+  }
+}
+@media print {
+  body.dashboard,
+  body:has(#myGrid) {
+    background: white;
+  }
+  body:has(#myGrid)
+    :is(
+      header,
+      footer,
+      .sky,
+      .studioNav,
+      .labnav,
+      .choices,
+      .labhead,
+      .widgetControls,
+      #boardStatus,
+      #dashboard > p
+    ) {
+    display: none !important;
+  }
+  #myGrid {
+    display: block;
+  }
+  #myGrid .widget {
+    break-inside: avoid;
+    margin-bottom: 16px;
+  }
+  body:has(#myGrid) .content {
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+}

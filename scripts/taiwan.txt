@@ -53,3 +53,148 @@ schools|education|各級學校校數|Schools at all levels|所/schools|last|學�
 students|education|各級學校學生數|Student enrollment|people|last|學年度以開學的西元年標示，含幼兒園。|Includes preschools. Year denotes the start of the school year.
 teachers|education|專任教師人數|Full-time teachers|people|last|學年度全體專任教師，不含兼任教師。|Full-time staff only, by school year.
 education|education|教育經費總額|Total educational expenditure|million|sum|公私部門合計，含自籌經費。|Includes public, private and self-raised funds.
+children|population|未滿十五歲戶籍人口|Registered population under 15|千人/thousand|last|統計年鑑表 3。年底戶籍統計，戶籍地可能和居住地不同。|Yearbook table 3. Year-end household registration. Residence may differ.
+workers|population|十五至六十四歲戶籍人口|Registered population aged 15 to 64|千人/thousand|last|統計年鑑表 3。年底戶籍統計，戶籍地可能和居住地不同。|Yearbook table 3. Year-end household registration. Residence may differ.
+seniors|population|六十五歲以上戶籍人口|Registered population aged 65+|千人/thousand|last|統計年鑑表 3。年底戶籍統計，戶籍地可能和居住地不同。|Yearbook table 3. Year-end household registration. Residence may differ.
+dependency|population|人口扶養比|Age dependency ratio|%|last|統計年鑑表 3。年底戶籍統計，戶籍地可能和居住地不同。|Yearbook table 3. Year-end household registration. Residence may differ.
+household-size|population|平均每戶人口|Mean household size|人／戶/people per household|last|統計年鑑表 3。年底戶籍統計，戶籍地可能和居住地不同。|Yearbook table 3. Year-end household registration. Residence may differ.
+density|population|人口密度|Population density|人／平方公里/people per km²|last|統計年鑑表 3。年底戶籍統計，戶籍地可能和居住地不同。|Yearbook table 3. Year-end household registration. Residence may differ.
+fertility-15|population|十五至十九歲生育率|Fertility at ages 15 to 19|‰|last|統計年鑑表 5。每千名婦女的年齡別生育率。|Yearbook table 5. Births per thousand women in the specified age group.
+fertility-20|population|二十至二十四歲生育率|Fertility at ages 20 to 24|‰|last|統計年鑑表 5。每千名婦女的年齡別生育率。|Yearbook table 5. Births per thousand women in the specified age group.
+fertility-25|population|二十五至二十九歲生育率|Fertility at ages 25 to 29|‰|last|統計年鑑表 5。每千名婦女的年齡別生育率。|Yearbook table 5. Births per thousand women in the specified age group.
+fertility-30|population|三十至三十四歲生育率|Fertility at ages 30 to 34|‰|last|統計年鑑表 5。每千名婦女的年齡別生育率。|Yearbook table 5. Births per thousand women in the specified age group.
+fertility-35|population|三十五至三十九歲生育率|Fertility at ages 35 to 39|‰|last|統計年鑑表 5。每千名婦女的年齡別生育率。|Yearbook table 5. Births per thousand women in the specified age group.
+life-men|health|男性平均壽命|Male life expectancy|years|last|統計年鑑表 6。以該年死亡率推估出生時平均餘命。|Yearbook table 6. Life expectancy at birth using mortality rates for the year.
+life-women|health|女性平均壽命|Female life expectancy|years|last|統計年鑑表 6。以該年死亡率推估出生時平均餘命。|Yearbook table 6. Life expectancy at birth using mortality rates for the year.
+pupil-ratio|education|各級學校生師比|Students per teacher|人／教師/students per teacher|last|統計年鑑表 11。依學年度統計，標示學年度開始的西元年。|Yearbook table 11. Year denotes the start of the academic year.
+primary-schools|education|國小校數|Primary schools|所/schools|last|統計年鑑表 13。國小學年度統計。縣市資料從年鑑最近一期開始累積。|Yearbook table 13. Primary schools by academic year. Regional observations begin with the latest yearbook.
+primary-teachers|education|國小教師數|Primary school teachers|people|last|統計年鑑表 13。國小學年度統計。縣市資料從年鑑最近一期開始累積。|Yearbook table 13. Primary schools by academic year. Regional observations begin with the latest yearbook.
+primary-classes|education|國小班級數|Primary school classes|班/classes|last|統計年鑑表 13。國小學年度統計。縣市資料從年鑑最近一期開始累積。|Yearbook table 13. Primary schools by academic year. Regional observations begin with the latest yearbook.
+primary-students|education|國小學生數|Primary school pupils|people|last|統計年鑑表 13。國小學年度統計。縣市資料從年鑑最近一期開始累積。|Yearbook table 13. Primary schools by academic year. Regional observations begin with the latest yearbook.
+colleges|education|大專校院校數|Higher education institutions|所/institutions|last|統計年鑑表 15。大專校院依學年度統計。|Yearbook table 15. Higher education by academic year.
+universities|education|大學校數|Universities|所/universities|last|統計年鑑表 15。大專校院依學年度統計。|Yearbook table 15. Higher education by academic year.
+rd-people|education|研發人員數|Research and development personnel|people|last|統計年鑑表 17。依年鑑研發人力表統計。|Yearbook table 17. Reported in the research and development personnel table.
+researchers|education|研究人員數|Researchers|people|last|統計年鑑表 17。依年鑑研發人力表統計。|Yearbook table 17. Reported in the research and development personnel table.
+rd-spending|economy|研發支出|Research and development expenditure|million|last|統計年鑑表 18。研發經費包含不同部門投入。|Yearbook table 18. Research and development expenditure across sectors.
+rd-share|economy|研發支出占 GDP|R&D expenditure relative to GDP|%|last|統計年鑑表 18。研發經費包含不同部門投入。|Yearbook table 18. Research and development expenditure across sectors.
+patents|economy|專利申請件數|Patent applications|cases|last|統計年鑑表 19。依申請年度統計，申請件數與核准件數不同。|Yearbook table 19. Applications by filing year. Grants are counted separately.
+inventions|economy|發明專利申請件數|Invention patent applications|cases|last|統計年鑑表 19。依申請年度統計，申請件數與核准件數不同。|Yearbook table 19. Applications by filing year. Grants are counted separately.
+utility|economy|新型專利申請件數|Utility model applications|cases|last|統計年鑑表 19。依申請年度統計，申請件數與核准件數不同。|Yearbook table 19. Applications by filing year. Grants are counted separately.
+designs|economy|設計專利申請件數|Design applications|cases|last|統計年鑑表 19。依申請年度統計，申請件數與核准件數不同。|Yearbook table 19. Applications by filing year. Grants are counted separately.
+facilities|health|醫療院所總數|Medical facilities|家/facilities|last|統計年鑑表 21。年底機構數反映據點分布，無法表示候診時間或醫療品質。|Yearbook table 21. Year-end facility counts measure availability. They do not capture waiting times or care quality.
+hospitals|health|醫院數|Hospitals|家/hospitals|last|統計年鑑表 21。年底機構數反映據點分布，無法表示候診時間或醫療品質。|Yearbook table 21. Year-end facility counts measure availability. They do not capture waiting times or care quality.
+clinics|health|診所數|Clinics|家/clinics|last|統計年鑑表 21。年底機構數反映據點分布，無法表示候診時間或醫療品質。|Yearbook table 21. Year-end facility counts measure availability. They do not capture waiting times or care quality.
+clinics-rate|health|每萬人診所數|Clinics per 10,000 residents|家／萬人/clinics per 10k|last|統計年鑑表 21。年底機構數反映據點分布，無法表示候診時間或醫療品質。|Yearbook table 21. Year-end facility counts measure availability. They do not capture waiting times or care quality.
+medical-staff|health|醫事人員數|Registered medical personnel|people|last|統計年鑑表 22。年底醫事機構執業登記人數，地區依機構所在地。|Yearbook table 22. Year-end registered personnel by location of their medical institution.
+physicians|health|西醫師數|Physicians|people|last|統計年鑑表 22。年底醫事機構執業登記人數，地區依機構所在地。|Yearbook table 22. Year-end registered personnel by location of their medical institution.
+tcm|health|中醫師數|Chinese medicine practitioners|people|last|統計年鑑表 22。年底醫事機構執業登記人數，地區依機構所在地。|Yearbook table 22. Year-end registered personnel by location of their medical institution.
+dentists|health|牙醫師數|Dentists|people|last|統計年鑑表 22。年底醫事機構執業登記人數，地區依機構所在地。|Yearbook table 22. Year-end registered personnel by location of their medical institution.
+pharmacists|health|藥師及藥劑生數|Pharmacists and assistant pharmacists|people|last|統計年鑑表 22。年底醫事機構執業登記人數，地區依機構所在地。|Yearbook table 22. Year-end registered personnel by location of their medical institution.
+nurses|health|護理師及護士數|Nurses|people|last|統計年鑑表 22。年底醫事機構執業登記人數，地區依機構所在地。|Yearbook table 22. Year-end registered personnel by location of their medical institution.
+ghg|environment|溫室氣體排放量|Greenhouse gas emissions|千噸/kt CO₂e|last|統計年鑑表 26。各氣體按二氧化碳當量換算，請留意盤查年度與修訂。|Yearbook table 26. Inventory estimates in CO₂ equivalents. Historical figures may be revised.
+carbon|environment|二氧化碳排放量|Carbon dioxide emissions|千噸/kt|last|統計年鑑表 26。各氣體按二氧化碳當量換算，請留意盤查年度與修訂。|Yearbook table 26. Inventory estimates in CO₂ equivalents. Historical figures may be revised.
+carbon-person|environment|人均二氧化碳排放量|CO₂ emissions per person|噸／人/tonnes per person|last|統計年鑑表 26。各氣體按二氧化碳當量換算，請留意盤查年度與修訂。|Yearbook table 26. Inventory estimates in CO₂ equivalents. Historical figures may be revised.
+methane|environment|甲烷排放當量|Methane emissions in CO₂ equivalents|千噸/kt CO₂e|last|統計年鑑表 26。各氣體按二氧化碳當量換算，請留意盤查年度與修訂。|Yearbook table 26. Inventory estimates in CO₂ equivalents. Historical figures may be revised.
+nitrous|environment|氧化亞氮排放當量|Nitrous oxide emissions in CO₂ equivalents|千噸/kt CO₂e|last|統計年鑑表 26。各氣體按二氧化碳當量換算，請留意盤查年度與修訂。|Yearbook table 26. Inventory estimates in CO₂ equivalents. Historical figures may be revised.
+judicial-filed|safety|司法機關收案件數|Judicial cases received|cases|last|統計年鑑表 29。司法院及所屬機關統計。結案件可能來自前期。|Yearbook table 29. Judicial Yuan and subordinate agencies. Cases closed may include earlier filings.
+judicial-closed|safety|司法機關結案件數|Judicial cases closed|cases|last|統計年鑑表 29。司法院及所屬機關統計。結案件可能來自前期。|Yearbook table 29. Judicial Yuan and subordinate agencies. Cases closed may include earlier filings.
+court-days|safety|最高行政法院行政訴訟平均結案日數|Mean time to close administrative cases at the Supreme Administrative Court|天/days|last|統計年鑑表 29。司法院及所屬機關統計。結案件可能來自前期。|Yearbook table 29. Judicial Yuan and subordinate agencies. Cases closed may include earlier filings.
+annual-crime|safety|全年刑案發生件數|Annual criminal cases|cases|last|統計年鑑表 31。依受理機關統計，補報和刑案統計制度改變可能影響跨年比較。|Yearbook table 31. Police agency statistics. Late reports and recording changes can affect comparisons.
+cleared|safety|全年刑案破獲件數|Criminal cases cleared|cases|last|統計年鑑表 31。依受理機關統計，補報和刑案統計制度改變可能影響跨年比較。|Yearbook table 31. Police agency statistics. Late reports and recording changes can affect comparisons.
+annual-rate|safety|年度刑案發生率|Annual recorded crime per 100,000|per100k|last|統計年鑑表 31。依受理機關統計，補報和刑案統計制度改變可能影響跨年比較。|Yearbook table 31. Police agency statistics. Late reports and recording changes can affect comparisons.
+clearance|safety|刑案破獲率|Crime clearance rate|%|last|統計年鑑表 31。依受理機關統計，補報和刑案統計制度改變可能影響跨年比較。|Yearbook table 31. Police agency statistics. Late reports and recording changes can affect comparisons.
+violent|safety|暴力犯罪發生件數|Violent crimes|cases|last|統計年鑑表 31。依受理機關統計，補報和刑案統計制度改變可能影響跨年比較。|Yearbook table 31. Police agency statistics. Late reports and recording changes can affect comparisons.
+theft|safety|竊盜發生件數|Theft cases|cases|last|統計年鑑表 31。依受理機關統計，補報和刑案統計制度改變可能影響跨年比較。|Yearbook table 31. Police agency statistics. Late reports and recording changes can affect comparisons.
+low-income|finance|低收入戶數|Low-income households|戶/households|last|統計年鑑表 33。低收入戶依社會救助資格認定，與所得分組不同。|Yearbook table 33. Households meeting eligibility rules for assistance. Income quantiles use a different definition.
+low-people|finance|低收入戶人口|People in low-income households|people|last|統計年鑑表 33。低收入戶依社會救助資格認定，與所得分組不同。|Yearbook table 33. Households meeting eligibility rules for assistance. Income quantiles use a different definition.
+low-share|finance|低收入戶人口占比|Population in low-income households|%|last|統計年鑑表 33。低收入戶依社會救助資格認定，與所得分組不同。|Yearbook table 33. Households meeting eligibility rules for assistance. Income quantiles use a different definition.
+insured|health|健保保險對象人數|Health insurance beneficiaries|千人/thousand|last|統計年鑑表 34。全民健保年底統計，投保人數與戶籍人口口徑不同。|Yearbook table 34. National Health Insurance at year-end. Coverage differs from household registration.
+contracted|health|健保特約醫事機構|Contracted health care providers|家/providers|last|統計年鑑表 34。全民健保年底統計，投保人數與戶籍人口口徑不同。|Yearbook table 34. National Health Insurance at year-end. Coverage differs from household registration.
+insured-units|economy|勞保投保單位數|Labor insurance units|個/units|last|統計年鑑表 35。勞保年底統計，投保地不一定是居住地。|Yearbook table 35. Year-end labor insurance. Enrollment location may differ from residence.
+insured-labor|economy|勞保被保險人數|Labor insurance participants|千人/thousand|last|統計年鑑表 35。勞保年底統計，投保地不一定是居住地。|Yearbook table 35. Year-end labor insurance. Enrollment location may differ from residence.
+disposable|economy|平均每戶可支配所得|Mean household disposable income|NT$|last|統計年鑑表 46。依每戶可支配所得由低到高分五組。組內平均數不能當成全體中位數。|Yearbook table 46. Households grouped into fifths by disposable income. Group means differ from the median.
+quintile-low|economy|最低兩成家戶平均可支配所得|Mean disposable income of bottom fifth|NT$|last|統計年鑑表 46。依每戶可支配所得由低到高分五組。組內平均數不能當成全體中位數。|Yearbook table 46. Households grouped into fifths by disposable income. Group means differ from the median.
+quintile-two|economy|第二組家戶平均可支配所得|Mean disposable income of second fifth|NT$|last|統計年鑑表 46。依每戶可支配所得由低到高分五組。組內平均數不能當成全體中位數。|Yearbook table 46. Households grouped into fifths by disposable income. Group means differ from the median.
+quintile-mid|economy|中間兩成家戶平均可支配所得|Mean disposable income of middle fifth|NT$|last|統計年鑑表 46。依每戶可支配所得由低到高分五組。組內平均數不能當成全體中位數。|Yearbook table 46. Households grouped into fifths by disposable income. Group means differ from the median.
+quintile-four|economy|第四組家戶平均可支配所得|Mean disposable income of fourth fifth|NT$|last|統計年鑑表 46。依每戶可支配所得由低到高分五組。組內平均數不能當成全體中位數。|Yearbook table 46. Households grouped into fifths by disposable income. Group means differ from the median.
+quintile-high|economy|最高兩成家戶平均可支配所得|Mean disposable income of top fifth|NT$|last|統計年鑑表 46。依每戶可支配所得由低到高分五組。組內平均數不能當成全體中位數。|Yearbook table 46. Households grouped into fifths by disposable income. Group means differ from the median.
+income-gap|economy|所得五等分位差距|Highest to lowest quintile income ratio|倍/times|last|統計年鑑表 46。依每戶可支配所得由低到高分五組。組內平均數不能當成全體中位數。|Yearbook table 46. Households grouped into fifths by disposable income. Group means differ from the median.
+gini|economy|家戶可支配所得吉尼係數|Gini coefficient for household disposable income|係數/coefficient|last|統計年鑑表 46。依每戶可支配所得由低到高分五組。組內平均數不能當成全體中位數。|Yearbook table 46. Households grouped into fifths by disposable income. Group means differ from the median.
+food|economy|食物類物價指數|Food prices|index|last|統計年鑑表 50。消費者物價年平均指數，2021 年為 100。|Yearbook table 50. Annual average CPI with 2021 equal to 100.
+apparel|economy|衣著類物價指數|Clothing prices|index|last|統計年鑑表 50。消費者物價年平均指數，2021 年為 100。|Yearbook table 50. Annual average CPI with 2021 equal to 100.
+housing-cpi|economy|居住類物價指數|Housing costs|index|last|統計年鑑表 50。消費者物價年平均指數，2021 年為 100。|Yearbook table 50. Annual average CPI with 2021 equal to 100.
+transport-cpi|economy|交通及通訊物價指數|Transport and communications prices|index|last|統計年鑑表 50。消費者物價年平均指數，2021 年為 100。|Yearbook table 50. Annual average CPI with 2021 equal to 100.
+fuel-cpi|economy|油料費物價指數|Fuels and lubricants prices|index|last|統計年鑑表 50。消費者物價年平均指數，2021 年為 100。|Yearbook table 50. Annual average CPI with 2021 equal to 100.
+care-cpi|economy|醫藥保健物價指數|Health care prices|index|last|統計年鑑表 50。消費者物價年平均指數，2021 年為 100。|Yearbook table 50. Annual average CPI with 2021 equal to 100.
+core-cpi|economy|核心消費者物價指數|CPI excluding fruit, vegetables and energy|index|last|統計年鑑表 50。消費者物價年平均指數，2021 年為 100。|Yearbook table 50. Annual average CPI with 2021 equal to 100.
+orders|economy|外銷訂單金額|Export orders|百萬美元/US$ million|last|統計年鑑表 51。外銷訂單依接單統計，出貨可能在其他地區。|Yearbook table 51. Export orders may be fulfilled by production outside Taiwan.
+electronics|economy|電子產品外銷訂單|Electronics export orders|百萬美元/US$ million|last|統計年鑑表 51。外銷訂單依接單統計，出貨可能在其他地區。|Yearbook table 51. Export orders may be fulfilled by production outside Taiwan.
+exports|economy|出口總額|Merchandise exports|百萬美元/US$ million|last|統計年鑑表 52。以美元計價的海關貿易統計。|Yearbook table 52. Customs trade values in US dollars.
+imports|economy|進口總額|Merchandise imports|百萬美元/US$ million|last|統計年鑑表 52。以美元計價的海關貿易統計。|Yearbook table 52. Customs trade values in US dollars.
+balance|economy|貿易出超或入超|Merchandise trade balance|百萬美元/US$ million|last|統計年鑑表 52。以美元計價的海關貿易統計。|Yearbook table 52. Customs trade values in US dollars.
+industry|economy|工業生產指數|Industrial production|index|last|統計年鑑表 63。以 2021 年為 100 的生產指數，衡量產量變動。|Yearbook table 63. Output volume index with 2021 equal to 100.
+manufacturing|economy|製造業生產指數|Manufacturing output|index|last|統計年鑑表 63。以 2021 年為 100 的生產指數，衡量產量變動。|Yearbook table 63. Output volume index with 2021 equal to 100.
+tap|environment|自來水普及率|Population served by tap water|%|last|統計年鑑表 65。自來水供應統計，以全年平均或供水人口計算。|Yearbook table 65. Water supply indicators for the service population.
+water-use|environment|每人每日生活用水量|Daily domestic water use per person|公升/litres|last|統計年鑑表 65。自來水供應統計，以全年平均或供水人口計算。|Yearbook table 65. Water supply indicators for the service population.
+supply-coal|energy|煤及煤產品供給占比|Coal share of energy supply|%|last|統計年鑑表 66。能源供給包含各種用途，與電力發電結構不同。|Yearbook table 66. Energy supply covers all uses, including fuels used outside electricity generation.
+supply-oil|energy|原油及石油產品供給占比|Oil share of energy supply|%|last|統計年鑑表 66。能源供給包含各種用途，與電力發電結構不同。|Yearbook table 66. Energy supply covers all uses, including fuels used outside electricity generation.
+supply-gas|energy|天然氣供給占比|Natural gas share of energy supply|%|last|統計年鑑表 66。能源供給包含各種用途，與電力發電結構不同。|Yearbook table 66. Energy supply covers all uses, including fuels used outside electricity generation.
+supply-nuclear|energy|核能供給占比|Nuclear share of energy supply|%|last|統計年鑑表 66。能源供給包含各種用途，與電力發電結構不同。|Yearbook table 66. Energy supply covers all uses, including fuels used outside electricity generation.
+industry-use|energy|工業部門能源消費占比|Industrial share of energy consumption|%|last|統計年鑑表 67。國內能源消費占比，分母含非能源用途。|Yearbook table 67. Share of domestic energy consumption including non-energy uses.
+traffic-use|energy|運輸部門能源消費占比|Transport share of energy consumption|%|last|統計年鑑表 67。國內能源消費占比，分母含非能源用途。|Yearbook table 67. Share of domestic energy consumption including non-energy uses.
+home-use|energy|住宅部門能源消費占比|Residential share of energy consumption|%|last|統計年鑑表 67。國內能源消費占比，分母含非能源用途。|Yearbook table 67. Share of domestic energy consumption including non-energy uses.
+tra|traffic|台鐵旅客人次|Taiwan Railway passengers|千人次/thousand trips|last|統計年鑑表 69。各系統分別計算搭乘人次，換乘可能重複計算。|Yearbook table 69. Boardings by system. Transfers can count more than once.
+hsr|traffic|高鐵旅客人次|High Speed Rail passengers|千人次/thousand trips|last|統計年鑑表 69。各系統分別計算搭乘人次，換乘可能重複計算。|Yearbook table 69. Boardings by system. Transfers can count more than once.
+metro-taipei|traffic|台北捷運旅客人次|Taipei Metro passengers|千人次/thousand trips|last|統計年鑑表 69。各系統分別計算搭乘人次，換乘可能重複計算。|Yearbook table 69. Boardings by system. Transfers can count more than once.
+metro-taoyuan|traffic|桃園捷運旅客人次|Taoyuan Metro passengers|千人次/thousand trips|last|統計年鑑表 69。各系統分別計算搭乘人次，換乘可能重複計算。|Yearbook table 69. Boardings by system. Transfers can count more than once.
+metro-kaohsiung|traffic|高雄捷運旅客人次|Kaohsiung Metro passengers|千人次/thousand trips|last|統計年鑑表 69。各系統分別計算搭乘人次，換乘可能重複計算。|Yearbook table 69. Boardings by system. Transfers can count more than once.
+roads|traffic|道路總長度|Road length|km|last|統計年鑑表 70。年底道路長度，不代表實際行車里程。|Yearbook table 70. Road network at year-end. Traffic volume is measured separately.
+highways|traffic|國道長度|National highway length|km|last|統計年鑑表 70。年底道路長度，不代表實際行車里程。|Yearbook table 70. Road network at year-end. Traffic volume is measured separately.
+flights|traffic|民航機場起降架次|Aircraft movements|架次/movements|last|統計年鑑表 74。依機場吞吐量統計，一趟國內航程可能在兩個機場計次。|Yearbook table 74. Airport traffic. A domestic flight can be counted at both airports.
+air-traffic|traffic|民航機場旅客人次|Airport passengers|千人次/thousand trips|last|統計年鑑表 74。依機場吞吐量統計，一趟國內航程可能在兩個機場計次。|Yearbook table 74. Airport traffic. A domestic flight can be counted at both airports.
+arrivals|traffic|來台旅客入境人次|Visitor arrivals|passengers|last|統計年鑑表 79。按入境人次計算，同一人可能多次入境。|Yearbook table 79. Counts arrivals, including repeat visits.
+tourists|traffic|觀光目的來台人次|Arrivals for leisure|passengers|last|統計年鑑表 79。按入境人次計算，同一人可能多次入境。|Yearbook table 79. Counts arrivals, including repeat visits.
+business|traffic|商務目的來台人次|Business arrivals|passengers|last|統計年鑑表 79。按入境人次計算，同一人可能多次入境。|Yearbook table 79. Counts arrivals, including repeat visits.
+reserves|finance|外匯存底|Foreign exchange reserves|億美元/US$ 100m|last|統計年鑑表 81。年底餘額，請勿將存量直接相加。|Yearbook table 81. Year-end stock. Do not sum across years.
+m1b|finance|貨幣總計數 M1B|Monetary aggregate M1B|億元/NT$ 100m|last|統計年鑑表 81。年底餘額，請勿將存量直接相加。|Yearbook table 81. Year-end stock. Do not sum across years.
+m2|finance|貨幣總計數 M2|Monetary aggregate M2|億元/NT$ 100m|last|統計年鑑表 81。年底餘額，請勿將存量直接相加。|Yearbook table 81. Year-end stock. Do not sum across years.
+administration|finance|一般政務支出|General administration spending|million|last|統計年鑑表 90。各級政府歲出淨額依政事別分類，涵蓋中央與地方。|Yearbook table 90. Net expenditures by function across central and local government.
+science|finance|教育科學文化支出|Education, science and culture spending|million|last|統計年鑑表 90。各級政府歲出淨額依政事別分類，涵蓋中央與地方。|Yearbook table 90. Net expenditures by function across central and local government.
+development|finance|經濟發展支出|Economic development spending|million|last|統計年鑑表 90。各級政府歲出淨額依政事別分類，涵蓋中央與地方。|Yearbook table 90. Net expenditures by function across central and local government.
+welfare|finance|社會福利支出|Social welfare spending|million|last|統計年鑑表 90。各級政府歲出淨額依政事別分類，涵蓋中央與地方。|Yearbook table 90. Net expenditures by function across central and local government.
+community|finance|社區發展與環保支出|Community and environmental spending|million|last|統計年鑑表 90。各級政府歲出淨額依政事別分類，涵蓋中央與地方。|Yearbook table 90. Net expenditures by function across central and local government.
+retirement|finance|退休撫卹支出|Retirement and survivor benefits|million|last|統計年鑑表 90。各級政府歲出淨額依政事別分類，涵蓋中央與地方。|Yearbook table 90. Net expenditures by function across central and local government.
+obligations|finance|債務支出|Debt service spending|million|last|統計年鑑表 90。各級政府歲出淨額依政事別分類，涵蓋中央與地方。|Yearbook table 90. Net expenditures by function across central and local government.
+other|finance|其他政事支出|Other government spending|million|last|統計年鑑表 90。各級政府歲出淨額依政事別分類，涵蓋中央與地方。|Yearbook table 90. Net expenditures by function across central and local government.
+customs|finance|關稅收入|Customs duties|million|last|統計年鑑表 91。各級政府稅課淨收入，稅目間稅基和徵收方式不同。|Yearbook table 91. Net collections across levels of government by tax type.
+income-tax|finance|所得稅收入|Income tax receipts|million|last|統計年鑑表 91。各級政府稅課淨收入，稅目間稅基和徵收方式不同。|Yearbook table 91. Net collections across levels of government by tax type.
+estate-tax|finance|遺產及贈與稅收入|Estate and gift taxes|million|last|統計年鑑表 91。各級政府稅課淨收入，稅目間稅基和徵收方式不同。|Yearbook table 91. Net collections across levels of government by tax type.
+commodity-tax|finance|貨物稅收入|Commodity tax receipts|million|last|統計年鑑表 91。各級政府稅課淨收入，稅目間稅基和徵收方式不同。|Yearbook table 91. Net collections across levels of government by tax type.
+stock-tax|finance|證券交易稅收入|Securities transaction taxes|million|last|統計年鑑表 91。各級政府稅課淨收入，稅目間稅基和徵收方式不同。|Yearbook table 91. Net collections across levels of government by tax type.
+business-tax|finance|營業稅收入|Business tax receipts|million|last|統計年鑑表 91。各級政府稅課淨收入，稅目間稅基和徵收方式不同。|Yearbook table 91. Net collections across levels of government by tax type.
+minimum|economy|每月最低工資|Monthly minimum wage|NT$|last|列出自一月生效的標準，未生效的公告不列入。|January rates already in effect. Future announcements are excluded.
+hourly|economy|每小時最低工資|Hourly minimum wage|NT$|last|採一月生效的時薪標準，並非平均時薪。|Minimum hourly rates in effect in January.
+reserve|energy|月內最低尖峰備轉容量率|Lowest daily peak reserve margin each month|%|avg|取完整月份中最低的單日尖峰備轉率。歷史資料無法用來判定今天的供電。|Minimum daily peak margin in complete months. Historical figures cannot describe current conditions.
+beds|health|病床數|Hospital beds|床/beds|last|國發會都市及區域發展統計。床數不等於當天可收治人數。|National Development Council regional statistics. Capacity differs from available beds today.
+bed-rate|health|每萬人病床數|Beds per 10,000 residents|床／萬人/beds per 10k|last|國發會地區統計。跨區就醫可能影響資源使用。|National Development Council figures. Patients may travel across regions.
+waste|environment|一般廢棄物產生量|Municipal waste generated|公噸/tonnes|sum|包括一般垃圾、資源垃圾與廚餘。|Includes ordinary refuse, recyclables and food waste.
+trash|environment|一般垃圾量|Ordinary refuse|公噸/tonnes|sum|取環境部月報的一般垃圾欄。|Ordinary refuse in the ministry’s monthly report.
+recycle|environment|資源垃圾量|Recyclable waste|公噸/tonnes|sum|按資源垃圾產生量統計，未必全數再利用。|Material collected as recyclables may not all be reused.
+kitchen|environment|廚餘產生量|Food waste|公噸/tonnes|sum|按一般廢棄物統計的廚餘量。|Food waste within the municipal waste series.
+waste-person|environment|每人每日一般廢棄物產生量|Daily municipal waste per person|公斤/kg|avg|全國平均，個人或各地情況可能不同。|National average. Local patterns may differ.
+purchase-aid|housing|購置住宅貸款利息補貼戶次|Home purchase interest subsidies|戶次/household payments|sum|同一戶可跨期領取，戶次不等於戶數。|Repeated payments to one household count separately.
+repair-aid|housing|修繕住宅貸款利息補貼戶次|Home repair interest subsidies|戶次/household payments|sum|按補貼戶次統計，不代表房屋數。|Counts payments, not distinct homes.
+rent-aid|housing|租金補貼戶次|Rental subsidies|戶次/household payments|sum|同一戶可跨期領取，戶次不等於戶數。|Repeated payments to one household count separately.
+disputes|economy|勞資爭議受理件數|Labor disputes received|cases|sum|案件受理與最後是否成立是兩件事。|Cases received regardless of the eventual outcome.
+disputants|economy|勞資爭議涉及人數|People involved in labor disputes|people|sum|依受理案件統計，同一人可能涉及多件。|A person can be involved in multiple cases.
+pay-disputes|economy|工資爭議件數|Wage disputes|cases|sum|全台加總包含園區與中央受理單位，同案可能有多種爭議。|Totals include central and park authorities. A case may involve several issues.
+severance|economy|資遣費爭議件數|Severance pay disputes|cases|sum|同案可涉多種爭議，請勿將各類加總為案件總數。|Categories overlap. Avoid summing issue types.
+injury-disputes|safety|職災補償爭議件數|Occupational injury compensation disputes|cases|sum|統計補償爭議，不等於事故數。|Compensation disputes and accidents are different counts.
+leave|economy|休假爭議件數|Leave disputes|cases|sum|依受理單位統計，未必是工作地。|Location refers to the receiving agency.
+work-deaths|safety|重大職災死亡人數|Deaths in major workplace accidents|people|sum|加總職安法適用行業工作場所的各通報單位，統計期見圖。|Sum across reporting authorities for workplaces in industries covered by the safety act.
+low-power|housing|低度用電住宅宅數|Homes with low electricity use|宅/homes|last|採年度或下半年公布值。低用電不能直接認定空置，統計方法請見當期簡冊。|Annual or second-half releases. Low power usage alone does not establish vacancy.
+unsold|housing|新建餘屋待售宅數|Newly built homes for sale|宅/homes|last|只含符合統計定義的新建待售住宅，不含所有空屋。|New homes meeting the ministry’s criteria for unsold inventory.
+social-existing|housing|既有社會住宅戶數|Existing social housing units|戶/units|last|統計表將 2017 年以前完工的社宅列為既有，不能當成新增。|Earlier completions in the existing stock category, before 2017.
+social-finished|housing|新完工社會住宅戶數|Completed social housing since 2017|戶/units|last|新完工採統計表累計數，不能把各月相加。|Cumulative completions. Never sum monthly snapshots.
+social-building|housing|興建中社會住宅戶數|Social housing under construction|戶/units|last|採原表興建中欄。2026 年 11 月備註另列已決標待開工，請勿視為全部已動工或可入住。|Uses the ministry’s construction column. November 2026 notes include awards awaiting start. Do not assume all work has begun.
+social-planned|housing|規劃中社會住宅戶數|Planned social housing|戶/units|last|規劃中尚未完工。2026 年 11 月全國原表 20,834 戶，縣市小計加總 20,833 戶，相差一戶，均保留原值。|Plans are not completions. The November 2026 national figure is 20,834 versus a regional sum of 20,833. Both are preserved.

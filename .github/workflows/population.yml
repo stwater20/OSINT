@@ -34,10 +34,11 @@ jobs:
           for source in population regions indicators; do
             python3 -B "scripts/$source.py" || echo "::warning::$source had incomplete reports. Retaining previous data for affected sources."
           done
+          python3 -B scripts/quality.py
           node build.mjs
-          for file in charts.js en/charts.js lab.js regional.js utility.js files.js; do node --check "$file"; done
+          for file in charts.js en/charts.js lab.js regional.js utility.js files.js research.js studio.js visuals.js; do node --check "$file"; done
           python3 scripts/check-site.py
-          git add population.json charts.html en/charts.html datasets data en/data compare.html en/compare.html verify.html en/verify.html map.html en/map.html updates.html en/updates.html sitemap.xml
+          git add population.json charts.html en/charts.html datasets data en/data compare.html en/compare.html verify.html en/verify.html map.html en/map.html updates.html en/updates.html sitemap.xml library.js en/library.js places en/places stories en/stories feed.xml en/feed.xml stories.html en/stories.html places.html en/places.html index.html en/index.html taiwan.html en/taiwan.html
       - name: Check published numbers and region totals
         run: python3 scripts/check-data.py
       - name: Publish only a checked data change

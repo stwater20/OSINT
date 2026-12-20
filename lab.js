@@ -197,6 +197,17 @@
       const sourceDates = Object.keys(items[area]).sort();
       const latest = sourceDates.at(-1);
       if (single) {
+        for (const [id, target] of [
+          ["saveMetric", "dashboard.html#add="],
+          ["auditMetric", "audit.html#key="],
+        ])
+          if (el(id))
+            el(id).href =
+              "../../" +
+              target +
+              info.key +
+              "&area=" +
+              encodeURIComponent(area);
         const label = names[area] || area;
         el("placeHeadline").textContent =
           label +

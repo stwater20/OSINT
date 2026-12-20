@@ -28,6 +28,7 @@ def read(path, url):
         subprocess.run(
             [
                 "curl",
+                "--compressed",
                 "-fsSL",
                 "--proto",
                 "=https",
@@ -232,6 +233,264 @@ def real():
     )
 
 
+def extra_tables(book, article):
+    districts = "New Taipei City|Taipei City|Taoyuan City|Taichung City|Tainan City|Kaohsiung City|Yilan County|Hsinchu County|Miaoli County|Changhua County|Nantou County|Yunlin County|Chiayi County|Pingtung County|Taitung County|Hualien County|Penghu County|Keelung City|Hsinchu City|Chiayi City|Kinmen County|Lienchiang County".split(
+        "|"
+    )
+    places = dict(zip(districts, REGIONS[1:]))
+    specs = json.loads((root / "scripts/yearbook.json").read_text())
+    for seq, (header, cols) in specs.items():
+
+        def table():
+            sheet = xlrd.open_workbook(
+                file_contents=book.read(f"y{int(seq):03}.xls")
+            ).sheet_by_index(0)
+            require(
+                re.sub(r"\s+", " ", sheet.cell_value(4, 0).strip()).startswith(header),
+                header,
+            )
+            sections = [{}]
+            by_area = {}
+            for i in range(8, sheet.nrows):
+                key = sheet.cell_value(i, 0)
+                label = str(key).strip()
+                if numeric(key) and 1980 <= float(key) < today.year:
+                    year = int(float(key))
+                    if year in sections[-1]:
+                        sections.append({})
+                    sections[-1][year] = i
+                elif label in places and len(sections) == 1 and sections[0]:
+                    by_area[places[label]] = i
+            for slug, col in cols.items():
+                rows = sections[int(col.endswith("b"))]
+                index = int(col.rstrip("b"))
+                val = lambda i: numeric(sheet.cell_value(i, index))
+                data = {
+                    "TWN": {
+                        y: round(val(i), 6) for y, i in rows.items() if val(i) != None
+                    }
+                }
+                require(len(data["TWN"]) >= 5, slug)
+                if len(by_area) == 22 and seq in [
+                    "3",
+                    "5",
+                    "13",
+                    "21",
+                    "22",
+                    "31",
+                    "33",
+                    "35",
+                    "70",
+                    "91",
+                ]:
+                    for name, i in by_area.items():
+                        if val(i) != None:
+                            data[name] = {max(rows): round(val(i), 6)}
+                save(slug, data, article)
+
+        group("Table " + seq, table)
+
+
+def materials():
+    d = rows(
+        "more89039",
+        catalog("catalog89039", "89039", "data.moenv.gov.tw").replace(" ", "%20"),
+    )
+    require(d[0][:6] == ["item1"] + ["value" + str(i) for i in range(1, 6)], "waste")
+    months = {
+        f"{1911+int(m[1])}-{int(m[2]):02}": r
+        for r in d
+        if (m := re.fullmatch(r"(\d+)年\s*(\d+)月", r[0]))
+    }
+    require(len(months) > 24, "waste months")
+    for j, k in enumerate(["waste", "trash", "recycle", "kitchen", "waste-person"], 1):
+        one(k, {m: float(r[j]) for m, r in months.items()}, gov("89039"))
+
+
+def beds():
+    d = rows("more6503", catalog("catalog6503", "6503", "ws.ndc.gov.tw"))
+    require("每萬人病床數" == d[0][6] and "病床數" == d[0][2], "bed columns")
+    for i, k in [(2, "beds"), (6, "bed-rate")]:
+        result = {}
+        for r in d[1:]:
+            name = "全台" if r[1] == "臺閩地區" else r[1]
+            if name in REGIONS:
+                result.setdefault(name, {})[r[0]] = round(float(r[i]), 4)
+        require(len(result) == 23, k)
+        save(k, result, gov("6503"))
+
+
+def minimum():
+    url = "https://www.mol.gov.tw/1607/28162/28166/28180/99861/28184/29016/"
+    body = re.sub("<[^>]*>", "", html.unescape(text("minpay", url)))
+    wages = {}
+    for y, v, h in re.findall(
+        r"自(\d+)年1月1日起實施，(?:訂定)?每月(?:基本|最低)工資(?:調整)?為([\d,]+)元，每小時(?:基本|最低)工資(?:調整)?為(\d+)元",
+        body,
+    ):
+        if 106 <= int(y) <= today.year - 1911:
+            wages[int(y) + 1911] = [int(v.replace(",", "")), int(h)]
+    require(len(wages) >= 10 and max(wages) == today.year, "wages")
+    for j, k in enumerate(["minimum", "hourly"]):
+        one(k, {y: v[j] for y, v in wages.items()}, url)
+
+
+def margin():
+    import calendar
+
+    d = rows("more24945", catalog("catalog24945", "24945", "service.taipower.com.tw"))
+    require("備轉容量率" in d[0][2], "reserve margin")
+    ms = {}
+    for r in d[1:]:
+        stamp = datetime.strptime(r[0], "%Y%m%d")
+        ms.setdefault(stamp.strftime("%Y-%m"), {})[stamp.day] = float(r[2])
+    monthly = {
+        m: min(days.values())
+        for m, days in ms.items()
+        if len(days) == calendar.monthrange(int(m[:4]), int(m[5:]))[1]
+    }
+    require(len(monthly) >= 24, "reserve coverage")
+    one("reserve", monthly, gov("24945"))
+
+
+def housing_aid():
+    raw = rows("more169800", catalog("cat169800", "169800", "opdadm.moi.gov.tw"))
+    for idx, slug, check in [
+        (2, "purchase-aid", "購置"),
+        (8, "repair-aid", "修繕"),
+        (14, "rent-aid", "租金"),
+    ]:
+        require(raw[0][idx].startswith(check), slug)
+        data = {}
+        for row in raw[1:]:
+            place = "全台" if row[1] == "總計" else row[1]
+            if place in REGIONS:
+                data.setdefault(place, {})[int(row[0]) + 1911] = numeric(row[idx])
+        require(len(data) == 23, slug)
+        save(slug, data, gov("169800"))
+
+
+def labor():
+    def stats(key):
+        return rows(
+            "more" + key, catalog("catalog" + key, key, "apiservice.mol.gov.tw")
+        )
+
+    totals = stats("40149")
+
+    def month(s):
+        m = re.match(r"(\d+)年\s*(\d+)月", s)
+        return f"{int(m[1])+1911}-{int(m[2]):02}"
+
+    for idx, k in [(2, "disputes"), (3, "disputants")]:
+        require("爭議受理案件" in totals[0][idx], k)
+        one(k, {month(r[1]): numeric(r[idx]) for r in totals[1:] if r}, gov("40149"))
+    regional = stats("40156")
+    for idx, k, check in [
+        (4, "pay-disputes", "工資"),
+        (5, "severance", "給付資遣"),
+        (8, "injury-disputes", "職業災害"),
+        (10, "leave", "休假"),
+    ]:
+        require(regional[0][idx].startswith(check), k)
+        data = {"全台": {}}
+        for r in regional[1:]:
+            if not r:
+                continue
+            m = month(r[0])
+            place = r[0].split("/")[-1].strip().replace("台", "臺")
+            n = numeric(r[idx])
+            require(n != None and n >= 0, k)
+            data["全台"][m] = data["全台"].get(m, 0) + n
+            if place in REGIONS:
+                data.setdefault(place, {})[m] = n
+        require(len(data) >= 21, k)
+        save(k, data, gov("40156"))
+
+
+def fatal():
+    raw = rows("more43257", catalog("catalog43257", "43257", "apiservice.mol.gov.tw"))
+    require("死亡" in raw[0][3], "fatal column")
+    totals = {}
+    for row in raw[1:]:
+        if not row:
+            continue
+        totals.setdefault(row[1], {})[row[2]] = int(row[3])
+    require(min(map(len, totals.values())) >= 13, "incomplete reports")
+    one("work-deaths", {y: sum(v.values()) for y, v in totals.items()}, gov("43257"))
+
+
+def public_tables(key, url):
+    for table in re.findall(
+        "<table.*?</table>", html.unescape(text(key, url)), re.S | re.I
+    ):
+
+        def clean(s):
+            return " ".join(re.sub("<[^>]*>", " ", s).split())
+
+        yield [
+            [clean(c) for c in re.findall("<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)]
+            for r in re.findall("<tr[^>]*>(.*?)</tr>", table, re.S)
+        ]
+
+
+def inventory():
+    url = "https://pip.moi.gov.tw/Publicize/Info/E1040"
+    tables = list(public_tables("vacancy", url))
+    for i, slug in [(2, "low-power"), (3, "unsold")]:
+        header, *records = tables[i]
+        places = ["全台"] + header[2:]
+        require(set(places) == set(REGIONS[:7]) and header[1] == "全國", slug)
+        values = {name: {} for name in places}
+        for period, *row in records:
+            if i == 2:
+                m = re.fullmatch(r"(\d+)(下半年|年)", period)
+                if not m:
+                    continue
+                date = str(int(m[1]) + 1911)
+            else:
+                m = re.fullmatch(r"(\d+)年第(\d)季", period)
+                date = f"{int(m[1])+1911}-Q{m[2]}"
+            for name, num in zip(places, row):
+                values[name][date] = numeric(num)
+        require(len(values["全台"]) >= 12, slug)
+        save(slug, values, url)
+
+
+def social():
+    url = "https://pip.moi.gov.tw/V3/b/SCRB0501.aspx?mode=7"
+    rows = next(public_tables("social", url))
+    require(
+        rows[1][:3] == ["既有", "新完工", "興建中"] and "規劃中" in rows[0],
+        "social housing columns",
+    )
+    m = re.search(r"截至(\d+)年(\d+)月", rows[0][2])
+    date = f"{int(m[1])+1911}-{int(m[2]):02}"
+    areas = {}
+    for row in rows[2:]:
+        if len(row) == 8:
+            place = row[0]
+        if len(row) == 7 and row[0] == "小計":
+            areas[place if place in REGIONS else "全台"] = [numeric(x) for x in row[1:]]
+    require(len(areas) == 23, "social coverage")
+    for j, k in [
+        (0, "social-existing"),
+        (1, "social-finished"),
+        (2, "social-building"),
+        (4, "social-planned"),
+    ]:
+        districts = sum(areas[c][j] for c in REGIONS[1:])
+        # Preserve both published figures for the documented one-unit discrepancy.
+        exception = (k, date, areas["全台"][j], districts) == (
+            "social-planned",
+            "2026-11",
+            20834,
+            20833,
+        )
+        require(exception or areas["全台"][j] == districts, k)
+        save(k, {name: {date: areas[name][j]} for name in REGIONS}, url)
+
+
 def yearbook():
     site = "https://eng.stat.gov.tw/News.aspx?n=4302"
     article = urljoin(
@@ -247,6 +506,7 @@ def yearbook():
         re.search(r'https://ws.dgbas.gov.tw/[^"]+/all\(excel\).zip', page)[0],
     )
     with ZipFile(data) as book:
+        extra_tables(book, article)
         for seq, slug, field, check, scale in [
             (2, "temperature", 4, "temperature", 1),
             (12, "education", 2, "education", 0.001),
@@ -581,6 +841,15 @@ def world():
 def run():
     for fn in [
         national,
+        inventory,
+        social,
+        labor,
+        fatal,
+        housing_aid,
+        materials,
+        minimum,
+        beds,
+        margin,
         yearbook,
         housing,
         rent,
