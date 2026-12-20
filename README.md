@@ -87,4 +87,8 @@ tools/ 依穩定 ID 產生工具頁，guides/ 依查證路線產生步驟頁。�
 
 ## 數據圖表
 
-[人口比較](https://osint.sectools.tw/charts.html) 的資料來自[內政統計月報表 1.9](https://statis.moi.gov.tw/micst/report/321090.xlsx)。下載試算表後執行 `python3 scripts/population.py 321090.xlsx > population.json`，再執行建置。採用每年分頁的 12 月底數字，略過尚未填報的年份，檢查 22 縣市的總和。執行 `node scripts/check-reading.cjs` 測試圖表、匯出和手機版面。
+[人口月報與縣市比較](https://osint.sectools.tw/charts.html) 使用[內政統計月報](https://statis.moi.gov.tw/micst/webMain.aspx?k=menum)的表 1.1、1.2、1.5、1.9。全台各月按戶籍登記計算，縣市可看月底或年底。指標卡顯示最新值和去年同月的差，年齡占比的差用百分點。下載的 CSV 對應選取的期間。
+
+[Refresh Taiwan charts](https://github.com/stwater20/OSINT/actions/workflows/population.yml) 每天台北時間 09:37 排程檢查，也可手動執行。表期、人口加總或月增減不符就停止，原網站保留前次資料。只在內容變更時提交資料與兩個圖表頁，並請求 GitHub Pages 重建。保留內政部十年視窗之前的歷史月份。若排程失敗可在 Actions 查看紀錄。
+
+本機執行 `python3 scripts/population.py` 下載並更新資料，再執行 `node build.mjs`。離線可用 `--folder` 指定含 321010.xlsx、321020.xlsx、321050.xlsx、321090.xlsx 的目錄。用 `python3 -B scripts/test_population.py` 測試異常資料，`node scripts/check-charts.cjs` 和 `node scripts/check-reading.cjs` 測試互動、下載與手機版面。

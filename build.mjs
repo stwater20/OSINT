@@ -9,7 +9,7 @@ import {
   everyday,
   queryLanguage,
 } from "./questions.mjs";
-import { charts, chartTitle, chartIntro } from "./charts.mjs";
+import { charts } from "./charts.mjs";
 import howTo from "./reading.js";
 import icon from "./icons.js";
 import { execFileSync } from "node:child_process";
@@ -178,7 +178,7 @@ function page(id, title, desc, inner = "", question = null) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${site}en/${route}"><link rel="alternate" hreflang="zh-Hant" href="${site}${route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png?v=16"><meta property="og:locale" content="${en ? "en_US" : "zh_TW"}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${root}mark.svg?v=16"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=16">
+<link rel="icon" href="${root}mark.svg?v=16"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=${id === "charts" ? 17 : 16}">
 <script type="application/ld+json">${JSON.stringify(json).replaceAll("<", "\\u003c")}</script><script defer src="${root}icons.js?v=16"></script><script defer src="${root}app.js?v=16"></script>${directory || id === "desk" ? '<script defer src="projects.js?v=16"></script>' : ""}${directory ? '<script defer src="reading.js?v=16"></script><script defer src="explore.js?v=16"></script>' : ""}</head>
 <body class="${question ? "question" : id} ${directory ? "directory" : "inside"}">
 <header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=16" width="35" alt="">OSINT Lab</a>
@@ -570,7 +570,16 @@ page(
   "台灣公開資料查詢｜立委表決、質詢影片、政府預算與生活查詢",
   "從立法院公報、質詢原片、政府預決算到公司登記、勞動裁罰與房價，依問題找到公開資料，跟著查詢教學核對原始紀錄。",
 );
-page("charts", chartTitle, chartIntro, charts);
+page(
+  "charts",
+  en
+    ? "Taiwan population charts · Births, deaths, age groups and regional trends"
+    : "台灣人口圖表｜出生死亡、年齡結構、戶量與縣市人口排名",
+  en
+    ? "Explore monthly changes and compare Taiwan’s 22 cities and counties."
+    : "看每月出生、死亡與年齡變化，也能比較兩個縣市。",
+  charts(en),
+);
 for (const [id, desc, html] of sections) page(id, nav[id], desc, html);
 mkdirSync(output + "topics", { recursive: true });
 questions.forEach(topicPage);

@@ -17,6 +17,7 @@ const base =
     }
     await p.goto(base + "charts.html");
     await p.waitForSelector("#trend polyline");
+    await p.selectOption("#until", "2025");
     await screen("newchart");
     await p.click("[data-unit=change]");
     assert.match(await p.innerText("#takeaway"), /243,750/);

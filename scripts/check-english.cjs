@@ -103,6 +103,7 @@ const base =
     await go("taiwan");
     assert.equal(await p.locator("article:not([hidden])").count(), 125);
     await go("charts");
+    await p.selectOption("#until", "2025");
     await p.selectOption("#region", "Taiwan");
     await p.click("[data-unit=count]");
     assert.match(await p.innerText("#takeaway"), /23,299,132/);

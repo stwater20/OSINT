@@ -17,21 +17,6 @@ export function translate(html) {
       "請以繁體中文協助查證「",
       "Respond in English. Help me check the following material in the category “",
     )
-    .replaceAll(
-      "每年 12 月底戶籍人口，單位為人",
-      "Registered residents at the end of December",
-    )
-    .replaceAll("每年 12 月底", "December each year")
-    .replaceAll("取自<a", "Source · <a")
-    .replaceAll(
-      "</a>表 1.9「縣市各月現住人口」。打開<a",
-      "</a>, Table 1.9 (monthly population by region). Open the <a",
-    )
-    .replaceAll(
-      "選各年度分頁，看 12 月底那一欄。本站收錄",
-      "select a year and find the December column. This chart covers",
-    )
-    .replaceAll("2025 年。", "2025.")
     .replace(/[一-鿿]+(?:[，、。？！「」（）][一-鿿]+)*[。？！]?/gu, (k) => {
       const word = ui.get(k)?.[0];
       if (word === undefined) pending.add(k);
@@ -131,6 +116,10 @@ export function prepare() {
 export function scripts() {
   for (const name of ["app", "projects", "explore", "charts"]) {
     let src = readFileSync(name + ".js", "utf8");
+    if (name === "charts") {
+      writeFileSync("en/charts.js", src);
+      continue;
+    }
     let js = translate(src)
       .replaceAll("。", ". ")
       .replaceAll("，", ", ")
@@ -140,18 +129,6 @@ export function scripts() {
       .replaceAll("（", " (")
       .replaceAll("）", ")");
     if (name === "explore") js = js.replaceAll("Back${", "Back to ${");
-    if (name === "charts") {
-      js = js
-        .replace("c +\n            (unit", 'c + " " +\n            (unit')
-        .replace('"From "', '"went from "')
-        .replace('"unchanged"', '"was unchanged"')
-        .replace(' + " year";', ";")
-        .replace("} year</b>", "}</b>")
-        .replace('"ranking"', '" ranking"')
-        .replace('" people"', '""')
-        .replace('"Change %(%)"', '"Change (%)"')
-        .replace('"Compared with "', '"Changes use "');
-    }
     writeFileSync("en/" + name + ".js", js);
   }
   if (pending.size)
