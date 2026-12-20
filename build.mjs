@@ -300,7 +300,7 @@ function questionList(tw) {
       return `<a class="lesson ${groups[r.group][2]}" href="guides/${n}.html"><span class="tile">${icon(r.icon)}</span><div><small>${r.topic} · ${steps.length} 步</small><strong>${title}</strong></div>${icon("next")}</a>`;
     });
     return `<section class="wrap qa twQA" id="tutorials"><div class="qaHeading"><h2>台灣查詢教學</h2><a href="#topics">${items.length} 個主題 · ${sources.filter((r) => r.group >= 6).length} 個來源 ${icon("next")}</a></div>
-    <div class="choices"><a href="stories.html">${en ? "Everyday questions" : "查生活議題"}</a><a href="network.html">${en ? "Indicator graph" : "數據知識圖譜"}</a><a href="map.html">${en ? "Explore the population map" : "看各縣市人口地圖"}</a><a href="compare.html">${en ? "Compare home prices and pay" : "比較房價與薪資"}</a><a href="monitor.html">${en ? "Power and water levels" : "看發電與水庫水位"}</a></div>
+    <div class="choices"><a href="stories/procurement.html">${en ? "Search tenders" : "查政府標案"}</a><a href="stories/transactions.html">${en ? "Property prices" : "查實價登錄"}</a><a href="stories.html">${en ? "Everyday questions" : "查生活議題"}</a><a href="network.html">${en ? "Indicator graph" : "數據知識圖譜"}</a><a href="map.html">${en ? "Explore the population map" : "看各縣市人口地圖"}</a><a href="compare.html">${en ? "Compare home prices and pay" : "比較房價與薪資"}</a><a href="monitor.html">${en ? "Power and water levels" : "看發電與水庫水位"}</a></div>
     <div class="lessonGrid">${lessons.slice(0, 6).join("")}</div>
     <details><summary>更多查詢教學（${lessons.length - 6}）</summary><div class="lessonGrid">${lessons.slice(6).join("")}</div></details>
     <h2 id="topics">你想查什麼？</h2>${[10, 11, 6, 7, 8, 9].map((g) => `<h3 class="${groups[g][2]}">${icon(groups[g][1])}${groups[g][0]}</h3>${topicLinks(items.filter((q) => q.group === g))}`).join("")}</section>`;
@@ -513,7 +513,7 @@ function toolPage(r) {
   const content = `<div class="toolContent">${head}${caution}
 <h2>${r.tip ? "怎麼查？" : "查這類資料，先做什麼？"}</h2>${howTo(r.tip || q.answer)}
 ${["wayback", "exif", "tabula"].includes(r.id) ? `<a class="more" href="../workbench.html#${{ wayback: "archives", exif: "exif", tabula: "pdf" }[r.id]}">${en ? "Use the built-in tool" : "直接使用本站工具"}</a>` : ""}${r.id === "population" ? '<a class="more" href="../charts.html">看各縣市人口變化圖</a>' : ""}
-${examples}<a class="more" href="${home}">${q.title}</a>
+${r.id==="price" ? `<a class="more" href="../stories/transactions.html">${en ? "Compare home sales and rents by region" : "按縣市比較買賣、預售與租賃"}</a>` : r.id==="tender" ? `<a class="more" href="../stories/procurement.html">${en ? "Search tender notices and award statistics" : "搜尋標案公告與決標統計"}</a>` : ""}${examples}<a class="more" href="${home}">${q.title}</a>
 <details class="box"><summary>要付費或註冊嗎？</summary>${info}
  <p class="deskHint">「未確認」代表我們還沒查到相關說明。費用和登入要求可能會變動，請以網站目前的說明為準。</p></details>
  <div class="toolActions"><a href="${origin}#tool=${r.id}&compare=1">比較同類工具</a><a href="${r.review.peers[0]}.html">也可以試試 ${esc(sourceById.get(r.review.peers[0]).name)}</a></div>

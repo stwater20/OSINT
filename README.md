@@ -97,7 +97,7 @@ tools/ 依穩定 ID 產生工具頁，guides/ 依查證路線產生步驟頁。�
 
 [自動更新](https://github.com/stwater20/OSINT/actions/workflows/population.yml) 每小時排程檢查台電與水利署，台北時間每日 09:37 另檢查人口、縣市及其他指標。實際時間受 GitHub 排程及上游發布影響。過期或異常來源保留舊值並註記警告。通過完整性、人口加總與頁面驗證後才提交變更並請求 GitHub Pages 重建。各站時間和統計期請以畫面為準。指標下載失敗時可在[更新紀錄](https://osint.sectools.tw/updates.html)查看保留舊值的項目。水情快照超過三小時，瀏覽器會向水利署查詢並逐站比對時間，僅在當頁補上較新的有效讀數，請求不帶憑證或所在頁網址。
 
-完整更新使用 Python 3.12、curl、Node 22。於獨立 Python 環境安裝 `python3 -m pip install xlrd==2.0.2`，再依序執行以下指令。只改介面可從建置步驟開始。
+完整更新使用 Python 3.12、curl、Node 22。於獨立 Python 環境安裝 `python3 -m pip install xlrd==2.0.2 pypdfium2==5.15.2`，再依序執行以下指令。只改介面可從建置步驟開始。
 
 ```sh
 python3 -B scripts/population.py
@@ -125,3 +125,9 @@ python3 -B scripts/test_population.py
 - 國際指標依[世界銀行 WDI](https://databank.worldbank.org/source/world-development-indicators)原表的經濟體及年度提供，授權依[世界銀行資料條款](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets)及個別來源規定。地圖底圖使用 [Natural Earth 公共領域資料](https://www.naturalearthdata.com/about/terms-of-use/)，可用 `python3 -B scripts/atlas.py` 重建。地圖僅供統計示意，未繪出的地區仍可從選單查看。
 - 每次完整匯入後、建置前執行 `python3 scripts/quality.py`，按來源網域保留最近 90 個檢查日的成功數和檢查數。同日取最後一次結果。變動提示使用前期變化量的中位數和中位絕對偏差，供人工複核。各指標頁有 JSON 和選取期間的 CSV。[更新紀錄](https://osint.sectools.tw/updates.html)附[中文 RSS](https://osint.sectools.tw/feed.xml)、[英文 RSS](https://osint.sectools.tw/en/feed.xml) 及版本紀錄。
 - 網站建置會更新議題、地區頁和多語言資料索引。啟動本機伺服器後執行 `node scripts/check-studio.cjs`，涵蓋兩種語言、四種螢幕寬度、圖表切換、路徑探索、儀表板與 PNG 匯出。
+
+### 政府採購與實價登錄
+
+- [政府採購](https://osint.sectools.tw/stories/procurement.html) 使用工程會 2012 年起的各年度執行報告。統計附表按採購性質、公開與否做縱橫加總檢查。各年連結、附表頁碼與原表數字保留在 datasets/procurement.json。個案查詢只在使用者提交搜尋詞後連線到 OpenFun，與年度報告分開。
+- [實價登錄](https://osint.sectools.tw/stories/transactions.html) 取自內政部 110S3 起的完整季檔。先查季檔清單，每天重算最新一季、補齊新檔。日期及因欄數不符排除的筆數記在 datasets/deeds.json。a、b、c 依序是買賣、預售、租賃。只保留彙整結果，不存地址、案號或原始壓縮檔。中位數限 10 筆以上。季檔不等同曆季，與其他指標對照前應先核對涵蓋日期。
+- 每天台北時間 09:37 檢查全部來源，13:37、19:37、23:37 針對當天仍失敗的房市、交通、政府採購及實價登錄來源重試。可在 GitHub Actions 勾選 check_records 或執行 `python3 -B scripts/retry_records.py --all` 單獨複查。補查只移除當天實際通過的失敗項目。完成後執行 quality.py、建置和資料及站點檢查。

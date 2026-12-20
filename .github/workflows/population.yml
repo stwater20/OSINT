@@ -1,9 +1,15 @@
 name: Update public data
 on:
   schedule:
-    - cron: '37 0,2-23 * * *' # hourly snapshots outside the full refresh
+    - cron: '37 0,2-4,6-10,12-14,16-23 * * *' # hourly snapshots outside the full refresh
     - cron: '37 1 * * *' # Taipei 09:37
+    - cron: '37 5,11,15 * * *' # Taiwan 13:37, 19:37, 23:37
   workflow_dispatch:
+    inputs:
+      check_records:
+        description: Recheck public records only
+        type: boolean
+        default: false
 permissions:
   contents: write
   pages: write
@@ -20,23 +26,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 -m pip install xlrd==2.0.2
+      - run: python3 -m pip install xlrd==2.0.2 pypdfium2==5.15.2
       - name: Check power and reservoir timestamps
         run: python3 -B scripts/feeds.py || echo "::warning::Previous snapshot retained for the unavailable source"
       - uses: actions/setup-node@v4
-        if: github.event.schedule != '37 0,2-23 * * *'
+        if: github.event.schedule != '37 0,2-4,6-10,12-14,16-23 * * *'
         with:
           node-version: 22
       - name: Refresh indicators and rebuild both languages
-        if: github.event.schedule != '37 0,2-23 * * *'
+        if: github.event.schedule != '37 0,2-4,6-10,12-14,16-23 * * *'
         run: |
-          python3 -B scripts/test_population.py
-          for source in population regions indicators; do
-            python3 -B "scripts/$source.py" || echo "::warning::$source had incomplete reports. Retaining previous data for affected sources."
-          done
+          if [[ "${{ inputs.check_records }}" == true ]]; then
+            python3 -B scripts/retry_records.py --all || echo "::warning::Some sources could not be refreshed"
+          elif [[ "${{ github.event.schedule }}" == "37 5,11,15 * * *" ]]; then
+            python3 -B scripts/retry_records.py
+          else
+            python3 -B scripts/test_population.py
+            for source in population regions indicators; do
+              python3 -B "scripts/$source.py" || echo "::warning::$source had incomplete reports. Retaining previous data for affected sources."
+            done
+          fi
+          if [[ "${{ github.event.schedule }}" == "37 5,11,15 * * *" ]] && git diff --quiet -- datasets ':!datasets/feeds.js'; then exit 0; fi
           python3 -B scripts/quality.py
           node build.mjs
-          for file in charts.js en/charts.js lab.js regional.js utility.js files.js research.js studio.js visuals.js; do node --check "$file"; done
+          for file in charts.js en/charts.js lab.js regional.js utility.js files.js research.js studio.js visuals.js records.js; do node --check "$file"; done
           python3 scripts/check-site.py
           git add population.json charts.html en/charts.html datasets data en/data compare.html en/compare.html verify.html en/verify.html map.html en/map.html updates.html en/updates.html sitemap.xml library.js en/library.js places en/places stories en/stories feed.xml en/feed.xml stories.html en/stories.html places.html en/places.html index.html en/index.html taiwan.html en/taiwan.html
       - name: Check published numbers and region totals

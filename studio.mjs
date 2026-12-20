@@ -1,3 +1,4 @@
+import {explorer} from "./records.mjs";
 import { readFileSync as read, writeFileSync as write } from "node:fs";
 import { stories } from "./stories.mjs";
 const get = (f) => JSON.parse(read("datasets/" + f + ".json"));
@@ -161,7 +162,7 @@ export function studio(a, en, site) {
   };
   const topicMenu = (records) =>
     `<div class="choices topicTabs"><button aria-pressed="true" data-cat="">${t("全部", "All")}</button>${[...new Set(records.map((k) => S[k].topic))].map((k) => `<button data-cat="${k}">${topics[k][l]}</button>`).join("")}</div>`;
-  const storyGrid = `<div class="storyGrid">${stories.map(([slug, z, e, ks, sz, se], i) => `<a href="stories/${slug}.html"><small>0${i + 1} ／ ${topics[S[groups[i].keys[0]].topic][l]}</small><strong>${t(z, e)}</strong><p>${t(sz, se)}</p>${mini(D[groups[i].keys[0]][S[groups[i].keys[0]].def])}</a>`).join("")}</div>`;
+  const storyGrid = `<div class="storyGrid">${stories.map(([slug, z, e, ks, sz, se], i) => `<a href="stories/${slug}.html"><small>${String(i + 1).padStart(2,"0")} ／ ${topics[S[groups[i].keys[0]].topic][l]}</small><strong>${t(z, e)}</strong><p>${t(sz, se)}</p>${mini(D[groups[i].keys[0]][S[groups[i].keys[0]].def])}</a>`).join("")}</div>`;
   const intro = (id) => nav(id) + extra("");
   addPage(
     "stories",
@@ -194,6 +195,7 @@ export function studio(a, en, site) {
       name,
       t(sz, se),
       nav("stories", "../") +
+        explorer(slug,a) +
         `<section class="lab"><a href="../stories.html">← ${t("生活議題", "Everyday questions")}</a><h2>${r.title} · ${date}</h2>
  <strong class="bigFigure">${fmt(v[date])} <small>${r.unit}</small></strong>${change}
  <p>${t(how, howEn)}</p><div class="readingLab">${t(limit, limitEn)}</div>

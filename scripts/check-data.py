@@ -46,7 +46,45 @@ for src, prefix, col in [("taiwan", "tw-", 0), ("world", "global-", 1)]:
 status = read(data / "status.json")
 date.fromisoformat(status["date"])
 assert set(status["failed"]) <= keys
-assert len(keys) >= 377 and total > 1000000
+assert len(keys) >= 400 and total > 1000000
+reports = read(data / "procurement.json")
+assert len(reports) >= 14
+for year, report in reports.items():
+    rows = report["rows"]
+    assert len(rows) == 6 and all(len(r) == 4 and sum(r[:3]) == r[3] for r in rows)
+    for i in range(2):
+        assert [a + b for a, b in zip(rows[i], rows[i + 2])] == rows[i + 4]
+        for col, key in enumerate(
+            ["works", "goods", "services", "all", "open", "nonopen"]
+        ):
+            rec = read(data / ("tw-awards-" + key + ("-value" if i else "") + ".json"))
+            assert rec["values"]["TWN"][year] == (
+                rows[i + 4][col] if col < 4 else rows[i + 2 * (col - 4)][3]
+            )
+releases = read(data / "deeds.json")
+assert len(releases) >= 21
+for label in ("sale", "presale", "lease"):
+
+    def deed(name):
+        return read(data / ("tw-deeds-" + label + "-" + name + ".json"))["values"]
+
+    sizes = deed("count")
+    assert sizes.keys() <= set(read(root / "population.json")["regions"])
+    assert set(sizes["全台"]) == set(releases)
+    for period, meta in releases.items():
+        start, end = map(date.fromisoformat, meta[label])
+        assert 80 < (end - start).days < 100
+        assert sizes["全台"][period] == sum(
+            v.get(period, 0) for k, v in sizes.items() if k != "全台"
+        )
+    for measure in ["median", "ping"] if label != "lease" else ["median"]:
+        prices = deed(measure)
+        for city, counts in sizes.items():
+            assert set(prices.get(city, {})) == {
+                period for period, n in counts.items() if n >= 10
+            }
+            assert all(x > 0 for x in prices.get(city, {}).values())
+
 for year, net in read(data / "tw-spending.json")["values"]["TWN"].items():
     parts = "administration defense science development welfare community retirement obligations other".split()
     amount = sum(

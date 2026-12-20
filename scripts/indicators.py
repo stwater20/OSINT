@@ -7,6 +7,7 @@ from zipfile import ZipFile
 from urllib.parse import urljoin, urlparse
 from population import REGIONS, require, sheets
 import xlrd
+import public_records
 
 root = Path(__file__).resolve().parents[1]
 out = root / "datasets"
@@ -437,6 +438,7 @@ def public_tables(key, url):
 def inventory():
     url = "https://pip.moi.gov.tw/Publicize/Info/E1040"
     tables = list(public_tables("vacancy", url))
+    require(len(tables) >= 4, "MOI inventory unavailable")
     for i, slug in [(2, "low-power"), (3, "unsold")]:
         header, *records = tables[i]
         places = ["全台"] + header[2:]
@@ -458,8 +460,9 @@ def inventory():
 
 
 def social():
-    url = "https://pip.moi.gov.tw/V3/b/SCRB0501.aspx?mode=7"
-    rows = next(public_tables("social", url))
+    url = "https://pip.moi.gov.tw/Publicize/Info/B5010?mode=7"
+    rows = next(public_tables("social", url), None)
+    require(rows and len(rows) >= 70, "MOI social housing unavailable")
     require(
         rows[1][:3] == ["既有", "新完工", "興建中"] and "規劃中" in rows[0],
         "social housing columns",
@@ -566,35 +569,42 @@ def yearbook():
 
 def housing():
     for page, key in [(1060, "house"), (1050, "house5")]:
-        url = "https://pip.moi.gov.tw/Publicize/Info/E" + str(page)
-        tables = re.findall("<table.*?</table>", html.unescape(text(key, url)), re.S)
-        table = tables[1 if page == 1060 else 0]
-        clean = lambda s: " ".join(re.sub("<[^>]*>", " ", s).split())
-        rows = [
-            [clean(c) for c in re.findall("<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)]
-            for r in re.findall("<tr[^>]*>(.*?)</tr>", table, re.S)
-        ]
-        if page == 1060:
-            require("105年" in clean(table) and "住宅價格指數" in clean(table), key)
-            data = {c: {} for c in REGIONS[:7]}
-            for row in rows:
-                if row and (m := re.fullmatch(r"(\d+)年第(\d)季", row[0])):
-                    require(len(row) == 8, key)
-                    for city, v in zip(data, row[1:]):
-                        data[city][f"{int(m[1])+1911}-Q{m[2]}"] = float(v)
-            require(len(data["全台"]) >= 45, key)
-            save("house-price", data, url)
-        else:
-            m = re.search(r"(\d+)年第(\d)季", clean(table))
-            date = f"{int(m[1])+1911}-Q{m[2]}"
-            for slug, col in [("mortgage", 1), ("affordability", 4)]:
-                values = {
-                    ("全台" if row[0] == "全國" else row[0]): {date: float(row[col])}
-                    for row in rows
-                    if len(row) == 7 and numeric(row[col])
-                }
-                require(len(values) > 16, key)
-                save(slug, values, url)
+        group(key, lambda: housing_table(page, key))
+
+
+def housing_table(page, key):
+    url = "https://pip.moi.gov.tw/Publicize/Info/E" + str(page)
+    tables = re.findall("<table.*?</table>", html.unescape(text(key, url)), re.S)
+    require(len(tables) > 1, key + " MOI table unavailable")
+    table = tables[1 if page == 1060 else 0]
+    clean = lambda s: " ".join(re.sub("<[^>]*>", " ", s).split())
+    rows = [
+        [clean(c) for c in re.findall("<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)]
+        for r in re.findall("<tr[^>]*>(.*?)</tr>", table, re.S)
+    ]
+    if page == 1060:
+        require("105年" in clean(table) and "住宅價格指數" in clean(table), key)
+        require(rows[0][1:] == ["全國"] + REGIONS[1:7], "MOI county order")
+        data = {c: {} for c in REGIONS[:7]}
+        for row in rows:
+            if row and (m := re.fullmatch(r"(\d+)年第(\d)季", row[0])):
+                require(len(row) == 8, key)
+                for city, v in zip(data, row[1:]):
+                    data[city][f"{int(m[1])+1911}-Q{m[2]}"] = float(v)
+        require(len(data["全台"]) >= 45, key)
+        save("house-price", data, url)
+    else:
+        require(rows[0][1] == "房貸負擔率" and rows[0][3] == "房價所得比", key)
+        m = re.search(r"(\d+)年第(\d)季", clean(table))
+        date = f"{int(m[1])+1911}-Q{m[2]}"
+        for slug, col in [("mortgage", 1), ("affordability", 4)]:
+            values = {
+                ("全台" if row[0] == "全國" else row[0]): {date: float(row[col])}
+                for row in rows
+                if len(row) == 7 and numeric(row[col])
+            }
+            require(len(values) > 16, key)
+            save(slug, values, url)
 
 
 def rent():
@@ -653,7 +663,28 @@ def traffic():
     url = "https://statis.motc.gov.tw/motc/Statistics/Display.json?Seq=124"
     data = json.loads(text("js124", url))
     cities = data["nameMapping"]["codeListMappings"]["101"]["nameMappings"]
+    require(
+        data["seq"] == 124
+        and data["nameMapping"]["columnNameMappings"]
+        == {"1133": "事故件數(件)", "1134": "死亡人數(人)", "1135": "受傷人數(人)"},
+        "MOTC definitions",
+    )
+    require(
+        set(cities.values()) == set(REGIONS[1:]) | {"總計", "國道", "其他"},
+        "MOTC coverage",
+    )
     for slug, code in [("crashes", 1133), ("road-deaths", 1134), ("injuries", 1135)]:
+        for row in data["data"]:
+            if row["date"].endswith("-00-00"):
+                continue
+            cells = {
+                c: numeric(row[f"Column_{code}_101.{i}"]) for i, c in cities.items()
+            }
+            total = cells.pop("總計")
+            require(
+                total == sum(v or 0 for v in cells.values()),
+                "MOTC city and highway totals",
+            )
         all_areas = {}
         for id, city in cities.items():
             if city == "總計":
@@ -838,8 +869,18 @@ def world():
         group(code, indicator)
 
 
+def awards():
+    public_records.awards(sys.modules[__name__])
+
+
+def deeds():
+    public_records.deeds(sys.modules[__name__])
+
+
 def run():
     for fn in [
+        awards,
+        deeds,
         national,
         inventory,
         social,

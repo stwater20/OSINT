@@ -615,5 +615,68 @@
 }
 .studioPanel .choices button[aria-pressed="true"],
 #placeCompare .choices button[aria-pressed="true"],
-.regionalProfile .choices button[aria-pressed="true"]{color:white}
-@media(max-width:620px){#matches .labscroll{max-height:none}}
+.regionalProfile .choices button[aria-pressed="true"] {
+  color: white;
+}
+@media (max-width: 620px) {
+  #matches .labscroll {
+    max-height: none;
+  }
+}
+.recordCards {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+  margin: 18px 0;
+}
+.recordCards > div {
+  min-width: 0;
+  padding: 18px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  background: linear-gradient(125deg, #ecf8ff, #e5faf6);
+  border: 1px solid #cce5ef;
+  border-radius: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.recordCards > div:nth-child(2) {
+  background: linear-gradient(135deg, #fff7e8, #fff1ee);
+  border-color: #f8dfcd;
+}
+.recordCards strong {
+  font-size: 1.27rem;
+  color: #174968;
+}
+.recordCards meter {
+  width: 100%;
+}
+.records :is(p, small, b, strong) {
+  overflow-wrap: anywhere;
+}
+.records .pair {
+  margin: 12px 0;
+}
+.records article {
+  padding: 16px 4px;
+  border-bottom: 1px solid #cde1e9;
+  display: grid;
+  gap: 6px;
+}
+.records .recordCards p,
+.records article p {
+  margin: 0;
+}
+.records a {
+  color: #006694;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.records #noticeFind small {
+  display: block;
+}
+@media (max-width: 650px) {
+  .records .pair {
+    grid-template-columns: 1fr;
+  }
+}

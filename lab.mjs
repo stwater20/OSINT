@@ -80,6 +80,8 @@ const topics = {
   education: ["教育", "Education"],
 };
 const providers = {
+  "plvr.land.moi.gov.tw": ["內政部實價登錄", "MOI actual transaction data"],
+  "www.pcc.gov.tw": ["公共工程委員會", "Public Construction Commission"],
   "www.mol.gov.tw": ["勞動部", "Ministry of Labor"],
   "statis.moi.gov.tw": ["內政部統計月報", "MOI monthly statistics"],
   "www.stat.gov.tw": ["主計總處", "DGBAS"],
@@ -171,7 +173,7 @@ export function lab(en) {
       key,
       title,
       area,
-      keywords: synonyms[slug]?.[ix] || "",
+      keywords: slug.startsWith("awards-") ? t("政府採購 標案 招標 決標 工程會 得標", "procurement contracts government tenders bids") : slug.startsWith("deeds-") ? t("房價 租屋 買房 房市 實價登錄 每坪", "real estate housing prices rentals transactions") : synonyms[slug]?.[ix] || "",
       topic,
       href,
       unit: u.includes("/") && u !== "µg/m³" ? u.split("/")[ix] : u,
@@ -220,6 +222,8 @@ export function lab(en) {
  <div class="labhead"><small id="resultCount" role="status"></small><a href="compare.html">${t("選兩個指標一起看", "Plot two indicators together")} →</a></div>
  <div class="seriesGrid">${[
    ...new Set([
+     "tw-deeds-sale-ping",
+     "tw-awards-all-value",
      "tw-house-price",
      "tw-real-wage",
      "tw-fraud",
@@ -284,7 +288,7 @@ export function lab(en) {
  <h2 id="placeHeadline">${names[r.def] || r.def} · ${r.to}　${fmt(r.latest)} ${r.unit}</h2>
  ${status.failed.includes(r.key) ? `<p class="readingLab">${status.date} · ${t("這次排程未取得來源，圖表保留上次成功的資料。", "The scheduled check could not reach this source. Showing the last successful import.")}</p>` : ""}
  <p>${t("資料來源", "Source")}　${ref} · <a href="../../${root}datasets/${r.key}.json" download>${t("下載完整資料", "Download all data")} (JSON)</a></p></div>${plot(true)}
- <div class="lab"><p>${r.note}</p><h3 id="recentPlace">${t("近期數據", "Recent observations")} · ${names[r.def]}</h3><div class="chipsLab">${Object.entries(
+ <div class="lab"><p>${r.note}</p>${r.key.startsWith('tw-deeds-') ? `<a class="more" href="../../stories/transactions.html">${t("查各期涵蓋日期與縣市房價", "Release dates and regional prices")}</a>` : r.key.startsWith('tw-awards-') ? `<a class="more" href="../../stories/procurement.html">${t("搜尋個別標案與查閱歷年附表", "Find tenders and annual reports")}</a>` : ""}<h3 id="recentPlace">${t("近期數據", "Recent observations")} · ${names[r.def]}</h3><div class="chipsLab">${Object.entries(
    store[r.key][r.def],
  )
    .slice(-5)
@@ -312,6 +316,8 @@ export function lab(en) {
     ),
     nav("compare") +
       `<div class="lab"><div class="choices" id="presets">${[
+        ["deeds-sale-ping", "deeds-presale-ping", "住家買賣與預售單價", "Sales & pre-sale prices"],
+        ["awards-all-value", "awards-all", "決標金額與件數", "Award value & count"],
         ["house-price", "wage", "房價與薪資", "Home prices & pay"],
         ["birth-rate", "house-price", "出生率與房價", "Births & housing"],
         ["electricity-price", "coal", "電價與燃煤", "Electricity & coal"],
