@@ -34,6 +34,17 @@ const dates = Object.keys(months),
               requestAnimationFrame(() => requestAnimationFrame(r)),
             ),
         );
+        assert(
+          await p.evaluate(() =>
+            [...document.querySelectorAll(".statCards strong")].every(
+              (el) =>
+                el.getBoundingClientRect().height <=
+                  parseFloat(getComputedStyle(el).lineHeight) + 1 &&
+                el.scrollWidth <= el.clientWidth + 1,
+            ),
+          ),
+          prefix + " card widths " + width,
+        );
         if (width === 390 || width === 320) await snap(width);
         assert.equal(
           await p.evaluate(() => document.documentElement.scrollWidth),

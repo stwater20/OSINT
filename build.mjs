@@ -178,7 +178,7 @@ function page(id, title, desc, inner = "", question = null) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${site}en/${route}"><link rel="alternate" hreflang="zh-Hant" href="${site}${route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${tw ? "taiwan-" : ""}share.png?v=16"><meta property="og:locale" content="${en ? "en_US" : "zh_TW"}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${root}mark.svg?v=16"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=${id === "charts" ? 17 : 16}">
+<link rel="icon" href="${root}mark.svg?v=16"><link rel="preload" href="${root}assets/tide.webp" as="image"><link rel="stylesheet" href="${root}style.css?v=${id === "charts" ? 18 : 16}">
 <script type="application/ld+json">${JSON.stringify(json).replaceAll("<", "\\u003c")}</script><script defer src="${root}icons.js?v=16"></script><script defer src="${root}app.js?v=16"></script>${directory || id === "desk" ? '<script defer src="projects.js?v=16"></script>' : ""}${directory ? '<script defer src="reading.js?v=16"></script><script defer src="explore.js?v=16"></script>' : ""}</head>
 <body class="${question ? "question" : id} ${directory ? "directory" : "inside"}">
 <header><div class="wrap"><a class="brand" href="${root || "./"}"><img src="${root}mark.svg?v=16" width="35" alt="">OSINT Lab</a>

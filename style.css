@@ -4795,6 +4795,7 @@ html[lang="en"] .inside .content {
   font-weight: 650;
 }
 .statCards strong {
+  white-space: nowrap;
   font-size: clamp(20px, 2vw, 25px);
   letter-spacing: -0.025em;
   line-height: 1.4;
@@ -5002,14 +5003,14 @@ html[lang="en"] .inside .content {
   .statCards svg {
     position: static;
     width: 100%;
-    height: 22px;
+    height: 28px;
   }
   .statCards span,
   .statCards small {
     font-size: 12px;
   }
   .statCards strong {
-    font-size: 19px;
+    font-size: clamp(16px, 5vw, 19px);
   }
   #pulse .stamp {
     font-size: 12px;
@@ -5035,9 +5036,6 @@ html[lang="en"] .inside .content {
   scroll-margin-block: 78px 10px;
 }
 @media (max-width: 550px) {
-  .statCards svg {
-    height: 28px;
-  }
   .statCards circle {
     display: none;
   }
