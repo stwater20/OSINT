@@ -43,6 +43,9 @@ for src, prefix, col in [("taiwan", "tw-", 0), ("world", "global-", 1)]:
                 assert isinstance(n, (int, float)) and math.isfinite(n)
                 total += 1
 
+status = read(data / "status.json")
+date.fromisoformat(status["date"])
+assert set(status["failed"]) <= keys
 assert len(keys) >= 82 and total > 180000
 assert {r[1] for r in read(data / "changes.json")} >= keys
 pop = read(root / "population.json")["months"]

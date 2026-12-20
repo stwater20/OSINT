@@ -95,7 +95,7 @@ tools/ 依穩定 ID 產生工具頁，guides/ 依查證路線產生步驟頁。�
 
 [數據總覽](https://osint.sectools.tw/charts.html) 和 [English overview](https://osint.sectools.tw/en/charts.html) 的各指標有獨立頁面。`scripts/taiwan.txt` 和 `scripts/world.txt` 定義中英文名稱、單位與時間彙整方式。資料只涵蓋來源實際提供的地區和期間。各指標 JSON 保留來源網址、更新日與觀測值，`datasets/changes.json` 記錄新增與修訂筆數。跨國指標取自世界銀行，台灣發電量與再生能源占比取自 [Our World in Data](https://github.com/owid/energy-data)。圖表註明各項統計的原始提供者。
 
-[自動更新](https://github.com/stwater20/OSINT/actions/workflows/population.yml) 每小時排程檢查台電與水利署，台北時間每日 09:37 另檢查人口、縣市及其他指標。實際時間受 GitHub 排程及上游發布影響。過期或異常來源保留舊值並註記警告。通過完整性、人口加總與頁面驗證後才提交變更並請求 GitHub Pages 重建。各站時間和統計期請以畫面為準。
+[自動更新](https://github.com/stwater20/OSINT/actions/workflows/population.yml) 每小時排程檢查台電與水利署，台北時間每日 09:37 另檢查人口、縣市及其他指標。實際時間受 GitHub 排程及上游發布影響。過期或異常來源保留舊值並註記警告。通過完整性、人口加總與頁面驗證後才提交變更並請求 GitHub Pages 重建。各站時間和統計期請以畫面為準。指標下載失敗時可在[更新紀錄](https://osint.sectools.tw/updates.html)查看保留舊值的項目。水情快照超過三小時，瀏覽器會向水利署查詢並逐站比對時間，僅在當頁補上較新的有效讀數，請求不帶憑證或所在頁網址。
 
 完整更新使用 Python 3.12、curl、Node 22。於獨立 Python 環境安裝 `python3 -m pip install xlrd==2.0.2`，再依序執行以下指令。只改介面可從建置步驟開始。
 

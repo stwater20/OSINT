@@ -85,7 +85,7 @@
 <p>查看發電功率和各水庫最近的觀測時間。</p>
 </div></div></section>
 <section class="wrap content"><div role="navigation" class="labnav" aria-label="資料工具"><a  href="charts.html">數據總覽</a><a  href="compare.html">交叉分析</a><a  href="map.html">縣市地圖</a><a aria-current="page" href="monitor.html">電力與水庫</a><a  href="verify.html">數字查證</a><a  href="workbench.html">檔案與網頁</a><a  href="updates.html">更新紀錄</a></div><section class="lab"><h2>最近一次發電結構</h2><p id="feedTime"></p><div id="generationLab"></div><p>取台電分類小計，民營燃料併入同類。顯示瞬時功率，並非一天的發電量。本站每小時排程檢查，實際時間見上方。</p><div class="choices"><a target="_blank" rel="noopener" href="https://service.taipower.com.tw/data/opendata/apply/file/d006001/001.json">開啟台電即時資料</a><a href="https://data.gov.tw/dataset/8931">台電資料說明</a><a href="data/taiwan/renewables.html">歷年再生能源占比</a></div><h2>水庫有效蓄水率</h2>
- <p>有效蓄水量除以有效容量。單位是萬立方公尺，逐站列出台灣時間，缺測不補零。</p><div id="waterLab"></div><div class="choices"><a href="https://data.gov.tw/dataset/45501">水利署水情</a><a href="https://data.gov.tw/dataset/41568">水庫容量</a></div></section>
- <script src="datasets/feeds.js"></script><script type="application/json" id="labdata">{"base":"","page":"feeds"}</script><script src="utility.js?v=1" defer></script> </section>
+ <p>有效蓄水量除以有效容量。單位是萬立方公尺，逐站列出台灣時間，缺測不補零。</p><p id="waterStatus" role="status"></p><div id="waterLab"></div><div class="choices"><a href="https://data.gov.tw/dataset/45501">水利署水情</a><a href="https://data.gov.tw/dataset/41568">水庫容量</a></div></section>
+ <script src="datasets/feeds.js"></script><script type="application/json" id="labdata">{"base":"","page":"feeds"}</script><script src="utility.js?v=2" defer></script> </section>
 </main>
 <footer class="wrap"><a href="https://sectools.tw/">© SecTools.tw</a><span>僅使用公開來源，分享前請移除個資。</span><a href="license.html">資料來源與授權</a><a href="https://github.com/stwater20/OSINT">GitHub</a><a href="contribute.html">推薦工具與回報</a></footer></body></html>

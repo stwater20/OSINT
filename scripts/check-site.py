@@ -73,6 +73,13 @@ for url in urls:
     assert set(page.languages.values()) <= urls, url
     assert page.canonical == [url] and page.headings == 1, url
     assert len(page.schemas) == 1 and page.schemas[0]["url"] == url, url
+    if route.startswith("data/"):
+        series = page.schemas[0]
+        assert series["@type"] == "Dataset" and series["isBasedOn"].startswith("https://")
+        resource = series["distribution"]["contentUrl"]
+        assert resource.startswith(base+"datasets/") and resource.endswith(".json")
+        content = json.loads(Path(resource[len(base):]).read_text())
+        assert content["date"] == series["dateModified"] and content["url"] == series["isBasedOn"]
     assert page.title and page.title not in titles, url
     assert len(page.description) == 1 and page.description[0], url
     assert page.description[0] not in descriptions, url

@@ -90,6 +90,12 @@ const base = process.env.SITE || "http://127.0.0.1:8951/";
       await p.selectOption("#soloPlace", "JPN");
       await p.waitForFunction(() => location.hash.includes("APlace=JPN"));
       assert((await $("#language").getAttribute("href")).includes("JPN"));
+      assert(
+        (await p.innerText("#placeHeadline")).includes(lang ? "Japan" : "日本"),
+      );
+      assert(
+        (await p.innerText("#recentPlace")).includes(lang ? "Japan" : "日本"),
+      );
       await page("data/taiwan/mortgage");
       await p.waitForSelector("#plotLab svg");
       await page("map");

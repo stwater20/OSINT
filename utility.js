@@ -53,25 +53,107 @@
           fmt(n) + " MW · " + ((100 * n) / total).toFixed(1) + "%",
         ),
       );
-    for (const [z, [e, stamp, v, cap, capDate]] of Object.entries(
-      water.values,
-    ).sort((a, b) => b[1][2] / b[1][3] - a[1][2] / a[1][3])) {
-      const info = document.createElement("small");
-      info.textContent =
-        stamp.replace("T", " ") + " · " + t("容量資料 ", "Capacity ") + capDate;
-      $("#waterLab").append(
-        bar(
-          en ? e : z,
-          v,
-          cap,
-          fmt(v) +
-            " / " +
-            fmt(cap) +
-            " · " +
-            ((100 * v) / cap).toFixed(1) +
-            "%",
-        ),
-        info,
+    const stale = (stamp) =>
+      Date.now() - Date.parse(stamp + "+08:00") > 3 * 3600000;
+    if (stale(energy.time))
+      $("#feedTime").append(
+        t(" · 超過三小時未更新", " · Over three hours old"),
+      );
+    function showWater(data) {
+      $("#waterLab").replaceChildren();
+      for (const [z, [e, stamp, v, cap, capDate]] of Object.entries(data).sort(
+        (a, b) => b[1][2] / b[1][3] - a[1][2] / a[1][3],
+      )) {
+        const info = document.createElement("small");
+        info.textContent =
+          stamp.replace("T", " ") +
+          " · " +
+          t("容量資料 ", "Capacity ") +
+          capDate;
+        $("#waterLab").append(
+          bar(
+            en ? e : z,
+            v,
+            cap,
+            fmt(v) +
+              " / " +
+              fmt(cap) +
+              " · " +
+              ((100 * v) / cap).toFixed(1) +
+              "%",
+          ),
+          info,
+        );
+      }
+    }
+    showWater(water.values);
+    const summary = $("#waterStatus");
+    const checked = async (id) => {
+      const response = await fetch(
+        "https://opendata.wra.gov.tw/api/v2/" + id + "?format=JSON",
+        {
+          credentials: "omit",
+          referrerPolicy: "no-referrer",
+          signal: AbortSignal.timeout(9000),
+        },
+      );
+      if (!response.ok) throw Error();
+      return response.json();
+    };
+    async function refreshWater() {
+      const [capacities, levels] = await Promise.all(
+        [
+          "51023e88-4c76-4dbc-bbb9-470da690d539",
+          "2be9044c-6e44-4856-aad5-dd108c2e6679",
+        ].map(checked),
+      );
+      const bySite = new Map(capacities.map((r) => [r.reservoiridentifier, r]));
+      const next = { ...water.values };
+      const updated = new Set();
+      for (const row of levels) {
+        const site = bySite.get(row.reservoiridentifier);
+        if (!site) continue;
+        const name = site.reservoirname.replace("水庫", "");
+        if (
+          !Object.hasOwn(next, name) ||
+          !String(row.effectivewaterstoragecapacity ?? "").trim()
+        )
+          continue;
+        const cap = Number(site.capacity),
+          v = Number(row.effectivewaterstoragecapacity),
+          time = row.observationtime;
+        if (
+          !(
+            cap > 0 &&
+            Number.isFinite(cap) &&
+            v >= 0 &&
+            v <= cap * 1.1 &&
+            time > next[name][1] &&
+            Number.isFinite(Date.parse(time))
+          )
+        )
+          continue;
+        next[name] = [next[name][0], time, v, cap, site.datetime.slice(0, 10)];
+        updated.add(name);
+      }
+      if (!updated.size) throw Error();
+      showWater(next);
+      summary.textContent = t(
+        `已從水利署補上 ${updated.size} 座水庫較新的觀測值，其餘保留原時間。`,
+        `Newer WRA readings for ${updated.size} reservoirs. Other stations retain their original timestamps.`,
+      );
+    }
+    if (stale(water.time)) {
+      summary.textContent = t(
+        "正在向水利署查詢較新的水情。",
+        "Checking the Water Resources Agency for newer readings.",
+      );
+      refreshWater().catch(
+        () =>
+          (summary.textContent = t(
+            "未取得更新的水情，最近資料已超過三小時，請核對各站時間。",
+            "No newer readings available. The latest report is over three hours old. Check individual timestamps.",
+          )),
       );
     }
     return;

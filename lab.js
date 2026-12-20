@@ -155,6 +155,17 @@
   async function update(initial) {
     const request = ++epoch;
     ready = false;
+    for (const id of ["shareLab", "citeLab", "csvLab"]) el(id).disabled = true;
+    for (const id of [
+      "copied",
+      "interpret",
+      "legendLab",
+      "cursorLab",
+      "methodsLab",
+      "gridLab",
+    ])
+      el(id).replaceChildren();
+    plot.replaceChildren();
     const keys = slots.map((s) => el("series" + s).value);
     el("noticeLab").textContent = t("讀取資料…", "Loading…");
     let raw;
@@ -183,7 +194,30 @@
         .sort((a, b) => a[1].localeCompare(b[1], en ? "en" : "zh-Hant"));
       setOptions(place, opts, area);
       place.disabled = opts.length === 1;
+      const sourceDates = Object.keys(items[area]).sort();
+      const latest = sourceDates.at(-1);
       if (single) {
+        const label = names[area] || area;
+        el("placeHeadline").textContent =
+          label +
+          " · " +
+          latest +
+          "　" +
+          fmt(items[area][latest]) +
+          " " +
+          info.unit;
+        const recent = el("recentPlace");
+        recent.textContent =
+          t("近期數據", "Recent observations") + " · " + label;
+        recent.nextElementSibling.replaceChildren(
+          ...sourceDates.slice(-5).map((date) => {
+            const chip = document.createElement("span"),
+              figure = document.createElement("b");
+            figure.textContent = fmt(items[area][date]);
+            chip.append(date, figure);
+            return chip;
+          }),
+        );
         setOptions(el("soloPlace"), opts, area);
         el("soloPlace").parentNode.hidden = opts.length === 1;
         el("soloPlace").onchange = () => {
@@ -195,16 +229,21 @@
           new URLSearchParams({
             A: info.key,
             APlace: area,
-            B: info.key.startsWith("global-")
-              ? "global-gdp-per-capita"
-              : "tw-population",
+            B:
+              info.key === "tw-population"
+                ? "tw-households"
+                : info.key === "global-gdp-per-capita"
+                  ? "global-gdp"
+                  : info.key.startsWith("global-")
+                    ? "global-gdp-per-capita"
+                    : "tw-population",
             BPlace: area,
           });
       }
       const label = info.title + " · " + (names[area] || area);
       state[s] = {
         area,
-        info,
+        info: { ...info, from: sourceDates[0], to: latest },
         label,
         data: convert(items[area], info, frequency),
       };
@@ -265,6 +304,8 @@
         ),
       );
     ready = true;
+    el("shareLab").disabled = false;
+    el("citeLab").disabled = !common.length;
     render();
   }
   const colors = ["#006d9d", "#be5523"];
@@ -272,7 +313,7 @@
     Math.abs(v) >= 1e6 || (Math.abs(v) > 0 && Math.abs(v) < 0.001)
       ? v.toExponential(2)
       : fmt(v);
-  function axis(vals, space, reverse = false) {
+  function axis(vals, space) {
     let min = Math.min(...vals),
       max = Math.max(...vals);
     if (zero.checked) {

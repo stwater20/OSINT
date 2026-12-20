@@ -31,6 +31,8 @@ def read(path, url):
                 "-fsSL",
                 "--proto",
                 "=https",
+                "--connect-timeout",
+                "10",
                 "--retry",
                 "2",
                 "--max-filesize",
@@ -115,7 +117,7 @@ def save(slug, data, url, global_set=False):
     if new or diff or old.get("url") != url:
         history.append([str(today), filename.stem, new, diff])
         dump(filename, dict(url=url, date=str(today), values=clean))
-    counts.append(slug)
+    counts.append(filename.stem)
 
 
 def one(slug, series, url):
@@ -626,6 +628,13 @@ def run():
         group(str(n), lambda: monthly(n, cols))
     group("world", world)
     dump(out / "changes.json", history)
+    available = {
+        f.stem for f in out.glob("*.json") if f.stem.startswith(("tw-", "global-"))
+    }
+    dump(
+        out / "status.json",
+        {"date": str(today), "failed": sorted(available - set(counts))},
+    )
     print(len(counts), "updated or validated. Failed:", errors)
     if errors:
         sys.exit(1)
