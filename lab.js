@@ -651,4 +651,101 @@
       }
     };
   update(true);
+  // The official MOTC report allows cross-origin reads. A live check only
+  // replaces the in-memory chart after all regional and highway totals agree.
+  const transport = el("transportCheck");
+  if (transport) {
+    const code = {
+      "tw-crashes": 1133,
+      "tw-road-deaths": 1134,
+      "tw-injuries": 1135,
+    }[cfg.key];
+    const status = el("transportState");
+    transport.onclick = async () => {
+      transport.disabled = true;
+      status.textContent = t(
+        "正在核對交通部統計…",
+        "Checking the MOTC report…",
+      );
+      try {
+        const prior = await loadMetric(cfg.key);
+        const response = await fetch(
+          "https://statis.motc.gov.tw/motc/Statistics/Display.json?Seq=124",
+          {
+            credentials: "omit",
+            referrerPolicy: "no-referrer",
+            signal: AbortSignal.timeout(18000),
+          },
+        );
+        if (!response.ok) throw Error("report");
+        const report = await response.json();
+        const names = report.nameMapping.codeListMappings["101"].nameMappings;
+        const wanted = {
+          1133: "事故件數(件)",
+          1134: "死亡人數(人)",
+          1135: "受傷人數(人)",
+        };
+        if (
+          report.seq !== 124 ||
+          report.nameMapping.columnNameMappings[code] !== wanted[code] ||
+          Object.keys(names).length !== 25
+        )
+          throw Error("schema");
+        const next = structuredClone(prior);
+        let last = "";
+        for (const row of report.data) {
+          const m = /^(\d{3})-(0[1-9]|1[012])-00$/.exec(row.date);
+          if (!m) continue;
+          const month = String(Number(m[1]) + 1911) + "-" + m[2];
+          if (month < series[cfg.key].to) continue;
+          const values = new Map();
+          for (const [id, area] of Object.entries(names)) {
+            const cell = String(row["Column_" + code + "_101." + id])
+              .trim()
+              .replaceAll(",", "");
+            if (cell === "-") {
+              values.set(area, null);
+              continue;
+            }
+            if (!/^\d+$/.test(cell)) throw Error("cell");
+            values.set(area === "總計" ? "全台" : area, Number(cell));
+          }
+          if (
+            !values.get("全台") ||
+            !values.has("國道") ||
+            !values.has("其他") ||
+            values.size !== 25 ||
+            Array.from(values.values()).reduce((a, b) => a + b, 0) !==
+              2 * values.get("全台")
+          )
+            throw Error("total");
+          for (const area of Object.keys(next)) {
+            if (!values.has(area)) throw Error("area");
+            if (values.get(area) != null) next[area][month] = values.get(area);
+            else if (month in next[area]) throw Error("missing");
+          }
+          if (month > last) last = month;
+        }
+        if (last < series[cfg.key].to) throw Error("older");
+        promises[cfg.key] = Promise.resolve(next);
+        await update(false);
+        status.textContent = t(
+          "已核對交通部至 " +
+            last +
+            "，本次圖表與 CSV 使用即時查詢結果。本站 JSON 仍為排程版本。",
+          "Checked through " +
+            last +
+            ". The chart and CSV use this session’s live data. JSON remains the scheduled snapshot.",
+        );
+      } catch {
+        status.textContent = t(
+          "暫時無法核對最新報表，已保留目前圖表。",
+          "Could not verify the latest report. The displayed series is unchanged.",
+        );
+      } finally {
+        transport.disabled = false;
+      }
+    };
+    if (transport.dataset.retry === "true") transport.click();
+  }
 })();

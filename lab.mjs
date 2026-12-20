@@ -206,7 +206,7 @@ export function lab(en) {
   const nav = (active, prefix = "") =>
     `<div role="navigation" class="labnav" aria-label="${t("資料工具", "Data tools")}">${menus.map(([id, z, e]) => `<a ${active === id ? 'aria-current="page"' : ""} href="${prefix + id}.html">${t(z, e)}</a>`).join("")}</div>`;
   const script = (data, js = "lab", prefix = "") =>
-    `<script type="application/json" id="labdata">${JSON.stringify({ base: prefix + root, ...data }).replaceAll("<", "\\u003c")}</script><script src="${prefix + root + js}.js?v=4" defer></script>`;
+    `<script type="application/json" id="labdata">${JSON.stringify({ base: prefix + root, ...data }).replaceAll("<", "\\u003c")}</script><script src="${prefix + root + js}.js?v=${data.transport ? 5 : 4}" defer></script>`;
   const cards = Object.values(series);
   const catalog = `${nav("charts")}<div id="indexLab" class="lab"><div class="labhead"><div><small>OSINT LAB　/　DATA</small><h2>${t("你想了解什麼？", "What would you like to explore?")}</h2></div><a class="pill" href="#pulse">${t("台灣人口月報", "Population trends")} ↓</a></div>
  <div class="labhead"><input id="findSeries" type="search" placeholder="${t("搜尋房價、薪資、詐騙、空品…", "Find wages, housing, fraud, air quality…")}" aria-label="${t("搜尋指標", "Find indicators")}"><select id="scope" aria-label="${t("範圍", "Scope")}"><option value="">${t("全部地區", "All areas")}</option><option value="tw-">${t("台灣", "Taiwan")}</option><option value="global-">${t("全球", "Global")}</option></select></div>
@@ -284,10 +284,11 @@ export function lab(en) {
     const neighbors = cards
       .filter((x) => x.key !== r.key && x.topic === r.topic)
       .slice(0, 10);
+    const transport = ["tw-crashes","tw-injuries","tw-road-deaths"].includes(r.key);
     const detail = `${nav("charts", "../../")}<div class="lab"><div class="labhead"><small>${topics[r.topic][ix]}　/　${{ 1: t("年", "Annual"), 4: t("季", "Quarterly"), 12: t("月", "Monthly") }[r.freq]}</small><a href="../../updates.html">${t("資料更新", "Updated")} ${r.date}</a></div>
  <h2 id="placeHeadline">${names[r.def] || r.def} · ${r.to}　${fmt(r.latest)} ${r.unit}</h2>
  ${status.failed.includes(r.key) ? `<p class="readingLab">${status.date} · ${t("這次排程未取得來源，圖表保留上次成功的資料。", "The scheduled check could not reach this source. Showing the last successful import.")}</p>` : ""}
- <p>${t("資料來源", "Source")}　${ref} · <a href="../../${root}datasets/${r.key}.json" download>${t("下載完整資料", "Download all data")} (JSON)</a></p></div>${plot(true)}
+ ${transport ? `<div class="choices"><button id="transportCheck" data-retry="${status.failed.includes(r.key)}">${t("向交通部核對最新月份","Check the latest MOTC release")}</button></div><small id="transportState" role="status">${t("全台合計包含國道與其他地區。","National totals include freeways and other areas.")}</small>` : ""}<p>${t("資料來源", "Source")}　${ref} · <a href="../../${root}datasets/${r.key}.json" download>${t("下載完整資料", "Download all data")} (JSON)</a></p></div>${plot(true)}
  <div class="lab"><p>${r.note}</p>${r.key.startsWith('tw-deeds-') ? `<a class="more" href="../../stories/transactions.html">${t("查各期涵蓋日期與縣市房價", "Release dates and regional prices")}</a>` : r.key.startsWith('tw-awards-') ? `<a class="more" href="../../stories/procurement.html">${t("搜尋個別標案與查閱歷年附表", "Find tenders and annual reports")}</a>` : ""}<h3 id="recentPlace">${t("近期數據", "Recent observations")} · ${names[r.def]}</h3><div class="chipsLab">${Object.entries(
    store[r.key][r.def],
  )
@@ -296,7 +297,7 @@ export function lab(en) {
    .join(
      "",
    )}</div><h3>${t("相關指標", "Related indicators")}</h3><div class="choices">${neighbors.map((x) => `<a href="../../${x.href}">${x.area} · ${x.title}</a>`).join("")}</div></div>
- ${script({ page: "single", series: { [r.key]: r }, names, key: r.key }, "lab", "../../")}`;
+ ${script({ page: "single", transport: transport || undefined, series: { [r.key]: r }, names, key: r.key }, "lab", "../../")}`;
     addPage(r.href.slice(0, -5), title, desc, detail, {
       dataset: r,
       heading: title.length > 56 ? title.split(" (")[0] : title,
@@ -333,6 +334,15 @@ export function lab(en) {
       plot(false) +
       script({ page: "compare", series, names }),
   );
+  const retrievals = json("retrievals");
+  const retrievalStatus = `<section class="readingLab"><h3>${t("房市、交通與採購來源","Property, transport and procurement feeds")}</h3>
+ <p>${t("下表分開列出雲端排程和另行補查的結果。每列最後的日期表示該來源全部指標通過核對的最近一天，資料涵蓋期間請見各指標。","Scheduled and supplemental checks are shown separately. Verified dates refer to the last complete check for that source. See each indicator for reporting periods.")}</p>
+ <div class="labscroll"><table><thead><tr><th>${t("來源","Source")}</th><th>${t("雲端排程","Cloud")}</th><th>${t("另行補查","Supplemental")}</th><th>${t("完整核對","Verified")}</th></tr></thead>
+ <tbody>${Object.entries(retrievals).map(([host,stats])=>{
+ const entry=v=>v ? `${v.day} · ${v.ok}/${v.total}` : "—";
+ return `<tr><td>${providers[host][ix]}</td><td>${entry(stats.cloud)}</td><td>${entry(stats.direct)}</td><td>${stats.verified || "—"}</td></tr>`
+ }).join("")}</tbody></table></div></section>`;
+
   const changes = json("changes").slice().reverse();
   addPage(
     "updates",
@@ -343,8 +353,9 @@ export function lab(en) {
     ),
     nav("updates") +
       `<div class="lab"><h2>${t("最近一次檢查", "Latest check")} · ${status.date}</h2>
-<p>${t(`共 ${cards.length} 個指標，${cards.length - status.failed.length} 個完成檢查。`, `${cards.length - status.failed.length} of ${cards.length} indicators checked.`)}</p>
+<p>${t(`共 ${cards.length} 個指標，${cards.length - status.failed.length} 個當日已通過核對（含補查）。`, `${cards.length - status.failed.length} of ${cards.length} indicators verified that day, including supplemental checks.`)}</p>
 ${status.failed.length ? `<p>${t("以下指標未取得新資料，保留上次成功的版本。", "These sources were unavailable. Previous releases remain in place.")}</p><div class="choices">${status.failed.map((key) => `<a href="${series[key].href}">${series[key].area} · ${series[key].title}</a>`).join("")}</div>` : ""}
+${retrievalStatus}
 <p>${t("每天檢查來源。更新日是本站納入新數字的日期，統計期請看各指標頁。", "Feeds are checked daily. Dates below reflect changes on this site. Each indicator lists its reporting period.")} <a href="https://github.com/stwater20/OSINT/actions/workflows/population.yml">GitHub Actions</a> · <a href="https://github.com/stwater20/OSINT/actions/workflows/link-health.yml">${t("每週連結檢查", "Weekly link checks")}</a></p><div class="labscroll history"><table><thead><tr>${[t("更新日", "Date"), t("指標", "Series"), t("新增", "Added"), t("修訂", "Revised"), t("歷史", "History")].map((n) => `<th>${n}</th>`).join("")}</tr></thead><tbody>${changes.map(([d, k, n, c]) => `<tr><td>${d}</td><td><a href="${series[k].href}">${series[k].area} · ${series[k].title}</a></td><td>${n}</td><td>${c}</td><td><a href="https://github.com/stwater20/OSINT/commits/main/datasets/${k}.json">${t("版本", "Versions")}</a></td></tr>`).join("")}</tbody></table></div></div>`,
   );
   return {

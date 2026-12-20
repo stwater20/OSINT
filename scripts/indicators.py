@@ -877,6 +877,35 @@ def deeds():
     public_records.deeds(sys.modules[__name__])
 
 
+def record_attempts(targets, successes, channel, day):
+    """Track the last network check separately from the most recent good data."""
+    file = out / "retrievals.json"
+    log = json.loads(file.read_text()) if file.exists() else {}
+    counts_by_host = {}
+    for key in targets:
+        host = urlparse(json.loads((out / (key + ".json")).read_text())["url"]).hostname
+        if host not in (
+            "www.pcc.gov.tw",
+            "pip.moi.gov.tw",
+            "statis.motc.gov.tw",
+            "plvr.land.moi.gov.tw",
+        ):
+            continue
+        row = counts_by_host.setdefault(host, [0, 0])
+        row[0] += key in successes
+        row[1] += 1
+    for host, (ok, total) in counts_by_host.items():
+        info = log.setdefault(host, {})
+        info[channel] = dict(day=day, ok=ok, total=total)
+        if ok == total:
+            info["verified"] = day
+    dump(file, log)
+
+
+def channel():
+    return "cloud" if os.environ.get("GITHUB_ACTIONS") == "true" else "direct"
+
+
 def run():
     for fn in [
         awards,
@@ -945,6 +974,7 @@ def run():
         out / "status.json",
         {"date": str(today), "failed": sorted(available - set(counts))},
     )
+    record_attempts(available, set(counts), channel(), str(today))
     print(len(counts), "updated or validated. Failed:", errors)
     if errors:
         sys.exit(1)

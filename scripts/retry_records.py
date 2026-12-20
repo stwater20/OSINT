@@ -25,11 +25,18 @@ def retry(all_sources=False):
     if not all_sources and previous["date"] != str(src.today):
         print("No full check today. Leave the previous report intact.")
         return
+    targets = set()
     for fn, slugs in GROUPS:
         if all_sources or any(
             k.startswith(tuple("tw-" + s for s in slugs)) for k in pending
         ):
+            targets.update(
+                f.stem
+                for f in src.out.glob("tw-*.json")
+                if f.stem.startswith(tuple("tw-" + s for s in slugs))
+            )
             src.group(slugs[0], fn)
+    src.record_attempts(targets, set(src.counts), src.channel(), str(src.today))
     print("Revalidated", len(src.counts), "indicators.", "Unavailable:", src.errors)
     src.dump(src.out / "changes.json", src.history)
     if previous["date"] == str(src.today):

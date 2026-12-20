@@ -79,6 +79,21 @@ const { chromium } = require("playwright"),
         await page.waitForSelector("#plotLab svg");
         await layout(slug);
       }
+      if (process.env.LIVE) {
+        for (const slug of ["crashes", "road-deaths", "injuries"]) {
+          await page.goto(base + "data/taiwan/" + slug + ".html");
+          await page.waitForSelector("#plotLab svg");
+          if (await page.isEnabled("#transportCheck"))
+            await page.click("#transportCheck");
+          await page.waitForFunction(
+            () => !document.getElementById("transportCheck").disabled,
+          );
+          const note = await page.innerText("#transportState");
+          console.log(slug, note);
+          assert.match(note, /已核對|Checked through/);
+          await layout(slug);
+        }
+      }
       assert.deepEqual(errors, []);
       console.log(base + " OK");
       await page.close();
