@@ -457,7 +457,7 @@
     let epoch = 0;
     const key = valid(params.get("key")) ? params.get("key") : "tw-wage";
     audit.innerHTML = `<div class="pair">${select("auditKey", t("指標", "Indicator"), dataOptions, key)}${select("auditPlace", t("範圍", "Place"), [])}</div><div class="pair">${select("auditFrom", t("從", "Start"), [])}${select("auditTo", t("到", "End"), [])}</div><div class="choices"><button id="decade">${t("近十年", "Last decade")}</button><button id="fullSpan">${t("完整期間", "All dates")}</button>${button("pngCard", t("下載查證圖卡 PNG", "Save PNG"))}${button("shareAudit", t("複製連結", "Copy link"))}</div><p id="copiedAudit" role="status"></p>
- <div id="auditCard"></div><div id="alternates"></div><section><h2>${t("百分比還是百分點？", "Percent or percentage points?")}</h2><div class="pair"><label>${t("原比例", "Before")} (%)<input type="number" value="10" id="pOld"></label><label>${t("新比例", "After")} (%)<input type="number" value="15" id="pNew"></label></div><div class="readingLab" id="percentFact"></div>
+ <div id="auditCard"></div><div id="adjustedValue" hidden></div><div id="alternates"></div><section><h2>${t("百分比還是百分點？", "Percent or percentage points?")}</h2><div class="pair"><label>${t("原比例", "Before")} (%)<input type="number" value="10" id="pOld"></label><label>${t("新比例", "After")} (%)<input type="number" value="15" id="pNew"></label></div><div class="readingLab" id="percentFact"></div>
  <h2>${t("平均數和中位數", "Mean and median")}</h2><label>${t("貼上數字，以空格或換行隔開", "Enter numbers separated by spaces")}<textarea id="numbers">38 39 41 44 150</textarea></label><p class="readingLab" id="distribution"></p><a href="verify.html">${t("再查通膨、每人金額與截斷座標軸", "Check purchasing power, per-capita figures and truncated axes")}</a></section>`;
     const f = el("auditFrom"),
       to = el("auditTo"),
@@ -503,6 +503,32 @@
       if (job !== epoch) return;
       let area = first ? params.get("area") : where.value;
       if (!Object.hasOwn(raw, area)) area = r.place;
+      const priceCheck = ["tw-wage", "tw-minimum", "tw-hourly"].includes(k);
+      const perPopulation =
+        [
+          "tw-crime",
+          "tw-fraud",
+          "tw-births",
+          "tw-deaths",
+          "tw-disputes",
+          "tw-annual-crime",
+          "tw-theft",
+          "tw-violent",
+          "tw-judicial-filed",
+          "tw-judicial-closed",
+          "tw-crashes",
+          "tw-road-deaths",
+          "tw-injuries",
+        ].includes(k) && ["全台", "TWN"].includes(area);
+      const adjustmentKey = priceCheck
+        ? "tw-cpi"
+        : perPopulation
+          ? "tw-population"
+          : null;
+      const denominators = adjustmentKey
+        ? (await read(adjustmentKey).catch(() => ({}))).TWN
+        : null;
+      if (job !== epoch) return;
       where.innerHTML = opts(areas(raw), area);
       const data = raw[area],
         dates = Object.keys(data),
@@ -555,6 +581,44 @@
                 );
         el("auditCard").innerHTML =
           `<div class="auditInner"><small>${N[area]} · ${a} – ${b} · ${series.length} ${t("期", "periods")}</small><h2>${esc(r.title)}</h2><b>${value}</b>${series.length > 1 ? `<p>${delta}</p>` : ""}${spark(arr)}<p>${warning}</p>${source(k)}</div>`;
+        const extra = el("adjustedValue");
+        extra.hidden = true;
+        if (denominators && a !== b) {
+          const term = (d) =>
+            d.length === 4 ? d + (priceCheck ? "-01" : "-12") : d;
+          const left = denominators[term(a)],
+            right = denominators[term(b)];
+          if (left && right) {
+            const startVal = (x * (priceCheck ? 100 : 100000)) / left,
+              endVal = (y * (priceCheck ? 100 : 100000)) / right;
+            const name = priceCheck
+              ? t("扣除物價變化後", "After inflation")
+              : t("換算每十萬人", "Per 100,000 people");
+            const info = priceCheck
+              ? t(
+                  "以當月 CPI 換算基期購買力，最低工資採一月。",
+                  "CPI at each date, using January for minimum pay.",
+                )
+              : t(
+                  "採當月底戶籍人口。年度資料採年底人口，與官方年中人口計算的發生率可能不同。",
+                  "Uses end-of-month or December registration counts. Official rates may use midyear populations.",
+                );
+            extra.innerHTML =
+              "<h3>" +
+              name +
+              "</h3><b>" +
+              fmt(startVal) +
+              " → " +
+              fmt(endVal) +
+              " · " +
+              pct(startVal, endVal) +
+              "</b><p>" +
+              info +
+              "</p>" +
+              source(adjustmentKey);
+            extra.hidden = false;
+          }
+        }
         const bases = [
           ...new Set([alt[0], decade(b), prior.at(-1), start.at(-1), a]),
         ].filter((d) => d && d < b);

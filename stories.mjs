@@ -49,7 +49,7 @@ export const stories = [
     "spending",
     "政府把錢花在哪裡？",
     "Where does public money go?",
-    "central-revenue central-spending budget central-balance spending defense welfare science tax debt",
+    "central-spending central-revenue budget central-balance spending defense welfare science tax debt",
     "分清楚預算和決算，再核對中央、地方的計算範圍。",
     "Separate plans from audited spending and identify the level of government.",
     "先對照同一年的中央政府歲入和歲出決算，再用支出流向圖看各級政府的用途分類。",

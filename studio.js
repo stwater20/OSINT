@@ -185,7 +185,7 @@
           BPlace: b,
           mode: "dual",
         });
-        return `<tr><td><a href="compare.html#${u}">${esc(S[k].title)} · ${S[k].unit}</a></td><td>${d}</td><td>${fmt(v[a][d])}</td><td>${fmt(v[b][d])}</td></tr>`;
+        return `<tr><td><a href="compare.html#${u}">${esc(S[k].title)} · ${S[k].unit}</a></td><td>${d}</td><td data-area-label="${esc(N[a])}">${fmt(v[a][d])}</td><td data-area-label="${esc(N[b])}">${fmt(v[b][d])}</td></tr>`;
       }),
     );
     if (request !== epoch) return;

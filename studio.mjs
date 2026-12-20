@@ -78,7 +78,7 @@ export function studio(a, en, site) {
       ";\n",
   );
   const scripts = (mode, prefix = "") =>
-    `<script src="${prefix}library.js?v=3" defer></script>${mode === "visuals" ? `<script src="${prefix + root}datasets/outline.js" defer></script>` : ""}<script data-root="${prefix + root}" src="${prefix + root}studio.js?v=3" defer></script>${mode ? `<script src="${prefix + root + mode}.js?v=3" defer></script>` : ""}`;
+    `<script src="${prefix}library.js?v=3" defer></script>${mode === "visuals" ? `<script src="${prefix + root}datasets/outline.js" defer></script>` : ""}<script data-root="${prefix + root}" src="${prefix + root}studio.js?v=${prefix ? 3 : 4}" defer></script>${mode ? `<script src="${prefix + root + mode}.js?v=4" defer></script>` : ""}`;
   const hero = [
     [
       "stories",

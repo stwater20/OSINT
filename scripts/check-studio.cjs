@@ -113,9 +113,11 @@ const { chromium } = require("playwright"),
       await p.waitForSelector("#remove1");
       assert.equal(await loc(".widget").count(), 2);
       await go("audit", "#auditCard h2");
+      assert(await loc("#adjustedValue").isVisible());
       await click("#fullSpan");
       await p.selectOption("#auditKey", "tw-crime");
       await p.waitForFunction(() => location.hash.includes("key=tw-crime"));
+      await p.waitForSelector("#adjustedValue:not([hidden])");
       await p.fill("#numbers", "1 2 3 100");
       assert((await loc("#distribution").innerText()).includes("2.5"));
       const dl = p.waitForEvent("download");
